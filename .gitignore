@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------- secrets
+# Never commit credentials. See constitution, principle V.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.firebase-debug.log
+.claude/settings.local.json
+
+# ---------------------------------------------------------------- dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/cache
+.yarn/install-state.gz
+
+# ---------------------------------------------------------------- build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------------------------------------------------------------- firebase
+.firebase/
+firebase-debug.*.log
+.runtimeconfig.json
+
+# ---------------------------------------------------------------- testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# ---------------------------------------------------------------- generated media and indexes
+# Output of the Higgsfield prototype: regenerable, large, and not source.
+Imágenes y Videos/
+galeria-datos.js
+generaciones.json
+
+# ---------------------------------------------------------------- tooling and os
+*.log
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

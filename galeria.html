@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de generaciones</title>
+<script src="galeria-datos.js" onerror="window.__sinIndice = true"></script>
+<style>
+  :root{
+    --bg:#fafafa; --panel:#ffffff; --panel-2:#f4f4f5;
+    --txt:#18181b; --txt-2:#52525b; --txt-3:#a1a1aa;
+    --borde:#e4e4e7; --borde-2:#d4d4d8;
+    --acento:#4338ca; --acento-sv:#eef2ff;
+    --img:#0f766e; --vid:#7c3aed;
+    --sombra:0 1px 2px rgba(24,24,27,.04), 0 4px 12px rgba(24,24,27,.06);
+    --r:10px;
+  }
+  html[data-tema="oscuro"]{
+    --bg:#0c0c0e; --panel:#151518; --panel-2:#1d1d21;
+    --txt:#fafafa; --txt-2:#a1a1aa; --txt-3:#71717a;
+    --borde:#27272a; --borde-2:#3f3f46;
+    --acento:#a5b4fc; --acento-sv:#1e1b4b;
+    --img:#5eead4; --vid:#c4b5fd;
+    --sombra:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:12px}
+  button,select,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+
+  /* ---------- cabecera ---------- */
+  header{
+    position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--borde);
+  }
+  .env{max-width:1600px;margin:0 auto;padding:0 24px}
+  .titulo-fila{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:22px 0 16px;flex-wrap:wrap}
+  h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .sub{margin:3px 0 0;color:var(--txt-3);font-size:12.5px}
+  .stats{display:flex;gap:28px;flex-wrap:wrap}
+  .stat .k{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--txt-3);font-weight:600}
+  .stat .v{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums}
+
+  /* ---------- barra de herramientas ---------- */
+  .barra{display:flex;gap:8px;align-items:center;padding:0 0 14px;flex-wrap:wrap}
+  .buscador{position:relative;flex:1 1 230px;max-width:340px}
+  .buscador input{
+    width:100%;padding:7px 11px 7px 31px;background:var(--panel);
+    border:1px solid var(--borde);border-radius:8px;outline:none;
+  }
+  .buscador input:focus{border-color:var(--acento);box-shadow:0 0 0 3px var(--acento-sv)}
+  .buscador svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--txt-3)}
+  .grupo{display:flex;background:var(--panel);border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+  .grupo button{padding:7px 12px;background:none;border:0;color:var(--txt-2);font-size:13px}
+  .grupo button+button{border-left:1px solid var(--borde)}
+  .grupo button[aria-pressed="true"]{background:var(--acento-sv);color:var(--acento);font-weight:550}
+  select{padding:7px 10px;background:var(--panel);border:1px solid var(--borde);border-radius:8px;outline:none}
+  .icono{
+    padding:7px 9px;background:var(--panel);border:1px solid var(--borde);
+    border-radius:8px;color:var(--txt-2);display:inline-flex;
+  }
+  .icono:hover{border-color:var(--borde-2);color:var(--txt)}
+  .crece{flex:1}
+
+  /* ---------- rejilla ---------- */
+  main{max-width:1600px;margin:0 auto;padding:22px 24px 80px}
+  .seccion-fecha{
+    display:flex;align-items:center;gap:12px;margin:26px 0 12px;
+    font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--txt-3);font-weight:600;
+  }
+  .seccion-fecha:first-child{margin-top:0}
+  .seccion-fecha::after{content:"";flex:1;height:1px;background:var(--borde)}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:16px}
+  .tarjeta{
+    background:var(--panel);border:1px solid var(--borde);border-radius:var(--r);
+    overflow:hidden;text-align:left;padding:0;transition:border-color .15s,box-shadow .15s,transform .15s;
+  }
+  .tarjeta:hover{border-color:var(--borde-2);box-shadow:var(--sombra);transform:translateY(-2px)}
+  .tarjeta:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+  .lienzo{position:relative;aspect-ratio:1;background:var(--panel-2);overflow:hidden}
+  .lienzo img,.lienzo video{width:100%;height:100%;object-fit:cover;display:block}
+  .insignia{
+    position:absolute;top:8px;left:8px;padding:2.5px 7px;border-radius:5px;
+    font-size:10px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+    background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(6px);
+    border:1px solid var(--borde);
+  }
+  .insignia.i{color:var(--img)} .insignia.v{color:var(--vid)}
+  .dur{
+    position:absolute;bottom:8px;right:8px;padding:2px 6px;border-radius:5px;
+    background:rgba(0,0,0,.7);color:#fff;font-size:11px;font-variant-numeric:tabular-nums;
+  }
+  .cuerpo{padding:10px 12px 12px}
+  .nombre{font-weight:550;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meta{margin-top:3px;color:var(--txt-3);font-size:11.5px;display:flex;gap:7px;flex-wrap:wrap}
+  .meta span{white-space:nowrap}
+  .lista .rejilla{grid-template-columns:1fr;gap:8px}
+  .lista .tarjeta{display:grid;grid-template-columns:76px 1fr;align-items:center}
+  .lista .lienzo{aspect-ratio:1;border-right:1px solid var(--borde)}
+  .lista .cuerpo{padding:12px 16px}
+
+  /* ---------- panel de detalle ---------- */
+  .velo{position:fixed;inset:0;background:rgba(9,9,11,.55);backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s}
+  .velo.on{opacity:1;pointer-events:auto}
+  .visor{
+    position:fixed;inset:0;z-index:50;display:none;grid-template-columns:1fr 392px;
+  }
+  .visor.on{display:grid}
+  .escenario{display:flex;align-items:center;justify-content:center;padding:34px;min-width:0}
+  .escenario img,.escenario video{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .ficha{
+    background:var(--panel);border-left:1px solid var(--borde);overflow-y:auto;padding:0;
+    display:flex;flex-direction:column;
+  }
+  .ficha-cab{padding:18px 20px;border-bottom:1px solid var(--borde);position:sticky;top:0;background:var(--panel);z-index:2}
+  .ficha-cab h2{margin:0;font-size:14.5px;font-weight:600;word-break:break-all;letter-spacing:-.01em}
+  .ficha-nav{display:flex;gap:6px;margin-top:12px;align-items:center}
+  .ficha-nav .pos{margin-left:auto;color:var(--txt-3);font-size:12px;font-variant-numeric:tabular-nums}
+  .bloque{padding:16px 20px;border-bottom:1px solid var(--borde)}
+  .bloque h3{margin:0 0 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--txt-3);font-weight:650}
+  dl{margin:0;display:grid;grid-template-columns:38% 1fr;gap:7px 12px}
+  dt{color:var(--txt-3);font-size:12px}
+  dd{margin:0;font-size:12.5px;word-break:break-word}
+  .prompt{
+    background:var(--panel-2);border:1px solid var(--borde);border-radius:8px;
+    padding:11px 12px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;color:var(--txt-2);
+  }
+  .acciones{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .btn{
+    padding:6px 11px;background:var(--panel-2);border:1px solid var(--borde);
+    border-radius:7px;font-size:12.5px;color:var(--txt-2);
+  }
+  .btn:hover{border-color:var(--borde-2);color:var(--txt)}
+  .vacio{text-align:center;padding:90px 20px;color:var(--txt-3)}
+  .vacio h2{color:var(--txt-2);font-size:15px;margin:0 0 7px;font-weight:600}
+  .aviso{
+    margin:0 0 20px;padding:13px 15px;border:1px solid var(--borde);border-left:3px solid var(--acento);
+    border-radius:8px;background:var(--panel);font-size:13px;color:var(--txt-2);
+  }
+  .aviso code{background:var(--panel-2);padding:1.5px 5px;border-radius:4px;font-size:12px}
+  @media (max-width:900px){
+    .visor.on{grid-template-columns:1fr;grid-template-rows:45% 55%}
+    .ficha{border-left:0;border-top:1px solid var(--borde)}
+    .env,main{padding-left:14px;padding-right:14px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="env">
+    <div class="titulo-fila">
+      <div>
+        <h1>Galería de generaciones</h1>
+        <p class="sub" id="sub">—</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="barra">
+      <div class="buscador">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar en prompt, archivo o modelo…" autocomplete="off">
+      </div>
+      <div class="grupo" id="f-tipo">
+        <button data-tipo="todo" aria-pressed="true">Todo</button>
+        <button data-tipo="imagen" aria-pressed="false">Imágenes</button>
+        <button data-tipo="video" aria-pressed="false">Vídeos</button>
+      </div>
+      <select id="f-modelo"><option value="">Todos los modelos</option></select>
+      <select id="orden">
+        <option value="fecha-desc">Más recientes primero</option>
+        <option value="fecha-asc">Más antiguas primero</option>
+        <option value="nombre-asc">Nombre (A–Z)</option>
+        <option value="tamano-desc">Tamaño (mayor)</option>
+        <option value="coste-desc">Coste (mayor)</option>
+      </select>
+      <span class="crece"></span>
+      <div class="grupo" id="f-vista">
+        <button data-vista="rejilla" aria-pressed="true" title="Rejilla">▦</button>
+        <button data-vista="lista" aria-pressed="false" title="Lista">☰</button>
+      </div>
+      <button class="icono" id="tema" title="Cambiar tema">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+<div class="velo" id="velo"></div>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Detalle">
+  <div class="escenario" id="escenario"></div>
+  <aside class="ficha" id="ficha"></aside>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const D = window.GALERIA || { generado:null, carpeta:"", items:[] };
+  const items = Array.isArray(D.items) ? D.items.slice() : [];
+  const $ = s => document.querySelector(s);
+
+  /* ---------- utilidades ---------- */
+  const nf = new Intl.NumberFormat("es-ES");
+  const peso = b => {
+    if (b == null) return "—";
+    const u = ["B","KB","MB","GB"]; let i = 0, n = Number(b);
+    while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+    return (i === 0 ? n : n.toFixed(n < 10 ? 2 : 1)) + " " + u[i];
+  };
+  const dinero = v => {
+    if (v == null) return "—";
+    const n = Number(v);
+    return "$" + (n < 0.1 ? n.toFixed(3).replace(/0$/, "") : n.toFixed(2));
+  };
+  const segs = s => {
+    if (s == null) return null;
+    const t = Math.round(Number(s));
+    return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  };
+  const fechaDe = it => it.generado_en || it.creado || it.modificado || null;
+  const fFecha = v => { if(!v) return "—"; const d = new Date(v);
+    return isNaN(d) ? "—" : d.toLocaleString("es-ES",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); };
+  const fDia = v => { if(!v) return "Sin fecha"; const d = new Date(v);
+    return isNaN(d) ? "Sin fecha" : d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  /* ---------- tema ---------- */
+  const raiz = document.documentElement;
+  const temaGuardado = localStorage.getItem("galeria-tema");
+  const ponTema = t => { raiz.dataset.tema = t; localStorage.setItem("galeria-tema", t); };
+  ponTema(temaGuardado || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro"));
+  $("#tema").onclick = () => ponTema(raiz.dataset.tema === "oscuro" ? "claro" : "oscuro");
+
+  /* ---------- estado ---------- */
+  const est = { q:"", tipo:"todo", modelo:"", orden:"fecha-desc", vista:"rejilla" };
+  let visibles = [], actual = -1;
+
+  /* ---------- cabecera ---------- */
+  const imgs = items.filter(i => i.tipo === "imagen").length;
+  const vids = items.filter(i => i.tipo === "video").length;
+  const coste = items.reduce((a, i) => a + (Number(i.coste_usd) || 0), 0);
+  const bytes = items.reduce((a, i) => a + (Number(i.bytes) || 0), 0);
+  $("#stats").innerHTML = [
+    ["Archivos", nf.format(items.length)],
+    ["Imágenes", nf.format(imgs)],
+    ["Vídeos", nf.format(vids)],
+    ["Coste total", dinero(coste)],
+    ["Peso", peso(bytes)],
+  ].map(([k, v]) => `<div class="stat"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
+  $("#sub").textContent = D.generado
+    ? "Índice actualizado el " + fFecha(D.generado) + (D.carpeta ? " · " + D.carpeta : "")
+    : "Sin índice generado";
+
+  const modelos = [...new Set(items.map(i => i.modelo).filter(Boolean))].sort();
+  $("#f-modelo").innerHTML += modelos.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+
+  /* ---------- filtrado y orden ---------- */
+  function filtra() {
+    const q = est.q.trim().toLowerCase();
+    let r = items.filter(i => {
+      if (est.tipo !== "todo" && i.tipo !== est.tipo) return false;
+      if (est.modelo && i.modelo !== est.modelo) return false;
+      if (!q) return true;
+      return [i.archivo, i.prompt, i.modelo, i.endpoint, i.request_id, i.notas]
+        .some(v => v && String(v).toLowerCase().includes(q));
+    });
+    const t = x => { const d = new Date(fechaDe(x)); return isNaN(d) ? 0 : d.getTime(); };
+    const ord = {
+      "fecha-desc": (a, b) => t(b) - t(a),
+      "fecha-asc":  (a, b) => t(a) - t(b),
+      "nombre-asc": (a, b) => String(a.archivo).localeCompare(String(b.archivo), "es"),
+      "tamano-desc":(a, b) => (b.bytes || 0) - (a.bytes || 0),
+      "coste-desc": (a, b) => (b.coste_usd || 0) - (a.coste_usd || 0),
+    }[est.orden];
+    return r.sort(ord);
+  }
+
+  /* ---------- render ---------- */
+  function tarjeta(it, idx) {
+    const medio = it.tipo === "video"
+      ? `<video src="${esc(encodeURI(it.ruta))}" preload="metadata" muted playsinline></video>`
+      : `<img src="${esc(encodeURI(it.ruta))}" alt="${esc(it.archivo)}" loading="lazy">`;
+    const dim = it.ancho && it.alto ? `${it.ancho}×${it.alto}` : null;
+    const d = segs(it.duracion);
+    return `<button class="tarjeta" data-i="${idx}">
+      <div class="lienzo">${medio}
+        <span class="insignia ${it.tipo === "video" ? "v" : "i"}">${it.tipo === "video" ? "Vídeo" : "Imagen"}</span>
+        ${d ? `<span class="dur">${d}</span>` : ""}
+      </div>
+      <div class="cuerpo">
+        <div class="nombre" title="${esc(it.archivo)}">${esc(it.archivo)}</div>
+        <div class="meta">
+          ${it.modelo ? `<span>${esc(it.modelo)}</span>` : ""}
+          ${dim ? `<span>${dim}</span>` : ""}
+          <span>${peso(it.bytes)}</span>
+        </div>
+      </div>
+    </button>`;
+  }
+
+  function pinta() {
+    visibles = filtra();
+    const m = $("#main");
+    const aviso = window.__sinIndice
+      ? `<p class="aviso">No se encontró <code>galeria-datos.js</code>. Ejecuta <code>actualizar-galeria.ps1</code> para generar el índice de la carpeta.</p>` : "";
+    if (!visibles.length) {
+      m.innerHTML = aviso + `<div class="vacio"><h2>Nada que mostrar</h2><p>${
+        items.length ? "Ningún archivo coincide con los filtros activos." : "Genera imágenes o vídeos y vuelve a ejecutar el indexador."
+      }</p></div>`;
+      return;
+    }
+    let html = aviso;
+    if (est.orden.startsWith("fecha")) {
+      let dia = null;
+      for (const [i, it] of visibles.entries()) {
+        const d = fDia(fechaDe(it));
+        if (d !== dia) { if (dia !== null) html += `</div>`; html += `<div class="seccion-fecha">${esc(d)}</div><div class="rejilla">`; dia = d; }
+        html += tarjeta(it, i);
+      }
+      html += `</div>`;
+    } else {
+      html += `<div class="rejilla">` + visibles.map(tarjeta).join("") + `</div>`;
+    }
+    m.innerHTML = html;
+    m.classList.toggle("lista", est.vista === "lista");
+  }
+
+  /* ---------- detalle ---------- */
+  const fila = (k, v) => v == null || v === "" ? "" : `<dt>${k}</dt><dd>${v}</dd>`;
+
+  function abre(i) {
+    if (i < 0 || i >= visibles.length) return;
+    actual = i;
+    const it = visibles[i];
+    $("#escenario").innerHTML = it.tipo === "video"
+      ? `<video src="${esc(encodeURI(it.ruta))}" controls autoplay loop playsinline></video>`
+      : `<img src="${esc(encodeURI(it.ruta))}" alt="${esc(it.archivo)}">`;
+
+    const tecnico = [
+      fila("Tipo", it.tipo === "video" ? "Vídeo" : "Imagen"),
+      fila("Dimensiones", it.ancho && it.alto ? `${it.ancho} × ${it.alto} px` : null),
+      fila("Relación", it.aspecto),
+      fila("Duración", it.duracion != null ? segs(it.duracion) + ` (${Number(it.duracion).toFixed(2)} s)` : null),
+      fila("Fotogramas/s", it.fps),
+      fila("Códec", it.codec ? `<span class="mono">${esc(it.codec)}</span>` : null),
+      fila("Formato píxel", it.pix_fmt ? `<span class="mono">${esc(it.pix_fmt)}</span>` : null),
+      fila("Bitrate", it.bitrate ? nf.format(Math.round(it.bitrate / 1000)) + " kb/s" : null),
+      fila("Audio", it.tipo === "video" ? (it.audio ? "Sí" : "No") : null),
+      fila("Tamaño", peso(it.bytes) + (it.bytes ? ` <span style="color:var(--txt-3)">(${nf.format(it.bytes)} B)</span>` : "")),
+      fila("Extensión", `<span class="mono">${esc(it.ext || "")}</span>`),
+    ].join("");
+
+    const gen = [
+      fila("Modelo", it.modelo ? esc(it.modelo) : null),
+      fila("Endpoint", it.endpoint ? `<span class="mono">${esc(it.endpoint)}</span>` : null),
+      fila("Resolución", it.resolucion),
+      fila("Aspecto pedido", it.aspect_ratio),
+      fila("Estado", it.estado),
+      fila("Coste", it.coste_usd != null ? dinero(it.coste_usd) + " USD" : null),
+      fila("Generado", it.generado_en ? fFecha(it.generado_en) : null),
+      fila("request_id", it.request_id ? `<span class="mono">${esc(it.request_id)}</span>` : null),
+      fila("URL caduca", it.expira ? fFecha(it.expira) : null),
+      fila("Semilla", it.semilla),
+      fila("Notas", it.notas ? esc(it.notas) : null),
+    ].join("");
+
+    const archivo = [
+      fila("Ruta", `<span class="mono">${esc(it.ruta)}</span>`),
+      fila("Carpeta", it.carpeta ? `<span class="mono">${esc(it.carpeta)}</span>` : "raíz"),
+      fila("Creado", fFecha(it.creado)),
+      fila("Modificado", fFecha(it.modificado)),
+    ].join("");
+
+    $("#ficha").innerHTML = `
+      <div class="ficha-cab">
+        <h2>${esc(it.archivo)}</h2>
+        <div class="ficha-nav">
+          <button class="btn" id="ant">←</button>
+          <button class="btn" id="sig">→</button>
+          <button class="btn" id="cerrar">Cerrar</button>
+          <span class="pos">${i + 1} / ${visibles.length}</span>
+        </div>
+      </div>
+      ${it.prompt ? `<div class="bloque"><h3>Prompt</h3><div class="prompt">${esc(it.prompt)}</div>
+        <div class="acciones"><button class="btn" data-copia="prompt">Copiar prompt</button></div></div>` : ""}
+      ${gen ? `<div class="bloque"><h3>Generación</h3><dl>${gen}</dl>
+        ${it.request_id ? `<div class="acciones"><button class="btn" data-copia="request_id">Copiar request_id</button></div>` : ""}</div>` : ""}
+      <div class="bloque"><h3>Técnico</h3><dl>${tecnico}</dl></div>
+      <div class="bloque"><h3>Archivo</h3><dl>${archivo}</dl>
+        <div class="acciones"><a class="btn" href="${esc(encodeURI(it.ruta))}" target="_blank" rel="noopener">Abrir original</a></div></div>`;
+
+    $("#visor").classList.add("on"); $("#velo").classList.add("on");
+    $("#ant").onclick = () => abre(actual - 1);
+    $("#sig").onclick = () => abre(actual + 1);
+    $("#cerrar").onclick = cierra;
+    $("#ficha").querySelectorAll("[data-copia]").forEach(b => b.onclick = async () => {
+      try { await navigator.clipboard.writeText(String(it[b.dataset.copia] ?? "")); const t = b.textContent; b.textContent = "Copiado ✓"; setTimeout(() => b.textContent = t, 1200); }
+      catch { b.textContent = "No se pudo copiar"; }
+    });
+  }
+  function cierra() {
+    $("#visor").classList.remove("on"); $("#velo").classList.remove("on");
+    $("#escenario").innerHTML = ""; actual = -1;
+  }
+
+  /* ---------- eventos ---------- */
+  $("#main").addEventListener("click", e => {
+    const t = e.target.closest(".tarjeta"); if (t) abre(Number(t.dataset.i));
+  });
+  $("#velo").onclick = cierra;
+  document.addEventListener("keydown", e => {
+    if (actual < 0) return;
+    if (e.key === "Escape") cierra();
+    if (e.key === "ArrowRight") abre(actual + 1);
+    if (e.key === "ArrowLeft") abre(actual - 1);
+  });
+  let temp; $("#q").oninput = e => { clearTimeout(temp); temp = setTimeout(() => { est.q = e.target.value; pinta(); }, 140); };
+  $("#f-modelo").onchange = e => { est.modelo = e.target.value; pinta(); };
+  $("#orden").onchange = e => { est.orden = e.target.value; pinta(); };
+  for (const [id, clave] of [["#f-tipo", "tipo"], ["#f-vista", "vista"]]) {
+    $(id).addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      [...$(id).children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      est[clave] = b.dataset.tipo || b.dataset.vista; pinta();
+    });
+  }
+
+  pinta();
+})();
+</script>
+</body>
+</html>
