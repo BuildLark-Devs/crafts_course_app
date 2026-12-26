@@ -153,8 +153,12 @@ porcelain in place of fondant is the swap principle VI exists to prevent.
 
 ### Catalogue
 
-What the validator is given alongside a course: the declared crafts, occasions, materials, tools and
-templates. Definitions live once, in the catalogue; everything else refers to them.
+What the validator is given alongside a course: the declared crafts, occasions, materials, tools,
+templates and decorations. Definitions live once, in the catalogue; everything else refers to them.
+
+Decorations were missing from this list until implementation, which found the gap: a lesson names
+the decorations it produces by identifier, and nothing else defined them. Added here rather than
+worked around.
 
 ## Relationships
 

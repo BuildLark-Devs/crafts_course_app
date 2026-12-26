@@ -32,10 +32,10 @@ raise it rather than installing it. T060 checks that none arrived.
 
 **Purpose**: Make room for the vocabulary.
 
-- [ ] T001 Create `src/core/content/`, `src/core/validation/`, `src/core/validation/rules/`,
+- [X] T001 Create `src/core/content/`, `src/core/validation/`, `src/core/validation/rules/`,
   `src/content/catalogue/` and `tests/fixtures/`, each with a one-line README comment naming what
   belongs there
-- [ ] T002 Extend `src/core/index.ts` to re-export the content vocabulary and the validation entry
+- [X] T002 Extend `src/core/index.ts` to re-export the content vocabulary and the validation entry
   point, replacing the `export {}` stub from spec 001
 
 ---
@@ -48,42 +48,42 @@ raise it rather than installing it. T060 checks that none arrived.
 checks of User Stories 1 and 2 have nothing to break without it. User Story 4 verifies the claims
 made about it.
 
-- [ ] T003 [P] Closed taxonomies in `src/core/content/taxonomies.ts`: `Difficulty` is exactly
+- [X] T003 [P] Closed taxonomies in `src/core/content/taxonomies.ts`: `Difficulty` is exactly
   `beginner`, `intermediate`, `advanced` **in that order**, exported with an explicit order so the
   engine compares without rebuilding it; `Hazard` is exactly `heat`, `blade`, `wire`;
   `UnitOfMeasure` is exactly `g`, `ml`, `cm`, `unit`
-- [ ] T004 [P] Opaque identifier types in `src/core/content/ids.ts`: `CraftId` and `OccasionId` are
+- [X] T004 [P] Opaque identifier types in `src/core/content/ids.ts`: `CraftId` and `OccasionId` are
   branded strings, never unions of known values (research D1). `core` must name no craft
-- [ ] T005 [P] Diagnostic type in `src/core/validation/diagnostic.ts`: a rule identifier, an
+- [X] T005 [P] Diagnostic type in `src/core/validation/diagnostic.ts`: a rule identifier, an
   author-facing path, a sentence, and a severity of `error` or `warning`. Nothing else distinguishes
   the two
-- [ ] T006 Catalogue entity types in `src/core/content/catalogue.ts`: `Craft` and `Occasion` each
+- [X] T006 Catalogue entity types in `src/core/content/catalogue.ts`: `Craft` and `Occasion` each
   have required `id` and non-empty `name`; `Material` adds **required `edible` with no default**;
   `Tool` has `id` and `name` only, carrying no edibility; `Template` adds a required `asset`
   identifier. Also the `Catalogue` type holding crafts, occasions, materials, tools and templates
-- [ ] T007 `Step` in `src/core/content/step.ts` as a discriminated union on `hazards`: either
+- [X] T007 `Step` in `src/core/content/step.ts` as a discriminated union on `hazards`: either
   `hazards` is empty, or `hazards` is non-empty **and `precaution` is required**. A step with a
   hazard and no precaution must not typecheck (research D2). `position` is 1-based; `instruction` is
   required; `image`, `durationMinutes` and `tip` are optional with the meanings data-model.md fixes
-- [ ] T008 `LessonMaterial` in `src/core/content/lesson.ts`: required `material` id; optional
+- [X] T008 `LessonMaterial` in `src/core/content/lesson.ts`: required `material` id; optional
   `quantity` as a positive `amount` with a `unit`, whose absence means "as needed"; required
   `substitutes`, which may be empty
-- [ ] T009 `Lesson` in `src/core/content/lesson.ts`: required `id`, `title`, `objective`, `craft`,
+- [X] T009 `Lesson` in `src/core/content/lesson.ts`: required `id`, `title`, `objective`, `craft`,
   `difficulty`, **required `estimatedMinutes`**, at least one `LessonMaterial`, `tools` and
   `templates` that may be empty, at least one `Step`, and at least one decoration in `produces`
-- [ ] T010 [P] `Decoration` in `src/core/content/decoration.ts`: required `id`, `name`, `craft`, at
+- [X] T010 [P] `Decoration` in `src/core/content/decoration.ts`: required `id`, `name`, `craft`, at
   least one material, at least one occasion, and **required `edible` with no default**
-- [ ] T011 [P] `Unit` and `Course` in `src/core/content/course.ts`: a unit has `id`, `title`,
+- [X] T011 [P] `Unit` and `Course` in `src/core/content/course.ts`: a unit has `id`, `title`,
   `summary`, its own `difficulty` and at least one lesson; a course has `id`, `title`, `description`
   and at least one unit
-- [ ] T012 Diagnostic rendering in `src/core/validation/render.ts`, in the three-line format research
+- [X] T012 Diagnostic rendering in `src/core/validation/render.ts`, in the three-line format research
   D5 fixes: rule identifier, then `at` with a path built from identifiers rather than array indices,
   then `why` with one sentence naming the items involved
-- [ ] T013 The valid fixture in `tests/fixtures/sample-course.ts`, typed against `src/core` and
+- [X] T013 The valid fixture in `tests/fixtures/sample-course.ts`, typed against `src/core` and
   importing nothing else: one course, one unit, two or three lessons, an edible decoration and an
   inedible one, a step declaring a hazard with its precaution, and a lesson offering a substitution.
   It must use all eleven entity types. Text may be untranslated placeholder until spec 003
-- [ ] T014 Validator entry point in `src/core/validation/validate.ts`: takes a course and a
+- [X] T014 Validator entry point in `src/core/validation/validate.ts`: takes a course and a
   catalogue, returns every diagnostic rather than the first, ordered by position in the course, and
   is pure — no file access, no clock, no network (contract C5)
 
