@@ -81,7 +81,7 @@ Used, not consumed. Carries no edibility: nobody eats a rolling pin.
 | `position` | required | 1-based. Contiguous within a lesson, no gaps, no duplicates |
 | `instruction` | required | Non-empty |
 | `hazards` | required | May be empty. An empty list asserts that the step involves no heat, blade or wire |
-| `precaution` | conditional | Required when `hazards` is non-empty; refused when it is empty would be unhelpful, so it is *allowed* either way but *required* with a hazard |
+| `precaution` | conditional | Required whenever `hazards` is non-empty, and allowed when it is empty, since an author may warn about anything. Absent means the step involves nothing that needs a warning |
 | `image` | optional | Absent means the step is understandable from its text alone |
 | `durationMinutes` | optional | Absent means the step is not separately timed; the lesson's total still applies |
 | `tip` | optional | Absent means there is nothing to add. A tip is never a substitute for a precaution |

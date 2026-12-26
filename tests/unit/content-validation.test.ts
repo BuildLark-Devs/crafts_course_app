@@ -131,3 +131,65 @@ describe('a warning does not stop a build', () => {
     expect(validateContent(bundle).filter((d) => d.severity === 'error')).toEqual([]);
   });
 });
+
+describe('every text a learner reads must say something', () => {
+  it('R-EMPTY-TEXT names a unit with a blank title', () => {
+    const bundle = mutate((draft) => {
+      firstUnit(draft).title = '  ';
+    });
+    expectRule(bundle, 'R-EMPTY-TEXT', ['first-shapes']);
+  });
+
+  it('R-EMPTY-TEXT names a unit with a blank summary', () => {
+    const bundle = mutate((draft) => {
+      firstUnit(draft).summary = '';
+    });
+    expectRule(bundle, 'R-EMPTY-TEXT', ['first-shapes']);
+  });
+
+  it.each([
+    ['craft', 'crafts'],
+    ['occasion', 'occasions'],
+    ['material', 'materials'],
+    ['tool', 'tools'],
+    ['template', 'templates'],
+    ['decoration', 'decorations'],
+  ] as const)('R-EMPTY-TEXT names a %s with a blank name', (kind, collection) => {
+    const bundle = mutate((draft) => {
+      at(draft.catalogue[collection], 0, `a ${kind}`).name = '   ';
+    });
+    const diagnostic = expectRule(bundle, 'R-EMPTY-TEXT', [kind]);
+    expect(diagnostic.severity).toBe('error');
+  });
+});
+
+describe('a dangling reference is caught whatever it points at', () => {
+  it('R-DANGLING-REF names a tool no tool defines', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).tools[0] = 'sugar-torch';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', ['fondant-rose-lesson', 'tool', 'sugar-torch']);
+  });
+
+  it('R-DANGLING-REF names a template no template defines', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).templates[0] = 'leaf-template';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', [
+      'fondant-rose-lesson',
+      'template',
+      'leaf-template',
+    ]);
+  });
+
+  it('R-DANGLING-REF names a decoration no decoration defines', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).produces[0] = 'sugar-lily';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', [
+      'fondant-rose-lesson',
+      'decoration',
+      'sugar-lily',
+    ]);
+  });
+});

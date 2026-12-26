@@ -30,7 +30,7 @@ at  course "crafts" › unit "sugar-flowers" › lesson "fondant-rose" › step 
 | `R-EMPTY-UNIT` | A unit with no lessons | The unit |
 | `R-EMPTY-LESSON` | A lesson with no steps | The lesson |
 | `R-STEP-ORDER` | Steps numbered 1, 2, 4 | The lesson and the missing position |
-| `R-EMPTY-TEXT` | A step with an empty instruction | The lesson and the step position |
+| `R-EMPTY-TEXT` | A step with an empty instruction; also a blank course or lesson title, unit title or summary, or catalogue entry name | The item and, for a step, its position |
 | `R-NO-MATERIAL` | A decoration made of nothing | The decoration |
 | `R-NO-OCCASION` | A decoration for no occasion | The decoration |
 | `R-EDIBLE-FROM-INEDIBLE` | A decoration marked edible using cold porcelain | The decoration and the inedible material |

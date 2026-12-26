@@ -86,6 +86,19 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     );
   }
 
+  let unitOrder = 1;
+  for (const unit of bundle.course.units) {
+    unitOrder += 1;
+    if (blank(unit.title) || blank(unit.summary)) {
+      note(
+        'R-EMPTY-TEXT',
+        path(coursePath(bundle), segment('unit', unit.id)),
+        `unit "${unit.id}" has an empty title or summary.`,
+        unitOrder,
+      );
+    }
+  }
+
   for (const context of walkLessons(bundle)) {
     if (blank(context.lesson.title) || blank(context.lesson.objective)) {
       note(
@@ -94,6 +107,31 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
         `lesson "${context.lesson.id}" has an empty title or objective.`,
         context.order,
       );
+    }
+  }
+
+  // Every catalogue entry is shown to a learner by name. A blank one is a hole in the interface,
+  // and far more likely a forgotten field than an intention.
+  let catalogueOrder = CATALOGUE_ORDER_BASE;
+  const named: readonly (readonly [string, readonly { id: string; name: string }[]])[] = [
+    ['craft', bundle.catalogue.crafts],
+    ['occasion', bundle.catalogue.occasions],
+    ['material', bundle.catalogue.materials],
+    ['tool', bundle.catalogue.tools],
+    ['template', bundle.catalogue.templates],
+    ['decoration', bundle.catalogue.decorations],
+  ];
+  for (const [kind, items] of named) {
+    for (const item of items) {
+      catalogueOrder += 1;
+      if (blank(item.name)) {
+        note(
+          'R-EMPTY-TEXT',
+          cataloguePath(kind, item.id),
+          `${kind} "${item.id}" has an empty name.`,
+          catalogueOrder,
+        );
+      }
     }
   }
 

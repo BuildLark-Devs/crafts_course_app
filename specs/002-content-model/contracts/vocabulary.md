@@ -10,7 +10,11 @@ What `core` exposes, and what each consumer may rely on. Field-level detail is i
 - The eleven entity types of the data model.
 - The three closed taxonomies: `Difficulty`, `Hazard`, `UnitOfMeasure`, with `Difficulty` carrying
   an explicit order.
-- Opaque reference types for craft and occasion identifiers.
+- Reference types for craft and occasion identifiers, as documented aliases rather than unions of
+  known values. They are **not** branded. Branding would stop a material identifier being passed
+  where a craft identifier belongs, but only by wrapping every catalogue declaration in a generic
+  helper to preserve the literal types the derived unions need. That mistake crosses a reference,
+  which research D2 makes the validator's work, and it is reported as a dangling reference.
 - The validator: one function from a course plus its catalogue to a list of diagnostics.
 - The diagnostic type and its rendering.
 
