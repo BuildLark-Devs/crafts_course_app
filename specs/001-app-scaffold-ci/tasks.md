@@ -187,13 +187,13 @@ confirm it turns green (SC-004).
 
 ### Implementation for User Story 3
 
-- [ ] T030 [US3] Create `.github/workflows/ci.yml`: triggered on `pull_request` targeting `main`
+- [X] T030 [US3] Create `.github/workflows/ci.yml`: triggered on `pull_request` targeting `main`
       and on pushes to `main`; a single job on `ubuntu-latest`; checkout; `actions/setup-node`
       pinned to Node 22.22.2 with npm caching; `npm ci`; then `lint`, `format`, `typecheck` and
       `test` as separate named steps so the failing gate is identifiable at a glance (FR-012).
-- [ ] T031 [US3] Confirm the workflow holds no credential and performs no deployment. CI runs the
+- [X] T031 [US3] Confirm the workflow holds no credential and performs no deployment. CI runs the
       four gates and nothing else (contracts/scripts.md, guarantee C5).
-- [ ] T032 [US3] Ensure the workflow has no path filters, so a documentation-only pull request
+- [X] T032 [US3] Ensure the workflow has no path filters, so a documentation-only pull request
       still runs the gates and no change can bypass them (FR-011).
 - [ ] T033 [US3] Verify end to end: push a commit with a deliberately failing test, open the pull
       request, confirm the failure appears within 5 minutes, then push the fix and confirm the

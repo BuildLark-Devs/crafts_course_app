@@ -1,0 +1,55 @@
+# The four quality gates required by constitution principle IV.
+#
+# No path filters: a documentation-only pull request still runs them, so no
+# change can bypass the gate (FR-011).
+#
+# This workflow holds no credential and performs no deployment. Publishing is
+# manual, from the maintainer's machine (FR-018, contracts/scripts.md C5).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: Quality gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          # Single source of truth for the version, shared with contributors.
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Each gate is its own step, so the failing one is identifiable at a
+      # glance from the pull request (FR-012).
+      - name: Lint and layer rules
+        run: npm run lint
+
+      - name: Format
+        run: npm run format
+
+      - name: Types
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm run test
