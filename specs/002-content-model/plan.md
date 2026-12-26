@@ -150,7 +150,7 @@ system rather than the validator.
 | SC-005 no craft name above content | 0 in code | 0 across `src/core`, `src/engine`, `src/ui`, checked by test |
 | SC-006 fixture uses every entity | 11 of 11 | 11 of 11, plus shape checks so the fixture cannot lose what the safety rules test against |
 | SC-007 hazards and substitutions | 0 unsafe through | hazard without precaution refused by the type; substitution rule tested both ways |
-| SC-008 validation is not slow | at most +5 s | +0.5 s: gates went from 4.1 s to 4.6 s |
+| SC-008 validation is not slow | at most +5 s | +2.0 s: gates went from 4.1 s to 6.1 s, of which validation itself is 0.5 s and the rest is the 92 tests now running |
 
 ### What changed in the specification during implementation
 
