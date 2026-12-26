@@ -211,20 +211,20 @@ confirm it turns green (SC-004).
 
 ### Implementation for User Story 4
 
-- [ ] T034 [US4] Install `firebase-tools@16.0.1` pinned as a dev dependency, so publishing and
+- [X] T034 [US4] Install `firebase-tools@16.0.1` pinned as a dev dependency, so publishing and
       previewing use one pinned version from a clean clone instead of whatever global CLI a
       machine happens to have. The maintainer's global CLI is 15.29.0 and out of date. The
       accepted cost is a large dev dependency; the alternative, a documented global install, was
       rejected because it drifts silently.
-- [ ] T035 [US4] Create `firebase.json`: hosting `public` set to `out`, `cleanUrls` enabled,
+- [X] T035 [US4] Create `firebase.json`: hosting `public` set to `out`, `cleanUrls` enabled,
       and `ignore` covering `firebase.json`, dotfiles and `node_modules`.
-- [ ] T036 [US4] Create `.firebaserc` with the Firebase project id supplied by the maintainer.
+- [X] T036 [US4] Create `.firebaserc` with the Firebase project id supplied by the maintainer.
       This is an identifier, not a credential (plan.md, Constitution Check, principle V).
-- [ ] T037 [US4] Add `"deploy"` to `package.json` scripts: build, then
+- [X] T037 [US4] Add `"deploy"` to `package.json` scripts: build, then
       `firebase deploy --only hosting`. It MUST rely on the maintainer's existing local
       `firebase login` and MUST NOT read a credential from the repository or the environment
       (FR-018).
-- [ ] T038 [US4] Publish once, open the resulting address on a phone, change the placeholder
+- [X] T038 [US4] Publish once, open the resulting address on a phone, change the placeholder
       text, publish again and confirm the new version is served.
 
 **Checkpoint**: the project is publishable, with no credential stored anywhere.
