@@ -16,6 +16,18 @@
 module.exports = {
   forbidden: [
     {
+      name: 'R6-fixtures-import-core-only',
+      comment:
+        'The fixture course under tests/fixtures may depend on the shared vocabulary and on ' +
+        'nothing else. It stands in for real content so that the engine and the lesson player ' +
+        'can be tested without it; a fixture that reached into src/content would stop being ' +
+        'independent of the course, and a change to the course would start breaking tests that ' +
+        'are not about the course.',
+      severity: 'error',
+      from: { path: '^tests/fixtures' },
+      to: { path: '^src/(?!core)' },
+    },
+    {
       name: 'R1-core-imports-nothing',
       comment:
         'R1: core is the vocabulary every other layer speaks, so it must depend on none of them. ' +

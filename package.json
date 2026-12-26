@@ -13,7 +13,7 @@
     "build": "next build",
     "postbuild": "node scripts/check-no-secrets.mjs",
     "preview": "firebase emulators:start --only hosting",
-    "lint": "biome lint . && depcruise src --config .dependency-cruiser.cjs",
+    "lint": "biome lint . && depcruise src tests --config .dependency-cruiser.cjs",
     "format": "biome format .",
     "format:fix": "biome format --write .",
     "typecheck": "tsc --noEmit",

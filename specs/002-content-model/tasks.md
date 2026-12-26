@@ -223,10 +223,10 @@ validation.
 **Independent Test**: The inventory test fails if an entity is added to the model and not to the
 fixture.
 
-- [ ] T053 [US4] Test in `tests/unit/content-fixture.test.ts` inventorying
+- [X] T053 [US4] Test in `tests/unit/content-fixture.test.ts` inventorying
   `tests/fixtures/sample-course.ts` and asserting all eleven entity types appear, so the fixture
   cannot silently fall behind the model
-- [ ] T054 [US4] Add dependency-cruiser rule R6 in `.dependency-cruiser.cjs`: `tests/fixtures` may
+- [X] T054 [US4] Add dependency-cruiser rule R6 in `.dependency-cruiser.cjs`: `tests/fixtures` may
   import `src/core` and nothing else, with a comment explaining that a fixture reaching into
   `src/content` would stop being independent of the course
 
