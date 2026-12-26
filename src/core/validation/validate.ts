@@ -1,5 +1,10 @@
-import type { Catalogue, Course } from '../content/index';
 import type { Diagnostic } from './diagnostic';
+import { numberRules } from './rules/numbers';
+import { orderingRules } from './rules/ordering';
+import { referenceRules } from './rules/references';
+import { structureRules } from './rules/structure';
+import { usageRules } from './rules/usage';
+import type { ContentBundle, Rule } from './types';
 
 /**
  * The validator.
@@ -8,17 +13,13 @@ import type { Diagnostic } from './diagnostic';
  * called from `src/app` while composing the course, so a malformed course fails the build, and
  * from a test, so it fails the test gate too (research D4).
  */
-
-/** A course and everything its references resolve against. */
-export interface ContentBundle {
-  readonly course: Course;
-  readonly catalogue: Catalogue;
-}
-
-/** One rule. Returns every violation it finds, in the order it walked the content. */
-export type Rule = (bundle: ContentBundle) => readonly Diagnostic[];
-
-const RULES: readonly Rule[] = [];
+const RULES: readonly Rule[] = [
+  ...structureRules,
+  ...referenceRules,
+  ...orderingRules,
+  ...numberRules,
+  ...usageRules,
+];
 
 /**
  * Runs every rule and returns every diagnostic, not the first.

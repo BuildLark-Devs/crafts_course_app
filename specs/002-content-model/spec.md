@@ -130,8 +130,6 @@ that tests consume it without reaching for real course content.
   by name. This is the realistic case of an edible and a non-edible glue.
 - A decoration uses no materials at all: rejected. Everything a learner makes is made of something,
   and a decoration with no material has no edibility to inherit.
-- Content is written but not yet referenced by any course: reported, not rejected, so an author can
-  draft a unit before wiring it in.
 - A substitution names a replacement that is itself not defined: rejected as a dangling reference.
 - A substitution names the same material it replaces: rejected, since it states nothing.
 - A step declares no hazard and carries a precaution anyway: allowed. An author may warn about
@@ -179,8 +177,8 @@ that tests consume it without reaching for real course content.
 - **FR-018**: A lesson MAY reference templates and tools; each MUST resolve to a defined item.
 - **FR-019**: The repository MUST contain one fixture unit that uses every entity in FR-001, which
   tests use instead of real course content.
-- **FR-020**: Defined-but-unused materials, tools and templates, and content not reachable from any
-  course, MUST be reported without failing the build.
+- **FR-020**: Defined-but-unused materials, tools and templates MUST be reported without failing
+  the build.
 - **FR-021**: Every optional field MUST have a stated meaning when it is absent, so that a later
   presentation layer never has to guess what an omission intends.
 - **FR-022**: A step MUST declare the hazards it involves, from a fixed set covering heat, blades

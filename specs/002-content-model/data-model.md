@@ -199,7 +199,12 @@ Errors fail the build. Warnings are reported and do not.
 | `R-NONPOSITIVE-TIME` | error | An estimated time or duration is zero or negative |
 | `R-EMPTY-ASSET` | error | A template's asset reference is empty |
 | `W-UNUSED-DEFINITION` | warning | A material, tool or template is defined and never required |
-| `W-UNREACHABLE` | warning | A unit or lesson is written but reachable from no course |
+
+`W-UNREACHABLE` was specified here and removed during implementation. It assumed a flat pool of
+units and lessons that a course then referenced. The structure above nests lessons inside units
+inside the course, so a lesson no course includes cannot be expressed, and the validator never
+receives one. A rule with no reachable trigger is worse than no rule: it reads as a check that is
+being performed.
 
 `R-HAZARD-NO-PRECAUTION` is normally prevented by the type system. It stays in the validator as the
 backstop for content assembled in any way that bypasses the typed path, and so that the rule is

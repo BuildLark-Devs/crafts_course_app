@@ -102,47 +102,47 @@ confirm each fails with its rule; restore and confirm the build passes.
 
 > Write these first. Each must fail before its rule exists.
 
-- [ ] T015 [US1] Mutation harness in `tests/unit/content-validation.test.ts`: takes the valid
+- [X] T015 [US1] Mutation harness in `tests/unit/content-validation.test.ts`: takes the valid
   fixture, applies exactly one defect, runs the validator, and asserts both the rule that fires and
   the items the contract requires the message to name
-- [ ] T016 [P] [US1] `R-DUP-ID`: two lessons sharing an id. Message names the id and both lessons
-- [ ] T017 [P] [US1] `R-DANGLING-REF`: a lesson requiring an undefined material. Message names the
+- [X] T016 [P] [US1] `R-DUP-ID`: two lessons sharing an id. Message names the id and both lessons
+- [X] T017 [P] [US1] `R-DANGLING-REF`: a lesson requiring an undefined material. Message names the
   lesson, the kind of item and the missing id
-- [ ] T018 [P] [US1] `R-EMPTY-COURSE`: a course with no units
-- [ ] T019 [P] [US1] `R-EMPTY-UNIT`: a unit with no lessons
-- [ ] T020 [P] [US1] `R-EMPTY-LESSON`: a lesson with no steps
-- [ ] T021 [P] [US1] `R-STEP-ORDER`: steps numbered 1, 2, 4. Message names the lesson and the
+- [X] T018 [P] [US1] `R-EMPTY-COURSE`: a course with no units
+- [X] T019 [P] [US1] `R-EMPTY-UNIT`: a unit with no lessons
+- [X] T020 [P] [US1] `R-EMPTY-LESSON`: a lesson with no steps
+- [X] T021 [P] [US1] `R-STEP-ORDER`: steps numbered 1, 2, 4. Message names the lesson and the
   missing position
-- [ ] T022 [P] [US1] `R-EMPTY-TEXT`: a step whose instruction is whitespace. Message names the
+- [X] T022 [P] [US1] `R-EMPTY-TEXT`: a step whose instruction is whitespace. Message names the
   lesson and the step position
-- [ ] T023 [P] [US1] `R-NO-MATERIAL`: a decoration made of nothing
-- [ ] T024 [P] [US1] `R-NO-OCCASION`: a decoration suiting no occasion
-- [ ] T025 [P] [US1] `R-NONPOSITIVE-QUANTITY`: a quantity of 0 g
-- [ ] T026 [P] [US1] `R-NONPOSITIVE-TIME`: a lesson estimated at 0 minutes
-- [ ] T027 [P] [US1] `R-EMPTY-ASSET`: a template whose asset reference is empty
-- [ ] T028 [P] [US1] `W-UNUSED-DEFINITION`: a tool no lesson requires. Asserts a warning is
+- [X] T023 [P] [US1] `R-NO-MATERIAL`: a decoration made of nothing
+- [X] T024 [P] [US1] `R-NO-OCCASION`: a decoration suiting no occasion
+- [X] T025 [P] [US1] `R-NONPOSITIVE-QUANTITY`: a quantity of 0 g
+- [X] T026 [P] [US1] `R-NONPOSITIVE-TIME`: a lesson estimated at 0 minutes
+- [X] T027 [P] [US1] `R-EMPTY-ASSET`: a template whose asset reference is empty
+- [X] T028 [P] [US1] `W-UNUSED-DEFINITION`: a tool no lesson requires. Asserts a warning is
   reported and that validation does **not** fail
-- [ ] T029 [P] [US1] `W-UNREACHABLE`: a lesson no course includes. Same assertion
+- [X] T029 [P] [US1] Assert the valid fixture produces no diagnostics at all, so a rule that fires
+  on correct content is caught as readily as one that fails to fire on broken content
 
 ### Implementation for User Story 1
 
-- [ ] T030 [US1] `R-DUP-ID` and `R-DANGLING-REF` in `src/core/validation/rules/references.ts`:
+- [X] T030 [US1] `R-DUP-ID` and `R-DANGLING-REF` in `src/core/validation/rules/references.ts`:
   uniqueness within each kind, and every reference resolving against the catalogue
-- [ ] T031 [US1] `R-EMPTY-COURSE`, `R-EMPTY-UNIT`, `R-EMPTY-LESSON`, `R-NO-MATERIAL`,
+- [X] T031 [US1] `R-EMPTY-COURSE`, `R-EMPTY-UNIT`, `R-EMPTY-LESSON`, `R-NO-MATERIAL`,
   `R-NO-OCCASION`, `R-EMPTY-TEXT` and `R-EMPTY-ASSET` in
   `src/core/validation/rules/structure.ts`. Whitespace-only text counts as empty
-- [ ] T032 [P] [US1] `R-STEP-ORDER` in `src/core/validation/rules/ordering.ts`: positions start at 1,
+- [X] T032 [P] [US1] `R-STEP-ORDER` in `src/core/validation/rules/ordering.ts`: positions start at 1,
   are contiguous and do not repeat
-- [ ] T033 [P] [US1] `R-NONPOSITIVE-QUANTITY` and `R-NONPOSITIVE-TIME` in
+- [X] T033 [P] [US1] `R-NONPOSITIVE-QUANTITY` and `R-NONPOSITIVE-TIME` in
   `src/core/validation/rules/numbers.ts`
-- [ ] T034 [P] [US1] `W-UNUSED-DEFINITION` and `W-UNREACHABLE` in
-  `src/core/validation/rules/usage.ts`, both at warning severity
-- [ ] T035 [US1] Compose the course in `src/app/content.ts` and run the validator at module scope,
+- [X] T034 [P] [US1] `W-UNUSED-DEFINITION` in `src/core/validation/rules/usage.ts`, at warning severity
+- [X] T035 [US1] Compose the course in `src/app/content.ts` and run the validator at module scope,
   throwing the rendered diagnostics when any is an error, so `npm run build` fails during static
   generation (research D4). `src/app` is the only layer allowed to import `src/content`
-- [ ] T036 [US1] Test in `tests/integration/real-content.test.ts` running the same validator over the
+- [X] T036 [US1] Test in `tests/integration/real-content.test.ts` running the same validator over the
   real content, so `npm run test` fails on bad content too and reads better than a build log
-- [ ] T037 [US1] Prove the build actually fails: point a lesson at an undefined material, run
+- [X] T037 [US1] Prove the build actually fails: point a lesson at an undefined material, run
   `npm run build`, confirm it fails with the diagnostic and not a stack trace, then restore. Do not
   commit the defect
 

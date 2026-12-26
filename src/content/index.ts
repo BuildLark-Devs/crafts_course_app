@@ -1,8 +1,33 @@
-/**
- * Content: course material expressed as data.
- *
- * Implements the contracts declared in core, and may import only from core;
- * see data-model.md, rule R3. Only src/app, the composition root, is allowed
- * to import this layer.
- */
-export {};
+import type { Catalogue } from '../core/index';
+import {
+  CRAFTS,
+  DECORATIONS,
+  MATERIALS,
+  OCCASIONS,
+  TEMPLATES,
+  TOOLS,
+} from './catalogue/index';
+
+export type {
+  AuthoredCourse,
+  AuthoredDecoration,
+  AuthoredLesson,
+  AuthoredLessonMaterial,
+  AuthoredUnit,
+} from './authoring';
+export type {
+  DeclaredCraftId,
+  DeclaredMaterialId,
+  DeclaredOccasionId,
+} from './catalogue/index';
+export { course } from './course';
+
+/** The catalogue as `core` takes it. */
+export const catalogue: Catalogue = {
+  crafts: CRAFTS,
+  occasions: OCCASIONS,
+  materials: MATERIALS,
+  tools: TOOLS,
+  templates: TEMPLATES,
+  decorations: DECORATIONS,
+};

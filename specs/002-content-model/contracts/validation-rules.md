@@ -46,7 +46,6 @@ at  course "crafts" › unit "sugar-flowers" › lesson "fondant-rose" › step 
 | Id | Condition | Why it does not fail |
 | --- | --- | --- |
 | `W-UNUSED-DEFINITION` | A material, tool or template no lesson requires | A shared catalogue may legitimately run ahead of the lessons that draw on it |
-| `W-UNREACHABLE` | A unit or lesson no course includes | An author may draft a unit before wiring it in |
 
 ## What the type system prevents instead
 
