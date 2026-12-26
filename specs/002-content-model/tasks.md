@@ -198,17 +198,17 @@ validation.
 **Independent Test**: Add a third craft as content only; the gates pass and nothing outside
 `src/content` changed.
 
-- [ ] T048 [US3] Declare the crafts, occasions, materials, tools and templates in
+- [X] T048 [US3] Declare the crafts, occasions, materials, tools and templates in
   `src/content/catalogue/`, as const, and derive the literal unions of declared craft and occasion
   ids from them (research D1)
-- [ ] T049 [US3] Authoring helpers in `src/content/index.ts` typed against those derived unions, so a
+- [X] T049 [US3] Authoring helpers in `src/content/index.ts` typed against those derived unions, so a
   lesson or decoration naming an undeclared craft or occasion fails to typecheck inside `src/content`
-- [ ] T050 [P] [US3] Type-level check in `tests/types/unrepresentable.ts`: a lesson naming an
+- [X] T050 [P] [US3] Type-level check in `tests/types/unrepresentable.ts`: a lesson naming an
   undeclared craft, marked `@ts-expect-error`
-- [ ] T051 [P] [US3] Test in `tests/unit/engine-craft-free.test.ts` searching `src/engine` and
+- [X] T051 [P] [US3] Test in `tests/unit/engine-craft-free.test.ts` searching `src/engine` and
   `src/core` for the name of every declared craft, material, occasion and decoration, failing if one
   appears. SC-005 then runs in CI instead of waiting for a reviewer
-- [ ] T052 [US3] Add a third craft with one material and one decoration in `src/content` only, run
+- [X] T052 [US3] Add a third craft with one material and one decoration in `src/content` only, run
   `npm run check`, confirm it passes and that `git status` shows changes under `src/content` alone,
   then revert. Do not commit the third craft
 

@@ -21,7 +21,7 @@ import type { Material, Step } from '../../src/core/index';
 // @ts-expect-error a step that declares a hazard cannot omit its precaution
 export const hazardWithoutPrecaution: Step = {
   position: 1,
-  instruction: 'Melt the isomalt until it runs clear.',
+  instruction: 'Melt the sugar until it runs clear.',
   hazards: ['heat'],
 };
 
@@ -37,6 +37,9 @@ export const materialWithoutEdibility: Material = {
  *
  * `core` types the field as an open identifier so that it names no craft. The content layer
  * narrows it to what the catalogue declares, which is where the knowledge lives (research D1).
+ *
+ * The value is a misspelling rather than an invented craft, because a misspelling is what actually
+ * happens, and because a plausible craft name here would collide the day someone adds that craft.
  */
-// @ts-expect-error "isomalt" is not a declared craft
-export const undeclaredCraft: AuthoredLesson['craft'] = 'isomalt';
+// @ts-expect-error "fondnat" is not a declared craft
+export const undeclaredCraft: AuthoredLesson['craft'] = 'fondnat';

@@ -1,0 +1,82 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  CRAFTS,
+  DECORATIONS,
+  MATERIALS,
+  OCCASIONS,
+  TOOLS,
+} from '../../src/content/catalogue/index';
+
+/**
+ * SC-005: the engine names no craft.
+ *
+ * Constitution principle I says the engine must stay agnostic of any specific craft. That is easy
+ * to state and easy to break by accident, with one convenient special case for fondant. This runs
+ * the check in CI instead of waiting for a reviewer to think of it.
+ *
+ * The names are read from the catalogue rather than written out here, so adding a craft extends
+ * the check automatically. A test that had to be updated to keep working would soon stop working.
+ *
+ * Comments are stripped before searching. What the criterion protects is that no layer above
+ * content carries craft knowledge in its code: a hardcoded identifier, a special case, a branch on
+ * a particular material. A comment explaining why that rule exists is the opposite of a violation,
+ * and the rule is easier to follow when it may say what it is ruling out.
+ */
+
+/**
+ * Removes comments, leaving code and string literals.
+ *
+ * Crude by design: it would truncate a string containing a double slash, which no craft name does.
+ */
+function withoutComments(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/.*$/gm, ' ');
+}
+
+const FORBIDDEN_IN = ['src/engine', 'src/core', 'src/ui'];
+
+function sourceFiles(directory: string): string[] {
+  let entries: string[];
+  try {
+    entries = readdirSync(directory);
+  } catch {
+    return []; // A layer that is still an empty stub has nothing to search.
+  }
+  return entries.flatMap((entry) => {
+    const full = join(directory, entry);
+    if (statSync(full).isDirectory()) return sourceFiles(full);
+    return full.endsWith('.ts') || full.endsWith('.tsx') ? [full] : [];
+  });
+}
+
+/** Every word that would betray craft knowledge: identifiers and display names alike. */
+function forbiddenWords(): string[] {
+  const words = new Set<string>();
+  for (const item of [...CRAFTS, ...OCCASIONS, ...MATERIALS, ...TOOLS, ...DECORATIONS]) {
+    words.add(item.id);
+    words.add(item.name);
+  }
+  return [...words].filter((word) => word.length > 3);
+}
+
+describe('the engine knows no craft', () => {
+  const words = forbiddenWords();
+
+  it('has something to look for', () => {
+    expect(words.length).toBeGreaterThan(5);
+  });
+
+  for (const directory of FORBIDDEN_IN) {
+    it(`${directory} names none of them`, () => {
+      const offences: string[] = [];
+      for (const file of sourceFiles(directory)) {
+        const text = withoutComments(readFileSync(file, 'utf8')).toLowerCase();
+        for (const word of words) {
+          if (text.includes(word.toLowerCase())) offences.push(`${file} names "${word}"`);
+        }
+      }
+      expect(offences, offences.join('\n')).toEqual([]);
+    });
+  }
+});

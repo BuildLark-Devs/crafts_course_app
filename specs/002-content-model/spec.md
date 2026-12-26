@@ -232,7 +232,9 @@ that tests consume it without reaching for real course content.
   content expresses an edible decoration made from an inedible material.
 - **SC-004**: Adding a third craft, with one material and one decoration, changes content only, and
   the build passes.
-- **SC-005**: The engine contains zero occurrences of any craft, material or decoration name.
+- **SC-005**: No layer above content carries a craft, material, occasion or decoration name in its
+  code. Comments are excluded: explaining the rule is not breaking it, and the rule is easier to
+  follow when the explanation may name what it rules out.
 - **SC-006**: The fixture unit uses all eleven entity types named in FR-001.
 - **SC-007**: No step that declares a hazard reaches a build without a precaution, and no
   substitution that changes edibility reaches a build.
