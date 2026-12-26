@@ -236,16 +236,16 @@ fixture.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T055 [P] Document content authoring in `docs/DEVELOPMENT.md`: how to add a lesson, the rule
+- [X] T055 [P] Document content authoring in `docs/DEVELOPMENT.md`: how to add a lesson, the rule
   catalogue and what each diagnostic means, and that no dependency was added
-- [ ] T056 [P] Update `CLAUDE.md` with the facts an agent needs: crafts are content and never a union
+- [X] T056 [P] Update `CLAUDE.md` with the facts an agent needs: crafts are content and never a union
   in `core`, edibility is declared on the material, hazards require precautions at the type level
-- [ ] T057 Measure `npm run check` against SC-008: validation may add at most 5 seconds, and the whole
+- [X] T057 Measure `npm run check` against SC-008: validation may add at most 5 seconds, and the whole
   run must stay inside the 2-minute budget of spec 001
-- [ ] T058 Run [quickstart.md](quickstart.md) end to end, all eight sections, and record the results
-- [ ] T059 Re-run the Constitution Check in [plan.md](plan.md) against the built result and record it,
+- [X] T058 Run [quickstart.md](quickstart.md) end to end, all eight sections, and record the results
+- [X] T059 Re-run the Constitution Check in [plan.md](plan.md) against the built result and record it,
   as spec 001 did
-- [ ] T060 Confirm `package.json` gained no dependency, and that `docs/DEVELOPMENT.md` still justifies
+- [X] T060 Confirm `package.json` gained no dependency, and that `docs/DEVELOPMENT.md` still justifies
   every one it has
 
 ---

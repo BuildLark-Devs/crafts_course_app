@@ -100,10 +100,17 @@ or `src/engine` means FR-013 is not actually satisfied, whatever the types say.
 ## 6 · The engine names no craft — SC-005
 
 ```bash
-grep -ri "fondant\|porcelain\|porcelanicron" src/engine src/core
+npm run test -- engine-craft-free
 ```
 
-Nothing. The grep is also a test, so it fails in CI rather than waiting for a reviewer to run it.
+The test reads every declared craft, occasion, material, tool and decoration name out of the
+catalogue and fails if any appears in `src/core`, `src/engine` or `src/ui`. Reading the names
+rather than listing them means adding a craft extends the check by itself.
+
+A plain grep will find matches, and they are not violations: the layer stubs explain in their
+comments that the engine must not know about fondant or cold porcelain. The test strips comments
+before searching, and SC-005 says why: no layer above content may carry a craft name in its
+**code**, and explaining a rule is not breaking it.
 
 ## 7 · Validation is not slow — SC-008
 

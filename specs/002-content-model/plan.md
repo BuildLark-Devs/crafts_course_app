@@ -132,3 +132,41 @@ which rule R4 already enforces and `npm run lint` already checks.
 Unchanged. The design adds no dependency, no runtime, no credential and no craft knowledge to the
 engine. The two deviations above are the only ones, and both are recorded with the condition that
 ends them.
+
+## Post-implementation Constitution Check (T059, 2026-12-26)
+
+Still passing. The two deviations are still the only two. Principle VI is enforced more strictly
+than the specification required, because three of its rules turned out to be expressible in the type
+system rather than the validator.
+
+### Measured against the success criteria
+
+| Criterion | Target | Measured |
+| --- | --- | --- |
+| SC-001 every invalid case fails | all 16 error rules | 16 of 16, one test each; dropping a rule from the entry point fails exactly its test |
+| SC-002 messages are actionable | naming item and rule | every message names the items the contract requires, asserted per case |
+| SC-003 edibility cannot be defeated | 0 ways through | 4 attempts: 2 refused by the compiler, 2 by the validator |
+| SC-004 a third craft is content only | no change outside content | 4 gates green, 2 files changed, both in `src/content` |
+| SC-005 no craft name above content | 0 in code | 0 across `src/core`, `src/engine`, `src/ui`, checked by test |
+| SC-006 fixture uses every entity | 11 of 11 | 11 of 11, plus shape checks so the fixture cannot lose what the safety rules test against |
+| SC-007 hazards and substitutions | 0 unsafe through | hazard without precaution refused by the type; substitution rule tested both ways |
+| SC-008 validation is not slow | at most +5 s | +0.5 s: gates went from 4.1 s to 4.6 s |
+
+### What changed in the specification during implementation
+
+Three things, each recorded where it belongs rather than worked around:
+
+- **The catalogue had no decorations.** A lesson names the decorations it produces, and nothing
+  defined them. Added to the type and to the data model.
+- **`W-UNREACHABLE` was removed.** It assumed a flat pool of units and lessons; the model nests
+  them, so the rule had no reachable trigger. A check that cannot fire reads as a check being
+  performed, which is worse than no check.
+- **SC-005 now says "in code".** The criterion fired on the layer stubs, whose comments name both
+  crafts while explaining that the engine must not know them. Explaining a rule is not breaking it.
+
+### What turned out stronger than planned
+
+Research D2 expected the type system to carry two of the safety rules. It carries three: the
+authoring types in `src/content` narrow every reference to the identifiers this content declares,
+so a dangling reference in authored content is a compile error and never reaches the validator at
+all. The validator keeps the rule as the backstop for content assembled past the typed path.
