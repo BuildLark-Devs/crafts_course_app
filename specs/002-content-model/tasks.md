@@ -160,30 +160,30 @@ validation.
 
 ### Tests for User Story 2
 
-- [ ] T038 [P] [US2] `R-EDIBLE-FROM-INEDIBLE`: a decoration marked edible using cold porcelain.
+- [X] T038 [P] [US2] `R-EDIBLE-FROM-INEDIBLE`: a decoration marked edible using cold porcelain.
   Message names the decoration and the inedible material
-- [ ] T039 [P] [US2] `R-SUBSTITUTE-EDIBILITY`: cold porcelain offered in place of fondant. Message
+- [X] T039 [P] [US2] `R-SUBSTITUTE-EDIBILITY`: cold porcelain offered in place of fondant. Message
   names the lesson, both materials and which is inedible
-- [ ] T040 [P] [US2] `R-SUBSTITUTE-SELF`: a material offered as a substitute for itself
-- [ ] T041 [P] [US2] `R-HAZARD-NO-PRECAUTION`: content assembled past the typed path with a hazard
+- [X] T040 [P] [US2] `R-SUBSTITUTE-SELF`: a material offered as a substitute for itself
+- [X] T041 [P] [US2] `R-HAZARD-NO-PRECAUTION`: content assembled past the typed path with a hazard
   and no precaution. This is the validator backstop, so the test must construct it deliberately
-- [ ] T042 [P] [US2] The permitted-caution case: a decoration marked `edible: false` made only of
+- [X] T042 [P] [US2] The permitted-caution case: a decoration marked `edible: false` made only of
   edible materials passes. An author may always be more cautious than the materials require
-- [ ] T043 [US2] Type-level checks in `tests/types/unrepresentable.ts`, included in the typecheck:
+- [X] T043 [US2] Type-level checks in `tests/types/unrepresentable.ts`, included in the typecheck:
   a step with `hazards: ['heat']` and no precaution, and a material with no `edible` field, each
   marked `@ts-expect-error`. If either ever becomes representable, the unused directive fails
   `npm run typecheck` — which is the point: these must fail at the type level, not the validator
 
 ### Implementation for User Story 2
 
-- [ ] T044 [US2] `R-EDIBLE-FROM-INEDIBLE` in `src/core/validation/rules/edibility.ts`: a decoration
+- [X] T044 [US2] `R-EDIBLE-FROM-INEDIBLE` in `src/core/validation/rules/edibility.ts`: a decoration
   marked edible may use no material declared inedible; a decoration marked inedible is always
   accepted
-- [ ] T045 [US2] `R-SUBSTITUTE-EDIBILITY` and `R-SUBSTITUTE-SELF` in the same file: a substitute must
+- [X] T045 [US2] `R-SUBSTITUTE-EDIBILITY` and `R-SUBSTITUTE-SELF` in the same file: a substitute must
   match the edibility of the material it replaces and must not be that material
-- [ ] T046 [US2] `R-HAZARD-NO-PRECAUTION` in `src/core/validation/rules/hazards.ts` as the backstop
+- [X] T046 [US2] `R-HAZARD-NO-PRECAUTION` in `src/core/validation/rules/hazards.ts` as the backstop
   the data model describes, stated once where an author can read it
-- [ ] T047 [US2] Confirm the four rules are wired into the entry point and that their diagnostics
+- [X] T047 [US2] Confirm the four rules are wired into the entry point and that their diagnostics
   render with the decoration and material names, not ids alone, since this is the output a reviewer
   reads when a safety rule fires
 

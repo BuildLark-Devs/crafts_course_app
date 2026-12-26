@@ -1,4 +1,6 @@
 import type { Diagnostic } from './diagnostic';
+import { edibilityRules } from './rules/edibility';
+import { hazardRules } from './rules/hazards';
 import { numberRules } from './rules/numbers';
 import { orderingRules } from './rules/ordering';
 import { referenceRules } from './rules/references';
@@ -18,6 +20,8 @@ const RULES: readonly Rule[] = [
   ...referenceRules,
   ...orderingRules,
   ...numberRules,
+  ...edibilityRules,
+  ...hazardRules,
   ...usageRules,
 ];
 
