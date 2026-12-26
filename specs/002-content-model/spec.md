@@ -71,6 +71,10 @@ the decoration and the material that makes it inedible.
    **Then** it succeeds: an author may always be more cautious than the materials require.
 4. **Given** a material with no edibility declaration, **When** the build runs, **Then** it fails:
    edibility is declared once, on the material, and inherited by what is made from it.
+5. **Given** a lesson that offers cold porcelain as a substitute for fondant, **When** the build
+   runs, **Then** it fails: a substitution may not change whether the result can be eaten.
+6. **Given** a step that declares a heat hazard and carries no precaution, **When** the build runs,
+   **Then** it fails, naming the lesson and the step position.
 
 ### User Story 3 - A new craft is added without touching the engine (Priority: P2)
 
@@ -128,6 +132,12 @@ that tests consume it without reaching for real course content.
   and a decoration with no material has no edibility to inherit.
 - Content is written but not yet referenced by any course: reported, not rejected, so an author can
   draft a unit before wiring it in.
+- A substitution names a replacement that is itself not defined: rejected as a dangling reference.
+- A substitution names the same material it replaces: rejected, since it states nothing.
+- A step declares no hazard and carries a precaution anyway: allowed. An author may warn about
+  anything; the model only insists that a declared hazard is never left unwarned.
+- A decoration suits no occasion: rejected. A decoration nobody can place is one the design library
+  in spec 009 could never show.
 - Text is written in Spanish, English or a mixture: accepted here without comment. Spec 003 decides
   how strings are carried; this specification does not pre-empt it.
 
@@ -136,7 +146,7 @@ that tests consume it without reaching for real course content.
 ### Functional Requirements
 
 - **FR-001**: The system MUST provide a shared vocabulary for course content covering course, unit,
-  lesson, step, material, tool, template, decoration, craft and difficulty.
+  lesson, step, material, tool, template, decoration, craft, occasion and difficulty.
 - **FR-002**: Course content MUST be expressible as data that conforms to that vocabulary, separate
   from the machinery that presents it.
 - **FR-003**: The build MUST validate all content and MUST fail when any content is malformed. There
@@ -164,7 +174,8 @@ that tests consume it without reaching for real course content.
   material or decoration.
 - **FR-016**: A material referenced by a lesson MAY state a quantity, which MUST be positive and
   MUST carry a unit of measure from a fixed set.
-- **FR-017**: A lesson MAY state an estimated time, which MUST be positive when present.
+- **FR-017**: A lesson MUST state an estimated working time, which MUST be positive. The
+  constitution requires it of every lesson, so it is not optional here.
 - **FR-018**: A lesson MAY reference templates and tools; each MUST resolve to a defined item.
 - **FR-019**: The repository MUST contain one fixture unit that uses every entity in FR-001, which
   tests use instead of real course content.
@@ -172,6 +183,16 @@ that tests consume it without reaching for real course content.
   course, MUST be reported without failing the build.
 - **FR-021**: Every optional field MUST have a stated meaning when it is absent, so that a later
   presentation layer never has to guess what an omission intends.
+- **FR-022**: A step MUST declare the hazards it involves, from a fixed set covering heat, blades
+  and wire. A step that declares any hazard MUST carry a precaution, and the build MUST reject one
+  that does not.
+- **FR-023**: A precaution MUST be a field of its own, distinct from the instruction and from any
+  tip, so that a presentation layer cannot place it after the instruction it warns about.
+- **FR-024**: A lesson MAY state permitted substitutions for a material it requires. A substitution
+  MUST name the replacement material explicitly; it MUST NOT be implied by prose. The build MUST
+  reject a substitution whose replacement differs in edibility from the material it replaces.
+- **FR-025**: A decoration MUST state the occasions it suits, from occasions declared as content on
+  the same terms as crafts.
 
 ### Key Entities
 
@@ -180,10 +201,12 @@ that tests consume it without reaching for real course content.
 - **Unit**: a themed group of lessons, such as a set of flowers or a set of figures. Has an
   identifier, a title, a summary, a difficulty, and an ordered list of lessons.
 - **Lesson**: one thing a learner makes from start to finish. Has an identifier, a title, an
-  objective, a craft, a difficulty, optionally an estimated time, the materials, tools and templates
-  it needs, an ordered list of steps, and the decorations it produces.
-- **Step**: one instruction in a lesson, with a position, instruction text, and optionally an image
-  reference, a duration, and a note such as a tip or a warning.
+  objective, a craft, a difficulty, an estimated working time, the materials, tools and templates
+  it needs with any permitted substitutions, an ordered list of steps, and the decorations it
+  produces.
+- **Step**: one instruction in a lesson, with a position, instruction text, the hazards it involves,
+  a precaution required whenever it involves any, and optionally an image reference, a duration and
+  a tip.
 - **Material**: something consumed in the making, such as fondant, cold porcelain, dye or glue. Has
   an identifier, a name, and a required edibility declaration.
 - **Tool**: something used but not consumed, such as a rolling pin, a modelling tool or a cutter.
@@ -191,9 +214,11 @@ that tests consume it without reaching for real course content.
 - **Template**: a shape a learner traces, prints or cuts around. Has an identifier, a name, and a
   reference to the asset that carries it.
 - **Decoration**: what the learner ends up with. Has an identifier, a name, the materials it is made
-  from, a craft, and a required edibility declaration.
+  from, a craft, the occasions it suits, and a required edibility declaration.
 - **Craft**: a discipline such as fondant work or cold porcelain. Declared as content, with an
   identifier and a name. The engine knows the concept, never the instances.
+- **Occasion**: what a decoration is for, such as a birthday or a wedding. Declared as content, like
+  a craft, with an identifier and a name.
 - **Difficulty**: a fixed ordered scale, shared across crafts, used to compare lessons and units.
 
 ## Success Criteria *(mandatory)*
@@ -210,8 +235,10 @@ that tests consume it without reaching for real course content.
 - **SC-004**: Adding a third craft, with one material and one decoration, changes content only, and
   the build passes.
 - **SC-005**: The engine contains zero occurrences of any craft, material or decoration name.
-- **SC-006**: The fixture unit uses all ten entity types named in FR-001.
-- **SC-007**: Validation adds no more than 5 seconds to a build, so the quality gates stay inside
+- **SC-006**: The fixture unit uses all eleven entity types named in FR-001.
+- **SC-007**: No step that declares a hazard reaches a build without a precaution, and no
+  substitution that changes edibility reaches a build.
+- **SC-008**: Validation adds no more than 5 seconds to a build, so the quality gates stay inside
   the 2-minute budget set by spec 001.
 
 ## Image Budget
@@ -252,6 +279,12 @@ real image spend arrives with the first unit of content in spec 006.
   grams and millilitres are what the materials are sold in.
 - A material that is edible in principle may still be declared inedible by the author, for instance
   a dye intended only for display pieces. The model permits caution, never the reverse.
+- Hazard kinds are assumed to be heat, blades and wire, the three the constitution names. They are
+  physical and craft-agnostic, so a fixed set in the shared vocabulary does not make the engine
+  craft-aware the way a fixed set of crafts would.
+- Occasions are modelled here although the library that browses by occasion is spec 009. The field
+  belongs to the decoration, and adding it later would mean revisiting every decoration written for
+  spec 006. The cost now is one field; the cost later is a migration.
 
 ## Dependencies
 

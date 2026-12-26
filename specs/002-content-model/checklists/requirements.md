@@ -45,6 +45,23 @@ when absent. The intention survives; the hand-waving does not.
 its output. SC-008 was removed and SC-002 was sharpened to carry the measurement, so the criterion is
 counted once.
 
+**Amended during planning, 2026-12-26.** The Constitution Check at the start of `/speckit-plan`
+found that this specification was thinner than the constitution requires, in four places. The
+constitution governs, so the specification was corrected rather than the gate waived:
+
+- Estimated working time was optional (FR-017). The constitution requires every lesson to declare
+  one. Now required.
+- Principle VI requires a precaution to come before a step involving heat, blades or wire. Prose
+  cannot enforce placement, so steps now declare their hazards as data and a declared hazard without
+  a precaution fails the build (FR-022, FR-023).
+- Principle VI requires material substitutions to be stated explicitly and never implied. The model
+  now carries them, and rejects a substitution that changes edibility: offering cold porcelain in
+  place of fondant is exactly the swap that must never pass (FR-024).
+- The constitution requires decorations to be filterable by occasion. The browsing belongs to spec
+  009, but the field belongs to the decoration, so it is modelled now (FR-025).
+
+This took the specification from 21 requirements to 25, and from ten entities to eleven.
+
 Two observations carried forward to planning rather than resolved here, since both are design
 decisions rather than specification gaps:
 
