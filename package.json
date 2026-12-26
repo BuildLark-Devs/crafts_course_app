@@ -8,7 +8,11 @@
   "engines": {
     "node": ">=22.22.2"
   },
-  "scripts": {},
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/check-no-secrets.mjs"
+  },
   "dependencies": {
     "next": "16.5.3",
     "react": "19.3.1",

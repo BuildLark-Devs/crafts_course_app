@@ -94,26 +94,26 @@ questions (SC-001, SC-002).
 
 ### Tests for User Story 1
 
-- [ ] T013 [P] [US1] Write `tests/integration/placeholder-page.test.tsx`: render the root page
+- [X] T013 [P] [US1] Write `tests/integration/placeholder-page.test.tsx`: render the root page
       and assert it reports that the project is running. Confirm it FAILS before T014 and T015
       exist.
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] Create `src/app/layout.tsx`: the root layout with `<html lang="en">`, required
+- [X] T014 [US1] Create `src/app/layout.tsx`: the root layout with `<html lang="en">`, required
       metadata, and no styling framework. `lang` is `en` because the interface is not yet
       localised; spec 003 makes it dynamic.
-- [ ] T015 [US1] Create `src/app/page.tsx`: the placeholder page. It states that the project is
+- [X] T015 [US1] Create `src/app/page.tsx`: the placeholder page. It states that the project is
       running and names the spec that replaces it, spec 004. One heading and one paragraph; no
       course content, no imagery, no marketing copy. This is the untranslated text recorded as a
       justified deviation in plan.md.
-- [ ] T016 [US1] Add `"dev": "next dev"` and `"build": "next build"` to the scripts in
+- [X] T016 [US1] Add `"dev": "next dev"` and `"build": "next build"` to the scripts in
       `package.json`, per [contracts/scripts.md](./contracts/scripts.md).
-- [ ] T017 [US1] Write `docs/DEVELOPMENT.md`: prerequisites including Node 22.22.2 and the
+- [X] T017 [US1] Write `docs/DEVELOPMENT.md`: prerequisites including Node 22.22.2 and the
       Firebase CLI, installation, running locally, the four gates with the exact command for
       each, the layer rules and why they exist, and publishing. Every step a first-time
       contributor needs MUST be here; a step that lives only in someone's head fails SC-002.
-- [ ] T018 [US1] Verify FR-003 by hand: switch to a Node older than 22.22.2, run `npm install`,
+- [X] T018 [US1] Verify FR-003 by hand: switch to a Node older than 22.22.2, run `npm install`,
       and confirm the failure names the required range instead of failing somewhere unrelated.
       Record the observed message in `docs/DEVELOPMENT.md` troubleshooting.
 
