@@ -59,6 +59,23 @@ content, no interface strings beyond the placeholder, no imagery.
 **Post-design re-check**: unchanged. The design adds no server, no credential and no
 unjustified dependency. The single deviation is recorded below and expires with spec 003.
 
+**Post-implementation re-check (T045, 2026-12-26)**: still passing, and the two deviations below
+are still the only ones. One control was added that the plan did not foresee:
+`scripts/check-no-secrets.mjs` fails the build if any local env value reaches the published
+output, because Next.js loads `.env` automatically and inlines `NEXT_PUBLIC_` variables into the
+browser bundle. It strengthens principle V rather than deviating from it.
+
+### Measured against the success criteria
+
+| Criterion | Budget | Measured |
+| --- | --- | --- |
+| SC-001 clean clone to running | 15 min | **30 s**, verified by cloning the branch into an empty directory and following only the documentation |
+| SC-003 four gates locally | 2 min | **4.1 s** |
+| SC-004 gates reported on a pull request | 5 min | **44 s**, with the failing step identifiable by name |
+| SC-005 each gate proven able to fail | all four | all four, plus both layer-rule cases |
+| SC-006 published and reachable | — | <https://crafts-course-buildlark.web.app>, checked at a phone viewport |
+| SC-007 no credential anywhere | — | no value in tracked files, no commit touches `.env`, none in `out/` |
+
 ## Project Structure
 
 ### Documentation (this feature)

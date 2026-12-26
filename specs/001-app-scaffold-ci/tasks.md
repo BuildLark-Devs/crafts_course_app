@@ -195,7 +195,7 @@ confirm it turns green (SC-004).
       four gates and nothing else (contracts/scripts.md, guarantee C5).
 - [X] T032 [US3] Ensure the workflow has no path filters, so a documentation-only pull request
       still runs the gates and no change can bypass them (FR-011).
-- [ ] T033 [US3] Verify end to end: push a commit with a deliberately failing test, open the pull
+- [X] T033 [US3] Verify end to end: push a commit with a deliberately failing test, open the pull
       request, confirm the failure appears within 5 minutes, then push the fix and confirm the
       checks turn green. Record the observed timing against SC-004.
 
@@ -233,23 +233,23 @@ confirm it turns green (SC-004).
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T039 [P] Write `CLAUDE.md` at the repository root: the stack and pinned versions, the layer
+- [X] T039 [P] Write `CLAUDE.md` at the repository root: the stack and pinned versions, the layer
       rules, the four gates, the one-spec-one-pull-request rule, the secrets rule, and the image
       budget rule. It MUST state that the constitution governs where the two disagree and that
       `CLAUDE.md` is corrected, not the constitution (FR-015).
-- [ ] T040 [P] Update `README.md`: replace the "no application code yet" status with the real
+- [X] T040 [P] Update `README.md`: replace the "no application code yet" status with the real
       setup pointer, and link `docs/DEVELOPMENT.md`.
-- [ ] T041 Write the dependency justification: for every package added by this feature, one line
+- [X] T041 Write the dependency justification: for every package added by this feature, one line
       saying why it is there, in `docs/DEVELOPMENT.md`. Required by FR-016 and by the
       constitution's rule that dependencies be justified.
-- [ ] T042 Verify SC-007: run the credential scan from [quickstart.md](./quickstart.md) section 6
+- [X] T042 Verify SC-007: run the credential scan from [quickstart.md](./quickstart.md) section 6
       over the working tree and the branch history, and confirm nothing is found.
-- [ ] T043 Confirm `npm run check` completes in under 2 minutes on a typical laptop and record
+- [X] T043 Confirm `npm run check` completes in under 2 minutes on a typical laptop and record
       the measured time against SC-003. If it does not, report it rather than quietly accepting
       it.
-- [ ] T044 Run the whole of [quickstart.md](./quickstart.md), all six sections, and confirm each
+- [X] T044 Run the whole of [quickstart.md](./quickstart.md), all six sections, and confirm each
       passes.
-- [ ] T045 Re-run the Constitution Check in [plan.md](./plan.md) against the built result and
+- [X] T045 Re-run the Constitution Check in [plan.md](./plan.md) against the built result and
       confirm the two recorded deviations are still the only ones.
 
 ---

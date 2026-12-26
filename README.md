@@ -41,10 +41,19 @@ The planned specifications and the order they will be built in live in
 
 ## Status
 
-Early development. No application code yet: the repository currently holds the constitution,
-the Spec Kit configuration, and a standalone prototype of the Higgsfield image generator and
-gallery viewer that predates the constitution and will be ported into the app.
+Early development. The scaffold is in place and published; there is no course content yet. The
+first lessons arrive with spec 006, and the lesson player with spec 004. See
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
+A standalone prototype of the Higgsfield image generator and gallery viewer sits at the
+repository root. It predates the constitution and spec 005 retires it.
 
 ## Local setup
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) once the application scaffold lands.
+```bash
+npm install
+npm run dev
+```
+
+Requires Node.js 22.22.2 or later. Full instructions, including the four quality gates and
+publishing, are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
