@@ -105,6 +105,24 @@ TypeScript peer, so compatibility is not guaranteed by anyone. If the type gate 
 type plugin misbehaves during implementation, fall back to 6.0.3 and, failing that, to 5.9.3.
 This is a plan decision to verify early, before the rest of the configuration is built on it.
 
+**Verified on 2026-12-26 (task T005)**: TypeScript 7.1.2 compiles a sample using Next.js 16.5.3
+and React 19.3.1 types with no errors, and strict mode rejects an invalid assignment as expected.
+No fallback was needed.
+
+**Two breaking changes in the TypeScript 7 line surfaced by the spike, and both are now reflected
+in `tsconfig.json`:**
+
+- `baseUrl` has been removed. The compiler rejects it outright rather than ignoring it.
+- Entries in `paths` must be relative: `"./src/core/*"`, not `"src/core/*"`.
+
+This is exactly the failure the spike existed to catch. A `tsconfig.json` copied from any
+TypeScript 5 or 6 era template will not compile under this toolchain, which is worth knowing
+before specs 002 and later add their own path aliases.
+
+**Also corrected during setup**: `@types/node` resolves to the 26 line by default, which would
+have described APIs that do not exist on the Node 22 runtime this project targets. It is pinned
+to the 22 line instead.
+
 ---
 
 ## D6 · Hosting and publishing
