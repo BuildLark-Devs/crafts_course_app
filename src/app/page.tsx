@@ -1,20 +1,26 @@
-import type { ReactElement } from 'react';
+import { content } from './content';
 
 /**
- * Placeholder page. It exists to prove the project runs, nothing more: a blank
- * page would prove nothing.
+ * The placeholder page.
  *
- * Its text is not localised, which is a deliberate and time-boxed deviation
- * from constitution principle II, recorded in
- * specs/001-app-scaffold-ci/plan.md under Complexity Tracking. Spec 003 brings
- * internationalisation and spec 004 replaces this page with the lesson player.
+ * It reads the course title from the composed content for a reason beyond decoration: importing
+ * `./content` is what puts validation into the build graph, so `next build` runs it while
+ * generating this page. A validation step nothing imports validates nothing.
+ *
+ * Spec 004 replaces this with the lesson player.
  */
-export default function HomePage(): ReactElement {
+export default function HomePage() {
+  const { course } = content;
+  const lessons = course.units.reduce((total, unit) => total + unit.lessons.length, 0);
+
   return (
     <main>
-      <h1>Crafts Course App</h1>
-      <p>The scaffold is running. There is no course content here yet.</p>
-      <p>The lesson player replaces this page in spec 004.</p>
+      <h1>{course.title}</h1>
+      <p>{course.description}</p>
+      <p>
+        {course.units.length} unit(s), {lessons} lesson(s). The lesson player replaces
+        this page in spec 004.
+      </p>
     </main>
   );
 }

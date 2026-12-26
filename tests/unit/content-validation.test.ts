@@ -1,0 +1,195 @@
+import { describe, expect, it } from 'vitest';
+import { validateContent } from '../../src/core/index';
+import { catalogue, course } from '../fixtures/sample-course';
+import {
+  at,
+  decorationAt,
+  expectRule,
+  firstUnit,
+  lessonAt,
+  mutate,
+} from '../helpers/content-draft';
+
+/**
+ * One case per rule in specs/002-content-model/contracts/validation-rules.md.
+ *
+ * Each takes the valid fixture, applies exactly one defect, and asserts both the rule that fires
+ * and the items the contract requires the message to name. SC-001 is measured against that
+ * contract, not against whatever the validator happens to do.
+ */
+
+describe('the valid fixture', () => {
+  it('produces no diagnostics at all, not even a warning', () => {
+    expect(validateContent({ course, catalogue })).toEqual([]);
+  });
+});
+
+describe('structural rules', () => {
+  it('R-DUP-ID names the identifier and the kind', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 1).id = 'fondant-rose-lesson';
+    });
+    const diagnostic = expectRule(bundle, 'R-DUP-ID', ['fondant-rose-lesson', 'lesson']);
+    expect(diagnostic.severity).toBe('error');
+  });
+
+  it('R-DANGLING-REF names the lesson, the kind and the missing identifier', () => {
+    const bundle = mutate((draft) => {
+      at(lessonAt(draft, 0).materials, 0, 'a material').material = 'gum-tragacanth';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', [
+      'fondant-rose-lesson',
+      'material',
+      'gum-tragacanth',
+    ]);
+  });
+
+  it('R-EMPTY-COURSE names the course', () => {
+    const bundle = mutate((draft) => {
+      draft.course.units = [];
+    });
+    expectRule(bundle, 'R-EMPTY-COURSE', ['crafts-course']);
+  });
+
+  it('R-EMPTY-UNIT names the unit', () => {
+    const bundle = mutate((draft) => {
+      firstUnit(draft).lessons = [];
+    });
+    expectRule(bundle, 'R-EMPTY-UNIT', ['first-shapes']);
+  });
+
+  it('R-EMPTY-LESSON names the lesson', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).steps = [];
+    });
+    expectRule(bundle, 'R-EMPTY-LESSON', ['fondant-rose-lesson']);
+  });
+
+  it('R-STEP-ORDER names the lesson and the missing position', () => {
+    const bundle = mutate((draft) => {
+      at(lessonAt(draft, 0).steps, 2, 'a third step').position = 4;
+    });
+    expectRule(bundle, 'R-STEP-ORDER', ['fondant-rose-lesson', '3']);
+  });
+
+  it('R-EMPTY-TEXT names the lesson and the step position', () => {
+    const bundle = mutate((draft) => {
+      at(lessonAt(draft, 0).steps, 0, 'a first step').instruction = '   ';
+    });
+    expectRule(bundle, 'R-EMPTY-TEXT', ['fondant-rose-lesson', 'step 1']);
+  });
+
+  it('R-NO-MATERIAL names the decoration', () => {
+    const bundle = mutate((draft) => {
+      decorationAt(draft, 0).materials = [];
+    });
+    expectRule(bundle, 'R-NO-MATERIAL', ['fondant-rose']);
+  });
+
+  it('R-NO-OCCASION names the decoration', () => {
+    const bundle = mutate((draft) => {
+      decorationAt(draft, 0).occasions = [];
+    });
+    expectRule(bundle, 'R-NO-OCCASION', ['fondant-rose']);
+  });
+
+  it('R-NONPOSITIVE-QUANTITY names the lesson and the material', () => {
+    const bundle = mutate((draft) => {
+      at(lessonAt(draft, 0).materials, 0, 'a material').quantity = {
+        amount: 0,
+        unit: 'g',
+      };
+    });
+    expectRule(bundle, 'R-NONPOSITIVE-QUANTITY', [
+      'fondant-rose-lesson',
+      'fondant-paste',
+    ]);
+  });
+
+  it('R-NONPOSITIVE-TIME names the lesson', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).estimatedMinutes = 0;
+    });
+    expectRule(bundle, 'R-NONPOSITIVE-TIME', ['fondant-rose-lesson']);
+  });
+
+  it('R-EMPTY-ASSET names the template', () => {
+    const bundle = mutate((draft) => {
+      at(draft.catalogue.templates, 0, 'a template').asset = '';
+    });
+    expectRule(bundle, 'R-EMPTY-ASSET', ['petal-template']);
+  });
+});
+
+describe('a warning does not stop a build', () => {
+  it('W-UNUSED-DEFINITION reports a tool no lesson requires, and nothing fails', () => {
+    const bundle = mutate((draft) => {
+      draft.catalogue.tools.push({ id: 'unused-cutter', name: 'Unused cutter' });
+    });
+    const diagnostic = expectRule(bundle, 'W-UNUSED-DEFINITION', ['unused-cutter']);
+    expect(diagnostic.severity).toBe('warning');
+    expect(validateContent(bundle).filter((d) => d.severity === 'error')).toEqual([]);
+  });
+});
+
+describe('every text a learner reads must say something', () => {
+  it('R-EMPTY-TEXT names a unit with a blank title', () => {
+    const bundle = mutate((draft) => {
+      firstUnit(draft).title = '  ';
+    });
+    expectRule(bundle, 'R-EMPTY-TEXT', ['first-shapes']);
+  });
+
+  it('R-EMPTY-TEXT names a unit with a blank summary', () => {
+    const bundle = mutate((draft) => {
+      firstUnit(draft).summary = '';
+    });
+    expectRule(bundle, 'R-EMPTY-TEXT', ['first-shapes']);
+  });
+
+  it.each([
+    ['craft', 'crafts'],
+    ['occasion', 'occasions'],
+    ['material', 'materials'],
+    ['tool', 'tools'],
+    ['template', 'templates'],
+    ['decoration', 'decorations'],
+  ] as const)('R-EMPTY-TEXT names a %s with a blank name', (kind, collection) => {
+    const bundle = mutate((draft) => {
+      at(draft.catalogue[collection], 0, `a ${kind}`).name = '   ';
+    });
+    const diagnostic = expectRule(bundle, 'R-EMPTY-TEXT', [kind]);
+    expect(diagnostic.severity).toBe('error');
+  });
+});
+
+describe('a dangling reference is caught whatever it points at', () => {
+  it('R-DANGLING-REF names a tool no tool defines', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).tools[0] = 'sugar-torch';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', ['fondant-rose-lesson', 'tool', 'sugar-torch']);
+  });
+
+  it('R-DANGLING-REF names a template no template defines', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).templates[0] = 'leaf-template';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', [
+      'fondant-rose-lesson',
+      'template',
+      'leaf-template',
+    ]);
+  });
+
+  it('R-DANGLING-REF names a decoration no decoration defines', () => {
+    const bundle = mutate((draft) => {
+      lessonAt(draft, 0).produces[0] = 'sugar-lily';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', [
+      'fondant-rose-lesson',
+      'decoration',
+      'sugar-lily',
+    ]);
+  });
+});

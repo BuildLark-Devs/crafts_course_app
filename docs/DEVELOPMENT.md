@@ -71,6 +71,79 @@ These rules are enforced by dependency-cruiser inside `npm run lint`, including 
 path such as `../../content/x` is used to dodge the alias. They restate a constitutional
 principle, so loosening one requires a constitutional amendment, not a configuration change.
 
+## Writing course content
+
+Content is typed source under `src/content`, reviewed through pull requests like any other code.
+There is no editing interface and no server: the site is pre-rendered, so content changes when it is
+authored, not when it is read.
+
+### Where things go
+
+| What | Where |
+| --- | --- |
+| Crafts, occasions, materials, tools, templates | `src/content/catalogue/items.ts` |
+| Decorations | `src/content/catalogue/decorations.ts` |
+| The course, its units and lessons | `src/content/course.ts` |
+| The vocabulary everything is typed against | `src/core/content/` |
+
+Declare catalogue entries with `as const satisfies`. `satisfies` checks the entry against the
+vocabulary; `as const` keeps the literal types, which is what lets the declared identifiers be
+derived into a union. Drop either and references stop being checked.
+
+### Adding a craft
+
+Edit `src/content` and nothing else. The engine must not learn that your craft exists; a test
+fails if any craft, material, occasion or decoration name appears in `src/core`, `src/engine` or
+`src/ui`.
+
+### What the build will not let you publish
+
+Two things are refused by the compiler, before any validator runs:
+
+- a material that does not say whether it is edible;
+- a step that declares a hazard and carries no precaution.
+
+Everything else is checked by the validator, which runs during `npm run build` and in the test
+gate. These fail the build:
+
+| Rule | What it means |
+| --- | --- |
+| `R-DUP-ID` | Two items of the same kind share an identifier |
+| `R-DANGLING-REF` | Something refers to an item nothing defines |
+| `R-EMPTY-COURSE`, `R-EMPTY-UNIT`, `R-EMPTY-LESSON` | A container that teaches nothing |
+| `R-STEP-ORDER` | Step positions repeat, skip, or do not start at 1 |
+| `R-EMPTY-TEXT` | A required title, objective or instruction is blank |
+| `R-NO-MATERIAL` | A decoration or lesson made of nothing |
+| `R-NO-OCCASION` | A decoration that suits no occasion |
+| `R-EDIBLE-FROM-INEDIBLE` | A decoration marked edible uses a material declared inedible |
+| `R-SUBSTITUTE-EDIBILITY` | A substitution changes whether the result can be eaten |
+| `R-SUBSTITUTE-SELF` | A material is offered as a substitute for itself |
+| `R-HAZARD-NO-PRECAUTION` | A declared hazard with no precaution |
+| `R-NONPOSITIVE-QUANTITY`, `R-NONPOSITIVE-TIME` | A quantity or time of zero or less |
+| `R-EMPTY-ASSET` | A template that names no asset |
+
+`W-UNUSED-DEFINITION` is a warning: a material, tool or template no lesson requires is reported
+and does not fail the build, because a catalogue may legitimately run ahead of the lessons.
+
+A failure reads like this, and is meant to be actionable without reading the validator:
+
+```text
+content: R-SUBSTITUTE-EDIBILITY
+  at  course "crafts-course" › unit "getting-started" › lesson "fondant-disc-lesson"
+  why lesson "fondant-disc-lesson" offers material "cold-porcelain-paste" in place of material
+      "fondant-paste", but material "cold-porcelain-paste" is declared inedible. A substitution
+      may not change whether the result can be eaten.
+```
+
+### Edibility
+
+Declare it once, on the material. A decoration restates it so the content says the safety claim out
+loud rather than leaving a reader to work it out, and the build checks the two agree.
+
+A decoration may be marked inedible whatever it is made of. It may never be marked edible if any of
+its materials is not. The same rule governs substitutions, because fondant and cold porcelain are
+worked the same way and look alike when finished, and only one of them is food.
+
 ## Build and preview
 
 ```bash
@@ -115,6 +188,12 @@ will not compile here.
 directories to `include`. This is expected; commit the result.
 
 ## Dependencies, and why each one is here
+
+Spec 002 added none. A schema validation library was considered and refused: its job is turning
+untrusted external input into typed values at runtime, and this content is typed source in this
+repository, already checked by the compiler. What remained was referential integrity across a
+graph, which no schema library expresses declaratively, so it is written out in `src/core/validation`.
+
 
 The constitution requires every dependency to be justified.
 

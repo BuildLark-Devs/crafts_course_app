@@ -1,9 +1,8 @@
 /**
- * Core: the vocabulary every other layer speaks.
+ * The shared vocabulary.
  *
- * Types, contracts and pure helpers. This layer imports from no other layer;
- * see specs/001-app-scaffold-ci/data-model.md, rule R1.
- *
- * Populated by spec 002, the content model.
+ * `core` imports nothing and names no craft, material, occasion or decoration. Every other layer
+ * depends on this one; it depends on none of them (constitution principle I, rule R1).
  */
-export {};
+export * from './content/index';
+export * from './validation/index';

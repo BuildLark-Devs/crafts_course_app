@@ -42,6 +42,27 @@ ui -> engine -> core <- content
 dependency-cruiser inside `npm run lint`, including through relative paths. Loosening one is a
 constitutional amendment, not a configuration change.
 
+## The content model
+
+Added by spec 002. The facts that are easy to get wrong:
+
+- **Crafts and occasions are content, never a union in `core`.** `core` types a reference as an
+  open identifier; `src/content` declares what exists with `as const satisfies` and derives the
+  union from it. A closed list in `core` would make every new craft an edit to the shared
+  vocabulary, which principle I forbids.
+- **Edibility is declared on the material** and restated by the decoration. The build rejects a
+  decoration marked edible that uses an inedible material, and a substitution that changes
+  edibility. The reverse is always allowed: an author may be more cautious than the materials.
+- **Hazards are data, not prose.** A step declares `hazards`; declaring one makes `precaution`
+  required by the type, not by the validator. Do not relax that union.
+- **`tests/types/unrepresentable.ts` holds assertions, not suppressions.** Each
+  `@ts-expect-error` fails the type gate if the line below it stops being an error. If one starts
+  failing, something unsafe became representable: fix the model, do not delete the directive.
+- **Validation runs from `src/app/content.ts` at module scope**, and the page imports it. A
+  validation step nothing imports is never in the build graph and validates nothing.
+- **The fixture lives in `tests/fixtures`**, not `src/content`, and rule R6 keeps it importing
+  `core` only.
+
 ## Before asking for review
 
 ```bash
