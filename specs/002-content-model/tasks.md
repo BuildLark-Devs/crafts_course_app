@@ -292,3 +292,45 @@ that carries principle VI.
 - All source, comments, documentation and commit messages in English. Content text may be
   untranslated placeholder until spec 003.
 - Image budget: zero. Generate no imagery.
+
+---
+
+## Phase 8: Convergence
+
+Found by `/speckit-converge` after the implementation was complete and the gates were green. Each
+item is a gap between what an artefact states and what the repository actually does, not new scope.
+
+- [ ] T061 Assert the diagnostic format itself in `tests/unit/diagnostic-format.test.ts`: that
+  `renderDiagnostic` produces the three lines research D5 fixes, `content: <RULE>`, `  at  <path>`
+  and `  why <sentence>`, and that a path is built from identifiers. Per FR-004 and SC-002
+  (partial): the rule tests assert that a message *contains* the right names, so a regression in
+  `src/core/validation/render.ts` would keep every one of them passing
+- [ ] T062 Extend `R-EMPTY-TEXT` in `src/core/validation/rules/structure.ts` to the text fields
+  data-model.md calls non-empty and the rule does not reach: a unit's title and summary, and the
+  name of every craft, occasion, material, tool, template and decoration. Add a case per group to
+  `tests/unit/content-validation.test.ts`. Per data-model.md and FR-004 (partial): a unit with a
+  blank title and a material with a blank name both pass today
+- [ ] T063 Move the build guard out of `src/app/content.ts` into `src/core/validation/`, as a
+  function that throws the rendered report when any diagnostic is an error, and test in
+  `tests/unit/content-guard.test.ts` that it throws on an error and stays silent on a warning.
+  Keep `src/app/content.ts` calling it. Per FR-003 (partial): the guard was verified by hand in
+  T037 and nothing tests it, because inline code in the composition root cannot be reached by a
+  test without a malformed real course
+- [ ] T064 Test `DIFFICULTY_ORDER` and `compareDifficulty` in `tests/unit/taxonomies.test.ts`:
+  that the order runs from beginner to advanced, that comparison is negative, zero and positive in
+  the three cases, and that the exported order lists every member of the union. Per FR-014
+  (missing): they are the only executable code in the vocabulary and nothing uses or tests them, so
+  a wrong order would stay silent until the engine compares lessons in spec 004
+- [ ] T065 Decide and record how FR-021 is enforced. Either add a test that every optional field in
+  `src/core/content/` appears in data-model.md with its stated meaning when absent, currently
+  `image`, `durationMinutes`, `tip`, `precaution` and `quantity`, or amend the requirement to say
+  it is a review obligation rather than a checkable one. Per FR-021 (missing): nothing enforces it
+  today and the specification reads as though something does
+- [ ] T066 Add dangling-reference cases for a tool and for a template in
+  `tests/unit/content-validation.test.ts`. Per FR-018 (partial): both are implemented by the same
+  generic check as materials, and neither is exercised
+- [ ] T067 Reconcile contract C1 in `specs/002-content-model/contracts/vocabulary.md` with what was
+  built: it promises opaque reference types for craft and occasion identifiers, and the code ships
+  documented plain aliases, deliberately and for reasons recorded in the phase 2 commit. Per
+  contracts/vocabulary.md C1 (contradicts): the contract was never updated when the decision was
+  taken
