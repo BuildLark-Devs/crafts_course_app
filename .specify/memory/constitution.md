@@ -1,35 +1,3 @@
-<!--
-Sync Impact Report
-==================
-Version change: TEMPLATE (unratified) -> 1.0.0
-Rationale: First ratification. All placeholder tokens replaced with concrete,
-           project-specific governance. MAJOR bump from an unratified scaffold.
-
-Principles defined (all new):
-  - I.   Content-Engine Separation
-  - II.  English Codebase, Bilingual Interface
-  - III. Spec-Driven Delivery, One Pull Request per Spec
-  - IV.  Tested Before Merge
-  - V.   Secrets Never Enter the Repository
-
-Sections added:
-  - Technology and Quality Constraints   (was [SECTION_2_NAME])
-  - Development Workflow                 (was [SECTION_3_NAME])
-  - Governance                           (filled)
-
-Sections removed: none
-Templates reviewed: plan-template.md, spec-template.md, tasks-template.md,
-                    checklist-template.md - no changes required; they read this
-                    document at runtime.
-
-Deferred items / follow-up TODOs:
-  - Repository, .gitignore and git initialization are out of scope for the
-    constitution command. See "Next Actions" in the command summary.
-  - License not yet chosen; add to Technology Constraints when decided.
-
-This report is scratch material for review of this amendment and should be
-removed before the amended constitution is committed.
--->
 
 # Crafts Course App Constitution
 
@@ -92,11 +60,46 @@ before any other work continues.
 Rationale: a leaked key is billable to the owner from the moment it leaks, and a key committed
 to history survives deletion of the file.
 
+### VI. Honest and Safe Instruction
+
+Every decoration MUST be labelled with the material it is made of and whether it is edible.
+Fondant is food; cold porcelain is not. A lesson that offers both MUST state which parts may be
+eaten and which MUST be kept away from food and from small children. Material substitutions MUST
+be stated explicitly and never implied. A step involving heat, blades or wire MUST carry its
+precaution before the step, not after it.
+
+The product MUST NOT manufacture urgency: no countdown timers, no invented scarcity, no
+fabricated testimonials or review counts, no struck-through prices that were never charged.
+Claims MUST be truthful: this is a craft course and MUST NOT promise income.
+
+Rationale: learners decorate for children's birthdays, and mistaking an inedible figure for an
+edible one is a safety failure. Pressure tactics would spend the trust the teaching depends on.
+
 ## Technology and Quality Constraints
 
 **Stack.** Next.js with TypeScript in strict mode, deployed on Firebase. React components,
 server-side rendering for lesson content. Node.js 22 or later. Dependencies MUST be justified:
 prefer the platform over a package, and a package over a bespoke implementation.
+
+**Content model.** A course is composed of units, a unit of lessons, and a lesson of ordered
+steps. Every lesson MUST declare its craft, its difficulty, an estimated working time, the
+materials and tools it requires, and the decorations it produces. Content MUST be typed and
+validated at build time so a malformed lesson fails the build, not the learner's session.
+
+**Printable templates.** Printable guides for shapes, sizes and proportions are a primary
+feature, not an export format: they are what lets a learner work to scale instead of by eye. A
+printable asset MUST render at true scale on both A4 and US Letter, MUST carry a printed
+calibration reference so the learner can verify the scale before cutting, and MUST stay legible
+in black and white.
+
+**Hands-busy and offline use.** A lesson MUST be usable on a phone by someone whose hands are
+covered in sugar paste: large touch targets, one step at a time, no hover-only affordances, and
+an option to keep the screen awake during a step. Once a lesson has been visited, its content
+and templates MUST remain available without a connection.
+
+**Design library.** Decorations MUST be browsable independently of the lessons, filterable by
+occasion, craft and difficulty, and each MUST link to the lesson and the templates that produce
+it.
 
 **Scope of the product.** Three capability areas are in scope: structured lessons and
 downloadable material; interactivity with saved learner progress; and an AI reference gallery
@@ -159,4 +162,4 @@ Complexity MUST be justified in writing; unjustified complexity is grounds for r
 Runtime development guidance for AI agents lives in `CLAUDE.md` and MUST stay consistent with
 this document; if the two disagree, this document governs and `CLAUDE.md` MUST be corrected.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-23
+**Version**: 1.1.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-26

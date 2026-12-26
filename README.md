@@ -36,6 +36,9 @@ rules that govern the codebase live in
 [.specify/memory/constitution.md](.specify/memory/constitution.md) and take precedence over
 convention and tooling defaults.
 
+The planned specifications and the order they will be built in live in
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
 ## Status
 
 Early development. No application code yet: the repository currently holds the constitution,
