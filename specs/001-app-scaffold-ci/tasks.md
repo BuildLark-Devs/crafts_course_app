@@ -30,18 +30,18 @@ decided in [plan.md](./plan.md).
 
 **Purpose**: create the project and settle its riskiest assumption before anything is built on it.
 
-- [ ] T001 Initialise the Node project at the repository root: create `package.json` with
+- [X] T001 Initialise the Node project at the repository root: create `package.json` with
       `"name": "crafts-course-app"`, `"private": true`, `"type": "module"`, and
       `"engines": { "node": ">=22.22.2" }`. The floor is 22.22.2 because jsdom 31 requires
       `^22.22.2`, not because of Next.js, whose floor is lower (research D3, D7).
-- [ ] T002 Create `.npmrc` at the repository root containing `engine-strict=true`, so an
+- [X] T002 Create `.npmrc` at the repository root containing `engine-strict=true`, so an
       unsupported Node version fails `npm install` with an explicit message naming the required
       range (FR-003).
-- [ ] T003 [P] Create `.nvmrc` at the repository root containing `22.22.2`.
-- [ ] T004 Install the exact versions recorded in research.md, saving them pinned, not with a
+- [X] T003 [P] Create `.nvmrc` at the repository root containing `22.22.2`.
+- [X] T004 Install the exact versions recorded in research.md, saving them pinned, not with a
       caret: `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1` as dependencies; `typescript@7.1.2`,
       `@types/node`, `@types/react`, `@types/react-dom` as dev dependencies.
-- [ ] T005 **Risk spike, do this before building anything on it.** Create a minimal
+- [X] T005 **Risk spike, do this before building anything on it.** Create a minimal
       `tsconfig.json` with `"strict": true` and run `npx tsc --noEmit` against a one-file
       TypeScript sample plus a trivial `.tsx` component. Confirm TypeScript 7.1.2 works with
       Next.js 16.5.3's types. If it does not, fall back to `typescript@6.0.3`, and failing that to
@@ -59,24 +59,24 @@ decided on evidence rather than assumption.
 
 **⚠️ CRITICAL**: no user story work begins until this phase is complete.
 
-- [ ] T006 Write the full `tsconfig.json`: `"strict": true`, `"noUncheckedIndexedAccess": true`,
+- [X] T006 Write the full `tsconfig.json`: `"strict": true`, `"noUncheckedIndexedAccess": true`,
       `"noEmit": true`, JSX for React 19, and path aliases `@/core/*`, `@/engine/*`, `@/ui/*`,
       `@/content/*` mapping into `src/`. Include `src` and `tests`.
-- [ ] T007 Create the five source directories with a `.gitkeep` or an index file in each:
+- [X] T007 Create the five source directories with a `.gitkeep` or an index file in each:
       `src/app/`, `src/ui/`, `src/engine/`, `src/core/`, `src/content/`. `src/app` is the
       composition root and the only layer permitted to import `src/content` (data-model.md).
-- [ ] T008 [P] Create `tests/unit/` and `tests/integration/`. Tests live outside `src` so that no
+- [X] T008 [P] Create `tests/unit/` and `tests/integration/`. Tests live outside `src` so that no
       test helper can be imported by production code (rule R5).
-- [ ] T009 Create `next.config.ts` with `output: 'export'` and `images: { unoptimized: true }`.
+- [X] T009 Create `next.config.ts` with `output: 'export'` and `images: { unoptimized: true }`.
       Leave `cacheComponents` and `partialPrefetching` off: both are unsupported under static
       export (research D1). Add a comment pointing at the plan's Complexity Tracking entry that
       owns the unoptimised-images debt.
-- [ ] T010 Install `vitest@5.1.2`, `jsdom@31.3.0`, `@testing-library/react@16.3.3`,
+- [X] T010 Install `vitest@5.1.2`, `jsdom@31.3.0`, `@testing-library/react@16.3.3`,
       `@testing-library/jest-dom`, `@vitejs/plugin-react` and `vite` as dev dependencies, pinned.
-- [ ] T011 Create `vitest.config.ts`: jsdom environment, the React plugin, test discovery limited
+- [X] T011 Create `vitest.config.ts`: jsdom environment, the React plugin, test discovery limited
       to `tests/**`, and the same path aliases as `tsconfig.json` so imports resolve identically
       in both.
-- [ ] T012 [P] Create `tests/setup.ts` registering `@testing-library/jest-dom` matchers, and
+- [X] T012 [P] Create `tests/setup.ts` registering `@testing-library/jest-dom` matchers, and
       reference it from `vitest.config.ts`.
 
 **Checkpoint**: the layout exists, types are strict, and a test can be written and run.
