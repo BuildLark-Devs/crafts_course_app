@@ -131,24 +131,24 @@ reverts clean.
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] Install `@biomejs/biome@2.6.12` pinned as a dev dependency and create
+- [X] T019 [US2] Install `@biomejs/biome@2.6.12` pinned as a dev dependency and create
       `biome.json`: recommended rules on, the `a11y` rule group enabled because the project is
       committed to WCAG 2.1 AA, formatter configured, and `out/`, `.next/` and `node_modules/`
       ignored. Biome replaces an ESLint and Prettier stack of ten or more packages, and Next.js 16
       removed `next lint`, so nothing built in conflicts (research D2).
-- [ ] T020 [US2] Install `dependency-cruiser@18.9.1` pinned as a dev dependency and create
+- [X] T020 [US2] Install `dependency-cruiser@18.9.1` pinned as a dev dependency and create
       `.dependency-cruiser.cjs` encoding rules R1 to R5 from [data-model.md](./data-model.md),
       one `forbidden` rule per boundary. Each rule MUST carry a `comment` explaining the
       architecture in words, because that comment is what a contributor reads when the gate
       fails.
-- [ ] T021 [US2] Add the gate scripts to `package.json` exactly as named in
+- [X] T021 [US2] Add the gate scripts to `package.json` exactly as named in
       [contracts/scripts.md](./contracts/scripts.md): `lint` runs Biome lint **and**
       `depcruise src`; `format` checks without writing; `format:fix` writes; `typecheck` runs
       `tsc --noEmit`; `test` runs `vitest run`; `check` runs lint, format, typecheck and test in
       that order. Renaming any of these breaks the contract and the documentation that cites it.
-- [ ] T022 [US2] Add `"preview"` to `package.json` scripts, serving the built `out/` locally so
+- [X] T022 [US2] Add `"preview"` to `package.json` scripts, serving the built `out/` locally so
       the published artefact can be inspected before publishing.
-- [ ] T023 [US2] Run `npm run format:fix` once across the repository and commit the result
+- [X] T023 [US2] Run `npm run format:fix` once across the repository and commit the result
       separately, so that formatting noise never lands inside a feature diff.
 
 ### Proving the gates can fail (SC-005)
@@ -156,20 +156,20 @@ reverts clean.
 Each task below introduces a deliberate defect, confirms the gate fails and names the file, then
 reverts. None of these changes is committed.
 
-- [ ] T024 [P] [US2] Prove the type gate: add `const x: number = 'text'` to a file under `src/`,
+- [X] T024 [P] [US2] Prove the type gate: add `const x: number = 'text'` to a file under `src/`,
       run `npm run typecheck`, confirm failure naming file and line, revert.
-- [ ] T025 [P] [US2] Prove the format gate: hand-mangle the indentation of one file, run
+- [X] T025 [P] [US2] Prove the format gate: hand-mangle the indentation of one file, run
       `npm run format`, confirm failure, restore with `npm run format:fix`.
-- [ ] T026 [P] [US2] Prove the test gate: make one assertion false, run `npm run test`, confirm
+- [X] T026 [P] [US2] Prove the test gate: make one assertion false, run `npm run test`, confirm
       failure naming the test, revert.
-- [ ] T027 [US2] Prove the layer gate with an alias import: import from `@/content/...` inside a
+- [X] T027 [US2] Prove the layer gate with an alias import: import from `@/content/...` inside a
       file under `src/engine/`, run `npm run lint`, confirm it fails quoting the rule comment,
       revert.
-- [ ] T028 [US2] Prove the layer gate with a relative import: import `../../content/...` from
+- [X] T028 [US2] Prove the layer gate with a relative import: import `../../content/...` from
       `src/engine/`, run `npm run lint`, confirm it fails too. This is the case a string-matching
       lint rule would miss and the reason dependency-cruiser was chosen (research D4,
       contracts/layers.md).
-- [ ] T029 [US2] Write `tests/unit/layer-rules.test.ts`: assert that the dependency-cruiser
+- [X] T029 [US2] Write `tests/unit/layer-rules.test.ts`: assert that the dependency-cruiser
       configuration declares a rule for each of R1 to R5, so the gate cannot be silently emptied
       later.
 
