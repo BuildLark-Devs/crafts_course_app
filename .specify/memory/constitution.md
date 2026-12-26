@@ -77,9 +77,11 @@ edible one is a safety failure. Pressure tactics would spend the trust the teach
 
 ## Technology and Quality Constraints
 
-**Stack.** Next.js with TypeScript in strict mode, deployed on Firebase. React components,
-server-side rendering for lesson content. Node.js 22 or later. Dependencies MUST be justified:
-prefer the platform over a package, and a package over a bespoke implementation.
+**Stack.** Next.js with TypeScript in strict mode, deployed on Firebase. React components.
+Every page that a learner can reach MUST be pre-rendered at build time: course content changes
+when it is authored, not per request, so the published application MUST require no server-side
+execution to serve a lesson. Node.js 22 or later. Dependencies MUST be justified: prefer the
+platform over a package, and a package over a bespoke implementation.
 
 **Content model.** A course is composed of units, a unit of lessons, and a lesson of ordered
 steps. Every lesson MUST declare its craft, its difficulty, an estimated working time, the
@@ -110,9 +112,18 @@ NOT be introduced without a constitutional amendment.
 malformed lesson fails the build, not the learner's session. Learner progress MUST work
 without an account, persisted locally first; any future sync MUST be additive.
 
-**AI generation.** Calls to the Higgsfield API MUST run server-side, MUST record model,
-prompt, request id and cost for every generation, and MUST surface the cost before spending.
-Generated media MUST NOT be committed to the repository.
+**Generated imagery.** Image generation is an authoring activity, never a product feature. It
+MUST run only in the maintainer's toolchain, before a release; the published application MUST
+NOT call a generation API, and a learner MUST NOT be able to trigger one. The application ships
+the imagery it needs. Every generation MUST record its model, prompt, request id and cost, and
+the cost MUST be shown before it is spent. Imagery selected to ship as course content IS part of
+the repository and MUST be optimised before it is committed; discarded candidates and raw
+experiments MUST NOT be.
+
+**Image budgets.** Every specification MUST declare, before implementation begins, how many
+images it needs, at what resolution, and the estimated cost. A specification whose budget is not
+stated is not ready to implement. The estimate MUST allow for discarded candidates, which are
+billed like any other generation.
 
 **Accessibility and performance.** The interface MUST meet WCAG 2.1 level AA: keyboard
 operable, visible focus, sufficient contrast, alt text on every instructional image. Images
@@ -162,4 +173,4 @@ Complexity MUST be justified in writing; unjustified complexity is grounds for r
 Runtime development guidance for AI agents lives in `CLAUDE.md` and MUST stay consistent with
 this document; if the two disagree, this document governs and `CLAUDE.md` MUST be corrected.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-26
+**Version**: 1.2.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-26

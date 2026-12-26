@@ -10,6 +10,8 @@ spec may be re-scoped or re-sequenced, but only by amending this file in its own
 - **Goal** — what a learner or a maintainer can do once the spec ships.
 - **Scope** — what the spec covers.
 - **Depends on** — specs that must land first.
+- **Imagery** — generated images the maintainer must produce before implementation, and their
+  estimated cost. Estimates only; each spec states its own budget authoritatively.
 - **Status** — `planned`, `in progress`, `shipped`.
 
 ---
@@ -19,13 +21,15 @@ spec may be re-scoped or re-sequenced, but only by amending this file in its own
 ### 001 · Application scaffold and continuous integration
 
 **Goal** The repository builds, lints, type-checks and tests itself on every pull request, and
-deploys to Firebase.
+can be published.
 **Scope** Next.js with TypeScript in strict mode, directory layout reflecting
 `ui -> engine -> core <- content`, ESLint and formatter configuration, test runner, a GitHub
-Actions workflow running the four quality gates, Firebase project configuration,
-`docs/DEVELOPMENT.md`, and `CLAUDE.md` as runtime guidance for agents.
+Actions workflow running the four quality gates, Firebase hosting configuration,
+`docs/DEVELOPMENT.md`, and `CLAUDE.md` as runtime guidance for agents. Publishing is manual from
+the maintainer's machine; no deployment credential is stored anywhere.
 **Depends on** nothing.
-**Status** planned.
+**Imagery** none · $0.00
+**Status** in progress — spec written.
 
 ### 002 · Core content model and engine contracts
 
@@ -36,6 +40,7 @@ decoration; craft and difficulty taxonomies; edible and non-edible marking as re
 principle VI; build-time validation that fails on malformed content; one fixture unit used by
 tests.
 **Depends on** 001.
+**Imagery** none; fixtures use placeholders · $0.00
 **Status** planned.
 
 ### 003 · Internationalisation, English and Spanish
@@ -46,6 +51,7 @@ and switchable at runtime.
 a lint rule that fails on hardcoded user-facing strings, and the convention for localised
 content files.
 **Depends on** 001, 002.
+**Imagery** none · $0.00
 **Status** planned.
 
 ---
@@ -59,74 +65,85 @@ content files.
 shown before the first step, instructional images with alt text, estimated time and difficulty,
 large touch targets, and an option to keep the screen awake.
 **Depends on** 002, 003.
+**Imagery** one sample lesson, ~8 images · ~$0.08
 **Status** planned.
 
-### 005 · First real unit of content
+### 005 · Reference imagery pipeline
+
+**Goal** The maintainer can produce the course's imagery reliably, know what it cost, and ship it
+inside the application.
+**Scope** The existing standalone Higgsfield prototype is rewritten as a documented authoring
+tool inside the repository, in English: generation with the cost shown before spending, a ledger
+recording model, prompt, request id and cost, a defined location and naming convention for
+imagery that ships as course content, and an optimisation step before anything is committed. The
+published application never calls a generation API. The Spanish-named prototype scripts at the
+repository root are retired by this spec.
+**Depends on** 001.
+**Imagery** pipeline validation and style tests, ~10 images · ~$0.10
+**Status** planned.
+
+### 006 · First real unit of content
 
 **Goal** The content model is proven by real teaching material rather than fixtures.
 **Scope** The opening unit authored end to end in both locales: paste preparation and
 conservation, colouring, tools, and the basic shapes every figure is built from, for both
 fondant and cold porcelain, with substitutions stated explicitly.
-**Depends on** 004.
+**Depends on** 004, 005.
+**Imagery** about six lessons of roughly eight steps, plus covers, ~60 images · ~$0.60
 **Status** planned.
 
-### 006 · Learner progress
+### 007 · Learner progress
 
 **Goal** A learner can leave and come back without losing their place, with no account.
 **Scope** Local-first persistence of step and lesson completion, resume, per-unit and per-course
 progress indicators, and a clear reset. Designed so that a future sync is additive.
 **Depends on** 004.
+**Imagery** none · $0.00
 **Status** planned.
 
 ---
 
 ## Phase 3 — What makes this course different
 
-### 007 · Printable templates
+### 008 · Printable templates
 
 **Goal** A learner prints a guide and works on top of it, to scale, instead of modelling by eye.
 **Scope** Template assets bound to lessons and decorations, print stylesheet rendering at true
 scale on A4 and US Letter, a printed calibration reference, black-and-white legibility, and a
 download route.
 **Depends on** 002, 004.
+**Imagery** none; templates are line art, not photography · $0.00
 **Status** planned.
 
-### 008 · Design library by occasion
+### 009 · Design library by occasion
 
 **Goal** A learner browses what they could make, then jumps to how to make it.
 **Scope** A catalogue of decorations independent of the course order, filters by occasion,
 craft and difficulty, and links from each design to its lesson and its templates.
-**Depends on** 002, 004, 007.
+**Depends on** 002, 005, 008.
+**Imagery** one image per catalogued decoration, ~45 images · ~$0.45
 **Status** planned.
 
-### 009 · Practice checkpoints
+### 010 · Practice checkpoints
 
 **Goal** A learner can check their understanding before spending materials on a mistake.
 **Scope** Short checks tied to lesson outcomes, immediate feedback with the reason, and
 contribution to progress without gating the next lesson.
-**Depends on** 004, 006.
+**Depends on** 004, 007.
+**Imagery** visual comparison questions, ~12 images · ~$0.12
 **Status** planned.
 
 ---
 
-## Phase 4 — Supporting features
-
-### 010 · AI reference gallery
-
-**Goal** A learner generates and keeps visual references for a decoration they are planning.
-**Scope** Porting the standalone Higgsfield prototype into the application: server-side
-generation, a recorded ledger of model, prompt, request id and cost, the cost shown before
-spending, and a gallery view. The prototype scripts at the repository root are retired by this
-spec.
-**Depends on** 001, 008.
-**Status** planned.
+## Phase 4 — Completion
 
 ### 011 · Final project and personal gallery
 
 **Goal** A learner finishes with something of their own and can see what they have made.
 **Scope** A final project brief per course, a completion checklist, and a local gallery of the
 learner's own photographs. Images stay on the device; nothing is uploaded.
-**Depends on** 005, 006.
+**Depends on** 006, 007.
+**Imagery** project briefs and worked examples, ~5 images · ~$0.05
 **Status** planned.
 
 ---
@@ -136,10 +153,36 @@ learner's own photographs. Images stay on the device; nothing is uploaded.
 ### 012 · Accessibility, performance and offline
 
 **Goal** The course works on a mid-range phone, on a slow connection, for everyone.
-**Scope** A WCAG 2.1 AA audit with fixes, performance budgets enforced in CI, image pipeline,
-and offline availability of visited lessons and their templates.
+**Scope** A WCAG 2.1 AA audit with fixes, performance budgets enforced in CI, image pipeline
+tuning, and offline availability of visited lessons and their templates.
 **Depends on** every preceding spec.
+**Imagery** none · $0.00
 **Status** planned.
+
+---
+
+## Imagery budget for the whole roadmap
+
+| Spec | Images | Estimated cost |
+| --- | ---: | ---: |
+| 001 · Scaffold and CI | 0 | $0.00 |
+| 002 · Content model | 0 | $0.00 |
+| 003 · Internationalisation | 0 | $0.00 |
+| 004 · Lesson player | 8 | $0.08 |
+| 005 · Imagery pipeline | 10 | $0.10 |
+| 006 · First real unit | 60 | $0.60 |
+| 007 · Learner progress | 0 | $0.00 |
+| 008 · Printable templates | 0 | $0.00 |
+| 009 · Design library | 45 | $0.45 |
+| 010 · Practice checkpoints | 12 | $0.12 |
+| 011 · Final project | 5 | $0.05 |
+| 012 · Hardening | 0 | $0.00 |
+| **Total** | **140** | **$1.40** |
+
+Costed at $0.01 per image, the published rate for Muse Image 2.0, which charges the same for 1K
+and 2K output. These figures count images that ship. Discarded candidates are billed too: plan
+for roughly half as many again, so about **$2.10** across the whole roadmap. Each specification
+restates its own budget before implementation, and that figure governs.
 
 ---
 
@@ -168,4 +211,6 @@ valuations and testimonials that cannot be verified. Principle VI exists because
 ## Out of scope
 
 User accounts, payments and any form of monetisation are outside the scope of this project.
-Introducing them requires a constitutional amendment, not a specification.
+Learner-facing image generation is out of scope too: imagery is produced by the maintainer before
+a release and ships inside the application. Introducing any of these requires a constitutional
+amendment, not a specification.
