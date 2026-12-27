@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
-import { isLocaleCode, type LocaleCode, localeOf } from '../../../core/index';
+import { catalogueFor } from '../../../content/messages/index';
+import {
+  createMessages,
+  isLocaleCode,
+  type LocaleCode,
+  localeOf,
+  otherLocale,
+} from '../../../core/index';
+import Switcher from './switcher';
 
 /**
  * The root layout for every page that states its locale.
@@ -38,9 +46,23 @@ export default async function LocalisedLayout({
     );
   }
 
+  // One catalogue, for this page's language. The words for the switcher are resolved here because
+  // `src/ui` may not import `src/content`, so the component receives strings and never a catalogue.
+  const messages = createMessages(locale, catalogueFor(locale));
+  const other = otherLocale(locale);
+
   return (
     <html lang={localeOf(locale).documentLanguage}>
-      <body>{children}</body>
+      <body>
+        <Switcher
+          current={locale}
+          other={other}
+          otherName={localeOf(other).name}
+          otherDocumentLanguage={localeOf(other).documentLanguage}
+          label={messages.t('switcher.changeLanguage')}
+        />
+        {children}
+      </body>
     </html>
   );
 }

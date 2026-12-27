@@ -231,19 +231,19 @@ to reach one locale's catalogue from the other. All attempts fail.
 **Independent Test**: Switch language on a page other than the first, confirm the same content in
 the other language. Close and reopen the browser and confirm the choice survived.
 
-- [ ] T057 [US4] Create the language switcher in `src/ui/LanguageSwitcher.tsx`, given the current
+- [X] T057 [US4] Create the language switcher in `src/ui/LanguageSwitcher.tsx`, given the current
       locale, the other locale and where each leads. It decides nothing, per contract C4
-- [ ] T058 [US4] Render the switcher from `src/app/[locale]/layout.tsx` so it is reachable from
+- [X] T058 [US4] Render the switcher from `src/app/[locale]/layout.tsx` so it is reachable from
       every page, per FR-013
-- [ ] T059 [US4] Make the switcher link to the same place in the other locale rather than to the
+- [X] T059 [US4] Make the switcher link to the same place in the other locale rather than to the
       start, computing the target from the current path in `src/app/[locale]/layout.tsx`
-- [ ] T060 [US4] Persist the choice on the learner's device when the switcher is used, in
+- [X] T060 [US4] Persist the choice on the learner's device when the switcher is used, in
       `src/ui/LanguageSwitcher.tsx`, with no account, per FR-014
-- [ ] T061 [US4] Read the stored choice and the browser's preference only at the root in
+- [X] T061 [US4] Read the stored choice and the browser's preference only at the root in
       `src/app/page.tsx`; every other address states its own locale and resolves nothing, per FR-015
-- [ ] T062 [P] [US4] Write `tests/unit/language-switcher.test.tsx` asserting the switcher targets
+- [X] T062 [P] [US4] Write `tests/unit/language-switcher.test.tsx` asserting the switcher targets
       the same path under the other locale, and that it stores the choice
-- [ ] T063 [P] [US4] Assert in `tests/unit/language-switcher.test.tsx` that a stored choice does not
+- [X] T063 [P] [US4] Assert in `tests/unit/language-switcher.test.tsx` that a stored choice does not
       override an address that states a locale, per FR-015
 
 **Checkpoint**: All four stories work.
