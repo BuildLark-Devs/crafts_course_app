@@ -32,4 +32,4 @@ entry, so a caller gets the dimensions as well as the path and cannot get one wi
 | A fixture with a ledger entry | `imagery:check` | The asset |
 | A file whose format is not `webp` or `svg` | `imagery:check` | The file and its format |
 | A manifest out of step with the files | `imagery:check` | What differs |
-| A ledger entry with no asset | `imagery:check` | Reported, not failed (FR-022) |
+| A ledger entry with no asset | `imagery:check` | Reported, not failed (FR-023) |

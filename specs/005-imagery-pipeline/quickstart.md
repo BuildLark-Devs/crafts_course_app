@@ -71,7 +71,7 @@ Each of these should fail `npm run imagery:check`, and each should be tried:
 - Put a `.png` in `public/assets/photograph/`.
 
 Delete a ledger entry's asset and leave the entry: **expect a report, not a failure**. That asymmetry
-is FR-022 and it is deliberate.
+is FR-023 and it is deliberate.
 
 ## 8 · The player still works
 

@@ -74,7 +74,7 @@ of date fails, in the same way that a lock file out of step with its manifest fa
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `assetId` | `string` | yes | What this produced. Need not still exist: see FR-022 |
+| `assetId` | `string` | yes | What this produced. Need not still exist: see FR-023 |
 | `spec` | `string` | yes | Which specification's budget it was charged to. Stated by the run, never inferred from the branch |
 | `model` | `string` | yes | — |
 | `prompt` | `string` | yes | The whole prompt, so the image can be reproduced |

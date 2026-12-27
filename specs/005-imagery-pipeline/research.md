@@ -147,7 +147,7 @@ runtime — the gates will not notice. SC-003 should be read as what the checks 
 survives git: a new line at the end merges, while re-serialising a JSON array rewrites lines that did
 not change and conflicts whenever two runs happen on two branches. One file rather than many, because
 the question the ledger answers — *what has this project produced and what did it cost* — is a
-question about all of it, and the totals in FR-023 are a sum over every entry.
+question about all of it, and the totals in FR-024 are a sum over every entry.
 
 **Location**: `imagery/`, beside neither the tool nor the images. It is a project record, not a tool
 file and not a served asset.
@@ -157,7 +157,7 @@ picture, from what prompt, under which request identifier, at what cost, and aga
 specification's budget.* The provider's request identifier is in it precisely so a charge can be
 disputed with something more than a memory.
 
-**FR-021 and FR-022, enforced in both directions**, by one check that reads three things — the
+**FR-022 and FR-023, enforced in both directions**, by one check that reads three things — the
 manifest, the ledger and the files actually in `public/assets/`:
 
 - A manifest entry with `origin: generated` and no ledger entry: **fails**.
@@ -166,7 +166,7 @@ manifest, the ledger and the files actually in `public/assets/`:
 - A file in `public/assets/` with no manifest entry: **fails**.
 - A manifest entry whose file is absent: **fails**.
 - A ledger entry whose asset is in neither the manifest nor the directory: **reported, not failed**.
-  FR-022 says reported, and the specification is right: deleting an unwanted image is expected, and
+  FR-023 says reported, and the specification is right: deleting an unwanted image is expected, and
   the entry stays because what was paid for was paid for. Failing here would make the gate demand
   that the maintainer keep every image they ever generated.
 
