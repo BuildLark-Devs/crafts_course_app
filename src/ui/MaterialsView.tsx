@@ -29,6 +29,18 @@ export interface MaterialsViewProps {
   readonly materials: readonly MaterialRow[];
   readonly tools: readonly string[];
   readonly templates: readonly string[];
+  /**
+   * True when this lesson produces anything that must not be eaten.
+   *
+   * A prop rather than a component, because `tests/unit/player-surface.test.ts` fails when a
+   * component is added so that somebody looks, and there is nothing here to look at: this is a
+   * string in a place that already renders strings about the same lesson (spec 006, research D3).
+   *
+   * It is shown *here*, before the first step, as well as beside the finished decoration. A warning
+   * a learner meets only after they have made the figure is a warning that arrived late, and the
+   * materials page is exactly where somebody decides what to buy and what to let a child near.
+   */
+  readonly producesInedible: boolean;
   /*
     No locale. Every string here arrives already resolved, because resolving a reference against the
     catalogue is content work and src/app is the only layer that may see the content. A locale prop
@@ -44,6 +56,7 @@ export function MaterialsView({
   materials,
   tools,
   templates,
+  producesInedible,
   messages,
 }: MaterialsViewProps): ReactElement {
   return (
@@ -54,6 +67,20 @@ export function MaterialsView({
       <p className={styles.position}>
         {messages.t('lesson.time', { minutes: estimatedMinutes })}
       </p>
+
+      {/*
+        Three facts, three keys, before the first step. Derived from the decoration's edibility
+        rather than declared beside it, so there is nothing an author can forget to set
+        (spec 006, research D1). A learner who meets this only next to the finished figure met it
+        too late; this page is where somebody decides what to buy and what to let a child near.
+      */}
+      {producesInedible ? (
+        <div className={styles.inedible}>
+          <p>{messages.t('safety.notEdible')}</p>
+          <p>{messages.t('safety.chokingHazard')}</p>
+          <p>{messages.t('safety.keepFromFood')}</p>
+        </div>
+      ) : null}
 
       <h2>{messages.t('lesson.materials')}</h2>
       <ul className={styles.list}>

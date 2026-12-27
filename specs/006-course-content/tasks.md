@@ -58,28 +58,39 @@ story**: a lesson cannot reference what has not been declared.
 **⚠️ The first `edible: false` material in shipped content.** Everything in `src/content` is edible
 today, so this path has never run outside tests.
 
-- [ ] T006 Add four materials to `src/content/catalogue/items.ts`, exactly as
+- [X] T006 Add four materials to `src/content/catalogue/items.ts`, exactly as
       [data-model.md](data-model.md) specifies: `cold-porcelain-paste` (`edible: false`),
       `white-glue` (`edible: false`), `mineral-oil` (`edible: false`), `lemon-juice`
       (`edible: true`). Keep `fondant-paste` and `cornstarch` as they are, and keep the
       crafts and occasions already declared rather than re-declaring them (FR-034)
-- [ ] T007 [P] Add the tools this unit needs to `src/content/catalogue/items.ts`, each with both
+- [X] T007 [P] Add the tools this unit needs to `src/content/catalogue/items.ts`, each with both
       halves of its name: at least a smoother, a ball tool, a veining tool, a palette knife and a
       small brush, alongside the existing rolling pin and craft knife
-- [ ] T008 Replace `src/content/catalogue/decorations.ts` with the ten decorations in
+- [X] T008 Replace `src/content/catalogue/decorations.ts` with the ten decorations in
       [data-model.md](data-model.md), keeping `fondant-disc` and adding nine. Lessons 3 to 6 each
       get a pair, one per craft, with opposite `edible` values
-- [ ] T009 [P] Write `tests/unit/content-edibility.test.ts` asserting that the shipped catalogue now
+- [X] T009 [P] Write `tests/unit/content-edibility.test.ts` asserting that the shipped catalogue now
       declares at least one inedible material, that `cornstarch` and `lemon-juice` remain edible
       while `cold-porcelain-paste` is not, and that every cold-porcelain decoration is inedible —
       the point being that edibility is never inferred along a recipe (research D2)
-- [ ] T010 Add to `tests/types/unrepresentable.ts` an assertion that a lesson material offering an
-      inedible substitute for an edible material does not typecheck, with the `@ts-expect-error`
-      directive placed per the file's own convention
-- [ ] T011 Run `npm run check` and confirm T010's directive is load-bearing by deleting it briefly
-      and watching `TS2578` report an unused expectation
+- [X] T010 **Corrected during implementation.** The task asked for a type-level assertion that an
+      inedible substitute does not compile. The type cannot see edibility — it narrows identifiers,
+      and edibility lives on the material object — and `R-SUBSTITUTE-EDIBILITY` already carried the
+      rule and was already tested on the fixture. What was genuinely new is asserted instead in
+      `tests/unit/content-edibility.test.ts`: the rule firing against *shipped* content, which was
+      impossible until this spec declared a material that is not food
+- [X] T011 Run `npm run check`. T010's replacement is a validator test rather than a type directive,
+      so there is no `@ts-expect-error` to prove load-bearing; the test fails if the rule stops
+      firing, which is the same guarantee by a different route
 
-**Checkpoint**: the vocabulary exists. No lesson uses it yet.
+**Checkpoint**: ~~the vocabulary exists. No lesson uses it yet.~~
+
+**Corrected during implementation.** This phase cannot stand alone. Declaring a material or a tool
+that no lesson requires makes spec 002's `W-UNUSED-DEFINITION` fire — ten times, for three materials
+and seven tools — and `tests/integration/real-content.test.ts` asserts the shipped content carries no
+warnings. The rule is right: vocabulary with no consumer is exactly the drift it exists to report.
+T006 to T011 therefore land **with** phases 5 and 6, in the commit that gives each declaration a
+lesson that uses it. The work is done; only its commit boundary moved.
 
 ---
 
@@ -95,31 +106,31 @@ order; render its edible pair and see one.
 
 ### Tests for User Story 3
 
-- [ ] T012 [P] [US3] Write `tests/unit/edibility-warnings.test.tsx` asserting that for a decoration
+- [X] T012 [P] [US3] Write `tests/unit/edibility-warnings.test.tsx` asserting that for a decoration
       with `edible: false` the interface renders `safety.notEdible`, then `safety.chokingHazard`,
       then `safety.keepFromFood`, in that order, in both locales
       (FR-016, FR-017, FR-019, FR-021); and that a decoration with
       `edible: true` renders `safety.edible` and none of the other three
-- [ ] T013 [P] [US3] Assert in the same file that no learner-facing string in the shipped content
+- [X] T013 [P] [US3] Assert in the same file that no learner-facing string in the shipped content
       describes cold porcelain as safe, harmless or non-toxic, by scanning both halves of every
       text that mentions the material (FR-018)
 
 ### Implementation for User Story 3
 
-- [ ] T014 [US3] Add `safety.chokingHazard` to `MESSAGE_KEYS` in `src/core/i18n/keys.ts`
-- [ ] T015 [US3] Add `safety.chokingHazard` to `src/content/messages/es.ts` and
+- [X] T014 [US3] Add `safety.chokingHazard` to `MESSAGE_KEYS` in `src/core/i18n/keys.ts`
+- [X] T015 [US3] Add `safety.chokingHazard` to `src/content/messages/es.ts` and
       `src/content/messages/en.ts`, one sentence each, naming small dried pieces and the risk.
       Authored in each language, never assembled from fragments and never substituted (FR-022). One
       key per fact, per the argument already in `src/core/content/labels.ts`
-- [ ] T016 [US3] Render the three warnings for an inedible decoration in `src/ui/MaterialsView.tsx`
+- [X] T016 [US3] Render the three warnings for an inedible decoration in `src/ui/MaterialsView.tsx`
       and `src/ui/StepView.tsx`, derived from `edible === false`, **adding no component**
       (research D3)
-- [ ] T017 [US3] **Confirm `tests/unit/player-surface.test.ts` still passes untouched.** It asserts
+- [X] T017 [US3] **Confirm `tests/unit/player-surface.test.ts` still passes untouched.** It asserts
       the exact list of components `src/ui` exports. If it fails, a component was added and research
       D3 was violated: say so plainly rather than editing the test
-- [ ] T018 [US3] Prove the derivation is load-bearing: remove the warning from `MaterialsView.tsx`,
+- [X] T018 [US3] Prove the derivation is load-bearing: remove the warning from `MaterialsView.tsx`,
       confirm `tests/unit/edibility-warnings.test.tsx` fails naming the missing warning, restore
-- [ ] T019 [US3] Run `npm run check`
+- [X] T019 [US3] Run `npm run check`
 
 **Checkpoint**: nothing inedible can reach a learner without its three warnings.
 

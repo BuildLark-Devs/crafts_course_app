@@ -39,6 +39,7 @@ function renderView(overrides: Partial<Parameters<typeof MaterialsView>[0]> = {}
       materials={rows}
       messages={messages}
       objective="Hacer una rosa."
+      producesInedible={false}
       templates={[]}
       tools={['Rodillo']}
       {...overrides}

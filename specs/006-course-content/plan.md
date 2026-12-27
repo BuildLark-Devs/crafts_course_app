@@ -63,6 +63,7 @@ the thing it guards.
 | **The check never fetches a source.** A row citing a page that says the opposite passes | Fetching would prove the page exists, not that it supports the claim. The maintainer reads the sources |
 | **No gate checks an image against its step.** `imagery:check` never looks at the picture | FR-031 says so in the requirement itself. A beautiful wrong picture teaches the wrong thing convincingly, and only a person catches it |
 | **The author cannot verify their own translation.** FR-025 rests entirely on the maintainer | A back-translation by whoever wrote the text is circular. The pull request's job is to put both halves on one screen |
+| **Phase 2 cannot be independently green, and the phases merged.** Declaring the vocabulary before any lesson uses it makes spec 002's `W-UNUSED-DEFINITION` fire ten times, and `tests/integration/real-content.test.ts` asserts the shipped content has no warnings | The rule is right: vocabulary with no consumer *is* drift, which is what it was written to say. So the declarations ride with the lessons that use them instead of landing in a phase of their own. Found by committing phase 2 and watching the gate go red; the commit was undone rather than the rule weakened |
 | **The choking warning covers inedible decorations only** | Derived from `edible: false`, so it cannot be forgotten. A small hard *edible* piece is food; that case is a lesson tip and nothing enforces it (research D1) |
 
 ## Out of scope
