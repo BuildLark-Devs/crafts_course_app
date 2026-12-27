@@ -224,7 +224,9 @@ settled before sixty more images are bought.
 - [X] T045 [US4] Generate **lesson 1's eight step images and nothing else**, with
       `npm run imagery:generate -- --spec 006 ...`, confirming the quoted cost before each run.
       About $0.08
-- [ ] T046 [US4] **STOP.** Put the eight images in front of the maintainer, say what they cost, and
+- [!] T046 **BLOCKED — reached, and it has nothing to show.** The eight images could not be generated.
+      Four faults in `tools/imagery/http-provider.ts` were found and fixed and an image still has not
+      come out; ten requests cost $0.06 of the declared $0.68. Nothing after this task may run. Original text: [US4] **STOP.** Put the eight images in front of the maintainer, say what they cost, and
       wait for them to accept or reject the style. **Generate nothing further until they answer.** A
       style that is wrong is wrong for all sixty-eight, and this is the cheap place to find out
 - [X] T047 [US4] Confirm all eight are in `imagery/ledger.jsonl` charged to spec `006`, each with
