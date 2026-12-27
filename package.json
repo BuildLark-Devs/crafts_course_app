@@ -22,7 +22,8 @@
     "deploy": "npm run build && firebase deploy --only hosting",
     "test:built": "vitest run --config vitest.built.config.ts",
     "check:built": "npm run build && npm run test:built",
-    "imagery:generate": "node --env-file=.env --experimental-strip-types tools/imagery/cli.ts"
+    "imagery:generate": "node --env-file=.env --experimental-strip-types tools/imagery/cli.ts",
+    "imagery:optimise": "node --env-file=.env --experimental-strip-types tools/imagery/optimise-cli.ts"
   },
   "dependencies": {
     "next": "16.5.3",

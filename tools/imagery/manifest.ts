@@ -1,0 +1,95 @@
+import { writeFileSync } from 'node:fs';
+import type { AssetEntry, AssetFormat } from '../../src/core/index';
+import { assetFiles, FORMAT_FOR } from './assets.ts';
+import { readLedger } from './ledger.ts';
+import { svgDimensions } from './optimise.ts';
+
+/**
+ * Writing `src/content/assets.ts` from what is actually on disk.
+ *
+ * The manifest is a declaration of the repository, so it is generated from the repository rather
+ * than maintained beside it. `imagery:check` regenerates it and compares, which is how a stale
+ * declaration fails a gate instead of quietly describing a file that changed.
+ *
+ * `origin` comes from the ledger: an asset the ledger paid for is `generated`, and one it did not is
+ * a `fixture`. That is the only inference here, and it is the right way round — the ledger is the
+ * record of what money bought.
+ */
+
+const MANIFEST_PATH = 'src/content/assets.ts';
+
+const HEADER = `import type { AssetManifest } from '../core/index';
+
+/**
+ * GENERATED FILE — regenerate with \`npm run imagery:check -- --write\`.
+ *
+ * Every asset that ships, with the file actually served. Hand-editing this works and is not the
+ * intent: \`npm run imagery:check\` regenerates it from the files on disk and the ledger and fails
+ * when the two disagree, so an edit that is not also true on disk does not survive the gate.
+ *
+ * It lives in \`src/content\` because declaring what exists is what the content layer is for.
+ */
+export const ASSETS = [
+`;
+
+/** Every asset the repository actually holds, in a stable order. */
+export async function buildManifest(): Promise<readonly AssetEntry[]> {
+  const paid = new Set(readLedger().map((entry) => entry.assetId));
+  const entries: AssetEntry[] = [];
+
+  for (const file of [...assetFiles()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const expected: AssetFormat = FORMAT_FOR[file.kind];
+    if (file.extension !== expected) {
+      // Left out on purpose rather than guessed at. imagery:check reports it as a file with no
+      // manifest entry, which is what an unoptimised original looks like from here.
+      continue;
+    }
+
+    let width = 0;
+    let height = 0;
+    if (file.extension === 'svg') {
+      const { readFileSync } = await import('node:fs');
+      ({ width, height } = svgDimensions(readFileSync(`public/${file.file}`, 'utf8')));
+    } else {
+      const { default: sharp } = await import('sharp');
+      const metadata = await sharp(`public/${file.file}`).metadata();
+      width = metadata.width ?? 0;
+      height = metadata.height ?? 0;
+    }
+
+    entries.push({
+      id: file.id,
+      file: file.file,
+      kind: file.kind,
+      format: expected,
+      width,
+      height,
+      bytes: file.bytes,
+      origin: paid.has(file.id) ? 'generated' : 'fixture',
+    });
+  }
+
+  return entries;
+}
+
+export function renderManifest(entries: readonly AssetEntry[]): string {
+  const body = entries
+    .map(
+      (entry) => `  {
+    id: '${entry.id}',
+    file: '${entry.file}',
+    kind: '${entry.kind}',
+    format: '${entry.format}',
+    width: ${entry.width},
+    height: ${entry.height},
+    bytes: ${entry.bytes},
+    origin: '${entry.origin}',
+  },`,
+    )
+    .join('\n');
+  return `${HEADER}${body}\n] as const satisfies AssetManifest;\n`;
+}
+
+export function writeManifest(entries: readonly AssetEntry[], path: string = MANIFEST_PATH): void {
+  writeFileSync(path, renderManifest(entries), 'utf8');
+}

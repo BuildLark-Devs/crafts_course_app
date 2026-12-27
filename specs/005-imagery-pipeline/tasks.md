@@ -197,32 +197,32 @@ spent.
 **Independent Test**: Against the stubbed provider, confirm a run and observe the optimised file, the
 ledger lines and the regenerated manifest.
 
-- [ ] T045 [US1] Implement the request and poll cycle in `tools/imagery/provider.ts`, stopping after
+- [X] T045 [US1] Implement the request and poll cycle in `tools/imagery/provider.ts`, stopping after
       a stated period rather than waiting indefinitely (FR-007)
-- [ ] T046 [US1] Download the result into `imagery/originals/` in `tools/imagery/generate.ts`, which
+- [X] T046 [US1] Download the result into `imagery/originals/` in `tools/imagery/generate.ts`, which
       is ignored by git, so only the optimised file can be committed (FR-017)
-- [ ] T047 [US1] Create `tools/imagery/optimise.ts` converting a photograph to `webp` with `sharp`
+- [X] T047 [US1] Create `tools/imagery/optimise.ts` converting a photograph to `webp` with `sharp`
       and passing line art through unchanged, writing into `public/assets/<kind>/<id>.<format>`
-- [ ] T048 [US1] Create `tools/imagery/ledger.ts` appending one JSON object per line to
+- [X] T048 [US1] Create `tools/imagery/ledger.ts` appending one JSON object per line to
       `imagery/ledger.jsonl`, with `assetId`, `spec`, `model`, `prompt`, `requestId`, `costUsd`,
       `producedAt` and `status` as exactly `'delivered' | 'failed' | 'unresolved'`, so every
       generated image is accounted for by model, prompt, request identifier, cost and time (FR-020)
-- [ ] T049 [US1] Record a request that was accepted and never returned a result as `unresolved` in
+- [X] T049 [US1] Record a request that was accepted and never returned a result as `unresolved` in
       `tools/imagery/ledger.ts`, because money may have been spent and an entry that said nothing
       would hide exactly the case worth seeing (FR-007)
-- [ ] T050 [US1] Report what was produced, what failed and **the cost actually incurred, which is not
+- [X] T050 [US1] Report what was produced, what failed and **the cost actually incurred, which is not
       the cost quoted**, at the end of a partly failed run in `tools/imagery/generate.ts`, and exit
       non-zero (FR-006)
-- [ ] T051 [US1] Regenerate `src/content/assets.ts` from the files on disk at the end of a successful
+- [X] T051 [US1] Regenerate `src/content/assets.ts` from the files on disk at the end of a successful
       run, in `tools/imagery/generate.ts`
-- [ ] T052 [US1] Add `imagery:generate`, `imagery:optimise` and `imagery:check` to the scripts in
+- [X] T052 [US1] Add `imagery:generate`, `imagery:optimise` and `imagery:check` to the scripts in
       `package.json`, each passing `--env-file=.env`, and confirm none of them runs as part of
       `build`, `check` or any gate: generation is a command a person types (contract C4)
-- [ ] T053 [P] [US1] Write `tests/unit/imagery-generate.test.ts` against the stubbed provider
+- [X] T053 [P] [US1] Write `tests/unit/imagery-generate.test.ts` against the stubbed provider
       asserting that a confirmed run writes the optimised file, appends one ledger line per output,
       and regenerates the manifest; and that a partly failed run reports the incurred cost and exits
       non-zero
-- [ ] T054 [US1] Run `npm run check` and `npm run check:built`
+- [X] T054 [US1] Run `npm run check` and `npm run check:built`
 
 **Checkpoint**: The pipeline produces, optimises, records and declares — against a stub, with no
 money spent.
