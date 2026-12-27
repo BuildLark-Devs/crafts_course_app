@@ -8,7 +8,18 @@ export type { MaterialRow, MaterialsViewProps } from './MaterialsView';
 export { MaterialsView } from './MaterialsView';
 export type { KeepAwakeToggleProps } from './KeepAwakeToggle';
 export { KeepAwakeToggle } from './KeepAwakeToggle';
-export { readProgress, recordVisit, storeProgress } from './lesson-progress';
+export {
+  clearAllProgress,
+  clearLesson,
+  completeStep,
+  finishLesson,
+  progressWriteFailed,
+  readProgress,
+  readRecord,
+  recordVisit,
+  resetWriteFailureFlag,
+  subscribeToProgress,
+} from './lesson-progress';
 export type { ResumeLinkProps } from './ResumeLink';
 export { ResumeLink } from './ResumeLink';
 export type { StepNavigationProps } from './StepNavigation';

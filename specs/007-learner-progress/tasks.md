@@ -50,97 +50,97 @@ fake storage with no page rendered.
 
 ### The shape
 
-- [ ] T009 Change `LessonProgress` in `src/engine/position.ts` to `{ completed: readonly number[];
+- [X] T009 Change `LessonProgress` in `src/engine/position.ts` to `{ completed: readonly number[];
       lastVisited: number; finished: boolean }`, sorted ascending and unique, per data-model.md.
       A sorted array and not a `Set`, because this value is serialised and read back and a `Set` is
       not JSON (FR-001)
-- [ ] T010 Run `npx tsc --noEmit` and record every call site the new shape breaks. The breakage is the
+- [X] T010 Run `npx tsc --noEmit` and record every call site the new shape breaks. The breakage is the
       point: a field that disappeared should not be assignable from anywhere
 
 ### The reader
 
-- [ ] T011 [US2] Add to `src/ui/lesson-progress.ts` a reader for `crafts-course.progress.v2` that
+- [X] T011 [US2] Add to `src/ui/lesson-progress.ts` a reader for `crafts-course.progress.v2` that
       distinguishes "no key" from "a key I do not own" **without parsing the latter**, per research
       D1: it looks only at its own key name and never opens another (FR-005, contract C1)
-- [ ] T012 [US2] Validate per lesson against data-model.md's table: `completed` every entry an integer
+- [X] T012 [US2] Validate per lesson against data-model.md's table: `completed` every entry an integer
       ≥ 1, `lastVisited` an integer ≥ 1, `finished` a boolean. A malformed lesson costs that lesson
       only; every other lesson in the record survives
-- [ ] T013 [US2] Make a record that does not parse cost nothing: read as no progress and **leave the
+- [X] T013 [US2] Make a record that does not parse cost nothing: read as no progress and **leave the
       key exactly as it is** (FR-008)
-- [ ] T014 [US2] Write `tests/unit/progress-store.test.ts` covering C2 behaviour 1 — no key at all
+- [X] T014 [US2] Write `tests/unit/progress-store.test.ts` covering C2 behaviour 1 — no key at all
       reads as no progress and writes nothing until asked
-- [ ] T015 [US2] **The test this spec exists for.** C2 behaviour 2: a `v2` key that does not parse
+- [X] T015 [US2] **The test this spec exists for.** C2 behaviour 2: a `v2` key that does not parse
       reads as no progress **and its bytes are unchanged afterwards**. Assert on the raw stored
       string, read before and read again after, because a store that returns `undefined` while having
       quietly rewritten the key would pass any weaker test. Then break it by making the reader write
       a fresh record on a parse failure, watch this test fail where no other does, and restore
-- [ ] T016 [US2] C2 behaviour 3: a record with one malformed lesson keeps every other lesson
+- [X] T016 [US2] C2 behaviour 3: a record with one malformed lesson keeps every other lesson
 
 ### Writing
 
-- [ ] T017 [US2] Implement read-merge-write per contract C3: `completed` merges by **union**,
+- [X] T017 [US2] Implement read-merge-write per contract C3: `completed` merges by **union**,
       `lastVisited` takes the value being written, `finished` merges by **or**
-- [ ] T018 [US2] Export no function that replaces a record. C3 makes this structural rather than a
+- [X] T018 [US2] Export no function that replaces a record. C3 makes this structural rather than a
       matter of calling the store correctly, so there must be nothing to call wrongly
-- [ ] T019 [US2] C2 behaviour 6: a completion written while another record is stored re-reads and
+- [X] T019 [US2] C2 behaviour 6: a completion written while another record is stored re-reads and
       merges, losing nothing already stored
-- [ ] T020 [US2] Prove the union is load-bearing: change the write to replace instead of merge, watch
+- [X] T020 [US2] Prove the union is load-bearing: change the write to replace instead of merge, watch
       T019 fail with the other tab's completions gone, and restore. A merge that is merely present
       and never exercised is not a guarantee
 
 ### Migration
 
-- [ ] T021 [US2] Implement the migration of research D2: on the first read where no `v2` key exists,
+- [X] T021 [US2] Implement the migration of research D2: on the first read where no `v2` key exists,
       find every key matching `crafts-course.progress.<suffix>` whose suffix is **not** `v<digits>`,
       and map each by D2's table — `position` to `lastVisited`, `[1 … position−1]` to `completed`,
       `reachedEnd` to `finished` (FR-009)
-- [ ] T022 [US2] Leave the legacy keys in place after migrating (FR-012), and comment why: deleting
+- [X] T022 [US2] Leave the legacy keys in place after migrating (FR-012), and comment why: deleting
       them after a successful migration would mean a learner whose `v2` write failed between the read
       and the delete had lost everything
-- [ ] T023 [US2] C2 behaviour 4: legacy keys and no `v2` produce a migrated `v2` record, and the
+- [X] T023 [US2] C2 behaviour 4: legacy keys and no `v2` produce a migrated `v2` record, and the
       legacy keys are still there afterwards
-- [ ] T024 [US2] C2 behaviour 5: legacy keys **and** a `v2` key leave the legacy keys ignored.
+- [X] T024 [US2] C2 behaviour 5: legacy keys **and** a `v2` key leave the legacy keys ignored.
       Migration must not run twice and must never overwrite a real record with a reconstructed one
-- [ ] T025 [US2] Assert the understatement is exactly what D2 predicts: `{"position":4,
+- [X] T025 [US2] Assert the understatement is exactly what D2 predicts: `{"position":4,
       "reachedEnd":false}` yields `completed: [1, 2, 3]` and `lastVisited: 4`, three and not four,
       because step 4 is where the learner was and not something they finished (FR-010)
-- [ ] T026 [US2] Assert `reachedEnd: true` yields `finished: true`, and comment that this is not an
+- [X] T026 [US2] Assert `reachedEnd: true` yields `finished: true`, and comment that this is not an
       invention: reaching the end *was* spec 004's definition of done, since `openingView` sent such
       a learner to the materials page
 
 ### The other tab
 
-- [ ] T027 [US2] Subscribe to the browser's `storage` event so another tab's write causes a re-read
+- [X] T027 [US2] Subscribe to the browser's `storage` event so another tab's write causes a re-read
       (FR-011)
-- [ ] T028 [US2] C2 behaviour 7: dispatching a `storage` event causes a re-read. Note in the test
+- [X] T028 [US2] C2 behaviour 7: dispatching a `storage` event causes a re-read. Note in the test
       file that jsdom has no second browsing context, so this drives two store instances over one
       fake storage and dispatches the event by hand — it proves the merge and the subscription, not
       the browser (plan.md's table; quickstart §4)
 
 ### Failure
 
-- [ ] T029 [US2] Per contract C4, a store that cannot write returns normally rather than throwing,
+- [X] T029 [US2] Per contract C4, a store that cannot write returns normally rather than throwing,
       and records that it failed through a flag the step page can read. The store learns nothing
       about rendering
-- [ ] T030 [US2] Test that a write against a storage that throws leaves every caller working
+- [X] T030 [US2] Test that a write against a storage that throws leaves every caller working
 
 ### What is not stored
 
-- [ ] T031 [US2] **The privacy decision needs a test or it is only a sentence.** Assert that a stored
+- [X] T031 [US2] **The privacy decision needs a test or it is only a sentence.** Assert that a stored
       record contains no field holding a time: no timestamp, no date, no "when". FR-006 is the
       spec's one privacy decision — completed steps are a set, sets merge by union, and a clock would
       turn this into a record of when somebody was awake. Nothing else in this task list would notice
       a time being added, so this is the only thing standing between that decision and a future
       convenience
-- [ ] T032 [US2] Assert the record keys on the identifiers the content already uses — the lesson
+- [X] T032 [US2] Assert the record keys on the identifiers the content already uses — the lesson
       identifier and the step position — and on nothing invented for storage, so that a later
       synchronisation has something stable to merge on (FR-007)
 
 ### Gate
 
-- [ ] T033 [US2] Run `npm run check`. `player-surface.test.ts` must still pass untouched, because this
+- [X] T033 [US2] Run `npm run check`. `player-surface.test.ts` must still pass untouched, because this
       phase adds no component; if it fails, something was added that should not have been
-- [ ] T034 [US2] Run `npm run check:built`
+- [X] T034 [US2] Run `npm run check:built`
 
 **Checkpoint**: the record is safe. Nothing reads it yet.
 
