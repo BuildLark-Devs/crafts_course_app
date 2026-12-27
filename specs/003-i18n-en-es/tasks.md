@@ -48,71 +48,71 @@ Single project: `src/`, `tests/`, `scripts/` at the repository root, per
 
 ### The primitives
 
-- [ ] T004 Define `Locale` in `src/core/i18n/locale.ts` with required `code` (`'en' | 'es'`,
+- [X] T004 Define `Locale` in `src/core/i18n/locale.ts` with required `code` (`'en' | 'es'`,
       a closed set of exactly two per FR-001), required `name` (the language's name in its own
       language) and required `documentLanguage`; export `LOCALES` and the default locale, which is
       Spanish per the spec's Assumptions
-- [ ] T005 [P] Define `LocalisedText` in `src/core/i18n/text.ts` with required `en` and required
+- [X] T005 [P] Define `LocalisedText` in `src/core/i18n/text.ts` with required `en` and required
       `es`, both typed `string`, and a function that takes a `LocalisedText` and a `Locale` and
       returns the string. Two named required fields, not `Record<Locale, string>`, per research D4
-- [ ] T006 [P] Declare `MESSAGE_KEYS` as an ordered `as const` list in `src/core/i18n/keys.ts`,
+- [X] T006 [P] Declare `MESSAGE_KEYS` as an ordered `as const` list in `src/core/i18n/keys.ts`,
       derive `MessageKey` from it, and type `Catalogue` as `Record<MessageKey, string>` so it is
       total and a lookup cannot fail, per research D3
-- [ ] T007 Implement the resolver in `src/core/i18n/resolve.ts` taking **one** `Catalogue` and a
+- [X] T007 Implement the resolver in `src/core/i18n/resolve.ts` taking **one** `Catalogue` and a
       `MessageKey`. It must have no parameter, field or import through which a second catalogue
       could reach it, per contract C2 and research D2
-- [ ] T008 [P] Implement value placement and plural selection in `src/core/i18n/format.ts` over
+- [X] T008 [P] Implement value placement and plural selection in `src/core/i18n/format.ts` over
       `Intl.PluralRules` and `Intl.NumberFormat`, placing a value **into** a sentence. Expose no
       function that joins two translated strings, per FR-009 and FR-010
-- [ ] T009 Export the i18n surface from `src/core/i18n/index.ts` per contract C1
+- [X] T009 Export the i18n surface from `src/core/i18n/index.ts` per contract C1
 
 ### The catalogues
 
-- [ ] T010 [P] Write the English catalogue in `src/content/messages/en.ts`, declared
+- [X] T010 [P] Write the English catalogue in `src/content/messages/en.ts`, declared
       `as const satisfies Record<MessageKey, string>`
-- [ ] T011 [P] Write the Spanish catalogue in `src/content/messages/es.ts`, same declaration. Its
+- [X] T011 [P] Write the Spanish catalogue in `src/content/messages/es.ts`, same declaration. Its
       values are Spanish; its keys, its comments and the file itself stay English per principle II
-- [ ] T012 Add the safety keys listed in `specs/003-i18n-en-es/contracts/catalogue-keys.md`
+- [X] T012 Add the safety keys listed in `specs/003-i18n-en-es/contracts/catalogue-keys.md`
       (`safety.edible`, `safety.notEdible`, `safety.keepFromFood`, `safety.precautionHeading`,
       `hazard.heat`, `hazard.blade`, `hazard.wire`) to `src/content/messages/en.ts` and
       `src/content/messages/es.ts`
 
 ### Migrating spec 002's content model
 
-- [ ] T013 Change `title` and `description` to `LocalisedText` in `src/core/content/course.ts`, and
+- [X] T013 Change `title` and `description` to `LocalisedText` in `src/core/content/course.ts`, and
       `title` and `summary` on `Unit` in the same file
-- [ ] T014 Change `title` and `objective` to `LocalisedText` in `src/core/content/lesson.ts`
-- [ ] T015 Change `instruction`, `precaution` and `tip` to `LocalisedText` in
+- [X] T014 Change `title` and `objective` to `LocalisedText` in `src/core/content/lesson.ts`
+- [X] T015 Change `instruction`, `precaution` and `tip` to `LocalisedText` in
       `src/core/content/step.ts`, keeping the `SafeStep` / `HazardousStep` union exactly as it is:
       `precaution` stays required on `HazardousStep` and optional on `SafeStep`
-- [ ] T016 [P] Change `name` to `LocalisedText` on `Craft`, `Occasion`, `Material`, `Tool` and
+- [X] T016 [P] Change `name` to `LocalisedText` on `Craft`, `Occasion`, `Material`, `Tool` and
       `Template` in `src/core/content/catalogue.ts`
-- [ ] T017 [P] Change `name` to `LocalisedText` in `src/core/content/decoration.ts`
-- [ ] T018 Leave every `id`, `Template.asset`, `Step.image`, `edible`, `hazards`, `difficulty` and
+- [X] T017 [P] Change `name` to `LocalisedText` in `src/core/content/decoration.ts`
+- [X] T018 Leave every `id`, `Template.asset`, `Step.image`, `edible`, `hazards`, `difficulty` and
       `UnitOfMeasure` as they are in `src/core/content/`. An identifier is not user-facing and an
       asset names a file, per the "Fields that do not change" table in data-model.md
-- [ ] T019 Extend `R-EMPTY-TEXT` in `src/core/validation/rules/structure.ts` to check each locale of
+- [X] T019 Extend `R-EMPTY-TEXT` in `src/core/validation/rules/structure.ts` to check each locale of
       a `LocalisedText` and name which locale is blank in the diagnostic. Do not touch
       `references.ts`, `ordering.ts`, `numbers.ts`, `usage.ts`, `edibility.ts` or `hazards.ts`: no
       other rule reads the inside of a text field
 
 ### Re-authoring the content and the fixture
 
-- [ ] T020 Rewrite every `name` as an `en`/`es` pair in `src/content/catalogue/items.ts`, leaving
+- [X] T020 Rewrite every `name` as an `en`/`es` pair in `src/content/catalogue/items.ts`, leaving
       the `as const satisfies` declarations and the derived `Declared*Id` unions untouched
-- [ ] T021 [P] Rewrite every `name` as a pair in `src/content/catalogue/decorations.ts`
-- [ ] T022 Rewrite every text field as a pair in `src/content/course.ts`, including the seed
+- [X] T021 [P] Rewrite every `name` as a pair in `src/content/catalogue/decorations.ts`
+- [X] T022 Rewrite every text field as a pair in `src/content/course.ts`, including the seed
       course's lesson steps and their precautions
-- [ ] T023 Update the `Authored*` types in `src/content/authoring.ts` only if the type change
+- [X] T023 Update the `Authored*` types in `src/content/authoring.ts` only if the type change
       requires it; the narrowing of references to declared identifiers must survive unchanged
-- [ ] T024 Rewrite every text field as a pair in `tests/fixtures/sample-course.ts`, keeping the
+- [X] T024 Rewrite every text field as a pair in `tests/fixtures/sample-course.ts`, keeping the
       blade hazard, the wire hazard and the substitution the fixture already exercises
-- [ ] T025 [P] Update `tests/unit/engine-craft-free.test.ts` to search both locales of every `name`,
+- [X] T025 [P] Update `tests/unit/engine-craft-free.test.ts` to search both locales of every `name`,
       since the field it reads is now an object
-- [ ] T026 [P] Update the text cases in `tests/unit/content-validation.test.ts` to set a pair rather
+- [X] T026 [P] Update the text cases in `tests/unit/content-validation.test.ts` to set a pair rather
       than a string
-- [ ] T027 [P] Update the precaution cases in `tests/unit/content-safety.test.ts` to set a pair
-- [ ] T028 Run `npm run check` and confirm all four gates pass before any user story begins
+- [X] T027 [P] Update the precaution cases in `tests/unit/content-safety.test.ts` to set a pair
+- [X] T028 Run `npm run check` and confirm all four gates pass before any user story begins
 
 **Checkpoint**: The model carries both languages, the catalogues exist, and spec 002's guarantees
 still hold.

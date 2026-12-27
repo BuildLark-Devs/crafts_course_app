@@ -74,7 +74,12 @@ describe('structural rules', () => {
 
   it('R-EMPTY-TEXT names the lesson and the step position', () => {
     const bundle = mutate((draft) => {
-      at(lessonAt(draft, 0).steps, 0, 'a first step').instruction = '   ';
+      // Blank in one language only. That is both a tighter assertion than blanking both and a
+      // proof that the rule looks at each language rather than at "the text".
+      at(lessonAt(draft, 0).steps, 0, 'a first step').instruction = {
+        en: 'Knead the paste until it stops cracking at the edges.',
+        es: '   ',
+      };
     });
     expectRule(bundle, 'R-EMPTY-TEXT', ['fondant-rose-lesson', 'step 1']);
   });
@@ -124,7 +129,10 @@ describe('structural rules', () => {
 describe('a warning does not stop a build', () => {
   it('W-UNUSED-DEFINITION reports a tool no lesson requires, and nothing fails', () => {
     const bundle = mutate((draft) => {
-      draft.catalogue.tools.push({ id: 'unused-cutter', name: 'Unused cutter' });
+      draft.catalogue.tools.push({
+        id: 'unused-cutter',
+        name: { en: 'Unused cutter', es: 'Cortador sin usar' },
+      });
     });
     const diagnostic = expectRule(bundle, 'W-UNUSED-DEFINITION', ['unused-cutter']);
     expect(diagnostic.severity).toBe('warning');
@@ -135,14 +143,17 @@ describe('a warning does not stop a build', () => {
 describe('every text a learner reads must say something', () => {
   it('R-EMPTY-TEXT names a unit with a blank title', () => {
     const bundle = mutate((draft) => {
-      firstUnit(draft).title = '  ';
+      firstUnit(draft).title = { en: 'First shapes', es: '  ' };
     });
     expectRule(bundle, 'R-EMPTY-TEXT', ['first-shapes']);
   });
 
   it('R-EMPTY-TEXT names a unit with a blank summary', () => {
     const bundle = mutate((draft) => {
-      firstUnit(draft).summary = '';
+      firstUnit(draft).summary = {
+        en: 'Placeholder summary for the fixture unit.',
+        es: '',
+      };
     });
     expectRule(bundle, 'R-EMPTY-TEXT', ['first-shapes']);
   });
@@ -156,7 +167,7 @@ describe('every text a learner reads must say something', () => {
     ['decoration', 'decorations'],
   ] as const)('R-EMPTY-TEXT names a %s with a blank name', (kind, collection) => {
     const bundle = mutate((draft) => {
-      at(draft.catalogue[collection], 0, `a ${kind}`).name = '   ';
+      at(draft.catalogue[collection], 0, `a ${kind}`).name = { en: 'A name', es: '   ' };
     });
     const diagnostic = expectRule(bundle, 'R-EMPTY-TEXT', [kind]);
     expect(diagnostic.severity).toBe('error');

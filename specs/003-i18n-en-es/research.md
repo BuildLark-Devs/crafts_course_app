@@ -78,7 +78,9 @@ needs one.
 ## D4 · What happens to spec 002's content model
 
 **Decision.** Every user-facing text field becomes `LocalisedText`, a value with a required `en` and
-a required `es`. The eleven entities keep their shape; eleven of their fields change type.
+a required `es`. The eleven entities keep their shape; fifteen of their fields change type, across
+the ten of them that carry user-facing text. (This document first said eleven fields, which was the
+number of entities rather than of fields; the implementation exposed the slip.)
 
 A missing translation in authored content is therefore a **compile error**, not a diagnostic, on the
 same terms as a missing edibility in spec 002. The validator extends rather than changes: the
@@ -88,7 +90,7 @@ existing `R-EMPTY-TEXT` rule learns to look at both locales instead of at one st
 
 | What | Extent |
 | --- | --- |
-| `src/core/content/*.ts` | Eleven text fields change type. No entity is added or removed |
+| `src/core/content/*.ts` | Fifteen text fields change type. No entity is added or removed |
 | `src/core/validation/rules/structure.ts` | `R-EMPTY-TEXT` checks each locale. Other rules untouched |
 | `src/content/` | Every string in the catalogue and the seed course becomes a pair. Rewritten |
 | `tests/fixtures/sample-course.ts` | Same. Rewritten |

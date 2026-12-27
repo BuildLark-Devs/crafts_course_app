@@ -2,7 +2,7 @@
 
 **Feature**: 003-i18n-en-es · **Date**: 2026-12-26
 
-Four new types, eleven changed fields, one extended rule. No entity is added to or removed from the
+Four new types, fifteen changed fields, one extended rule. No entity is added to or removed from the
 eleven that spec 002 defined.
 
 ## New types, in `src/core/i18n`
@@ -44,8 +44,12 @@ Neither catalogue derives its keys from the other (FR-001, research D3).
 
 ## Changed fields
 
-Eleven fields change from `string` to `LocalisedText`. Everything else in spec 002's model is
-untouched.
+Fifteen text fields across ten entities change from `string` to `LocalisedText`. Everything else in
+spec 002's model is untouched.
+
+The count was stated as eleven when this document was written, which was the number of *entities* in
+spec 002 rather than the number of text fields. The implementation exposed the slip; the number is
+fifteen, and `Quantity` and `LessonMaterial` carry no user-facing text at all.
 
 | Entity | Field |
 | --- | --- |
@@ -78,9 +82,16 @@ completeness, and FR-008 makes it safety text: it may not fall back and it may n
 | Id | Severity | Change |
 | --- | --- | --- |
 | `R-EMPTY-TEXT` | error | Now checks each locale of a `LocalisedText`, and names which locale is blank |
+| `R-HAZARD-NO-PRECAUTION` | error | Now fires per locale: a precaution blank in one language is as serious as one absent from both |
 
-No rule is added. No rule is removed. The other fifteen error rules and the one warning are
-untouched, because none of them reads the inside of a text field.
+No rule is added. No rule is removed.
+
+This document first said that only `R-EMPTY-TEXT` changes, because no other rule reads the inside of
+a text field. That was wrong, and the compiler found it: `R-HAZARD-NO-PRECAUTION` reads
+`precaution.trim()`, which is exactly what makes it the rule this feature most had to revisit. A
+precaution present but blank in Spanish leaves a Spanish reader with nothing before a blade, and
+FR-007 forbids showing them the English one. The other fourteen error rules and the one warning are
+untouched.
 
 ## The language choice
 

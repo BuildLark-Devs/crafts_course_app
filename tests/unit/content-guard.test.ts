@@ -25,7 +25,7 @@ describe('the content guard', () => {
 
   it('reports every error at once, not the first', () => {
     const bundle = mutate((draft) => {
-      firstUnit(draft).title = '';
+      firstUnit(draft).title = { en: '', es: '' };
       lessonAt(draft, 0).estimatedMinutes = 0;
     });
     try {
@@ -40,14 +40,20 @@ describe('the content guard', () => {
 
   it('does not throw on a warning, because a warning never stops a build', () => {
     const bundle = mutate((draft) => {
-      draft.catalogue.tools.push({ id: 'unused-cutter', name: 'Unused cutter' });
+      draft.catalogue.tools.push({
+        id: 'unused-cutter',
+        name: { en: 'Unused cutter', es: 'Cortador sin usar' },
+      });
     });
     expect(() => assertContentValid(bundle)).not.toThrow();
   });
 
   it('keeps warnings out of the thrown report, which is about what must be fixed', () => {
     const bundle = mutate((draft) => {
-      draft.catalogue.tools.push({ id: 'unused-cutter', name: 'Unused cutter' });
+      draft.catalogue.tools.push({
+        id: 'unused-cutter',
+        name: { en: 'Unused cutter', es: 'Cortador sin usar' },
+      });
       lessonAt(draft, 0).estimatedMinutes = 0;
     });
     try {

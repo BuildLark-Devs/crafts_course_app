@@ -8,37 +8,55 @@ import type { Catalogue, Course } from '../../src/core/index';
  * `src/content`, so a fixture there would be unreachable from tests; and this is not course
  * material, so it must never ship to a learner (research D6).
  *
- * Text is untranslated placeholder until spec 003 decides how strings are carried.
+ * Every text field carries both languages, as spec 003 requires. The text is still placeholder and
+ * the Spanish is a plain translation of it: inventing lesson material here would be inventing course
+ * content, which is spec 006's work.
  */
 
 export const catalogue: Catalogue = {
   crafts: [
-    { id: 'fondant', name: 'Fondant' },
-    { id: 'cold-porcelain', name: 'Cold porcelain' },
+    { id: 'fondant', name: { en: 'Fondant', es: 'Fondant' } },
+    { id: 'cold-porcelain', name: { en: 'Cold porcelain', es: 'Porcelanicrón' } },
   ],
   occasions: [
-    { id: 'birthday', name: 'Birthday' },
-    { id: 'wedding', name: 'Wedding' },
+    { id: 'birthday', name: { en: 'Birthday', es: 'Cumpleaños' } },
+    { id: 'wedding', name: { en: 'Wedding', es: 'Boda' } },
   ],
   materials: [
-    { id: 'fondant-paste', name: 'Fondant paste', edible: true },
-    { id: 'gum-paste', name: 'Gum paste', edible: true },
-    { id: 'cornstarch', name: 'Cornstarch', edible: true },
-    { id: 'cold-porcelain-paste', name: 'Cold porcelain paste', edible: false },
-    { id: 'craft-glue', name: 'Craft glue', edible: false },
+    {
+      id: 'fondant-paste',
+      name: { en: 'Fondant paste', es: 'Pasta de fondant' },
+      edible: true,
+    },
+    { id: 'gum-paste', name: { en: 'Gum paste', es: 'Goma pastelera' }, edible: true },
+    { id: 'cornstarch', name: { en: 'Cornstarch', es: 'Maicena' }, edible: true },
+    {
+      id: 'cold-porcelain-paste',
+      name: { en: 'Cold porcelain paste', es: 'Masa de porcelanicrón' },
+      edible: false,
+    },
+    {
+      id: 'craft-glue',
+      name: { en: 'Craft glue', es: 'Pegante de manualidades' },
+      edible: false,
+    },
   ],
   tools: [
-    { id: 'rolling-pin', name: 'Rolling pin' },
-    { id: 'ball-tool', name: 'Ball tool' },
-    { id: 'craft-knife', name: 'Craft knife' },
+    { id: 'rolling-pin', name: { en: 'Rolling pin', es: 'Rodillo' } },
+    { id: 'ball-tool', name: { en: 'Ball tool', es: 'Bolillo' } },
+    { id: 'craft-knife', name: { en: 'Craft knife', es: 'Bisturí' } },
   ],
   templates: [
-    { id: 'petal-template', name: 'Petal outlines', asset: 'petal-outlines-a4' },
+    {
+      id: 'petal-template',
+      name: { en: 'Petal outlines', es: 'Contornos de pétalo' },
+      asset: 'petal-outlines-a4',
+    },
   ],
   decorations: [
     {
       id: 'fondant-rose',
-      name: 'Fondant rose',
+      name: { en: 'Fondant rose', es: 'Rosa de fondant' },
       craft: 'fondant',
       materials: ['fondant-paste', 'cornstarch'],
       occasions: ['birthday', 'wedding'],
@@ -46,7 +64,7 @@ export const catalogue: Catalogue = {
     },
     {
       id: 'porcelain-figure',
-      name: 'Cold porcelain figure',
+      name: { en: 'Cold porcelain figure', es: 'Figura de porcelanicrón' },
       craft: 'cold-porcelain',
       materials: ['cold-porcelain-paste', 'craft-glue'],
       occasions: ['birthday'],
@@ -57,19 +75,28 @@ export const catalogue: Catalogue = {
 
 export const course: Course = {
   id: 'crafts-course',
-  title: 'Crafts course',
-  description: 'Placeholder description for the fixture course.',
+  title: { en: 'Crafts course', es: 'Curso de manualidades' },
+  description: {
+    en: 'Placeholder description for the fixture course.',
+    es: 'Descripción provisional del curso de prueba.',
+  },
   units: [
     {
       id: 'first-shapes',
-      title: 'First shapes',
-      summary: 'Placeholder summary for the fixture unit.',
+      title: { en: 'First shapes', es: 'Primeras formas' },
+      summary: {
+        en: 'Placeholder summary for the fixture unit.',
+        es: 'Resumen provisional de la unidad de prueba.',
+      },
       difficulty: 'beginner',
       lessons: [
         {
           id: 'fondant-rose-lesson',
-          title: 'A fondant rose',
-          objective: 'A rose that can sit on a cake and be eaten with it.',
+          title: { en: 'A fondant rose', es: 'Una rosa de fondant' },
+          objective: {
+            en: 'A rose that can sit on a cake and be eaten with it.',
+            es: 'Una rosa que se puede poner sobre una torta y comer con ella.',
+          },
           craft: 'fondant',
           difficulty: 'beginner',
           estimatedMinutes: 45,
@@ -91,30 +118,47 @@ export const course: Course = {
           steps: [
             {
               position: 1,
-              instruction: 'Knead the paste until it stops cracking at the edges.',
+              instruction: {
+                en: 'Knead the paste until it stops cracking at the edges.',
+                es: 'Amasa la pasta hasta que deje de agrietarse en los bordes.',
+              },
               hazards: [],
               durationMinutes: 5,
             },
             {
               position: 2,
-              instruction: 'Roll it thin enough to see your hand through it.',
+              instruction: {
+                en: 'Roll it thin enough to see your hand through it.',
+                es: 'Extiéndela tan delgada que puedas ver tu mano a través.',
+              },
               hazards: [],
-              tip: 'Dust the board with cornstarch, not with more paste.',
+              tip: {
+                en: 'Dust the board with cornstarch, not with more paste.',
+                es: 'Espolvorea la tabla con maicena, no con más pasta.',
+              },
             },
             {
               position: 3,
-              instruction: 'Cut the petals around the template.',
+              instruction: {
+                en: 'Cut the petals around the template.',
+                es: 'Corta los pétalos siguiendo el contorno.',
+              },
               hazards: ['blade'],
-              precaution:
-                'The knife is sharp. Cut away from your fingers and onto the board.',
+              precaution: {
+                en: 'The knife is sharp. Cut away from your fingers and onto the board.',
+                es: 'La cuchilla está afilada. Corta en dirección contraria a tus dedos y apoyando sobre la tabla.',
+              },
             },
           ],
           produces: ['fondant-rose'],
         },
         {
           id: 'porcelain-figure-lesson',
-          title: 'A cold porcelain figure',
-          objective: 'A figure that keeps its shape and is never eaten.',
+          title: { en: 'A cold porcelain figure', es: 'Una figura de porcelanicrón' },
+          objective: {
+            en: 'A figure that keeps its shape and is never eaten.',
+            es: 'Una figura que conserva su forma y que nunca se come.',
+          },
           craft: 'cold-porcelain',
           difficulty: 'intermediate',
           estimatedMinutes: 90,
@@ -135,14 +179,22 @@ export const course: Course = {
           steps: [
             {
               position: 1,
-              instruction: 'Shape the body around a length of wire.',
+              instruction: {
+                en: 'Shape the body around a length of wire.',
+                es: 'Moldea el cuerpo alrededor de un trozo de alambre.',
+              },
               hazards: ['wire'],
-              precaution:
-                'Cut the wire before you shape it, and turn the cut ends inwards.',
+              precaution: {
+                en: 'Cut the wire before you shape it, and turn the cut ends inwards.',
+                es: 'Corta el alambre antes de moldearlo y dobla las puntas hacia adentro.',
+              },
             },
             {
               position: 2,
-              instruction: 'Leave it to dry away from food and out of reach of children.',
+              instruction: {
+                en: 'Leave it to dry away from food and out of reach of children.',
+                es: 'Déjala secar lejos de los alimentos y fuera del alcance de los niños.',
+              },
               hazards: [],
             },
           ],

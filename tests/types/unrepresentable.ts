@@ -21,7 +21,10 @@ import type { Material, Step } from '../../src/core/index';
 // @ts-expect-error a step that declares a hazard cannot omit its precaution
 export const hazardWithoutPrecaution: Step = {
   position: 1,
-  instruction: 'Melt the sugar until it runs clear.',
+  instruction: {
+    en: 'Melt the sugar until it runs clear.',
+    es: 'Derrite el azúcar hasta que quede transparente.',
+  },
   hazards: ['heat'],
 };
 
@@ -29,7 +32,7 @@ export const hazardWithoutPrecaution: Step = {
 // @ts-expect-error a material cannot omit its edibility
 export const materialWithoutEdibility: Material = {
   id: 'mystery-paste',
-  name: 'Mystery paste',
+  name: { en: 'Mystery paste', es: 'Masa misteriosa' },
 };
 
 /**

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, localise } from '../core/index';
 import { content } from './content';
 
 /**
@@ -15,8 +16,8 @@ export default function HomePage() {
 
   return (
     <main>
-      <h1>{course.title}</h1>
-      <p>{course.description}</p>
+      <h1>{localise(course.title, DEFAULT_LOCALE)}</h1>
+      <p>{localise(course.description, DEFAULT_LOCALE)}</p>
       <p>
         {course.units.length} unit(s), {lessons} lesson(s). The lesson player replaces
         this page in spec 004.

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, localise } from '../../src/core/index';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import HomePage from '../../src/app/page';
@@ -14,7 +15,9 @@ describe('placeholder page', () => {
   it('shows the title of the composed course', () => {
     render(<HomePage />);
     expect(
-      screen.getByRole('heading', { name: content.course.title }),
+      screen.getByRole('heading', {
+        name: localise(content.course.title, DEFAULT_LOCALE),
+      }),
     ).toBeInTheDocument();
   });
 

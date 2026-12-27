@@ -86,7 +86,7 @@ specs/003-i18n-en-es/
 src/
 ├── core/
 │   ├── i18n/             # Locale, LocalisedText, MESSAGE_KEYS, the resolver
-│   ├── content/          # eleven text fields change type; no entity added or removed
+│   ├── content/          # fifteen text fields change type; no entity added or removed
 │   └── validation/       # R-EMPTY-TEXT learns about locales. No other rule changes
 ├── engine/               # unchanged
 ├── content/
@@ -113,8 +113,8 @@ The largest change spec 002's work has taken, and small enough to be worth doing
 
 | What | Extent |
 | --- | --- |
-| Eleven text fields in `src/core/content` | Type changes. No entity added or removed |
-| `R-EMPTY-TEXT` | Checks each locale and names which is blank. The other fifteen error rules and the warning are untouched |
+| Fifteen text fields in `src/core/content`, across the ten entities that carry user-facing text | Type changes. No entity added or removed |
+| `R-EMPTY-TEXT` and `R-HAZARD-NO-PRECAUTION` | Both become per-locale. The plan first named only the first; the compiler found that the hazard rule reads `precaution.trim()`, which makes it the one this feature most had to revisit. The other fourteen error rules and the warning are untouched |
 | `src/content`, `tests/fixtures` | Every string becomes a pair. Rewritten, both are small |
 | Three test files | Read a text field and must now read a locale of one |
 | `src/app/page.tsx` | Becomes the locale-resolving root; the placeholder moves under `[locale]` |

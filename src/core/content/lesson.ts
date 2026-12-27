@@ -1,3 +1,4 @@
+import type { LocalisedText } from '../i18n/text';
 import type { CraftId, EntityId } from './ids';
 import type { Step } from './step';
 import type { Difficulty, UnitOfMeasure } from './taxonomies';
@@ -27,9 +28,9 @@ export interface LessonMaterial {
 /** One thing a learner makes from start to finish. */
 export interface Lesson {
   readonly id: EntityId;
-  readonly title: string;
+  readonly title: LocalisedText;
   /** What the learner will have made by the end. */
-  readonly objective: string;
+  readonly objective: LocalisedText;
   readonly craft: CraftId;
   readonly difficulty: Difficulty;
   /** Required and positive. The constitution requires every lesson to declare one. */
