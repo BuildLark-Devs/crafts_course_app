@@ -12,6 +12,11 @@ import type { MessageCatalogue } from '../../core/index';
 export const ES_MESSAGES = {
   'step.position': 'Paso {position} de {total}',
   'step.next': 'Paso siguiente',
+  'progress.notStarted': 'Sin empezar',
+  'progress.stepsDone.one': '{done} de {total} paso hecho',
+  'progress.stepsDone.other': '{done} de {total} pasos hechos',
+  'progress.lessonsDone.one': '{done} de {total} lección terminada',
+  'progress.lessonsDone.other': '{done} de {total} lecciones terminadas',
   'progress.finishLesson': 'He terminado esta lección',
   'progress.lessonFinished': 'Terminada',
   'step.previous': 'Paso anterior',

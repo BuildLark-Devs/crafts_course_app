@@ -14,6 +14,13 @@ import type { MessageCatalogue } from '../../core/index';
 export const EN_MESSAGES = {
   'step.position': 'Step {position} of {total}',
   'step.next': 'Next step',
+  'progress.notStarted': 'Not started',
+  // One sentence with parameters, never three pieces joined. "3", "of" and "8 steps" do not divide
+  // the same way in Spanish, where the plural agreement reaches the noun (research D9).
+  'progress.stepsDone.one': '{done} of {total} step done',
+  'progress.stepsDone.other': '{done} of {total} steps done',
+  'progress.lessonsDone.one': '{done} of {total} lesson finished',
+  'progress.lessonsDone.other': '{done} of {total} lessons finished',
   'progress.finishLesson': 'I have finished this lesson',
   'progress.lessonFinished': 'Finished',
   'step.previous': 'Previous step',

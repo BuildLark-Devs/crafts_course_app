@@ -1,0 +1,18 @@
+/**
+ * How progress reads.
+ *
+ * Quiet on purpose. FR-015 says an indicator must never suggest a learner is behind, and a bar that
+ * fills is a bar that is empty — there is no bar here, only a sentence. Nothing in this file is
+ * red, nothing is a warning, and nothing moves.
+ */
+
+.summary {
+  margin: 0.25rem 0;
+  color: var(--text-muted, #555);
+  font-size: 0.9rem;
+}
+
+/* Something done reads as something done, with no implication about what is left. */
+.summary[data-started="true"] {
+  color: var(--text, #222);
+}

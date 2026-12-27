@@ -65,6 +65,7 @@ appears to check them.
 | That the confirmation reads as unhurried | It is prose, in two languages | Maintainer |
 | That *Not started* does not read as failure | Also prose | Maintainer |
 | That progress is never sent | The check is an argument from absence over this project's own code. It says nothing about Next.js, a future dependency, an extension or the host | Nobody. Recorded in contract C6 |
+| **That a sentence is not assembled from two *translated* strings** | `check-no-hardcoded-text.mjs` refuses a hardcoded literal — proved: `src\ui\ProgressSummary.tsx:65 user-facing text "Nothing done yet" is not resolved through the i18n layer` — and passes a JSX line joining two resolved strings, which was also proved. Spec 003's plan already recorded this as the half it cannot see; task T055 expected otherwise and was wrong | The maintainer, reading the JSX. The structural defence is that a plural sentence takes its numbers as parameters, which `count` now carries |
 | The remaining two-tab window | Microseconds between a read and its store. `localStorage` has no compare-and-swap | Recorded in research D3 |
 
 ## Two gaps the coverage walk found

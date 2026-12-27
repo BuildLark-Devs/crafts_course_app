@@ -191,35 +191,35 @@ makes it visible and reversible.
 
 **Goal**: the indicators, per lesson, per unit and for the course.
 
-- [ ] T048 [US3] Add `lessonSummary(progress, totalSteps)` to the engine returning `{ done, total,
+- [X] T048 [US3] Add `lessonSummary(progress, totalSteps)` to the engine returning `{ done, total,
       finished, started }`. `started` is a field and not something a caller derives from `done > 0`,
       because FR-015 draws a line between *nothing yet* and *none done so far* and two callers would
       eventually draw it differently
-- [ ] T049 [US3] Add `summariseLessons(lessons, record)` to the engine, taking the list of
+- [X] T049 [US3] Add `summariseLessons(lessons, record)` to the engine, taking the list of
       `{ id, totalSteps }` the **caller** supplies. One function, called once per unit and once with
       every lesson in the course: FR-013 wants both figures and two functions could disagree
-- [ ] T050 [US3] Test that the engine never enumerates lessons itself. It cannot import `src/content`
+- [X] T050 [US3] Test that the engine never enumerates lessons itself. It cannot import `src/content`
       — rule R2 — and a function that knew which lessons exist would know about one particular course
-- [ ] T051 [US3] Add `src/ui/ProgressSummary.tsx`, one component used in three places, differing only
+- [X] T051 [US3] Add `src/ui/ProgressSummary.tsx`, one component used in three places, differing only
       in its numbers and its noun
-- [ ] T052 [US3] Make an empty summary read as *not started* rather than as zero of something, and
+- [X] T052 [US3] Make an empty summary read as *not started* rather than as zero of something, and
       test that nothing in it suggests the learner is behind, late or failing (FR-015)
-- [ ] T053 [US3] Add the message keys: `progress.notStarted`, `progress.stepsDone.one` and `.other`,
+- [X] T053 [US3] Add the message keys: `progress.notStarted`, `progress.stepsDone.one` and `.other`,
       `progress.lessonsDone.one` and `.other`, in both locales, following the plural pattern
       `course.lessonCount` already sets
-- [ ] T054 [US3] Keep each count **one sentence with parameters**. "3", "of" and "8 steps" are three
+- [X] T054 [US3] Keep each count **one sentence with parameters**. "3", "of" and "8 steps" are three
       pieces in English and do not divide the same way in Spanish, where the plural agreement reaches
       the noun (research D9, FR-017)
-- [ ] T055 [US3] Prove the rule bites: assemble one count from two translated strings separated by a
+- [X] T055 [US3] Prove the rule bites: assemble one count from two translated strings separated by a
       literal, watch `scripts/check-no-hardcoded-text.mjs` refuse it, and restore. Spec 006 met this
       for real when three warning sentences separated by spaces were refused
-- [ ] T056 [US3] Wire `summariseLessons` from `src/app/(localised)/[locale]/page.tsx`, once per unit
+- [X] T056 [US3] Wire `summariseLessons` from `src/app/(localised)/[locale]/page.tsx`, once per unit
       and once for the whole course, supplying the lesson identifiers and step counts from
       `src/content` — the only layer that may read it (FR-013)
-- [ ] T057 [US3] Wire `lessonSummary` on the materials page (FR-014)
-- [ ] T058 [US3] Test the course page with two of six lessons finished, and with nothing started
-- [ ] T059 [US3] Run `npm run check`
-- [ ] T060 [US3] Run `npm run check:built`
+- [X] T057 [US3] Wire `lessonSummary` on the materials page (FR-014)
+- [X] T058 [US3] Test the course page with two of six lessons finished, and with nothing started
+- [X] T059 [US3] Run `npm run check`
+- [X] T060 [US3] Run `npm run check:built`
 
 **Checkpoint**: progress is visible. It cannot yet be cleared.
 

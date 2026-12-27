@@ -21,7 +21,15 @@ export interface Messages {
   /** One whole sentence, with any values placed inside it. */
   readonly t: (key: MessageKey, values?: MessageValues) => string;
   /** One whole sentence chosen by quantity, with the quantity inside it. */
-  readonly count: (base: PluralBase, amount: number) => string;
+  /**
+   * A plural sentence, pluralised on `amount`.
+   *
+   * `values` carries any other number the sentence needs. Spec 007 added it: "3 of 8 steps done"
+   * agrees with the total and names the done count as well, and FR-017 says such a sentence is one
+   * translatable unit — so it cannot be assembled from "3", "of" and "8 steps done", which do not
+   * divide the same way in Spanish. `count` is always available to a template as `{count}`.
+   */
+  readonly count: (base: PluralBase, amount: number, values?: MessageValues) => string;
 }
 
 function isMessageKey(value: string): value is MessageKey {
@@ -37,12 +45,12 @@ export function createMessages(
     return values === undefined ? template : fill(template, values, locale);
   };
 
-  const count = (base: PluralBase, amount: number): string => {
+  const count = (base: PluralBase, amount: number, values?: MessageValues): string => {
     const specific = `${base}.${pluralCategory(locale, amount)}`;
     // Every base declares `.other`; a language-specific category is used when the catalogue
     // declares one. See format.ts on why this is not the fallback FR-007 forbids.
     const key: MessageKey = isMessageKey(specific) ? specific : `${base}.other`;
-    return t(key, { count: amount });
+    return t(key, { ...values, count: amount });
   };
 
   return { locale, t, count };

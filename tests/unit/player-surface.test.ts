@@ -27,6 +27,10 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      // Spec 007. One summary used three times — per lesson, per unit, and for the course — because
+      // those differ only in their numbers and their noun, and three components would be three
+      // places for the same question to be answered slightly differently.
+      'ProgressSummary',
       'ResumeLink',
       // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
       // they have finished. It must run in the browser because it writes to the learner's device

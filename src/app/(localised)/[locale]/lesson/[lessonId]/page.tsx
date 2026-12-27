@@ -10,7 +10,12 @@ import {
   type Lesson,
 } from '../../../../../core/index';
 import { findLesson, lessonOutlines } from '../../../../../engine/index';
-import { type MaterialRow, MaterialsView, ResumeLink } from '../../../../../ui/index';
+import {
+  type MaterialRow,
+  MaterialsView,
+  ProgressSummary,
+  ResumeLink,
+} from '../../../../../ui/index';
 import { stepAddress } from '../../../../addresses';
 import { content } from '../../../../content';
 
@@ -60,7 +65,9 @@ export default async function LessonPage({
   params,
 }: Readonly<{ params: Promise<Params> }>): Promise<ReactElement> {
   const { locale, lesson } = resolve(await params);
-  const messages = createMessages(locale, catalogueFor(locale));
+  // Named for what it is, because `catalogue` already means the materials catalogue on this page.
+  const texts = catalogueFor(locale);
+  const messages = createMessages(locale, texts);
   const { catalogue } = content;
 
   const nameOf = (id: string, kind: 'materials' | 'tools' | 'templates'): string => {
@@ -94,6 +101,14 @@ export default async function LessonPage({
   return (
     <main>
       <h1>{localise(lesson.title, locale)}</h1>
+      {/* How much of this lesson is done, before the controls that resume or start it (FR-014). */}
+      <ProgressSummary
+        locale={locale}
+        notStartedLabel={messages.t('progress.notStarted')}
+        one={texts['progress.stepsDone.one']}
+        other={texts['progress.stepsDone.other']}
+        scope={{ kind: 'lesson', lessonId: lesson.id, totalSteps: lesson.steps.length }}
+      />
       <MaterialsView
         difficulty={lesson.difficulty}
         estimatedMinutes={lesson.estimatedMinutes}

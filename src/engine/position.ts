@@ -107,3 +107,71 @@ export function openingView(
   const position = Math.min(Math.max(progress.lastVisited, 1), Math.max(total, 1));
   return { kind: 'step', position };
 }
+
+/** How much of one lesson is done. Held nowhere: computed from the record and the lesson. */
+export interface LessonSummary {
+  readonly done: number;
+  readonly total: number;
+  readonly finished: boolean;
+  readonly started: boolean;
+}
+
+/**
+ * How far a learner has got in one lesson.
+ *
+ * `started` is a field rather than something a caller works out from `done > 0`, because FR-015
+ * draws a line between *nothing yet* and *none done so far* — an indicator must read as not started
+ * rather than as zero of something — and two callers deriving it would eventually draw it
+ * differently. A lesson a learner opened and left on step 1 has been started and has nothing done.
+ */
+export function lessonSummary(
+  progress: LessonProgress | undefined,
+  totalSteps: number,
+): LessonSummary {
+  if (progress === undefined) {
+    return { done: 0, total: totalSteps, finished: false, started: false };
+  }
+  // Only steps the lesson still has are counted: a lesson that got shorter must not report more
+  // done than it holds.
+  const done = progress.completed.filter((step) => step <= totalSteps).length;
+  return { done, total: totalSteps, finished: progress.finished, started: true };
+}
+
+/** One lesson, as much of it as counting needs. Supplied by the caller, never read from content. */
+export interface LessonShape {
+  readonly id: string;
+  readonly totalSteps: number;
+}
+
+/** How many of a given set of lessons are finished. */
+export interface LessonsSummary {
+  readonly finished: number;
+  readonly total: number;
+  readonly started: boolean;
+}
+
+/**
+ * How many of these lessons are finished.
+ *
+ * **One function, called with different lists.** FR-013 wants a figure per unit and one for the whole
+ * course, and a unit is a list of lessons exactly as a course is. Two functions could compute the
+ * same thing two ways and disagree; this one cannot disagree with itself.
+ *
+ * It takes the lessons it should count because the engine may not know which lessons exist — that is
+ * content, and rule R2 keeps it out of here. `src/app`, the only layer that may read `src/content`,
+ * supplies the list.
+ */
+export function summariseLessons(
+  lessons: readonly LessonShape[],
+  record: ProgressRecord | undefined,
+): LessonsSummary {
+  let finished = 0;
+  let started = false;
+  for (const lesson of lessons) {
+    const progress = record?.lessons[lesson.id];
+    if (progress === undefined) continue;
+    started = true;
+    if (progress.finished) finished += 1;
+  }
+  return { finished, total: lessons.length, started };
+}
