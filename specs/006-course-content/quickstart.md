@@ -113,3 +113,48 @@ against its declared budget, and nothing reported.
 
 A reviewer who starts at the 1,700-line diff will be tired before reaching what matters. The
 specification's own warning about lesson five is the reason this order is written down.
+
+
+---
+
+## What this spec established, and what it did not
+
+Written after implementation, to match the plan's deviations table rather than to restate it.
+
+### Established
+
+- Every number a learner meets in the six lessons has a row in `claims.md` pointing at it, and the
+  check resolves each row against a lesson, a step position or a decoration that exists. Twelve rows,
+  against a limit of fifty.
+- A claim marked safety-critical is never `unsupported`. Check 10 is the only one of the ten that
+  enforces a requirement rather than a shape, and FR-011 was unenforceable before the register gained
+  the `safety` column, because nothing marked which claims it governed.
+- An inedible decoration carries all three warnings, derived from `edible: false` and not declared
+  beside it, in both languages, before the first step as well as beside the finished object.
+- The six lessons name forty-six assets and every one is declared, present and in the ledger charged
+  to spec 006.
+
+### Not established, and no gate can
+
+- **That a source says what a row says it says.** Both are prose. Twelve rows were checked by hand
+  against the sources named in them; a thirteenth could be invented and the gate would pass it.
+- **That a row's claim is the sentence the learner reads.** Check 9 proves a number has a row
+  pointing at its location, not that the row describes that number.
+- **That an instruction is correct**, or that following it produces what the lesson says it will.
+- **That an image shows its step.** Fifty-four images were generated from prompts derived from the
+  alternative text; each was judged by eye against the step it belongs to, and nothing repeats that.
+- **That the Spanish carries the same force as the English.** `safety-strings.md` puts the safety
+  strings side by side for exactly this reason, and only a reader of both can judge it.
+- **That the register resolves against the published course.** It resolves against the *files* in
+  `src/content/course`, because Node's type stripping cannot import `src/content` from a script. A
+  row pointing at a lesson module not in the course would be accepted. See contracts/claims.md C3.
+
+### Gate timings
+
+| Gate | Baseline (T001) | After |
+| --- | --- | --- |
+| `npm run check` | 11,415 ms | ~13,000 ms |
+| `npm run check:built` | 3,949 ms | ~6,100 ms |
+
+The built gate grew most, which is expected: it builds a six-lesson course of forty-eight steps in
+two locales where it used to build one lesson of three.

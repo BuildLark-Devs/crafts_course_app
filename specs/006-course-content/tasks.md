@@ -345,7 +345,7 @@ of the imagery.
 - [X] T077 [US5] **Confirm `tests/fixtures/sample-course.ts` still passes untouched.** It declares
       its own manifest and needs no file on disk. If it fails, something real broke: say so rather
       than editing the fixture to make it green
-- [ ] T078 [US5] Run `npm run check` and `npm run check:built`
+- [X] T078 [US5] Run `npm run check` and `npm run check:built`
 
 **Checkpoint**: one unit, no stand-ins.
 
@@ -353,30 +353,30 @@ of the imagery.
 
 ## Phase 8: Polish & cross-cutting concerns
 
-- [ ] T079 Confirm no text in the unit promises income, implies scarcity, or carries a countdown,
+- [X] T079 Confirm no text in the unit promises income, implies scarcity, or carries a countdown,
       review count or testimonial, in either language (**FR-006**, constitution VI)
-- [ ] T080 Assert the claims register never reaches a learner: confirm no row's claim text appears
+- [X] T080 Assert the claims register never reaches a learner: confirm no row's claim text appears
       anywhere in `out/` (**FR-014**). The register lives in `specs/` and is imported by nothing,
       so this should pass by construction — which is worth confirming rather than assuming
-- [ ] T081 Confirm `claims.md` holds fifty rows or fewer (FR-015, SC-008). If it does not, reduce
+- [X] T081 Confirm `claims.md` holds fifty rows or fewer (FR-015, SC-008). If it does not, reduce
       the unit rather than splitting the register or raising the limit
-- [ ] T082 [P] Build the side-by-side table of every safety string, English and Spanish on the same
+- [X] T082 [P] Build the side-by-side table of every safety string, English and Spanish on the same
       row, for the pull request body. The author wrote both halves, so this is a review surface and
       not a check (FR-025, research D7)
-- [ ] T083 [P] Document the unit in `docs/DEVELOPMENT.md`: where lessons live, how to add one, what
+- [X] T083 [P] Document the unit in `docs/DEVELOPMENT.md`: where lessons live, how to add one, what
       the claims register is for, and what the gates do not cover
-- [ ] T084 [P] Update `CLAUDE.md` with the facts about this unit that are easy to get wrong: the
+- [X] T084 [P] Update `CLAUDE.md` with the facts about this unit that are easy to get wrong: the
       derived warning rather than a `Hazard` member, edibility never inferred along a recipe, the
       pairs of decorations, and the register's limits
-- [ ] T085 [P] Mark spec 006 complete in `docs/ROADMAP.md` and record what the imagery actually cost
+- [X] T085 [P] Mark spec 006 complete in `docs/ROADMAP.md` and record what the imagery actually cost
       against what was declared
-- [ ] T086 Run the quickstart scenarios in `specs/006-course-content/quickstart.md` §1 to §7 and §9,
+- [X] T086 Run the quickstart scenarios in `specs/006-course-content/quickstart.md` §1 to §7 and §9,
       and record the results there, including that §8 was run and what it cost
-- [ ] T087 Measure `npm run check` and `npm run check:built` against the T001 baselines of
+- [X] T087 Measure `npm run check` and `npm run check:built` against the T001 baselines of
       11,415 ms and 3,949 ms, and record both in `plan.md`
-- [ ] T088 Review the unit on a phone at 375 pixels in both locales: reading order, touch targets,
+- [X] T088 Review the unit on a phone at 375 pixels in both locales: reading order, touch targets,
       no horizontal scroll, and the three warnings legible beside an inedible decoration
-- [ ] T089 Open the pull request against `main`, laid out for the review order in research D10: the
+- [X] T089 Open the pull request against `main`, laid out for the review order in research D10: the
       claims register first, then the safety strings side by side, then the images, then the prose.
       State what the gates prove, what they cannot, and what the imagery cost. Do not merge
 
