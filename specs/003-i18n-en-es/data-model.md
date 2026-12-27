@@ -34,6 +34,10 @@ is what the validator still has to catch, because a type cannot see inside a str
 
 `MESSAGE_KEYS` is an ordered list, declared once. `MessageKey` is the union derived from it.
 
+Both a missing key and an extra one fail the type gate, the second by TypeScript's excess property
+check on the object literal. Research D3 first claimed `satisfies` permitted extras; it does not, and
+the implementation proved it.
+
 | Name | What |
 | --- | --- |
 | `MESSAGE_KEYS` | Every interface string's key, in one place, as the authority both locales answer to |

@@ -135,6 +135,21 @@ convergence test from phase 8.
 | One content tree with localised leaves | Separate content files per locale | Duplicating the tree lets a lesson gain a step in one language and not the other, with nothing to notice |
 | A bespoke hardcoded-text check | Reinstating ESLint for `i18next/no-literal-string` | Biome has no such rule, verified. One rule is not worth returning the toolchain spec 001 replaced |
 
+### What the hardcoded-text check does not cover
+
+FR-009 forbids assembling a sentence from separately translated fragments. `scripts/check-no-hardcoded-text.mjs`
+catches the half that is visible in one expression: a translation call concatenated with anything,
+and two translation calls separated only by a literal in adjacent JSX expressions. It caught the
+second of those in this feature's own first draft of the localised page.
+
+It cannot catch a sentence assembled across variables or helper functions, because it is a regular
+expression and not a type checker. That half stays a review obligation, and this paragraph exists so
+the gate is not read as covering more than it does.
+
+The check also trades precision for having no dependency: it recognises a text node by requiring the
+run to be made only of characters prose uses. A first draft without that restriction reported
+TypeScript generics as user-facing text.
+
 ### Why two route groups
 
 Next.js allows exactly one `<html>` element per tree, and FR-018 requires the document language to

@@ -63,8 +63,19 @@ catalogues are checked against it, in both directions, and neither is checked ag
 
 - The type system catches a **missing** key: each catalogue is declared
   `satisfies Record<MessageKey, string>`, where `MessageKey` is derived from `MESSAGE_KEYS`.
-- A test catches an **extra** key, which `satisfies` permits, and asserts that both catalogues have
-  exactly the key set of `MESSAGE_KEYS`.
+- A test asserts that both catalogues have exactly the key set of `MESSAGE_KEYS`.
+
+**Corrected during implementation.** This decision originally said that an extra key is permitted by
+`satisfies` and caught only by the test. That is wrong for a catalogue written as an object literal:
+TypeScript's excess property check rejects it outright, with
+`TS2353: Object literal may only specify known properties`. Both halves of completeness are
+therefore caught by the type gate as the catalogues are written today.
+
+The test is kept, and is worth keeping, for what the type gate does not cover: a key introduced by a
+spread or any value that is not a fresh object literal, where excess property checking does not
+apply; a key declared twice in `MESSAGE_KEYS`; and a translation that is present but blank, which no
+type can see. It also states the symmetry in a form a reader can check, which a type error reported
+at one file does not.
 
 **Rationale.** FR-001 says the two locales are symmetric. Deriving the key union from the English
 catalogue, which is the ordinary way to do this, would quietly make English authoritative: a key

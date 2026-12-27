@@ -159,33 +159,34 @@ layer.
 **Independent Test**: Remove one interface string from one catalogue, then one piece of content
 text, and confirm each fails at the gate the plan promises.
 
-- [ ] T038 [P] [US2] Write `tests/unit/catalogue-completeness.test.ts` asserting that
+- [X] T038 [P] [US2] Write `tests/unit/catalogue-completeness.test.ts` asserting that
       `src/content/messages/en.ts` and `src/content/messages/es.ts` each hold exactly the key set of
       `MESSAGE_KEYS`, no more and no fewer, checked against `MESSAGE_KEYS` and not against each
       other, per FR-001 and research D3
-- [ ] T039 [P] [US2] Assert in `tests/unit/catalogue-completeness.test.ts` that no translation in
+- [X] T039 [P] [US2] Assert in `tests/unit/catalogue-completeness.test.ts` that no translation in
       either catalogue is empty or only whitespace, per FR-004
-- [ ] T040 [US2] Write `scripts/check-no-hardcoded-text.mjs` flagging JSX text nodes under `src/ui`
+- [X] T040 [US2] Write `scripts/check-no-hardcoded-text.mjs` flagging JSX text nodes under `src/ui`
       and `src/app` that are not a translation call, allowing punctuation and whitespace, per FR-002
-- [ ] T041 [US2] Extend `scripts/check-no-hardcoded-text.mjs` to flag a translation call
+- [X] T041 [US2] Extend `scripts/check-no-hardcoded-text.mjs` to flag a translation call
       concatenated with anything and two translation calls adjacent in one text node, per FR-009
-- [ ] T042 [US2] Wire `scripts/check-no-hardcoded-text.mjs` into the `lint` script in `package.json`
+- [X] T042 [US2] Wire `scripts/check-no-hardcoded-text.mjs` into the `lint` script in `package.json`
       alongside `depcruise src tests`
-- [ ] T043 [US2] Record in `specs/003-i18n-en-es/plan.md` which half of FR-009 the check cannot
+- [X] T043 [US2] Record in `specs/003-i18n-en-es/plan.md` which half of FR-009 the check cannot
       cover, namely a sentence assembled across variables or helper functions, so the gate is not
       implied to cover more than it does
-- [ ] T044 [US2] Prove the type gate: delete one key from `src/content/messages/es.ts`, confirm
+- [X] T044 [US2] Prove the type gate: delete one key from `src/content/messages/es.ts`, confirm
       `npm run typecheck` fails because the catalogue is no longer total, then restore it
-- [ ] T045 [US2] Prove the test gate: add a key to `src/content/messages/es.ts` that `MESSAGE_KEYS`
-      does not list, confirm `npm run test` fails on the extra, then restore it. `satisfies` permits
-      extras, which is exactly why this gate is a test and not a type
-- [ ] T046 [US2] Prove blankness is caught: blank one translation in `src/content/messages/es.ts`,
+- [X] T045 [US2] Prove the extra-key gate: add a key to `src/content/messages/es.ts` that
+      `MESSAGE_KEYS` does not list, confirm it is refused, then restore it. **Both** gates refuse it:
+      the type gate by excess property checking (`TS2353`) and the completeness test. Research D3
+      predicted the test alone, and was corrected
+- [X] T046 [US2] Prove blankness is caught: blank one translation in `src/content/messages/es.ts`,
       leaving the key, confirm `npm run test` fails, then restore it
-- [ ] T047 [US2] Prove content completeness: delete the `es` half of a title in
+- [X] T047 [US2] Prove content completeness: delete the `es` half of a title in
       `src/content/course.ts`, confirm `npm run typecheck` fails, then restore it
-- [ ] T048 [US2] Prove the lint gate: add a visible literal to `src/app/[locale]/page.tsx`, confirm
+- [X] T048 [US2] Prove the lint gate: add a visible literal to `src/app/[locale]/page.tsx`, confirm
       `npm run lint` fails and points at the line, then remove it
-- [ ] T049 [US2] Prove the concatenation rule: add two translation calls joined with `+` to
+- [X] T049 [US2] Prove the concatenation rule: add two translation calls joined with `+` to
       `src/app/[locale]/page.tsx`, confirm `npm run lint` fails, then remove it
 
 **Checkpoint**: Each of the five guarantees fails at the level the plan promises, verified rather
