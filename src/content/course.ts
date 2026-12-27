@@ -8,22 +8,34 @@ import type { AuthoredCourse } from './authoring';
  *
  * `craft` is typed against the declared crafts rather than against `core`'s open identifier, so a
  * typo here is a compile error rather than a diagnostic (research D1).
+ *
+ * Every text field carries both languages. The text is still placeholder; what spec 003 changes is
+ * that it is now placeholder in two languages, and that omitting either half does not compile.
  */
 export const course: AuthoredCourse = {
   id: 'crafts-course',
-  title: 'Fondant and cold porcelain',
-  description: 'Placeholder description. The first real unit arrives with spec 006.',
+  title: { en: 'Fondant and cold porcelain', es: 'Fondant y porcelanicrón' },
+  description: {
+    en: 'Placeholder description. The first real unit arrives with spec 006.',
+    es: 'Descripción provisional. La primera unidad real llega con la spec 006.',
+  },
   units: [
     {
       id: 'getting-started',
-      title: 'Getting started',
-      summary: 'Placeholder summary. The first real unit arrives with spec 006.',
+      title: { en: 'Getting started', es: 'Para empezar' },
+      summary: {
+        en: 'Placeholder summary. The first real unit arrives with spec 006.',
+        es: 'Resumen provisional. La primera unidad real llega con la spec 006.',
+      },
       difficulty: 'beginner',
       lessons: [
         {
           id: 'fondant-disc-lesson',
-          title: 'A fondant disc',
-          objective: 'A smooth, even disc to sit on top of a cake.',
+          title: { en: 'A fondant disc', es: 'Un disco de fondant' },
+          objective: {
+            en: 'A smooth, even disc to sit on top of a cake.',
+            es: 'Un disco liso y parejo para poner encima de una torta.',
+          },
           craft: 'fondant',
           difficulty: 'beginner',
           estimatedMinutes: 20,
@@ -44,22 +56,36 @@ export const course: AuthoredCourse = {
           steps: [
             {
               position: 1,
-              instruction: 'Knead the paste until it stops cracking at the edges.',
+              instruction: {
+                en: 'Knead the paste until it stops cracking at the edges.',
+                es: 'Amasa la pasta hasta que deje de agrietarse en los bordes.',
+              },
               hazards: [],
               durationMinutes: 5,
             },
             {
               position: 2,
-              instruction: 'Roll it out to an even thickness, dusting with cornstarch.',
+              instruction: {
+                en: 'Roll it out to an even thickness, dusting with cornstarch.',
+                es: 'Extiéndela con el rodillo a un grosor parejo, espolvoreando maicena.',
+              },
               hazards: [],
-              tip: 'Turn the paste a quarter turn between rolls so it stays round.',
+              tip: {
+                en: 'Turn the paste a quarter turn between rolls so it stays round.',
+                es: 'Gira la pasta un cuarto de vuelta entre pasadas para que quede redonda.',
+              },
             },
             {
               position: 3,
-              instruction: 'Trim the disc to size.',
+              instruction: {
+                en: 'Trim the disc to size.',
+                es: 'Recorta el disco a la medida.',
+              },
               hazards: ['blade'],
-              precaution:
-                'The knife is sharp. Cut away from your fingers and onto the board.',
+              precaution: {
+                en: 'The knife is sharp. Cut away from your fingers and onto the board.',
+                es: 'La cuchilla está afilada. Corta en dirección contraria a tus dedos y apoyando sobre la tabla.',
+              },
             },
           ],
           produces: ['fondant-disc'],

@@ -13,13 +13,15 @@
     "build": "next build",
     "postbuild": "node scripts/check-no-secrets.mjs",
     "preview": "firebase emulators:start --only hosting",
-    "lint": "biome lint . && depcruise src tests --config .dependency-cruiser.cjs",
+    "lint": "biome lint . && depcruise src tests --config .dependency-cruiser.cjs && node scripts/check-no-hardcoded-text.mjs",
     "format": "biome format .",
     "format:fix": "biome format --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run lint && npm run format && npm run typecheck && npm run test",
-    "deploy": "npm run build && firebase deploy --only hosting"
+    "deploy": "npm run build && firebase deploy --only hosting",
+    "test:built": "vitest run --config vitest.built.config.ts",
+    "check:built": "npm run build && npm run test:built"
   },
   "dependencies": {
     "next": "16.5.3",

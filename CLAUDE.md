@@ -63,6 +63,30 @@ Added by spec 002. The facts that are easy to get wrong:
 - **The fixture lives in `tests/fixtures`**, not `src/content`, and rule R6 keeps it importing
   `core` only.
 
+## Internationalisation
+
+Added by spec 003. The facts that are easy to get wrong:
+
+- **The resolver is handed one catalogue and cannot reach the other.** A fallback between locales is
+  not forbidden, it is unrepresentable, and that is what keeps a Spanish reader from meeting an
+  English warning before a blade. Exactly one module, `src/content/messages/index.ts`, maps a locale
+  to a catalogue, because something must; `tests/unit/no-locale-fallback.test.ts` enforces that it
+  stays the only one.
+- **`MESSAGE_KEYS` is the authority both catalogues answer to.** Deriving the key union from the
+  English catalogue would make a key present only in English the definition of correct.
+- **Every user-facing content text field is `LocalisedText`**, with a required half per locale. A
+  missing half is a compile error. A *blank* half is what the validator catches, because a type
+  cannot see inside a string.
+- **A safety string may never be missing and never be substituted.** `R-HAZARD-NO-PRECAUTION` fires
+  per locale. Use `edibilityKey` and `hazardKey`; never assemble a safety label from fragments.
+- **A sentence is one translatable unit.** Never join two translated strings, in a template or in
+  JSX. `scripts/check-no-hardcoded-text.mjs` catches the visible half of that and says in
+  `plan.md` which half it cannot.
+- **Two root layouts, in route groups.** Next.js allows one `<html>` per tree and the document
+  language must match the text, so the localised pages and the entry address have one each.
+- **`npm run check:built` is a second gate.** It builds, then reads `out/`. CI runs it after
+  `npm run check`.
+
 ## Before asking for review
 
 ```bash

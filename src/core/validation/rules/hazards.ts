@@ -1,3 +1,5 @@
+import type { LocaleCode } from '../../i18n/index';
+import { LOCALE_CODES, localise } from '../../i18n/index';
 import type { Diagnostic } from '../diagnostic';
 import type { ContentBundle, Rule } from '../types';
 import { walkSteps } from '../walk';
@@ -13,6 +15,10 @@ import { walkSteps } from '../walk';
  * Constitution principle VI also requires the precaution to come *before* the step. That is
  * carried by the model rather than by this rule: `precaution` is a field of its own, so a
  * presentation layer cannot bury it inside or after the instruction.
+ *
+ * Spec 003 made the obligation per locale. A precaution that is present but blank in Spanish leaves
+ * a Spanish reader with nothing before a blade, and no substitution from English will be offered
+ * (FR-007), so blankness in either language is as serious as absence in both (FR-008).
  */
 const hazardNeedsPrecaution: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
   const found: Diagnostic[] = [];
@@ -22,11 +28,18 @@ const hazardNeedsPrecaution: Rule = (bundle: ContentBundle): readonly Diagnostic
     if (step.hazards.length === 0) continue;
 
     const precaution = step.precaution;
-    if (precaution === undefined || precaution.trim().length === 0) {
+    const missing: readonly LocaleCode[] =
+      precaution === undefined
+        ? LOCALE_CODES
+        : LOCALE_CODES.filter(
+            (locale) => localise(precaution, locale).trim().length === 0,
+          );
+
+    for (const locale of missing) {
       found.push({
         rule: 'R-HAZARD-NO-PRECAUTION',
         path: context.stepPath,
-        message: `step ${step.position} of lesson "${context.lesson.id}" involves ${step.hazards.join(' and ')} and carries no precaution.`,
+        message: `step ${step.position} of lesson "${context.lesson.id}" involves ${step.hazards.join(' and ')} and carries no precaution a reader of "${locale}" could use.`,
         severity: 'error',
         order: context.order,
       });

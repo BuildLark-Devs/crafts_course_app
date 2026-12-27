@@ -4,7 +4,7 @@ import type { AuthoredDecoration } from '../authoring';
 export const DECORATIONS = [
   {
     id: 'fondant-disc',
-    name: 'Fondant disc',
+    name: { en: 'Fondant disc', es: 'Disco de fondant' },
     craft: 'fondant',
     materials: ['fondant-paste'],
     occasions: ['birthday'],

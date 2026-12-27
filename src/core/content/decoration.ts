@@ -1,3 +1,4 @@
+import type { LocalisedText } from '../i18n/text';
 import type { CraftId, EntityId, OccasionId } from './ids';
 
 /**
@@ -12,7 +13,7 @@ import type { CraftId, EntityId, OccasionId } from './ids';
  */
 export interface Decoration {
   readonly id: EntityId;
-  readonly name: string;
+  readonly name: LocalisedText;
   readonly craft: CraftId;
   /** At least one. Everything a learner makes is made of something. */
   readonly materials: readonly EntityId[];

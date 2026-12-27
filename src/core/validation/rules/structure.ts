@@ -1,3 +1,5 @@
+import type { LocaleCode, LocalisedText } from '../../i18n/index';
+import { LOCALE_CODES, localise } from '../../i18n/index';
 import type { Diagnostic } from '../diagnostic';
 import { path, segment } from '../diagnostic';
 import type { ContentBundle, Rule } from '../types';
@@ -18,6 +20,18 @@ import {
 
 function blank(text: string): boolean {
   return text.trim().length === 0;
+}
+
+/**
+ * Which locales of a localised value say nothing.
+ *
+ * `LocalisedText` makes a *missing* translation a compile error, so what is left for a validator is
+ * the half a type cannot see: a translation that is present and empty. An empty translation is a
+ * forgotten one (FR-004), and it is reported per locale so the author is told which language to go
+ * and write, rather than that something somewhere is blank.
+ */
+function blankLocales(text: LocalisedText): readonly LocaleCode[] {
+  return LOCALE_CODES.filter((locale) => blank(localise(text, locale)));
 }
 
 const emptyContainers: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
@@ -73,47 +87,77 @@ const emptyContainers: Rule = (bundle: ContentBundle): readonly Diagnostic[] => 
 
 const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
   const found: Diagnostic[] = [];
-  const note = (rule: string, where: string, what: string, order: number): void => {
-    found.push({ rule, path: where, message: what, severity: 'error', order });
+  const note = (where: string, what: string, order: number): void => {
+    found.push({
+      rule: 'R-EMPTY-TEXT',
+      path: where,
+      message: what,
+      severity: 'error',
+      order,
+    });
   };
 
-  if (blank(bundle.course.title) || blank(bundle.course.description)) {
-    note(
-      'R-EMPTY-TEXT',
-      coursePath(bundle),
-      `course "${bundle.course.id}" has an empty title or description.`,
-      0,
-    );
-  }
+  /** Report every blank locale of every named field, so one pass names them all. */
+  const check = (
+    where: string,
+    subject: string,
+    fields: readonly (readonly [string, LocalisedText])[],
+    order: number,
+  ): void => {
+    for (const [field, text] of fields) {
+      for (const locale of blankLocales(text)) {
+        note(
+          where,
+          `${subject} has an empty ${field} in the "${locale}" translation.`,
+          order,
+        );
+      }
+    }
+  };
+
+  check(
+    coursePath(bundle),
+    `course "${bundle.course.id}"`,
+    [
+      ['title', bundle.course.title],
+      ['description', bundle.course.description],
+    ],
+    0,
+  );
 
   let unitOrder = 1;
   for (const unit of bundle.course.units) {
     unitOrder += 1;
-    if (blank(unit.title) || blank(unit.summary)) {
-      note(
-        'R-EMPTY-TEXT',
-        path(coursePath(bundle), segment('unit', unit.id)),
-        `unit "${unit.id}" has an empty title or summary.`,
-        unitOrder,
-      );
-    }
+    check(
+      path(coursePath(bundle), segment('unit', unit.id)),
+      `unit "${unit.id}"`,
+      [
+        ['title', unit.title],
+        ['summary', unit.summary],
+      ],
+      unitOrder,
+    );
   }
 
   for (const context of walkLessons(bundle)) {
-    if (blank(context.lesson.title) || blank(context.lesson.objective)) {
-      note(
-        'R-EMPTY-TEXT',
-        context.path,
-        `lesson "${context.lesson.id}" has an empty title or objective.`,
-        context.order,
-      );
-    }
+    check(
+      context.path,
+      `lesson "${context.lesson.id}"`,
+      [
+        ['title', context.lesson.title],
+        ['objective', context.lesson.objective],
+      ],
+      context.order,
+    );
   }
 
   // Every catalogue entry is shown to a learner by name. A blank one is a hole in the interface,
   // and far more likely a forgotten field than an intention.
   let catalogueOrder = CATALOGUE_ORDER_BASE;
-  const named: readonly (readonly [string, readonly { id: string; name: string }[]])[] = [
+  const named: readonly (readonly [
+    string,
+    readonly { id: string; name: LocalisedText }[],
+  ])[] = [
     ['craft', bundle.catalogue.crafts],
     ['occasion', bundle.catalogue.occasions],
     ['material', bundle.catalogue.materials],
@@ -124,26 +168,22 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
   for (const [kind, items] of named) {
     for (const item of items) {
       catalogueOrder += 1;
-      if (blank(item.name)) {
-        note(
-          'R-EMPTY-TEXT',
-          cataloguePath(kind, item.id),
-          `${kind} "${item.id}" has an empty name.`,
-          catalogueOrder,
-        );
-      }
+      check(
+        cataloguePath(kind, item.id),
+        `${kind} "${item.id}"`,
+        [['name', item.name]],
+        catalogueOrder,
+      );
     }
   }
 
   for (const context of walkSteps(bundle)) {
-    if (blank(context.step.instruction)) {
-      note(
-        'R-EMPTY-TEXT',
-        context.stepPath,
-        `step ${context.step.position} of lesson "${context.lesson.id}" has an empty instruction.`,
-        context.order,
-      );
-    }
+    check(
+      context.stepPath,
+      `step ${context.step.position} of lesson "${context.lesson.id}"`,
+      [['instruction', context.step.instruction]],
+      context.order,
+    );
   }
 
   return found;

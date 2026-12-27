@@ -1,0 +1,120 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { content } from '../../src/app/content';
+import { EN_MESSAGES } from '../../src/content/messages/en';
+import { ES_MESSAGES } from '../../src/content/messages/es';
+import {
+  type LocaleCode,
+  LOCALE_CODES,
+  localise,
+  otherLocale,
+} from '../../src/core/index';
+
+/**
+ * What the build actually emitted.
+ *
+ * SC-009 says no page shows one language and then replaces it with the other. That is a flash,
+ * which is awkward to observe and easy to assert falsely: a fast machine passes what a slow one
+ * fails. What causes the flash is text arriving after the first paint, and in a pre-rendered site
+ * that is visible in the file. If the right words are already in the HTML, there is nothing left
+ * for client code to replace (research D7).
+ *
+ * These tests need `npm run build` to have run, so they are excluded from the default test run and
+ * have their own gate, `npm run check:built`. They fail rather than skip when the output is
+ * missing, because a test that quietly does nothing is worse than no test.
+ */
+
+const OUT = 'out';
+const CATALOGUES = { en: EN_MESSAGES, es: ES_MESSAGES } as const;
+
+/** What a learner reads. Scripts carry serialised props and framework identifiers, not prose. */
+function withoutScripts(html: string): string {
+  return html.replace(/<script[\s\S]*?<\/script>/g, '');
+}
+
+function pageFor(locale: LocaleCode): string {
+  const path = join(OUT, `${locale}.html`);
+  expect(
+    existsSync(path),
+    `${path} is missing. Run "npm run build" first, or use "npm run check:built".`,
+  ).toBe(true);
+  return readFileSync(path, 'utf8');
+}
+
+describe('every page exists in both languages', () => {
+  it('builds the same number of pages under each locale', () => {
+    expect(existsSync(OUT), 'out/ is missing. Run "npm run build" first.').toBe(true);
+
+    // Today each locale has one page. The point of counting rather than naming is that the day a
+    // second page arrives, a locale that did not get it fails here.
+    const counts = LOCALE_CODES.map((locale) => {
+      const nested = join(OUT, locale);
+      const flat = join(OUT, `${locale}.html`);
+      const pages = existsSync(nested)
+        ? readdirSync(nested).filter((entry) => entry.endsWith('.html')).length
+        : 0;
+      return pages + (existsSync(flat) ? 1 : 0);
+    });
+
+    expect(new Set(counts).size, `pages per locale: ${counts.join(' and ')}`).toBe(1);
+    expect(counts[0]).toBeGreaterThan(0);
+  });
+});
+
+describe('each page declares the language of its own text', () => {
+  it.each(LOCALE_CODES)('%s declares that language', (locale) => {
+    expect(pageFor(locale)).toContain(`<html lang="${locale}"`);
+  });
+});
+
+describe('each page already carries its own language and not the other', () => {
+  it.each(LOCALE_CODES)('%s carries its own words', (locale) => {
+    const html = pageFor(locale);
+    expect(html).toContain(localise(content.course.title, locale));
+    expect(html).toContain(CATALOGUES[locale]['home.unitsHeading']);
+  });
+
+  it.each(LOCALE_CODES)('%s carries none of the other language', (locale) => {
+    const html = pageFor(locale);
+    const markup = withoutScripts(html);
+    const other = otherLocale(locale);
+    const ownValues: readonly string[] = Object.values(CATALOGUES[locale]);
+
+    for (const value of Object.values(CATALOGUES[other])) {
+      // A value identical in both languages proves nothing either way.
+      if (ownValues.includes(value)) continue;
+
+      // A sentence is checked against the whole file, scripts included: if the other language's
+      // prose is shipped at all, client code could swap it in, which is the flash SC-009 forbids.
+      //
+      // A single word is checked against the markup only. "Language" is a value in the English
+      // catalogue and also a substring of a prop name this page passes to a client component,
+      // which Next.js serialises into the page data. Matching it against serialised props reports
+      // the framework's own identifiers as leaked interface text, which is what the first run of
+      // this test did. What a learner reads is the markup.
+      const haystack = value.includes(' ') ? html : markup;
+      expect(
+        haystack,
+        `"${value}" from "${other}" is in the built "${locale}" page`,
+      ).not.toContain(value);
+    }
+  });
+});
+
+describe('the address that states no locale carries no course text', () => {
+  it('offers the choice and nothing of the course', () => {
+    const html = readFileSync(join(OUT, 'index.html'), 'utf8');
+
+    for (const locale of LOCALE_CODES) {
+      expect(html, `the entry page should offer "${locale}"`).toContain(
+        CATALOGUES[locale]['root.chooseLanguage'],
+      );
+      expect(
+        html,
+        `the entry page must not show the course title in "${locale}" before it has decided`,
+      ).not.toContain(localise(content.course.title, locale));
+      expect(html).not.toContain(localise(content.course.description, locale));
+    }
+  });
+});

@@ -1,3 +1,4 @@
+import type { LocalisedText } from '../i18n/text';
 import type { Hazard } from './taxonomies';
 
 /**
@@ -12,27 +13,34 @@ interface StepBase {
   /** 1-based. Contiguous within a lesson, no gaps and no duplicates. */
   readonly position: number;
   /** What the learner does. Required and never empty. */
-  readonly instruction: string;
+  readonly instruction: LocalisedText;
   /** Absent means the step is understandable from its text alone. */
   readonly image?: string;
   /** Absent means the step is not separately timed; the lesson's total still applies. */
   readonly durationMinutes?: number;
   /** Absent means there is nothing to add. A tip is never a substitute for a precaution. */
-  readonly tip?: string;
+  readonly tip?: LocalisedText;
 }
 
 /** A step that involves no heat, no blade and no wire. Declaring the empty list asserts that. */
 export interface SafeStep extends StepBase {
   readonly hazards: readonly [];
   /** Allowed even here: an author may warn about anything. */
-  readonly precaution?: string;
+  readonly precaution?: LocalisedText;
 }
 
 /** A step that involves at least one hazard, and therefore must carry its precaution. */
 export interface HazardousStep extends StepBase {
   readonly hazards: readonly [Hazard, ...Hazard[]];
-  /** Required. This is the field the player shows before the instruction, never after it. */
-  readonly precaution: string;
+  /**
+   * Required, and now required in both languages.
+   *
+   * This is where constitution principle VI meets principle II. Spec 002 made a hazardous step
+   * without a precaution unrepresentable; `LocalisedText` makes one translated into a single
+   * language unrepresentable too. A Spanish reader must never meet an English warning before a
+   * blade, and the type is what guarantees it rather than a review (FR-008).
+   */
+  readonly precaution: LocalisedText;
 }
 
 export type Step = SafeStep | HazardousStep;

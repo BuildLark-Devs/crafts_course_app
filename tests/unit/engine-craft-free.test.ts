@@ -55,7 +55,10 @@ function forbiddenWords(): string[] {
   const words = new Set<string>();
   for (const item of [...CRAFTS, ...OCCASIONS, ...MATERIALS, ...TOOLS, ...DECORATIONS]) {
     words.add(item.id);
-    words.add(item.name);
+    // A name carries both languages now, and either half would betray craft knowledge
+    // just as plainly, so both go in the forbidden list.
+    words.add(item.name.en);
+    words.add(item.name.es);
   }
   return [...words].filter((word) => word.length > 3);
 }

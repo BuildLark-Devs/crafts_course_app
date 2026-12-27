@@ -208,3 +208,61 @@ The constitution requires every dependency to be justified.
 | `jsdom` | A DOM for component tests. It sets the project's Node floor |
 | `@testing-library/react`, `@testing-library/jest-dom` | Component rendering and assertions. Tests written against it move between runners unchanged |
 | `firebase-tools` | Publishing and local preview, pinned so the version cannot drift between machines the way a global install does |
+
+## Internationalisation
+
+Added by spec 003. The interface and the course content both carry English and Spanish.
+
+**No internationalisation library, and no new dependency.** The platform already covers the hard
+part: `Intl.PluralRules` knows that Spanish and English pluralise differently, and
+`Intl.NumberFormat` knows how each writes a quantity. Both ship in Node 22 and in every browser
+this site targets, and the constitution's ordering puts the platform before a package.
+
+What the libraries exist for, this project forbids or does not have: negotiating a locale at request
+time, on a site with no server; falling back to another locale, which FR-007 outlaws; and loading
+catalogues lazily, when there are two small ones already in the page. `next-intl` was the
+strongest candidate and was refused on that balance rather than on any fault of its own. A third
+locale, gendered strings, or a need for full ICU message syntax would reverse the decision; see
+`specs/003-i18n-en-es/research.md` decision D1.
+
+### Adding a user-facing string
+
+1. Add the key to `MESSAGE_KEYS` in `src/core/i18n/keys.ts`. That list is the authority; neither
+   catalogue is checked against the other.
+2. Add the value to **both** `src/content/messages/en.ts` and `src/content/messages/es.ts`. The type
+   gate refuses a catalogue that is missing a key, and also one that declares a key the list does
+   not.
+3. Write a whole sentence. A value is never half of one, and a quantity goes inside the sentence
+   rather than being joined to it: word order differs between the two languages.
+
+A string that varies by quantity gets one key per plural form, `…​.one` and `…​.other`, and is read
+with `messages.count`. `Intl.PluralRules` picks the form.
+
+### Adding a locale's half of a content field
+
+Every user-facing text field of course content is a `LocalisedText` with a required `en` and a
+required `es`. Omitting either half does not compile. There is no fallback, for any string: the
+resolver is handed one catalogue and cannot reach the other.
+
+### What each gate refuses
+
+| Gate | Refuses |
+| --- | --- |
+| `npm run typecheck` | A content text field missing a locale. A catalogue missing a key, or declaring one `MESSAGE_KEYS` does not. A hazardous step whose precaution carries one language only |
+| `npm run lint` | A user-facing string not resolved through the i18n layer. A translated string concatenated with anything, or two of them separated only by a literal |
+| `npm run test` | A blank translation. A module other than the dispatcher reaching both catalogues. A page rendering the other locale's text |
+| `npm run check:built` | Unequal page counts per locale. A page whose declared language does not match its text. A page carrying the other language's prose. An entry page carrying course text |
+
+`npm run check:built` builds first, because `tests/built` reads the emitted `out/` directory. It is
+a separate gate from `npm run check` and CI runs both.
+
+### Safety strings
+
+A precaution, and the labels stating a decoration's material and edibility, are subject to
+completeness and to the no-substitution rule without exception. A precaution that exists in English
+and not in Spanish is a safety defect and not a translation gap: the build refuses it, and no code
+path can show a Spanish reader the English one.
+
+`edibilityKey` and `hazardKey` in `src/core/content/labels.ts` map a structured fact to one key.
+Never build such a label from pieces: "no comestible" is not "not" plus "comestible" in the order an
+English-shaped template would assume.

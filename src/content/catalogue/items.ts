@@ -8,27 +8,33 @@ import type { Craft, Material, Occasion, Template, Tool } from '../../core/index
  * can be derived from them. `core` never learns that fondant exists, and a lesson naming a craft
  * that was never declared still fails to typecheck, here.
  *
- * Text is untranslated placeholder until spec 003.
+ * Every name carries both languages. `Fondant` is deliberately identical in the two, and is still
+stated twice: inferring a translation from a match would make a forgotten field look finished
+(spec 003, FR-005).
  */
 
 export const CRAFTS = [
-  { id: 'fondant', name: 'Fondant' },
-  { id: 'cold-porcelain', name: 'Cold porcelain' },
+  { id: 'fondant', name: { en: 'Fondant', es: 'Fondant' } },
+  { id: 'cold-porcelain', name: { en: 'Cold porcelain', es: 'Porcelanicrón' } },
 ] as const satisfies readonly Craft[];
 
 export const OCCASIONS = [
-  { id: 'birthday', name: 'Birthday' },
-  { id: 'wedding', name: 'Wedding' },
+  { id: 'birthday', name: { en: 'Birthday', es: 'Cumpleaños' } },
+  { id: 'wedding', name: { en: 'Wedding', es: 'Boda' } },
 ] as const satisfies readonly Occasion[];
 
 export const MATERIALS = [
-  { id: 'fondant-paste', name: 'Fondant paste', edible: true },
-  { id: 'cornstarch', name: 'Cornstarch', edible: true },
+  {
+    id: 'fondant-paste',
+    name: { en: 'Fondant paste', es: 'Pasta de fondant' },
+    edible: true,
+  },
+  { id: 'cornstarch', name: { en: 'Cornstarch', es: 'Maicena' }, edible: true },
 ] as const satisfies readonly Material[];
 
 export const TOOLS = [
-  { id: 'rolling-pin', name: 'Rolling pin' },
-  { id: 'craft-knife', name: 'Craft knife' },
+  { id: 'rolling-pin', name: { en: 'Rolling pin', es: 'Rodillo' } },
+  { id: 'craft-knife', name: { en: 'Craft knife', es: 'Bisturí' } },
 ] as const satisfies readonly Tool[];
 
 export const TEMPLATES = [] as const satisfies readonly Template[];

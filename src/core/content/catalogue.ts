@@ -1,3 +1,4 @@
+import type { LocalisedText } from '../i18n/text';
 import type { Decoration } from './decoration';
 import type { CraftId, EntityId, OccasionId } from './ids';
 
@@ -12,13 +13,13 @@ import type { CraftId, EntityId, OccasionId } from './ids';
 /** A discipline such as working in fondant. Declared in content; `core` names none. */
 export interface Craft {
   readonly id: CraftId;
-  readonly name: string;
+  readonly name: LocalisedText;
 }
 
 /** What a decoration is for, such as a birthday. Declared in content, like a craft. */
 export interface Occasion {
   readonly id: OccasionId;
-  readonly name: string;
+  readonly name: LocalisedText;
 }
 
 /**
@@ -30,20 +31,20 @@ export interface Occasion {
  */
 export interface Material {
   readonly id: EntityId;
-  readonly name: string;
+  readonly name: LocalisedText;
   readonly edible: boolean;
 }
 
 /** Something used but not consumed. Carries no edibility: nobody eats a rolling pin. */
 export interface Tool {
   readonly id: EntityId;
-  readonly name: string;
+  readonly name: LocalisedText;
 }
 
 /** A shape a learner traces, prints or cuts around. */
 export interface Template {
   readonly id: EntityId;
-  readonly name: string;
+  readonly name: LocalisedText;
   /** Identifier of the printable asset. Whether the file exists is spec 008's check, not ours. */
   readonly asset: string;
 }

@@ -53,3 +53,12 @@ jobs:
 
       - name: Tests
         run: npm run test
+
+      # The build has to run before the next step: tests/built reads the emitted out/ directory.
+      # It also runs scripts/check-no-secrets.mjs as a postbuild step, which until spec 003 never
+      # ran in CI at all.
+      - name: Build
+        run: npm run build
+
+      - name: Built output
+        run: npm run test:built

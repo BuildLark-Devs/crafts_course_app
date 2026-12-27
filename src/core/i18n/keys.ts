@@ -1,0 +1,48 @@
+/**
+ * Every interface string's key, declared once.
+ *
+ * This list is the authority that both catalogues answer to. Deriving the union from the English
+ * catalogue, which is the ordinary way to do this, would quietly make English authoritative: a key
+ * present only in English would become the definition of correct, against FR-001. A third thing
+ * both answer to is the only arrangement that treats the two languages equally (research D3).
+ *
+ * The list also gives a runtime value, which the type alone would not, and the completeness test
+ * needs one to catch a key that exists in a catalogue and not here.
+ */
+export const MESSAGE_KEYS = [
+  'home.unitsHeading',
+  'home.unitCount.one',
+  'home.unitCount.other',
+  'home.lessonCount.one',
+  'home.lessonCount.other',
+  'switcher.label',
+  'switcher.changeLanguage',
+  'root.chooseLanguage',
+  'safety.edible',
+  'safety.notEdible',
+  'safety.keepFromFood',
+  'safety.precautionHeading',
+  'hazard.heat',
+  'hazard.blade',
+  'hazard.wire',
+] as const;
+
+export type MessageKey = (typeof MESSAGE_KEYS)[number];
+
+/**
+ * One locale's strings.
+ *
+ * Total over `MessageKey`: every key is present, so a lookup cannot fail. There is therefore no
+ * missing-key branch for a fallback to live in, which is half of what makes FR-007 structural
+ * rather than a convention. The other half is that the resolver only ever receives one of these.
+ *
+ * Named `MessageCatalogue` rather than `Catalogue` because `src/core/content` already owns that
+ * name for the catalogue of crafts, materials and tools. data-model.md calls it `Catalogue`; the
+ * collision was found while building, and the content catalogue had the name first.
+ */
+export type MessageCatalogue = Record<MessageKey, string>;
+
+/**
+ * A message that varies by quantity. Each form is a whole sentence, never half of one (FR-009).
+ */
+export type PluralBase = 'home.unitCount' | 'home.lessonCount';

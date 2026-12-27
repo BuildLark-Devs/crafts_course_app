@@ -87,24 +87,59 @@ describe('a hazard is never left unwarned', () => {
       // is exactly what the rule exists to catch.
       const third = steps[2] as unknown as {
         hazards: Step['hazards'];
-        precaution?: string;
+        precaution?: { en: string; es: string };
       };
-      third.precaution = undefined;
+      // Present in English, blank in Spanish. This is the shape spec 003 had to add: the type
+      // system now refuses a missing half, so what still reaches this rule is a half that is
+      // present and says nothing.
+      third.precaution = {
+        en: 'The knife is sharp. Cut away from your fingers and onto the board.',
+        es: '   ',
+      };
     });
     expectRule(bundle, 'R-HAZARD-NO-PRECAUTION', [
       'fondant-rose-lesson',
       'step 3',
       'blade',
+      '"es"',
     ]);
+  });
+
+  it('R-HAZARD-NO-PRECAUTION fires once per locale when the precaution is absent entirely', () => {
+    const bundle = mutate((draft) => {
+      const steps = lessonAt(draft, 0).steps;
+      const third = steps[2] as unknown as {
+        hazards: Step['hazards'];
+        precaution?: { en: string; es: string };
+      };
+      third.precaution = undefined;
+    });
+
+    const found = validateContent(bundle).filter(
+      (diagnostic) => diagnostic.rule === 'R-HAZARD-NO-PRECAUTION',
+    );
+    const messages = found.map((diagnostic) => diagnostic.message).join('\n');
+
+    // Two readers, two warnings missing. Reporting it once would tell the author to fix one
+    // language and leave the other exactly as dangerous (FR-008).
+    expect(found).toHaveLength(2);
+    expect(messages).toContain('"en"');
+    expect(messages).toContain('"es"');
   });
 
   it('accepts a precaution on a step that declares no hazard', () => {
     const bundle = mutate((draft) => {
       lessonAt(draft, 0).steps[0] = {
         position: 1,
-        instruction: 'Knead the paste until it stops cracking at the edges.',
+        instruction: {
+          en: 'Knead the paste until it stops cracking at the edges.',
+          es: 'Amasa la pasta hasta que deje de agrietarse en los bordes.',
+        },
         hazards: [],
-        precaution: 'Nothing here can hurt you, but wash your hands first.',
+        precaution: {
+          en: 'Nothing here can hurt you, but wash your hands first.',
+          es: 'Aquí nada puede lastimarte, pero lávate las manos primero.',
+        },
         durationMinutes: 5,
       };
     });
