@@ -144,13 +144,16 @@ function summarise(workspace: Workspace): readonly string[] {
   const budgets = readBudgets(workspace.budgetsPath);
   const specs = [...new Set([...Object.keys(totals), ...Object.keys(budgets)])].sort();
 
-  const lines = ['  Spec   Images  Spent    Declared'];
+  // Padded to the widest identifier rather than to three characters. Real data exposed this at once:
+  // the prototype's pre-pipeline spending is charged to "prototype", not to a numbered spec.
+  const width = Math.max(4, ...specs.map((spec) => spec.length));
+  const lines = [`  ${'Spec'.padEnd(width)}  Images  Spent    Declared`];
   for (const spec of specs) {
     const spent = totals[spec] ?? { images: 0, usd: 0 };
     const budget = budgets[spec];
     if (spent.usd === 0 && spent.images === 0) continue;
     lines.push(
-      `  ${spec}    ${String(spent.images).padStart(6)}  ${formatUsd(spent.usd).padStart(7)}  ` +
+      `  ${spec.padEnd(width)}  ${String(spent.images).padStart(6)}  ${formatUsd(spent.usd).padStart(7)}  ` +
         `${budget === undefined ? 'not declared' : `${formatUsd(budget.usd)} for ${budget.images}`}`,
     );
   }
