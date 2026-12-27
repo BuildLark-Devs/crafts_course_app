@@ -1,0 +1,113 @@
+# Quickstart: Reference imagery pipeline
+
+**Feature**: 005 · How to check this feature works, including the parts no gate can check.
+
+## Prerequisites
+
+Node 22.22.2 or later, `npm ci`, and nothing else. **No credential is needed for anything in
+sections 1 to 7**, which is the point: everything that does not spend money is provable without
+spending any.
+
+## 1 · The gates
+
+```bash
+npm run check
+npm run check:built
+```
+
+All four gates and the built-output gate. `imagery:check` runs inside `lint`.
+
+## 2 · The cost is quoted and nothing is spent
+
+```bash
+npm run imagery:generate -- --spec 005 --asset test-rose --prompt "a sugar rose" --count 5
+```
+
+**Expect**: five images, the model's name, five cents, and a prompt to confirm. Decline.
+
+**Then confirm**: no new file under `public/assets/`, no new line in `imagery/ledger.jsonl`, no
+network request made. This is the whole of FR-001 and it costs nothing to verify.
+
+## 3 · An unknown rate refuses
+
+Ask for a model the tool has no rate for. **Expect** a refusal that names the model, and no request.
+
+## 4 · A budget refuses
+
+Set spec 005's budget in `imagery/budgets.json` to `{"images": 2, "usd": 0.02}` and ask for five.
+**Expect** a refusal naming the budget, what is already spent and the overrun. Restore the file.
+
+## 5 · The credential, without looking at it
+
+Run with `HIGGSFIELD_API_KEY` unset. **Expect** *the credential is absent*, and nothing sent.
+
+Run with it set to `nocolon`. **Expect** *not in the expected `id:secret` form*, and nothing sent.
+
+**Then read the output of both runs and confirm no part of any value appears in it** — no prefix, no
+length, no hash. Nobody needs to open `.env` to do this, and nobody should.
+
+## 6 · The absence checks
+
+```bash
+npm run build
+```
+
+**Expect** `check-no-generation` to report which surfaces it scanned and to pass. Then break it on
+purpose, which is the only way to know it works:
+
+- Add `import { generate } from '../../tools/imagery/generate';` to a file under `src/ui`. Expect
+  `npm run lint` to fail naming R7 and the file. Remove it.
+- Add `sharp` to `dependencies`. Expect `npm run lint` to fail. Remove it.
+- Write `api.higgsfield.ai` into a page's visible text, build, and expect `postbuild` to fail naming
+  the file in `out/`. Remove it.
+
+## 7 · The manifest and the ledger cannot drift
+
+Each of these should fail `npm run imagery:check`, and each should be tried:
+
+- Delete a file from `public/assets/` and leave its manifest entry.
+- Add a file to `public/assets/` with no manifest entry.
+- Change a manifest entry's `origin` from `fixture` to `generated` on the placeholder.
+- Put a `.png` in `public/assets/photograph/`.
+
+Delete a ledger entry's asset and leave the entry: **expect a report, not a failure**. That asymmetry
+is FR-022 and it is deliberate.
+
+## 8 · The player still works
+
+```bash
+npm run dev
+```
+
+Open a step with an image at 375 pixels. **Expect** the image to be served from its new path with its
+alternative text, and **expect the instruction not to move down the page as the image loads**, which
+is what the manifest's dimensions are for. The placeholder resolves as a fixture (FR-018).
+
+## 9 · What this quickstart does not establish
+
+Two things, named because the specification and research say to.
+
+**The absence checks are arguments from absence.** Section 6 proves the three checks fire. It does
+not prove a learner cannot reach a generation service by some route none of them examines. There is
+no behavioural test of that and none is planned; SC-003 is supported by what section 6 shows and by
+nothing more.
+
+**The secret scan compares against local env values.** A credential from another account, typed by
+hand into a prompt, matches nothing and would pass. It is a backstop against the likely mistake, not
+a secret scanner.
+
+## 10 · Spending real money — the maintainer's call, not the implementation's
+
+Everything above runs against a stubbed provider. The ten validation images this specification
+budgets are **not** produced during implementation: a cost-confirmation step whose first real use is
+by its own author, on somebody else's account, is a step nobody has checked.
+
+When the maintainer chooses to, after review:
+
+```bash
+npm run imagery:generate -- --spec 005 --asset style-test-01 --prompt "..." --count 10
+```
+
+**Expect** ten cents quoted, ten entries in the ledger charged to spec 005, ten optimised files, and
+the manifest regenerated. Then `npm run imagery:check` and `npm run check` should both pass with no
+further edits.
