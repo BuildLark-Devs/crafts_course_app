@@ -61,6 +61,25 @@ purpose, which is the only way to know it works:
 - Write `api.higgsfield.ai` into a page's visible text, build, and expect `postbuild` to fail naming
   the file in `out/`. Remove it.
 
+### What section 6 actually showed (recorded during implementation, T028)
+
+Each of the four was run and each failed as promised:
+
+| Broken on purpose | What the gate printed |
+| --- | --- |
+| `import { generate } from '../../tools/imagery/generate'` in `src/ui/StepNavigation.tsx` | `error R7-src-never-imports-tools: src/ui/StepNavigation.tsx → tools/imagery/generate.ts` |
+| `sharp` moved into `dependencies` | `package.json: sharp is in "dependencies" and would ship to a learner. Only next, react, react-dom may be there; an authoring package belongs in devDependencies.` |
+| The provider's host in the course description | `out\en.html: contains "api.higgsfield.ai", which must never reach a learner.` and two further files |
+| `out/` hidden before the postbuild check | `out/ NOT SCANNED — the directory is absent; "npm run build" covers it`, and it still passed — which is the point: it said so rather than looking clean |
+
+**And what none of that shows.** These are arguments from absence. They establish that the
+production dependency list carries nothing that could generate, and that the bytes shipped to a
+learner contain no provider host, no credential and no reference to the authoring tool. They are
+**not** a behavioural test of a learner using the application, and no such test exists or is
+planned. A generation path reaching the output by a route none of the three examines — a
+third-party script, a redirect, an endpoint assembled from pieces at runtime — would not be
+noticed. SC-003 is supported by exactly this and no more.
+
 ## 7 · The manifest and the ledger cannot drift
 
 Each of these should fail `npm run imagery:check`, and each should be tried:

@@ -64,6 +64,18 @@ module.exports = {
       to: { path: '^src/(content|app)' },
     },
     {
+      name: 'R7-src-never-imports-tools',
+      comment:
+        'FR-010 and FR-011. tools/imagery talks to a generation API and spends money. Nothing the ' +
+        'published application is built from may reach it, so a generation call added to an ' +
+        'application layer fails here, naming the file. This is one of three checks behind the ' +
+        'constitutional rule that image generation is authoring and never a product feature; see ' +
+        'scripts/check-no-generation.mjs for the other two.',
+      severity: 'error',
+      from: { path: '^src' },
+      to: { path: '^tools' },
+    },
+    {
       name: 'R5-src-never-imports-tests',
       comment:
         'R5: production code must not depend on test helpers. Tests live outside src precisely ' +

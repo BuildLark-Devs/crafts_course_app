@@ -100,36 +100,36 @@ in exactly the state this specification exists to prevent.
 **Independent Test**: Add a generation import to the application, add an authoring package to the
 production dependencies, and write the provider's host into a page; each must fail a gate.
 
-- [ ] T018 [US2] Add rule **R7** to `.dependency-cruiser.cjs` forbidding anything under `src` from
+- [X] T018 [US2] Add rule **R7** to `.dependency-cruiser.cjs` forbidding anything under `src` from
       importing `tools`, with a comment saying this is FR-010 and FR-011 and why it matters: a
       generation call added to an application layer fails here, naming the file
-- [ ] T019 [US2] Create `scripts/check-no-generation.mjs` asserting that `dependencies` in
+- [X] T019 [US2] Create `scripts/check-no-generation.mjs` asserting that `dependencies` in
       `package.json` contains exactly `next`, `react` and `react-dom`, so an authoring package cannot
       drift into production unnoticed
-- [ ] T020 [US2] Extend `scripts/check-no-generation.mjs` to scan `out/` for the provider's host, for
+- [X] T020 [US2] Extend `scripts/check-no-generation.mjs` to scan `out/` for the provider's host, for
       anything shaped like the credential, and for any reference to `tools/imagery` (FR-009)
-- [ ] T021 [US2] Make `scripts/check-no-generation.mjs` report which surfaces it actually scanned, so
+- [X] T021 [US2] Make `scripts/check-no-generation.mjs` report which surfaces it actually scanned, so
       a run that checked nothing cannot look like a run that passed
-- [ ] T022 [US2] Wire `scripts/check-no-generation.mjs` into both `lint` (the dependency list) and
+- [X] T022 [US2] Wire `scripts/check-no-generation.mjs` into both `lint` (the dependency list) and
       `postbuild` (the built output) in `package.json`, so it runs in continuous integration and not
       only on the maintainer's machine (FR-012)
-- [ ] T023 [P] [US2] Write `tests/unit/check-no-generation.test.ts` asserting the script's own
+- [X] T023 [P] [US2] Write `tests/unit/check-no-generation.test.ts` asserting the script's own
       behaviour on a fabricated dependency list and a fabricated output directory, so the script is
       tested rather than merely run
-- [ ] T024 [US2] Prove R7: add `import { generate } from '../../tools/imagery/generate';` to a file
+- [X] T024 [US2] Prove R7: add `import { generate } from '../../tools/imagery/generate';` to a file
       under `src/ui`, confirm `npm run lint` fails naming R7 and the file, then remove it
-- [ ] T025 [US2] Prove the dependency assertion: move `sharp` from `devDependencies` to
+- [X] T025 [US2] Prove the dependency assertion: move `sharp` from `devDependencies` to
       `dependencies`, confirm `npm run lint` fails, then restore it
-- [ ] T026 [US2] Prove the output scan: write the provider's host into a page's visible text, run
+- [X] T026 [US2] Prove the output scan: write the provider's host into a page's visible text, run
       `npm run build`, confirm `postbuild` fails naming the file in `out/`, then remove it
-- [ ] T027 [US2] Prove the scan is not vacuous: hide `out/`, run the postbuild check, and confirm it
+- [X] T027 [US2] Prove the scan is not vacuous: hide `out/`, run the postbuild check, and confirm it
       says it scanned no built output rather than passing silently
-- [ ] T028 [US2] Record in `specs/005-imagery-pipeline/plan.md` and
+- [X] T028 [US2] Record in `specs/005-imagery-pipeline/plan.md` and
       `specs/005-imagery-pipeline/quickstart.md` what T024 to T027 establish — that the shipped bytes
       hold no endpoint, no credential and no path to one — and what they do not: these are arguments
       from absence, not a behavioural test of a learner using the application, and no such test
       exists or is planned. SC-003 is supported by this and no more
-- [ ] T029 [US2] Run `npm run check` and `npm run check:built`
+- [X] T029 [US2] Run `npm run check` and `npm run check:built`
 
 **Checkpoint**: The application cannot reach a generation API, and each of the three checks has been
 seen to fail.
