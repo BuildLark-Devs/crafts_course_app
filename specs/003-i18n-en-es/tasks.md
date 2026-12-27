@@ -126,25 +126,25 @@ still hold.
 **Independent Test**: Walk every page in each locale and confirm no string from the other locale
 appears, and that the document language matches.
 
-- [ ] T029 [US1] Create `src/app/[locale]/layout.tsx` declaring the document language from the
+- [X] T029 [US1] Create `src/app/[locale]/layout.tsx` declaring the document language from the
       segment so it matches the text on the page, per FR-018
-- [ ] T030 [US1] Implement `generateStaticParams` in `src/app/[locale]/layout.tsx` returning both
+- [X] T030 [US1] Implement `generateStaticParams` in `src/app/[locale]/layout.tsx` returning both
       locales, so every page is built twice as files, per FR-011 and research D6
-- [ ] T031 [US1] Move the placeholder page to `src/app/[locale]/page.tsx` and render the composed
+- [X] T031 [US1] Move the placeholder page to `src/app/[locale]/page.tsx` and render the composed
       course title, description and unit and lesson counts for the segment's locale
-- [ ] T032 [US1] Keep `src/app/content.ts` calling `assertContentValid` at module scope and keep the
+- [X] T032 [US1] Keep `src/app/content.ts` calling `assertContentValid` at module scope and keep the
       page importing it. A validation module nothing imports is not in the build graph and validates
       nothing
-- [ ] T033 [US1] Replace `src/app/page.tsx` with the one address that states no locale: it resolves
+- [X] T033 [US1] Replace `src/app/page.tsx` with the one address that states no locale: it resolves
       the stored choice, then the browser's preference, then the default, and renders **no course
       text in either language** while doing so, per FR-016 and FR-017
-- [ ] T034 [US1] Add a plain two-language chooser to `src/app/page.tsx` for anyone without
+- [X] T034 [US1] Add a plain two-language chooser to `src/app/page.tsx` for anyone without
       scripting, so the root is usable when nothing can run
-- [ ] T035 [P] [US1] Write `tests/integration/locale-pages.test.tsx` asserting that each locale's
+- [X] T035 [P] [US1] Write `tests/integration/locale-pages.test.tsx` asserting that each locale's
       page renders that locale's text for the course title, description and headings
-- [ ] T036 [P] [US1] Assert in `tests/integration/locale-pages.test.tsx` that no string from the
+- [X] T036 [P] [US1] Assert in `tests/integration/locale-pages.test.tsx` that no string from the
       other locale's catalogue or content appears on a page
-- [ ] T037 [P] [US1] Assert in `tests/integration/locale-pages.test.tsx` that the declared document
+- [X] T037 [P] [US1] Assert in `tests/integration/locale-pages.test.tsx` that the declared document
       language matches the locale of the text rendered
 
 **Checkpoint**: A learner can read the whole course in either language.

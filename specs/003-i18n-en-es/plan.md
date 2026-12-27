@@ -96,8 +96,9 @@ src/
 ├── ui/
 │   └── LanguageSwitcher  # given both locales and where they lead; decides nothing
 └── app/
-    ├── page.tsx          # the one address with no locale. Carries no course text
-    └── [locale]/         # every page, built once per locale
+    ├── (entry)/          # the one address with no locale. Carries no course text
+    └── (localised)/
+        └── [locale]/     # every page, built once per locale
 
 scripts/
 └── check-no-hardcoded-text.mjs
@@ -133,6 +134,14 @@ convergence test from phase 8.
 | `LocalisedText` with two named fields | `Record<Locale, string>` | A map reads as though a locale could be absent and invites a third key |
 | One content tree with localised leaves | Separate content files per locale | Duplicating the tree lets a lesson gain a step in one language and not the other, with nothing to notice |
 | A bespoke hardcoded-text check | Reinstating ESLint for `i18next/no-literal-string` | Biome has no such rule, verified. One rule is not worth returning the toolchain spec 001 replaced |
+
+### Why two route groups
+
+Next.js allows exactly one `<html>` element per tree, and FR-018 requires the document language to
+be the language of the text on the page. A single root layout cannot vary it, and setting it from
+the browser after the page has appeared is the flash FR-017 forbids. Two root layouts, each
+declaring its own language in the file that is built, is what satisfies both; route groups are how
+Next.js expresses that, and they do not appear in any address.
 
 ## Measurements
 
