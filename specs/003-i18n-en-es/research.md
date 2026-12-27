@@ -52,6 +52,16 @@ expression that line would need.
 The catalogue type is total: `Record<MessageKey, string>`, every key present. So there is no
 missing-key branch for a fallback to live in either. Looking a key up cannot fail.
 
+**Refined during implementation.** Something has to map a locale to a catalogue, and that something
+necessarily names both. "No code path anywhere in `src` can reach both catalogues" turned out to be
+impossible rather than merely difficult, so the guarantee is stated as what is achievable and worth
+having: **exactly one module** makes that choice, it is named in the test, it hands out one
+catalogue per call and never the pair, and nothing that looks a message up can see both. The
+selection happens once per page, before any key is resolved.
+
+`tests/unit/no-locale-fallback.test.ts` enforces all four parts, and was shown not to be vacuous by
+making a second module reach both catalogues: it failed, naming `src/app/content.ts`.
+
 **Alternatives considered.** A resolver taking both catalogues with a documented rule against using
 the second: the convention this decision exists to avoid. A resolver that throws on a missing key:
 better, but it defends at runtime against something the type system can refuse outright.

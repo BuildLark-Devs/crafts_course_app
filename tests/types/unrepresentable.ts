@@ -28,6 +28,25 @@ export const hazardWithoutPrecaution: Step = {
   hazards: ['heat'],
 };
 
+/**
+ * A hazardous step's precaution must exist in both languages.
+ *
+ * This is where principle VI meets principle II. Spec 002 made a hazardous step with no precaution
+ * unrepresentable; spec 003 makes one translated into a single language unrepresentable too. A
+ * learner reading Spanish must never meet an English warning before a blade, and FR-007 forbids
+ * substituting one for the other, so a half that does not exist is a warning that does not exist.
+ */
+export const precautionInOneLanguage: Step = {
+  position: 1,
+  instruction: { en: 'Cut the petals.', es: 'Corta los pétalos.' },
+  hazards: ['blade'],
+  // The directive sits on the property rather than on the declaration, because TypeScript reports
+  // a *missing* property at the object literal and a *mistyped* one at the property itself. The
+  // other assertions here omit a property; this one supplies a wrong type, so the error lands here.
+  // @ts-expect-error a precaution cannot carry one language and not the other
+  precaution: { en: 'The knife is sharp.' },
+};
+
 /** A material must say whether it can be eaten. There is no default and no omitting it. */
 // @ts-expect-error a material cannot omit its edibility
 export const materialWithoutEdibility: Material = {

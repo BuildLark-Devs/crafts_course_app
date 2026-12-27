@@ -201,23 +201,23 @@ than assumed.
 **Independent Test**: Attempt to leave a precaution or an edibility label untranslated, and attempt
 to reach one locale's catalogue from the other. All attempts fail.
 
-- [ ] T050 [US3] Add an assertion to `tests/types/unrepresentable.ts` that a `HazardousStep` whose
+- [X] T050 [US3] Add an assertion to `tests/types/unrepresentable.ts` that a `HazardousStep` whose
       `precaution` has only an `en` half does not compile, with an `@ts-expect-error` directive that
       fails the type gate if it stops being an error
-- [ ] T051 [US3] Write `tests/unit/no-locale-fallback.test.ts` asserting that no module under `src/`
+- [X] T051 [US3] Write `tests/unit/no-locale-fallback.test.ts` asserting that no module under `src/`
       imports both `src/content/messages/en.ts` and `src/content/messages/es.ts`, and that the
       resolver's signature in `src/core/i18n/resolve.ts` accepts exactly one catalogue. This is what
       makes research D2 real: a rule in a document is not a guarantee
-- [ ] T052 [P] [US3] Write `tests/unit/safety-translation.test.ts` asserting every safety key from
+- [X] T052 [P] [US3] Write `tests/unit/safety-translation.test.ts` asserting every safety key from
       `contracts/catalogue-keys.md` is present and non-blank in both catalogues
-- [ ] T053 [P] [US3] Assert in `tests/unit/safety-translation.test.ts` that a decoration's edibility
+- [X] T053 [P] [US3] Assert in `tests/unit/safety-translation.test.ts` that a decoration's edibility
       label is resolved from a dedicated key rather than assembled, so word order cannot break it
-- [ ] T054 [US3] Prove it: remove the `es` half of a step's `precaution` in `src/content/course.ts`,
+- [X] T054 [US3] Prove it: remove the `es` half of a step's `precaution` in `src/content/course.ts`,
       confirm `npm run typecheck` fails, then restore it. This is the check that matters most in
       this feature
-- [ ] T055 [US3] Prove it again at the catalogue: remove `safety.notEdible` from
+- [X] T055 [US3] Prove it again at the catalogue: remove `safety.notEdible` from
       `src/content/messages/es.ts`, confirm `npm run typecheck` fails, then restore it
-- [ ] T056 [US3] Verify `tests/unit/no-locale-fallback.test.ts` is not vacuous by adding an import of
+- [X] T056 [US3] Verify `tests/unit/no-locale-fallback.test.ts` is not vacuous by adding an import of
       both catalogues to one module under `src/`, confirming the test fails, then removing it
 
 **Checkpoint**: A half-translated warning is as unpublishable as a missing one.

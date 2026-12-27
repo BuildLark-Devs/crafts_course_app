@@ -7,6 +7,7 @@
 export type { Catalogue, Craft, Material, Occasion, Template, Tool } from './catalogue';
 export type { Course, Unit } from './course';
 export type { Decoration } from './decoration';
+export { edibilityKey, hazardKey } from './labels';
 export type { CraftId, EntityId, OccasionId } from './ids';
 export type { Lesson, LessonMaterial, Quantity } from './lesson';
 export type { HazardousStep, SafeStep, Step } from './step';
