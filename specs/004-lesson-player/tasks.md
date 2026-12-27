@@ -201,23 +201,23 @@ been seen to fail.
 **Independent Test**: Open the sample lesson and confirm every material, quantity, substitution and
 tool in the content appears before the first step.
 
-- [ ] T047 [US3] Create `src/app/(localised)/[locale]/lesson/[lessonId]/page.tsx`, the materials
+- [X] T047 [US3] Create `src/app/(localised)/[locale]/lesson/[lessonId]/page.tsx`, the materials
       page, with `generateStaticParams` over every lesson and `dynamicParams` false
-- [ ] T048 [US3] Create `src/ui/MaterialsView.tsx` showing materials with their quantities, tools,
+- [X] T048 [US3] Create `src/ui/MaterialsView.tsx` showing materials with their quantities, tools,
       templates, estimated time and difficulty, before any step (FR-009)
-- [ ] T049 [P] [US3] Show a material's substitutes **as substitutes for that material** in
+- [X] T049 [P] [US3] Show a material's substitutes **as substitutes for that material** in
       `src/ui/MaterialsView.tsx`, never as a separate requirement (FR-010)
-- [ ] T050 [P] [US3] Show a material that is not edible as not edible in `src/ui/MaterialsView.tsx`,
+- [X] T050 [P] [US3] Show a material that is not edible as not edible in `src/ui/MaterialsView.tsx`,
       reading `edibilityKey` rather than composing a label from fragments (FR-011)
-- [ ] T051 [US3] Omit an empty tools or templates list entirely in `src/ui/MaterialsView.tsx` rather
+- [X] T051 [US3] Omit an empty tools or templates list entirely in `src/ui/MaterialsView.tsx` rather
       than rendering an empty one (FR-012)
-- [ ] T052 [US3] Link from the materials page to the first step, and from every step back to the
+- [X] T052 [US3] Link from the materials page to the first step, and from every step back to the
       materials and onward to the step the learner came from, in
       `src/app/(localised)/[locale]/lesson/[lessonId]/page.tsx` and the step page (FR-013)
-- [ ] T053 [P] [US3] Add the message keys this story needs to `src/core/i18n/keys.ts` and both
+- [X] T053 [P] [US3] Add the message keys this story needs to `src/core/i18n/keys.ts` and both
       catalogues: the materials, tools, templates and substitutes headings, estimated time, and the
       difficulty names
-- [ ] T054 [P] [US3] Write `tests/unit/materials-view.test.tsx` asserting every material, quantity,
+- [X] T054 [P] [US3] Write `tests/unit/materials-view.test.tsx` asserting every material, quantity,
       substitution, tool and template in the fixture appears, that a substitute is presented as a
       substitute for its material, that an inedible material says so, and that an empty list is
       absent rather than empty

@@ -21,7 +21,12 @@ describe('the UI layer offers no way to render an instruction alone', () => {
     expect(components).toContain('StepView');
     // If a component is added here that renders part of a step, this list is where the decision
     // becomes visible, and the comment above says why that matters.
-    expect(components.sort()).toEqual(['LanguageSwitcher', 'StepNavigation', 'StepView']);
+    expect(components.sort()).toEqual([
+      'LanguageSwitcher',
+      'MaterialsView',
+      'StepNavigation',
+      'StepView',
+    ]);
   });
 
   it('exports no component named for an instruction, a precaution or a block', () => {

@@ -1,0 +1,114 @@
+import type { Metadata } from 'next';
+import type { ReactElement } from 'react';
+import { catalogueFor } from '../../../../../content/messages/index';
+import {
+  createMessages,
+  isLocaleCode,
+  localise,
+  LOCALE_CODES,
+  type LocaleCode,
+  type Lesson,
+} from '../../../../../core/index';
+import { findLesson, lessonOutlines } from '../../../../../engine/index';
+import { type MaterialRow, MaterialsView } from '../../../../../ui/index';
+import { stepAddress } from '../../../../addresses';
+import { content } from '../../../../content';
+import styles from '../../../../../ui/player.module.css';
+
+/**
+ * What a lesson needs, before its first step.
+ *
+ * This page resolves the lesson's references against the catalogue, because resolving a reference
+ * is content work and `src/app` is the only layer that may see the content. The view is handed
+ * finished rows.
+ */
+
+type Params = Readonly<{ locale: string; lessonId: string }>;
+
+export const dynamicParams = false;
+
+export function generateStaticParams(): Array<{ locale: string; lessonId: string }> {
+  return LOCALE_CODES.flatMap((locale) =>
+    lessonOutlines(content.course).map((outline) => ({
+      locale,
+      lessonId: outline.lessonId,
+    })),
+  );
+}
+
+function resolve(params: Params): { locale: LocaleCode; lesson: Lesson } {
+  const { locale, lessonId } = params;
+  if (!isLocaleCode(locale)) {
+    throw new Error(
+      `unreachable: dynamicParams is false, so "${locale}" cannot be requested`,
+    );
+  }
+  const lesson = findLesson(content.course, lessonId);
+  if (lesson === undefined) {
+    throw new Error(`unreachable: "${lessonId}" is not a lesson in this course`);
+  }
+  return { locale, lesson };
+}
+
+export async function generateMetadata({
+  params,
+}: Readonly<{ params: Promise<Params> }>): Promise<Metadata> {
+  const { locale, lesson } = resolve(await params);
+  return { title: localise(lesson.title, locale) };
+}
+
+export default async function LessonPage({
+  params,
+}: Readonly<{ params: Promise<Params> }>): Promise<ReactElement> {
+  const { locale, lesson } = resolve(await params);
+  const messages = createMessages(locale, catalogueFor(locale));
+  const { catalogue } = content;
+
+  const nameOf = (id: string, kind: 'materials' | 'tools' | 'templates'): string => {
+    const found = catalogue[kind].find((entry) => entry.id === id);
+    if (found === undefined) {
+      // Unreachable: R-UNKNOWN-REFERENCE fails the build before this page is generated.
+      throw new Error(`unreachable: ${kind} has no entry "${id}"`);
+    }
+    return localise(found.name, locale);
+  };
+
+  const materials: readonly MaterialRow[] = lesson.materials.map((entry) => {
+    const material = catalogue.materials.find(
+      (candidate) => candidate.id === entry.material,
+    );
+    if (material === undefined) {
+      throw new Error(`unreachable: materials has no entry "${entry.material}"`);
+    }
+    return {
+      id: entry.material,
+      name: localise(material.name, locale),
+      quantity:
+        entry.quantity === undefined
+          ? undefined
+          : messages.t(`unit.${entry.quantity.unit}`, { amount: entry.quantity.amount }),
+      edible: material.edible,
+      substitutes: entry.substitutes.map((id) => nameOf(id, 'materials')),
+    };
+  });
+
+  return (
+    <main>
+      <h1>{localise(lesson.title, locale)}</h1>
+      <MaterialsView
+        difficulty={lesson.difficulty}
+        estimatedMinutes={lesson.estimatedMinutes}
+        materials={materials}
+        messages={messages}
+        objective={localise(lesson.objective, locale)}
+        templates={lesson.templates.map((id) => nameOf(id, 'templates'))}
+        tools={lesson.tools.map((id) => nameOf(id, 'tools'))}
+      />
+      <nav className={styles.controls}>
+        <a className={styles.control} href={stepAddress(locale, lesson.id, 1)}>
+          {messages.t('lesson.start')}
+        </a>
+      </nav>
+    </main>
+  );
+}
