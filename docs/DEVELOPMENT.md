@@ -208,3 +208,19 @@ The constitution requires every dependency to be justified.
 | `jsdom` | A DOM for component tests. It sets the project's Node floor |
 | `@testing-library/react`, `@testing-library/jest-dom` | Component rendering and assertions. Tests written against it move between runners unchanged |
 | `firebase-tools` | Publishing and local preview, pinned so the version cannot drift between machines the way a global install does |
+
+## Internationalisation
+
+Added by spec 003. The interface and the course content both carry English and Spanish.
+
+**No internationalisation library, and no new dependency.** The platform already covers the hard
+part: `Intl.PluralRules` knows that Spanish and English pluralise differently, and
+`Intl.NumberFormat` knows how each writes a quantity. Both ship in Node 22 and in every browser
+this site targets, and the constitution's ordering puts the platform before a package.
+
+What the libraries exist for, this project forbids or does not have: negotiating a locale at request
+time, on a site with no server; falling back to another locale, which FR-007 outlaws; and loading
+catalogues lazily, when there are two small ones already in the page. `next-intl` was the
+strongest candidate and was refused on that balance rather than on any fault of its own. A third
+locale, gendered strings, or a need for full ICU message syntax would reverse the decision; see
+`specs/003-i18n-en-es/research.md` decision D1.

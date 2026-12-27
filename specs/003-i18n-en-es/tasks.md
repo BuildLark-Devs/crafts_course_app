@@ -29,12 +29,12 @@ Single project: `src/`, `tests/`, `scripts/` at the repository root, per
 
 **Purpose**: Confirm the ground before changing it.
 
-- [ ] T001 Create the directories `src/core/i18n/`, `src/content/messages/` and `src/ui/` per the
+- [X] T001 Create the directories `src/core/i18n/`, `src/content/messages/` and `src/ui/` per the
       structure in plan.md
-- [ ] T002 [P] Run `npm run check` on branch `003-i18n-en-es` before any change and record the
+- [X] T002 [P] Run `npm run check` on branch `003-i18n-en-es` before any change and record the
       baseline gate time in `specs/003-i18n-en-es/plan.md`, so the cost this feature adds is
       measured rather than estimated
-- [ ] T003 [P] Confirm no new dependency is needed and record in `docs/DEVELOPMENT.md` that
+- [X] T003 [P] Confirm no new dependency is needed and record in `docs/DEVELOPMENT.md` that
       `Intl.PluralRules` and `Intl.NumberFormat` cover plurals and number formatting, per research
       D1. If any task below appears to need a package, stop and report it rather than installing it
 

@@ -134,6 +134,18 @@ convergence test from phase 8.
 | One content tree with localised leaves | Separate content files per locale | Duplicating the tree lets a lesson gain a step in one language and not the other, with nothing to notice |
 | A bespoke hardcoded-text check | Reinstating ESLint for `i18next/no-literal-string` | Biome has no such rule, verified. One rule is not worth returning the toolchain spec 001 replaced |
 
+## Measurements
+
+Taken rather than estimated, so the cost this feature adds is a figure and not an impression.
+
+| When | `npm run check` | Note |
+| --- | --- | --- |
+| Baseline, before any change (T002) | 6,107 ms | Spec 002 as merged: 59 modules, 92 tests |
+| After this feature (T072) | — | Filled in at the end of Phase 7 |
+
+Spec 001's SC-003 allows 120 s for the whole run, so there is a wide margin. The figure is recorded
+because an unmeasured claim about speed is worth nothing, not because it is close.
+
 ## Post-design Constitution Check
 
 Unchanged. No dependency, no credential, no runtime, no craft knowledge and now no wording in the
