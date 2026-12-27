@@ -61,8 +61,25 @@ export function httpProvider(): Provider {
         };
       }
 
-      const accepted = (await response.json()) as { id?: string };
-      const requestId = accepted.id ?? 'unknown';
+      // `request_id`, not `id`. The provider answers with the first and spec 005 read the second, so
+      // every run polled /requests/unknown/status, took a 404 the loop swallowed, and waited the full
+      // ten minutes. Eleven paid requests went that way.
+      //
+      // When neither is present the request is given up at once and the provider's own answer is
+      // reported, because waiting ten minutes on a URL built from a missing identifier can only ever
+      // produce the same 404.
+      const accepted = (await response.json().catch(() => ({}))) as {
+        request_id?: string;
+        id?: string;
+      };
+      const requestId = accepted.request_id ?? accepted.id;
+      if (requestId === undefined) {
+        return {
+          status: 'failed',
+          requestId: 'none',
+          reason: `the provider accepted the request and named no request_id or id: ${JSON.stringify(accepted).slice(0, 300)}`,
+        };
+      }
       const deadline = Date.now() + POLL_TIMEOUT_MS;
       let lastSeen = 'the status endpoint was never reached';
 

@@ -10,13 +10,6 @@ import type { AuthoredLesson } from '../authoring';
  * number a learner meets here has a row in the register pointing at it; where no reliable source
  * existed the number was dropped rather than dressed up, which is why the storage step gives no
  * temperature and no shelf life.
- *
- * **Every step points at `placeholder-step`, and that is a gap, not a choice.** The real images could
- * not be generated: spec 005's HTTP provider cannot complete a request against the provider, and
- * four separate faults in it were fixed here without getting an image out. So FR-026, one image per
- * step, and FR-027, a cover per lesson, are **unmet**. The prompts for the eight that belong to
- * lesson 1 are written in specs/006-course-content/prompts.md, and the alternative text below is the
- * real text for the picture that is meant to be there, so only the file is missing.
  */
 export const fondantConditioning: AuthoredLesson = {
   id: 'fondant-conditioning',
@@ -46,7 +39,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-1',
         alt: {
           en: 'A pale work surface lightly dusted with cornstarch, with two hands rubbing powder between the palms.',
           es: 'Una mesa clara espolvoreada ligeramente con maicena, con dos manos frotando el polvo entre las palmas.',
@@ -65,7 +58,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-2',
         alt: {
           en: 'Hands folding a ball of white fondant over itself and pressing it down with the heel of one hand.',
           es: 'Unas manos doblando una bola de fondant blanco sobre sí misma y aplastándola con el talón de una mano.',
@@ -80,7 +73,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-3',
         alt: {
           en: 'A thumb pressed into a smooth round of fondant, leaving a clean dent with unbroken edges.',
           es: 'Un pulgar hundido en una masa lisa de fondant, dejando una huella limpia con los bordes enteros.',
@@ -99,7 +92,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-4',
         alt: {
           en: 'A rolling pin flattening a sheet of fondant on a dusted surface, the sheet turned at an angle to the pin.',
           es: 'Un rodillo aplanando una lámina de fondant sobre una superficie espolvoreada, con la lámina girada respecto al rodillo.',
@@ -122,7 +115,7 @@ export const fondantConditioning: AuthoredLesson = {
         es: 'La hoja corta sin que notes resistencia. Corta en dirección contraria a la mano que sujeta, deja el bisturí en la mesa entre corte y corte, y nunca intentes agarrar una hoja que se cae.',
       },
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-5',
         alt: {
           en: 'A craft knife drawn through a sheet of fondant in a single clean pass, the other hand flat and well clear of the blade.',
           es: 'Un bisturí atravesando una lámina de fondant en una pasada limpia, con la otra mano plana y bien lejos de la hoja.',
@@ -137,7 +130,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-6',
         alt: {
           en: 'A flat plastic smoother moving in a circle over a disc of fondant, the surface behind it noticeably glossier.',
           es: 'Un alisador plano de plástico moviéndose en círculo sobre un disco de fondant, con la superficie tras él visiblemente más brillante.',
@@ -152,7 +145,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-7',
         alt: {
           en: 'A finished fondant disc resting on a board, a knuckle touching its surface to test it.',
           es: 'Un disco de fondant terminado reposando sobre una tabla, con un nudillo tocando su superficie para probarla.',
@@ -171,7 +164,7 @@ export const fondantConditioning: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'fondant-conditioning-8',
         alt: {
           en: 'A block of fondant wrapped tightly in film and placed inside a sealed box, with a refrigerator shut in the background.',
           es: 'Un bloque de fondant bien envuelto en film y metido en una caja hermética, con un frigorífico cerrado al fondo.',
