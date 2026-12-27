@@ -134,3 +134,36 @@ a control that claims to be on.
 With a screen reader, move from a safe step to a hazardous one. The step and its position must be
 announced, and the precaution must be read before the instruction. This is the same guarantee as
 section 1, heard rather than measured, and it is worth hearing once.
+
+## Results of the manual run (T073)
+
+Run at 375 by 812 pixels against the development server, both locales.
+
+| Checked | Result |
+| --- | --- |
+| Materials before the first step | Objective, difficulty, time, materials with quantities, tools |
+| An empty list is absent (FR-012) | The lesson has no templates and no templates heading appeared |
+| Reading order on a hazardous step | "Este paso usa una cuchilla." then "La cuchilla está afilada…" then "Recorta el disco a la medida." |
+| What the lesson produces (FR-011) | "Disco de fondant — Comestible: esta decoración está hecha con alimentos y se puede comer." |
+| Step announcement (FR-020) | Document title read "Paso 3 de 3 — Un disco de fondant" and "Step 2 of 3 — A fondant disc" |
+| No dead control at the last step | No next control rendered on step 3 |
+| Resume (FR-014) | After stopping on step 2: "Seguir en el paso 2 de 3" beside "Empezar por el primer paso" |
+| Return to the materials (FR-013) | Reached the materials from step 2 and back again; stored progress unchanged |
+| A finished lesson (FR-015) | With reachedEnd true, only the first-step control appeared |
+| Keep awake (FR-017) | Control present and off by default; this browser supports the API |
+| Image and its text (FR-021) | /placeholder-step.svg rendered at 343 by 257 with its English alt on the English page |
+| Document language | `lang="en"` on the English page, `lang="es"` on the Spanish one |
+| Horizontal scroll | None at 375 pixels on any page checked |
+
+### §7, the touch targets, and what it found
+
+This is the check that exists because no gate can do it, and on its first run **it found a real
+defect**. The player's own controls measured 241 by 44 and 271 by 44, which pass. The language
+switcher, inherited from spec 003 and present on every page of the player, measured **53 by 22**.
+
+No gate had caught it, and the touch-target test would not have: it rendered only the player's own
+navigation, so it passed while a control on every page failed. The switcher now carries the shared
+class, measures 87 by 44, and the test renders it too.
+
+Re-measured after the fix, every control on a step page at 375 pixels: 87 by 44, 271 by 44, 132 by
+44, 158 by 44. All pass.

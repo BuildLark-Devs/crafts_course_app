@@ -264,32 +264,32 @@ Turn the keep-awake option on and confirm the screen does not sleep.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T063 Add the page-count assertion to `tests/built/built-pages.test.ts`: the number of pages
+- [X] T063 Add the page-count assertion to `tests/built/built-pages.test.ts`: the number of pages
       must equal `2 × (1 + lessons + steps)` computed from the content, per contracts/addresses.md
       (SC-010)
-- [ ] T064 [P] Assert in `tests/built/built-pages.test.ts` that every step page and every materials
+- [X] T064 [P] Assert in `tests/built/built-pages.test.ts` that every step page and every materials
       page exists in both locales, so the count cannot be satisfied by the wrong pages
-- [ ] T065 Assert in `tests/unit/touch-targets.test.tsx` that every interactive element the player
+- [X] T065 Assert in `tests/unit/touch-targets.test.tsx` that every interactive element the player
       renders carries the shared class from `src/ui/player.module.css`
-- [ ] T066 [P] Assert in `tests/unit/touch-targets.test.tsx` that the shared class sets `min-width`
+- [X] T066 [P] Assert in `tests/unit/touch-targets.test.tsx` that the shared class sets `min-width`
       and `min-height` to at least the declared minimum, by reading the stylesheet
-- [ ] T067 Record in `specs/004-lesson-player/plan.md` and
+- [X] T067 Record in `specs/004-lesson-player/plan.md` and
       `specs/004-lesson-player/contracts/player.md` that T065 and T066 together are **not** a
       measurement: jsdom does no layout, so no gate proves the rendered size, and the quickstart
       carries a manual check at 375 pixels instead
-- [ ] T068 [P] Prove the alternative-text guarantee: remove `alt` from the step image in
+- [X] T068 [P] Prove the alternative-text guarantee: remove `alt` from the step image in
       `src/content/course.ts`, confirm `npm run typecheck` fails, then restore it
-- [ ] T069 [P] Prove blankness is caught: blank one locale of that `alt`, confirm `npm run test`
+- [X] T069 [P] Prove blankness is caught: blank one locale of that `alt`, confirm `npm run test`
       fails with `R-EMPTY-TEXT` naming the field and the locale, then restore it
-- [ ] T070 Update `docs/DEVELOPMENT.md` with the player's layer split, the address shape, and what
+- [X] T070 Update `docs/DEVELOPMENT.md` with the player's layer split, the address shape, and what
       each gate refuses, including what the touch-target check does not prove
-- [ ] T071 [P] Update `CLAUDE.md` with the facts that are easy to get wrong: the UI is handed blocks
+- [X] T071 [P] Update `CLAUDE.md` with the facts that are easy to get wrong: the UI is handed blocks
       and never a step, the engine owns order, addresses carry no unit, and an image cannot exist
       without alternative text
-- [ ] T072 [P] Mark spec 004 complete in `docs/ROADMAP.md`
-- [ ] T073 Run every scenario in `specs/004-lesson-player/quickstart.md`, including the manual
+- [X] T072 [P] Mark spec 004 complete in `docs/ROADMAP.md`
+- [X] T073 Run every scenario in `specs/004-lesson-player/quickstart.md`, including the manual
       browser checks for touch targets, keep-awake and the screen reader, and record the results
-- [ ] T074 Measure `npm run check` and `npm run check:built` and record both against the T001
+- [X] T074 Measure `npm run check` and `npm run check:built` and record both against the T001
       baselines in `specs/004-lesson-player/plan.md`
 - [ ] T075 Open the pull request for branch `004-lesson-player` against `main`, describing what the
       feature guarantees, what it changed in earlier specs' work, and what the gates do not prove.

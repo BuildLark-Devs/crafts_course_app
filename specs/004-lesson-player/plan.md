@@ -60,7 +60,7 @@ gains a guard so that emptying the engine fails rather than passes.
 
 | Deviation | Why | Expires |
 | --- | --- | --- |
-| SC-004's touch size is not measured by any gate | jsdom does no layout, so a test claiming to measure it would assert nothing. The gates check the class and the stylesheet rule; the quickstart carries a manual check at 375 pixels | When a real browser runs in CI, if one ever does. Not planned |
+| SC-004's touch size is not measured by any gate (confirmed in implementation, T067) | jsdom does no layout, so a test claiming to measure it would assert nothing. The gates check the class and the stylesheet rule; the quickstart carries a manual check at 375 pixels | When a real browser runs in CI, if one ever does. Not planned |
 
 ## Project Structure
 
@@ -141,6 +141,7 @@ authoring types, the switcher, and the layer rules R1 to R6.
 | When | `npm run check` | `npm run check:built` |
 | --- | --- | --- |
 | Baseline, before this feature (T001) | 6503 ms | 3811 ms |
+| After this feature (T074) | 8852 ms | 3928 ms |
 | After this feature | — | — |
 
 Filled in during implementation. Spec 001's SC-003 allows 120 s; spec 003 left the two gates at about
@@ -152,3 +153,19 @@ Unchanged, with one deviation recorded above and nowhere else: the touch-target 
 rather than measured, and the plan says so in three places rather than implying CI proves it. No
 dependency, no credential, no runtime, and the engine still names no craft — now for the first time
 with something in it to check.
+
+## What implementation changed about this plan
+
+Three things, each recorded where it belongs and repeated here so a reviewer sees them together.
+
+1. **FR-020's mechanism.** The plan assumed a live region. Each step is its own page, so navigation
+   is a document change and a live region would have announced nothing. The position is carried in
+   the document title by `generateMetadata`, which is what a screen reader reads on arrival.
+2. **FR-014 offers rather than redirects.** A materials page that sent a returning learner straight
+   to their remembered step would make FR-013 impossible, since returning to the materials is the
+   action FR-013 exists to protect. `openingView` now decides which control the materials page
+   offers, not where the browser goes.
+3. **Client components take plain values.** A `Messages` object holds functions and cannot cross
+   into a client component; the build says so. `ResumeLink` and `KeepAwakeToggle` take resolved
+   strings and a list of addresses built by `src/app`, which is also where research D1 put
+   address-building. `LanguageSwitcher` had taken plain strings since spec 003 for this reason.

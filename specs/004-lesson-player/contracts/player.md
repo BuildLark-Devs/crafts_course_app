@@ -89,3 +89,22 @@ page and the offsets: `out\es\lesson\fondant-disc-lesson\step\3.html delivers th
 before the precaution, so a learner meets the warning after the cut: expected 1356 to be less than
 1293`, and the same for `en`. An ordering test that cannot fail is the failure mode this design
 exists to avoid, so it was made to fail on purpose before being trusted.
+
+## What no gate proves
+
+Recorded during implementation (T067).
+
+`tests/unit/touch-targets.test.tsx` asserts two things: that every control the player renders
+carries the shared class, and that the class sets `min-width` and `min-height` to the minimum
+declared once in `src/app/global.css`. Together they establish that the rule reaches the control.
+
+**They do not measure anything.** jsdom does no layout, so every element it renders is zero by zero,
+and a test asserting on a rendered width would pass or fail for reasons unconnected to FR-004.
+Writing one would be worse than writing none, because the suite would then appear to cover what it
+does not. Whether a browser honours the rule is checked by hand at 375 pixels, per quickstart §7.
+
+The same honesty applies to one thing the task list got wrong. T029 called for a live region to
+announce a step change. A live region announces changes *after* load, and each step here is its own
+page, so navigation is a new document and there is no change for it to announce: the region would
+have said nothing, while looking like coverage. What a screen reader reads on arrival is the
+document title, so `generateMetadata` carries the position, and the test asserts the title.

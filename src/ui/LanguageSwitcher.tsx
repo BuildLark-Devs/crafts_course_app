@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import type { LocaleCode } from '../core/index';
 import { storeLocale } from './locale-choice';
+import styles from './player.module.css';
 
 /**
  * The language switcher.
@@ -16,8 +17,16 @@ import { storeLocale } from './locale-choice';
  * because the address is what carries the locale (FR-012, FR-015).
  *
  * `src/ui` may not import `src/content`, so the words arrive as props already resolved from one
+import styles from './player.module.css';
  * catalogue. This component never sees a catalogue at all.
  */
+/*
+  The shared touch class was added by spec 004. FR-004's minimum is about every control a learner
+  taps with fondant on their fingers, and this one is on every page of the player: at 375 pixels it
+  measured 53 by 22, which the manual check in quickstart §7 found on its first run. No gate had
+  caught it, because the touch-target test rendered only the player's own navigation. It now renders
+  this too.
+*/
 export interface LanguageSwitcherProps {
   readonly current: LocaleCode;
   readonly other: LocaleCode;
@@ -40,6 +49,7 @@ export function LanguageSwitcher({
   return (
     <nav aria-label={label} data-current-locale={current}>
       <a
+        className={styles.control}
         href={otherHref}
         hrefLang={otherDocumentLanguage}
         lang={otherDocumentLanguage}

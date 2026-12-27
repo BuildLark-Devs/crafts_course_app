@@ -70,7 +70,12 @@ large touch targets, and an option to keep the screen awake.
 builds the imagery pipeline and generating them first would mean doing that work by hand and then
 again. The image slot and its alternative text are built here and verified with a committed
 placeholder asset, which is a test fixture and not generated imagery.
-**Status** planned.
+**Status** complete. Spec 002's rule that the engine names no craft had held vacuously for three
+specifications, because `src/engine` was a stub and the test scanned an empty directory; the engine
+now carries the course logic and the test fails if it is emptied. One thing this spec could not
+prove: no gate measures a 44 by 44 pixel control, because jsdom does no layout. The gates check that
+every control carries the shared class and that the class sets the minimum, and the rendered size is
+checked by hand.
 
 ### 005 · Reference imagery pipeline
 

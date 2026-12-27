@@ -118,3 +118,49 @@ describe('the address that states no locale carries no course text', () => {
     }
   });
 });
+
+/**
+ * How many pages there should be.
+ *
+ * SC-010 states it as a formula so the build can be checked against it rather than eyeballed:
+ * 2 × (1 + lessons + steps), being both locales times the course page, one materials page per
+ * lesson and one page per step. Added by spec 004 (T063, T064).
+ */
+describe('the build emitted a page for everything and nothing more', () => {
+  const lessons = content.course.units.flatMap((unit) => unit.lessons);
+  const steps = lessons.reduce((total, lesson) => total + lesson.steps.length, 0);
+
+  it('emitted 2 × (1 + lessons + steps) localised pages', () => {
+    const expected = 2 * (1 + lessons.length + steps);
+    const found: string[] = [];
+    for (const locale of LOCALE_CODES) {
+      const walk = (directory: string): void => {
+        for (const entry of readdirSync(directory, { withFileTypes: true })) {
+          const path = join(directory, entry.name);
+          if (entry.isDirectory()) walk(path);
+          else if (entry.name.endsWith('.html')) found.push(path);
+        }
+      };
+      // The locale's own page is a sibling file, not a directory, so it is counted separately.
+      found.push(join(OUT, `${locale}.html`));
+      walk(join(OUT, locale, 'lesson'));
+    }
+    expect(found, `pages found:\n${found.join('\n')}`).toHaveLength(expected);
+  });
+
+  it('emitted each lesson’s materials page and each of its steps, in both locales', () => {
+    // The count above could be satisfied by the wrong pages; this says which pages.
+    for (const locale of LOCALE_CODES) {
+      for (const lesson of lessons) {
+        expect(existsSync(join(OUT, locale, 'lesson', `${lesson.id}.html`))).toBe(true);
+        for (const step of lesson.steps) {
+          expect(
+            existsSync(
+              join(OUT, locale, 'lesson', lesson.id, 'step', `${step.position}.html`),
+            ),
+          ).toBe(true);
+        }
+      }
+    }
+  });
+});
