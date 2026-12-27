@@ -122,3 +122,27 @@ other's, and declares a matching document language. The root contains no course 
 
 This is checked in the artefact rather than in a browser on purpose (research D7): if the right
 words are already in the file, there is nothing left for client code to replace.
+
+---
+
+## Results, recorded on 2026-12-26
+
+Every scenario was run on branch `003-i18n-en-es`. Sections 1 to 5 and 8 are covered by the gates;
+sections 6 and 7 are browser steps that no test covers end to end, so they were done in a browser
+against `npm run dev`.
+
+| Section | Result |
+| --- | --- |
+| 1 · catalogue completeness | A missing key fails the type gate (`TS2741`). An **extra** key fails it too, by excess property checking (`TS2353`), which research D3 had predicted would need the test. A blank translation fails the test gate |
+| 2 · content completeness | Removing the `es` half of a title fails the type gate (`TS2741`) |
+| 3 · no string escapes the layer | `npm run lint` green. A visible literal and two joined translation calls each fail it, naming the file and line |
+| 4 · safety | Removing the Spanish half of the blade step's precaution fails the type gate and `next build` refuses it. One module reaches both catalogues, the dispatcher, and the test names it; the resolver reaches neither and contains no fallback expression |
+| 5 · pages per locale | `out/en.html` and `out/es.html`, one page each |
+| 6 · switching keeps your place | Clicking the switcher on `/es` went to `/en` and the whole page was English |
+| 7 · the choice survives, and the address wins | With `en` stored, `/` resolved to `/en`. Then `/es` rendered Spanish with `lang="es"` **while the stored choice was still `en`**: the address wins, as FR-015 requires |
+| 8 · nothing changes language after it appears | 8 assertions over `out/`. With `out/` absent all 8 fail loudly rather than skipping |
+
+Two incidental observations from the browser run. The plural forms resolve correctly through
+`Intl.PluralRules`: the page reads "1 unidad" and "1 unit", not "1 unidades". And `hrefLang` on the
+switcher's link is read back from the DOM as `hreflang`, so the capitalisation in the emitted HTML
+is the attribute HTML parses, not a stray one.

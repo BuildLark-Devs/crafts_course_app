@@ -165,10 +165,16 @@ Taken rather than estimated, so the cost this feature adds is a figure and not a
 | When | `npm run check` | Note |
 | --- | --- | --- |
 | Baseline, before any change (T002) | 6,107 ms | Spec 002 as merged: 59 modules, 92 tests |
-| After this feature (T072) | — | Filled in at the end of Phase 7 |
+| After this feature (T072) | 6561 ms | 16 test files, 130 tests |
+| The new built-output gate (T072) | 3744 ms | `npm run check:built`: a build plus 8 assertions over `out/` |
 
-Spec 001's SC-003 allows 120 s for the whole run, so there is a wide margin. The figure is recorded
-because an unmeasured claim about speed is worth nothing, not because it is close.
+Spec 001's SC-003 allows 120 s for the whole run. Both gates together take about 10.3 s, so there is
+a wide margin. The figure is recorded because an unmeasured claim about speed is worth nothing, not
+because it is close.
+
+SC-008 allows validation to add at most 5 s. What this feature added to `npm run check` is 454 ms,
+on 38 more tests; the separate built-output gate costs 3.7 s, almost all of it the build itself,
+which was not previously run by CI at all.
 
 ## Post-design Constitution Check
 

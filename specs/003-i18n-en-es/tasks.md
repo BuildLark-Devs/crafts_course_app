@@ -254,23 +254,23 @@ the other language. Close and reopen the browser and confirm the choice survived
 
 **Purpose**: The assertions that need a build to assert against, and the documentation.
 
-- [ ] T064 Write `tests/integration/built-pages.test.ts` asserting over the built `out/` directory
+- [X] T064 Write `tests/integration/built-pages.test.ts` asserting over the built `out/` directory
       that the number of pages under each locale is the same, per SC-004
-- [ ] T065 [P] Assert in `tests/integration/built-pages.test.ts` that every built page declares a
+- [X] T065 [P] Assert in `tests/integration/built-pages.test.ts` that every built page declares a
       document language matching the locale of its text, per SC-008
-- [ ] T066 [P] Assert in `tests/integration/built-pages.test.ts` that each built page's HTML already
+- [X] T066 [P] Assert in `tests/integration/built-pages.test.ts` that each built page's HTML already
       contains its own locale's text and none of the other's, so nothing remains for client code to
       replace, per SC-009 and research D7
-- [ ] T067 [P] Assert in `tests/integration/built-pages.test.ts` that the root's HTML contains no
+- [X] T067 [P] Assert in `tests/integration/built-pages.test.ts` that the root's HTML contains no
       course text in either language, per FR-017
-- [ ] T068 Update `docs/DEVELOPMENT.md` with how to add a message key, how to add a locale's half of
+- [X] T068 Update `docs/DEVELOPMENT.md` with how to add a message key, how to add a locale's half of
       a content field, and what each gate refuses
-- [ ] T069 [P] Update `CLAUDE.md` with the i18n facts that are easy to get wrong: the resolver takes
+- [X] T069 [P] Update `CLAUDE.md` with the i18n facts that are easy to get wrong: the resolver takes
       one catalogue, `MESSAGE_KEYS` is the authority, and a safety string may never fall back
-- [ ] T070 [P] Mark spec 003 complete in `docs/ROADMAP.md` and note that the untranslated
+- [X] T070 [P] Mark spec 003 complete in `docs/ROADMAP.md` and note that the untranslated
       placeholder deviation recorded in plan 002 has ended
-- [ ] T071 Run every scenario in `specs/003-i18n-en-es/quickstart.md` and record the result
-- [ ] T072 Measure `npm run check` and record the figure in `specs/003-i18n-en-es/plan.md` against
+- [X] T071 Run every scenario in `specs/003-i18n-en-es/quickstart.md` and record the result
+- [X] T072 Measure `npm run check` and record the figure in `specs/003-i18n-en-es/plan.md` against
       the baseline from T002, confirming the run stays inside spec 001's 120 s budget
 - [ ] T073 Open the pull request for branch `003-i18n-en-es` against `main`, describing what the
       feature guarantees and what it changed in spec 002's work. Do not merge

@@ -52,7 +52,8 @@ a lint rule that fails on hardcoded user-facing strings, and the convention for 
 content files.
 **Depends on** 001, 002.
 **Imagery** none · $0.00
-**Status** planned.
+**Status** complete. Spec 002's untranslated placeholder text, recorded in plan 002 as a deviation
+expiring with this spec, has ended: the project carries no outstanding deviation.
 
 ---
 

@@ -14,6 +14,11 @@ export default defineConfig({
     // Tests live outside src so that no test helper can be imported by
     // production code; see data-model.md, rule R5.
     include: ['tests/**/*.test.{ts,tsx}'],
+    // tests/built reads the emitted out/ directory, so it needs a build to have run first. It
+    // has its own gate, `npm run check:built`, which builds before it runs. Without this line
+    // the default suite passed or failed depending on whether anyone had built recently, which
+    // is exactly how it behaved when first wired up here.
+    exclude: ['**/node_modules/**', 'tests/built/**'],
   },
   resolve: {
     // Kept identical to the paths in tsconfig.json so an import resolves the
