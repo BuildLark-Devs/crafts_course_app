@@ -14,26 +14,26 @@ exists until it holds.
 
 **Goal**: baselines recorded, and the absence check standing before any of this spec's code does.
 
-- [ ] T001 Record the baselines by timing `npm run check` and `npm run check:built` on this branch
+- [X] T001 Record the baselines by timing `npm run check` and `npm run check:built` on this branch
       before any change, and confirm they match plan.md's 13,111 ms and 6,361 ms within reason; note
       any drift in plan.md rather than silently adopting a new number
-- [ ] T002 Write `scripts/check-no-exfiltration.mjs` per research D8, which is how FR-027 is
+- [X] T002 Write `scripts/check-no-exfiltration.mjs` per research D8, which is how FR-027 is
       established: assert `dependencies` in
       `package.json` is exactly `next`, `react`, `react-dom`; assert no file under `src/` mentions
       `fetch(`, `XMLHttpRequest`, `sendBeacon` or an absolute `http://` or `https://` URL; and assert
       the progress key name does not appear inside anything URL-shaped in `out/`
-- [ ] T003 Make the script print every surface it examined, and print `src/ NOT SCANNED` or
+- [X] T003 Make the script print every surface it examined, and print `src/ NOT SCANNED` or
       `out/ NOT SCANNED` rather than passing quietly when one is absent — spec 005's lesson, learned
       when `out/` was missing and a green check meant nothing (FR-028)
-- [ ] T004 Wire `node scripts/check-no-exfiltration.mjs` into `lint` in `package.json`. Unlike spec
+- [X] T004 Wire `node scripts/check-no-exfiltration.mjs` into `lint` in `package.json`. Unlike spec
       006's claims check it can join on day one, because `src/` and `package.json` already exist, and
       it then guards every phase after this one
-- [ ] T005 Prove failure 1: add `fetch('https://example.com')` to a file under `src/`, run the check,
+- [X] T005 Prove failure 1: add `fetch('https://example.com')` to a file under `src/`, run the check,
       record what it printed including the file it named, and remove it
-- [ ] T006 Prove failure 2: add a dependency to `package.json`, run the check, record the refusal, and
+- [X] T006 Prove failure 2: add a dependency to `package.json`, run the check, record the refusal, and
       remove it
-- [ ] T007 Prove failure 3: add a bare absolute URL under `src/`, run the check, record it, remove it
-- [ ] T008 Delete `out/`, run the check, and confirm it prints `out/ NOT SCANNED` and still decides
+- [X] T007 Prove failure 3: add a bare absolute URL under `src/`, run the check, record it, remove it
+- [X] T008 Delete `out/`, run the check, and confirm it prints `out/ NOT SCANNED` and still decides
       correctly on the other two surfaces rather than passing on nothing
 
 **Checkpoint**: `npm run check` green with the new check in it. No behaviour has changed.
