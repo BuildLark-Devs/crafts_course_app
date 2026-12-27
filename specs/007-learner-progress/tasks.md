@@ -264,19 +264,19 @@ makes it visible and reversible.
 
 **Goal**: told once, plainly, and everything still usable.
 
-- [ ] T073 [US5] Implement the once-per-load flag of research D7: a module-level flag in the browser,
+- [X] T073 [US5] Implement the once-per-load flag of research D7: a module-level flag in the browser,
       set the first time a write fails and checked afterwards. **Not** `sessionStorage` — the
       conditions that stop `localStorage` working generally stop that too, and remembering "I said
       this" in the thing that is broken is not a plan
-- [ ] T074 [US5] Show the message at the top of the step page, which is the only place a write is
+- [X] T074 [US5] Show the message at the top of the step page, which is the only place a write is
       attempted, phrased as a fact about the browser rather than an error the learner caused
-- [ ] T075 [US5] Add `storage.cannotSave` to both catalogues as one whole sentence (FR-017)
-- [ ] T076 [US5] Test: told once, and not told again on four more steps (FR-024, FR-025)
-- [ ] T077 [US5] Test that every lesson and every step still works when nothing can be saved (FR-026)
-- [ ] T078 [US5] Record in quickstart.md the honest limit D7 names: "once" means once per load of the
+- [X] T075 [US5] Add `storage.cannotSave` to both catalogues as one whole sentence (FR-017)
+- [X] T076 [US5] Test: told once, and not told again on four more steps (FR-024, FR-025)
+- [X] T077 [US5] Test that every lesson and every step still works when nothing can be saved (FR-026)
+- [X] T078 [US5] Record in quickstart.md the honest limit D7 names: "once" means once per load of the
       application, and a hard reload shows the message again. A reader who expected "once, ever"
       would be wrong and would have no way to find out
-- [ ] T079 [US5] Run `npm run check` and `npm run check:built`
+- [X] T079 [US5] Run `npm run check` and `npm run check:built`
 
 ---
 

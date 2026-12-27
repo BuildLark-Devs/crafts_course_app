@@ -49,3 +49,19 @@
   flex-basis: 100%;
   margin: 0;
 }
+
+/**
+ * The message a learner sees when nothing can be saved.
+ *
+ * Not red, not a warning triangle, not an alert. It is a fact about the browser rather than
+ * something the learner did wrong, and the lesson works perfectly without storage — only the coming
+ * back does not.
+ */
+
+.cannotSave {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--border, #999);
+  color: var(--text-muted, #555);
+  font-size: 0.9rem;
+}

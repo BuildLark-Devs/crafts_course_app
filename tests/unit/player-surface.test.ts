@@ -43,6 +43,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'StepNavigation',
       'StepView',
       'StepVisit',
+      // Spec 007, and a fourth component where the plan named three. It tells a learner, once, that
+      // this browser cannot save their place. It is not folded into StepVisit because that
+      // component renders nothing at all by contract — the comment above depends on it — and
+      // because what it reports is about the browser rather than about the step.
+      'StorageNotice',
     ]);
   });
 

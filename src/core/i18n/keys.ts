@@ -17,6 +17,7 @@ export const MESSAGE_KEYS = [
   'step.producesHeading',
   'lesson.open',
   'course.lessonsHeading',
+  'storage.cannotSave',
   'progress.notStarted',
   'progress.clearLesson',
   'progress.clearAll',

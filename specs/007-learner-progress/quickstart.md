@@ -65,7 +65,14 @@ step. You are told once that this browser cannot save your place. Move through f
 are not told again. Reload: you are told again, because "once" means once per load of the
 application — research D7 says so, and this is the limit it describes.
 
-Every lesson and every step must still work.
+Every lesson and every step must still work. Only the coming back does not.
+
+**What "once" is, exactly.** Once per load of the application. Moving between steps is a client-side
+transition and the message does not come back; reloading the page clears the flag and you are told
+again. That is as much as research D7 can honestly promise: the conditions that stop `localStorage`
+working generally stop `sessionStorage` working too, and remembering "I already said this" in the
+thing that is broken is not a plan. A reader who expected "once, ever" would be wrong, and this
+paragraph is how they find out.
 
 ## 7 · The absence check, made to fail
 

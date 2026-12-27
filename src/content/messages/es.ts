@@ -12,6 +12,8 @@ import type { MessageCatalogue } from '../../core/index';
 export const ES_MESSAGES = {
   'step.position': 'Paso {position} de {total}',
   'step.next': 'Paso siguiente',
+  'storage.cannotSave':
+    'Este navegador no puede guardar tu sitio, así que empezarás cada lección desde el principio.',
   'progress.notStarted': 'Sin empezar',
   'progress.clearLesson': 'Borrar el progreso de esta lección',
   'progress.clearAll': 'Borrar todo el progreso',

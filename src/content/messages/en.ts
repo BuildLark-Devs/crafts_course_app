@@ -14,6 +14,9 @@ import type { MessageCatalogue } from '../../core/index';
 export const EN_MESSAGES = {
   'step.position': 'Step {position} of {total}',
   'step.next': 'Next step',
+  // A fact about the browser, not an error the learner caused. One whole sentence (FR-017).
+  'storage.cannotSave':
+    'This browser cannot save your place, so you will start each lesson from the beginning.',
   'progress.notStarted': 'Not started',
   'progress.clearLesson': "Clear this lesson's progress",
   'progress.clearAll': 'Clear all progress',

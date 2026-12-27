@@ -104,6 +104,21 @@ once. It failed for real when `StepAdvance` landed — `expected [ 'KeepAwakeTog
 equal [ 'KeepAwakeToggle', …(6) ]`, naming the addition — and it will fail again in phases 4 and 5.
 T080 in phase 7 becomes the check that the final list is complete and still load-bearing.
 
+## A fourth component, where the plan named three
+
+`StorageNotice`. It tells a learner, once, that this browser cannot save their place, and it renders
+nothing at all until a write has actually failed, so somebody whose browser works never learns the
+message exists.
+
+It is not folded into `StepVisit`, which would have kept the count at three, because `StepVisit`
+renders nothing by contract and `player-surface.test.ts` leans on that in the argument it makes about
+not exposing a component that renders an instruction alone. Changing that contract to save a line in
+a plan would be the wrong trade. It also reports something about the browser rather than about the
+step, and it takes no lesson and no position for that reason.
+
+So this spec adds four: `StepAdvance`, `ProgressSummary`, `ClearProgress` and `StorageNotice`. The
+surface test failed four times, each in the phase that caused it, and was looked at each time.
+
 ## Artifacts
 
 | File | What |

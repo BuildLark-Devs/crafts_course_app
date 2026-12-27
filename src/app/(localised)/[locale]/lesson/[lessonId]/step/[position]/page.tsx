@@ -20,6 +20,7 @@ import {
   StepView,
   StepAdvance,
   StepVisit,
+  StorageNotice,
 } from '../../../../../../../ui/index';
 import { lessonAddress, stepAddress } from '../../../../../../addresses';
 import { assetHref, resolveAsset } from '../../../../../../assets';
@@ -176,6 +177,11 @@ export default async function StepPage({
         the learner presses on the last one.
       */}
       <StepVisit lessonId={lesson.id} position={place.position} />
+      {/*
+        Nothing at all unless a write has failed. A learner whose browser works never learns that
+        this message exists (FR-024, FR-025).
+      */}
+      <StorageNotice message={messages.t('storage.cannotSave')} />
     </main>
   );
 }
