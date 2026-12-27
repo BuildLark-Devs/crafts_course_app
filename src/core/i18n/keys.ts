@@ -25,6 +25,7 @@ export const MESSAGE_KEYS = [
   'lesson.substitutes',
   'lesson.time',
   'lesson.start',
+  'lesson.resume',
   'lesson.objective',
   'difficulty.beginner',
   'difficulty.intermediate',

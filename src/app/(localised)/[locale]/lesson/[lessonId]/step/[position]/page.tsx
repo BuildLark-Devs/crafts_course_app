@@ -14,7 +14,12 @@ import {
   stepBlocks,
   stepPosition,
 } from '../../../../../../../engine/index';
-import { StepNavigation, StepView } from '../../../../../../../ui/index';
+import {
+  KeepAwakeToggle,
+  StepNavigation,
+  StepView,
+  StepVisit,
+} from '../../../../../../../ui/index';
 import { assetAddress, lessonAddress, stepAddress } from '../../../../../../addresses';
 import { content } from '../../../../../../content';
 
@@ -128,6 +133,11 @@ export default async function StepPage({
           </ul>
         </section>
       ) : null}
+      <KeepAwakeToggle
+        offLabel={messages.t('keepAwake.off')}
+        onLabel={messages.t('keepAwake.on')}
+        unavailableLabel={messages.t('keepAwake.unavailable')}
+      />
       <StepNavigation
         materialsHref={lessonAddress(locale, lesson.id)}
         materialsLabel={messages.t('lesson.materials')}
@@ -144,6 +154,15 @@ export default async function StepPage({
             : stepAddress(locale, lesson.id, place.previous)
         }
         total={place.total}
+      />
+      {/*
+        Renders nothing; records that the learner reached this step, and that they reached the end
+        if this is the last one. FR-015 cannot be satisfied without the second half.
+      */}
+      <StepVisit
+        isLast={place.next === undefined}
+        lessonId={lesson.id}
+        position={place.position}
       />
     </main>
   );

@@ -233,28 +233,28 @@ tool in the content appears before the first step.
 **Independent Test**: Reach a middle step, close the browser, reopen the lesson, confirm the step.
 Turn the keep-awake option on and confirm the screen does not sleep.
 
-- [ ] T055 [US4] Create `src/ui/lesson-progress.ts` following `src/ui/locale-choice.ts` exactly: one
+- [X] T055 [US4] Create `src/ui/lesson-progress.ts` following `src/ui/locale-choice.ts` exactly: one
       key per lesson, every read and write wrapped, a refused read treated as simply no progress
       (FR-014, research D5)
-- [ ] T056 [US4] Record the position as a learner moves, and record that the end was reached, in
+- [X] T056 [US4] Record the position as a learner moves, and record that the end was reached, in
       `src/ui/lesson-progress.ts` (FR-026)
-- [ ] T057 [US4] Open a lesson at what `openingView` decides, in
+- [X] T057 [US4] Open a lesson at what `openingView` decides, in
       `src/app/(localised)/[locale]/lesson/[lessonId]/page.tsx`, so a lesson never opened starts at
       the materials, one stopped part-way at that step, and a finished one at the materials again
       (FR-014, FR-015, FR-016)
-- [ ] T058 [US4] Create `src/ui/KeepAwakeToggle.tsx` requesting the platform's screen wake lock,
+- [X] T058 [US4] Create `src/ui/KeepAwakeToggle.tsx` requesting the platform's screen wake lock,
       feature-detected, off unless the learner turns it on, released when the lesson is left, and
       re-acquired when the page becomes visible again because browsers drop the lock on a hidden tab
       (FR-017, FR-018)
-- [ ] T059 [US4] Tell the learner when the device will not honour the option, in
+- [X] T059 [US4] Tell the learner when the device will not honour the option, in
       `src/ui/KeepAwakeToggle.tsx`, rather than showing a control that claims to be on. This is the
       half of FR-017 that gets skipped
-- [ ] T060 [P] [US4] Add the message keys for the keep-awake control and its unavailable state to
+- [X] T060 [P] [US4] Add the message keys for the keep-awake control and its unavailable state to
       `src/core/i18n/keys.ts` and both catalogues
-- [ ] T061 [P] [US4] Write `tests/unit/lesson-progress.test.ts` asserting two lessons remember their
+- [X] T061 [P] [US4] Write `tests/unit/lesson-progress.test.ts` asserting two lessons remember their
       places independently, that a refused storage read yields no progress rather than throwing, and
       that reaching the end is recorded
-- [ ] T062 [P] [US4] Write `tests/unit/keep-awake.test.tsx` asserting the option is off until turned
+- [X] T062 [P] [US4] Write `tests/unit/keep-awake.test.tsx` asserting the option is off until turned
       on, that the lock is released on unmount, and that a browser without the API is reported as
       unavailable rather than silently ignored
 

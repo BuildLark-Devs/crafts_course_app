@@ -27,6 +27,7 @@ export const EN_MESSAGES = {
   'lesson.substitutes': 'Or instead:',
   'lesson.time': 'About {minutes} minutes',
   'lesson.start': 'Start the first step',
+  'lesson.resume': 'Carry on at step {position} of {total}',
   'lesson.objective': 'What you will learn',
   'difficulty.beginner': 'Beginner',
   'difficulty.intermediate': 'Intermediate',

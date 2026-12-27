@@ -25,6 +25,7 @@ export const ES_MESSAGES = {
   'lesson.substitutes': 'O en su lugar:',
   'lesson.time': 'Unos {minutes} minutos',
   'lesson.start': 'Empezar por el primer paso',
+  'lesson.resume': 'Seguir en el paso {position} de {total}',
   'lesson.objective': 'Lo que vas a aprender',
   'difficulty.beginner': 'Principiante',
   'difficulty.intermediate': 'Intermedio',

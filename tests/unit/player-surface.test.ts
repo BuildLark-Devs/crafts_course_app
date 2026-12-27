@@ -19,13 +19,18 @@ describe('the UI layer offers no way to render an instruction alone', () => {
   it('exports StepView and nothing else that renders a step’s text', () => {
     const components = Object.keys(ui).filter((name) => /^[A-Z]/.test(name));
     expect(components).toContain('StepView');
-    // If a component is added here that renders part of a step, this list is where the decision
-    // becomes visible, and the comment above says why that matters.
+    // This list is the point. Adding a component to src/ui fails this test, which is where the
+    // decision becomes visible rather than quiet: MaterialsView and then the three progress
+    // components each failed it on the way in, and each had to be looked at. None of them renders
+    // a step's text, and StepVisit renders nothing at all.
     expect(components.sort()).toEqual([
+      'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      'ResumeLink',
       'StepNavigation',
       'StepView',
+      'StepVisit',
     ]);
   });
 

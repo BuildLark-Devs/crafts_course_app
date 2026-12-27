@@ -10,10 +10,9 @@ import {
   type Lesson,
 } from '../../../../../core/index';
 import { findLesson, lessonOutlines } from '../../../../../engine/index';
-import { type MaterialRow, MaterialsView } from '../../../../../ui/index';
+import { type MaterialRow, MaterialsView, ResumeLink } from '../../../../../ui/index';
 import { stepAddress } from '../../../../addresses';
 import { content } from '../../../../content';
-import styles from '../../../../../ui/player.module.css';
 
 /**
  * What a lesson needs, before its first step.
@@ -104,11 +103,22 @@ export default async function LessonPage({
         templates={lesson.templates.map((id) => nameOf(id, 'templates'))}
         tools={lesson.tools.map((id) => nameOf(id, 'tools'))}
       />
-      <nav className={styles.controls}>
-        <a className={styles.control} href={stepAddress(locale, lesson.id, 1)}>
-          {messages.t('lesson.start')}
-        </a>
-      </nav>
+      {/*
+        Which control appears is openingView's decision, taken in the browser because progress lives
+        on the learner's device. It offers rather than redirects: see src/ui/ResumeLink.tsx for why
+        a redirect would make FR-013 impossible.
+      */}
+      <ResumeLink
+        lessonId={lesson.id}
+        startLabel={messages.t('lesson.start')}
+        steps={lesson.steps.map((_step, index) => ({
+          href: stepAddress(locale, lesson.id, index + 1),
+          label: messages.t('lesson.resume', {
+            position: index + 1,
+            total: lesson.steps.length,
+          }),
+        }))}
+      />
     </main>
   );
 }
