@@ -1,6 +1,6 @@
 import type { LocalisedText } from '../i18n/text';
 import type { CraftId, EntityId } from './ids';
-import type { Step } from './step';
+import type { Step, StepImage } from './step';
 import type { Difficulty, UnitOfMeasure } from './taxonomies';
 
 /** How much of a material a lesson needs. */
@@ -41,6 +41,19 @@ export interface Lesson {
   readonly tools: readonly EntityId[];
   /** May be empty: not every lesson works to a printed shape. */
   readonly templates: readonly EntityId[];
+  /**
+   * The picture a learner sees before they decide to start.
+   *
+   * Required, because FR-027 says every lesson has one and an optional field is a field somebody
+   * forgets. It is a `StepImage` rather than a bare identifier for the same reason a step's is: an
+   * image cannot exist here without alternative text, in both languages, and that obligation is
+   * unconditional rather than something a validator has to catch.
+   *
+   * Spec 006 found that this field did not exist at all, so FR-027 could not have been satisfied by
+   * any content. data-model.md did not name it.
+   */
+  readonly cover: StepImage;
+
   /** At least one, ordered. */
   readonly steps: readonly Step[];
   /** At least one decoration. */

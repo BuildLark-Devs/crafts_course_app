@@ -44,7 +44,8 @@ export const ES_MESSAGES = {
   // Safety strings. See the note in en.ts: these are the ones a substitution would endanger.
   'safety.edible':
     'Comestible: esta decoración está hecha con alimentos y se puede comer.',
-  'safety.notEdible': 'No comestible: esta decoración no se debe comer.',
+  'safety.notEdible': 'No comestible: esto no se debe comer.',
+  'safety.chokingHazard': 'Las piezas pequeñas y secas pueden provocar atragantamiento.',
   'safety.keepFromFood':
     'Mantén esta pieza lejos de los alimentos y fuera del alcance de los niños pequeños.',
   'safety.precautionHeading': 'Lee esto antes de empezar el paso',

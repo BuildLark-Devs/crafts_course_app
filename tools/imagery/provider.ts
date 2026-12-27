@@ -26,7 +26,12 @@ export type GenerationOutcome =
    * Money may have been spent and there is nothing to show for it. This outcome exists so that case
    * is visible rather than lost (FR-007).
    */
-  | { readonly status: 'unresolved'; readonly requestId: string };
+  | {
+      readonly status: 'unresolved';
+      readonly requestId: string;
+      /** The last thing the provider said, so the next run is not another blind guess. */
+      readonly lastSeen: string;
+    };
 
 export interface Provider {
   generate(request: GenerationRequest, credential: Credential): Promise<GenerationOutcome>;
@@ -57,8 +62,21 @@ export function stubProvider(options: {
       );
     },
     async download(_url, destination) {
-      const { copyFile } = await import('node:fs/promises');
-      await copyFile(options.fixture ?? 'public/assets/line-art/placeholder-step.svg', destination);
+      const { copyFile, writeFile } = await import('node:fs/promises');
+      if (options.fixture !== undefined) {
+        await copyFile(options.fixture, destination);
+        return;
+      }
+      // Bytes, not a copy of a shipped asset. This used to default to
+      // public/assets/line-art/placeholder-step.svg, which made the stub depend on a file that
+      // research D9 always said spec 006 would delete; when it went, four tests failed for a reason
+      // unrelated to anything they assert. A stub that needs the repository to be in a particular
+      // state is not a stub.
+      await writeFile(
+        destination,
+        '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">' +
+          '<rect width="160" height="120" fill="none" stroke="#999" stroke-width="2"/></svg>',
+      );
     },
   };
 }

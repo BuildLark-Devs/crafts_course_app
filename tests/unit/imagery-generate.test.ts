@@ -130,7 +130,11 @@ describe('a request that was accepted and never answered', () => {
   it('is recorded as unresolved, so possible spending is visible', async () => {
     const space = workspace();
     const provider = stubProvider({
-      outcome: { status: 'unresolved', requestId: 'req-7' },
+      outcome: {
+        status: 'unresolved',
+        requestId: 'req-7',
+        lastSeen: '{"status":"queued"}',
+      },
     });
     const outcome = await carryOut(
       ask(1, 'probe-unresolved', space),
@@ -139,7 +143,9 @@ describe('a request that was accepted and never answered', () => {
       space,
     );
 
-    expect(outcome.unresolved).toEqual(['probe-unresolved']);
+    expect(outcome.unresolved).toEqual([
+      { assetId: 'probe-unresolved', reason: '{"status":"queued"}' },
+    ]);
     const entry = readLedger(space.ledgerPath)[0];
     expect(entry?.status).toBe('unresolved');
     expect(entry?.requestId).toBe('req-7');
@@ -151,7 +157,12 @@ describe('a request that was accepted and never answered', () => {
 describe('what the maintainer is told afterwards', () => {
   it('reports the incurred cost, which is not the quoted cost', () => {
     const text = report(
-      { delivered: ['a'], failed: ['b'], unresolved: [], incurredUsd: 0.02 },
+      {
+        delivered: ['a'],
+        failed: [{ assetId: 'b', reason: 'the provider reported a failure' }],
+        unresolved: [],
+        incurredUsd: 0.02,
+      },
       0.05,
     );
     expect(text).toContain('Quoted     : $0.05');
@@ -161,7 +172,12 @@ describe('what the maintainer is told afterwards', () => {
 
   it('says plainly that an unresolved request may have cost money', () => {
     const text = report(
-      { delivered: [], failed: [], unresolved: ['a'], incurredUsd: 0.01 },
+      {
+        delivered: [],
+        failed: [],
+        unresolved: [{ assetId: 'a', reason: '{"status":"queued"}' }],
+        incurredUsd: 0.01,
+      },
       0.01,
     );
     expect(text).toContain('Money may have been spent');

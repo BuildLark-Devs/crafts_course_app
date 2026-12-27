@@ -1,7 +1,7 @@
 import type { AssetManifest } from '../../content/asset';
 import type { Diagnostic } from '../diagnostic';
 import type { ContentBundle, Rule } from '../types';
-import { CATALOGUE_ORDER_BASE, cataloguePath, walkSteps } from '../walk';
+import { CATALOGUE_ORDER_BASE, cataloguePath, walkLessons, walkSteps } from '../walk';
 
 /**
  * Content may only name an asset the repository actually holds.
@@ -44,6 +44,13 @@ const assetsExist: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
 
   // walkSteps rather than a walk of its own: a rule that walked the content its own way would drift
   // from the others, and the order a diagnostic carries is what sorts the report.
+  // Covers before steps. A lesson's cover is an asset reference like any other, and a rule that
+  // checked only steps would let a broken cover through — the kind of gap that makes a check look
+  // thorough while examining less than it appears to (spec 006).
+  for (const { lesson, path, order } of walkLessons(bundle)) {
+    check(lesson.cover.asset, `${path}.cover`, order);
+  }
+
   for (const { step, stepPath, order } of walkSteps(bundle)) {
     if (step.image !== undefined) check(step.image.asset, stepPath, order);
   }

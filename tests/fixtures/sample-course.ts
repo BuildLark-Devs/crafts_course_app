@@ -100,6 +100,13 @@ export const course: Course = {
           craft: 'fondant',
           difficulty: 'beginner',
           estimatedMinutes: 45,
+          cover: {
+            asset: 'placeholder-step',
+            alt: {
+              en: 'Fixture cover. The fixture declares its own manifest and needs no file on disk.',
+              es: 'Portada de la fixture. La fixture declara su propio manifiesto y no necesita fichero en disco.',
+            },
+          },
           materials: [
             {
               material: 'fondant-paste',
@@ -169,6 +176,13 @@ export const course: Course = {
           craft: 'cold-porcelain',
           difficulty: 'intermediate',
           estimatedMinutes: 90,
+          cover: {
+            asset: 'placeholder-step',
+            alt: {
+              en: 'Fixture cover. The fixture declares its own manifest and needs no file on disk.',
+              es: 'Portada de la fixture. La fixture declara su propio manifiesto y no necesita fichero en disco.',
+            },
+          },
           materials: [
             {
               material: 'cold-porcelain-paste',

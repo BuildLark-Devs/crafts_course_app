@@ -47,7 +47,8 @@ export const EN_MESSAGES = {
   // language must never be shown the other language's warning, and a missing half fails the build
   // exactly as a missing precaution does.
   'safety.edible': 'Edible: this decoration is made from food and may be eaten.',
-  'safety.notEdible': 'Not edible: this decoration must not be eaten.',
+  'safety.notEdible': 'Not edible: this must not be eaten.',
+  'safety.chokingHazard': 'Small dried pieces can cause choking.',
   'safety.keepFromFood':
     'Keep this piece away from food and out of the reach of small children.',
   'safety.precautionHeading': 'Read this before you start the step',

@@ -100,6 +100,11 @@ export default async function LessonPage({
         materials={materials}
         messages={messages}
         objective={localise(lesson.objective, locale)}
+        producesInedible={lesson.produces.some(
+          (id) =>
+            content.catalogue.decorations.find((item) => item.id === id)?.edible ===
+            false,
+        )}
         templates={lesson.templates.map((id) => nameOf(id, 'templates'))}
         tools={lesson.tools.map((id) => nameOf(id, 'tools'))}
       />

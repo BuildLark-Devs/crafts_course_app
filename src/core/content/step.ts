@@ -21,7 +21,13 @@ import type { Hazard } from './taxonomies';
  * is not conditional (research D3).
  */
 export interface StepImage {
-  /** Identifier of the asset. Whether the file exists is spec 008's check, not ours. */
+  /**
+   * Identifier of the asset.
+   *
+   * Whether the file exists stopped being somebody else's problem in spec 005: `R-UNKNOWN-ASSET`
+   * fails the build when content names an asset the manifest does not declare, and the built-output
+   * test confirms the file is served at the path the manifest states.
+   */
   readonly asset: string;
   /** What the image shows, in both languages. */
   readonly alt: LocalisedText;

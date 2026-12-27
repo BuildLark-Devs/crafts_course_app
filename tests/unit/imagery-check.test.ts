@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -15,7 +15,18 @@ import { type Workspace, workspaceAt } from '../../tools/imagery/workspace.ts';
  * tidy — and so none of them can disturb the repository while another test file reads it.
  */
 
-const PLACEHOLDER = 'public/assets/line-art/placeholder-step.svg';
+/**
+ * The bytes these fixtures are made of.
+ *
+ * Written here rather than copied from `public/`, which is what this file used to do. Copying made
+ * a shipped asset load-bearing for the test suite: when spec 006 removed placeholder-step.svg, as
+ * research D9 always said it would, nine tests failed for a reason that had nothing to do with what
+ * they assert. A fixture that depends on the repository being in a particular state is not hermetic,
+ * which is the property the comment above claims for this file.
+ */
+const SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">' +
+  '<rect width="160" height="120" fill="none" stroke="#999" stroke-width="2"/></svg>';
 let root: string | undefined;
 
 function entry(overrides: Partial<LedgerEntry> = {}): LedgerEntry {
@@ -51,9 +62,9 @@ async function workspace(
   );
 
   for (const file of options.files ?? [{ name: 'a-picture.svg' }]) {
-    copyFileSync(
-      PLACEHOLDER,
+    writeFileSync(
       join(space.publicRoot, 'assets', file.kind ?? 'line-art', file.name),
+      SVG,
     );
   }
   writeManifest(await buildManifest(space), space.manifestPath);
@@ -86,10 +97,7 @@ describe('a manifest entry whose file is missing', () => {
 describe('a file with no manifest entry', () => {
   it('fails, naming the file', async () => {
     const space = await workspace();
-    copyFileSync(
-      PLACEHOLDER,
-      join(space.publicRoot, 'assets', 'line-art', 'undeclared.svg'),
-    );
+    writeFileSync(join(space.publicRoot, 'assets', 'line-art', 'undeclared.svg'), SVG);
     const result = await check(space);
     expect(result.failures.join('\n')).toContain('undeclared.svg');
   });
@@ -128,10 +136,7 @@ describe('a fixture that has a ledger entry', () => {
 describe('a file whose format no kind ships', () => {
   it('fails, naming the extension and the one expected', async () => {
     const space = await workspace({ files: [{ name: 'a-picture.svg' }] });
-    copyFileSync(
-      PLACEHOLDER,
-      join(space.publicRoot, 'assets', 'photograph', 'photo.png'),
-    );
+    writeFileSync(join(space.publicRoot, 'assets', 'photograph', 'photo.png'), SVG);
     const result = await check(space);
     const message = result.failures.join('\n');
     expect(message).toContain('.png');

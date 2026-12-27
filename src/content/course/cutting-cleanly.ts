@@ -1,0 +1,162 @@
+import type { AuthoredLesson } from '../authoring';
+
+/** Lesson 4. Tools, and cutting cleanly. The blade hazard, and the one lesson that uses cutters. */
+export const cuttingCleanly: AuthoredLesson = {
+  id: 'cutting-cleanly',
+  title: { en: 'Tools, and cutting cleanly', es: 'Las herramientas y cortar limpio' },
+  objective: {
+    en: 'Shapes with edges that look cut rather than torn, and tools that still work next month.',
+    es: 'Formas con bordes que parecen cortados y no desgarrados, y herramientas que el mes que viene sigan sirviendo.',
+  },
+  craft: 'fondant',
+  difficulty: 'beginner',
+  estimatedMinutes: 40,
+  cover: {
+    asset: 'cutting-cleanly-cover',
+    alt: {
+      en: 'A cut fondant flower beside a flower cutter, a craft knife and a veining tool on a pale board.',
+      es: 'Una flor de fondant recortada junto a un cortador de flor, un bisturí y un marcador de nervios sobre una tabla clara.',
+    },
+  },
+  materials: [
+    { material: 'fondant-paste', quantity: { amount: 150, unit: 'g' }, substitutes: [] },
+    { material: 'cornstarch', quantity: { amount: 10, unit: 'g' }, substitutes: [] },
+  ],
+  tools: ['rolling-pin', 'flower-cutter', 'craft-knife', 'veining-tool', 'small-brush'],
+  templates: [],
+  steps: [
+    {
+      position: 1,
+      instruction: {
+        en: 'Lay your tools out before you roll anything. Paste starts drying the moment it is thin.',
+        es: 'Coloca las herramientas antes de estirar nada. La pasta empieza a secarse en cuanto está fina.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-1',
+        alt: {
+          en: 'A cutter, a craft knife, a veining tool and a brush laid in a row on a pale surface.',
+          es: 'Un cortador, un bisturí, un marcador de nervios y un pincel alineados sobre una superficie clara.',
+        },
+      },
+    },
+    {
+      position: 2,
+      instruction: {
+        en: 'Roll the paste thinner than you did for the disc, thin enough that it moves when you breathe on it.',
+        es: 'Estira la pasta más fina que para el disco, tanto que se mueva al soplarle.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-2',
+        alt: {
+          en: 'A very thin sheet of fondant on a dusted board, its edge lifting slightly.',
+          es: 'Una lámina de fondant muy fina sobre una tabla espolvoreada, con el borde levantándose un poco.',
+        },
+      },
+    },
+    {
+      position: 3,
+      instruction: {
+        en: 'Press the cutter straight down, then twist it a few degrees before lifting. The twist is what frees the edge.',
+        es: 'Aprieta el cortador recto hacia abajo y luego gíralo unos pocos grados antes de levantarlo. Ese giro es lo que libera el borde.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-3',
+        alt: {
+          en: 'A flower cutter pressed into thin paste, a hand twisting it slightly before lifting.',
+          es: 'Un cortador de flor hundido en la pasta fina, con una mano girándolo ligeramente antes de levantarlo.',
+        },
+      },
+      tip: {
+        en: 'Lifting without the twist is what tears an edge and leaves it looking chewed.',
+        es: 'Levantar sin ese giro es lo que desgarra el borde y lo deja con aspecto mordisqueado.',
+      },
+    },
+    {
+      position: 4,
+      instruction: {
+        en: 'Clear anything the cutter missed with the craft knife, resting the blade flat and drawing it once.',
+        es: 'Limpia lo que el cortador no haya cortado con el bisturí, apoyando la hoja plana y pasándola una sola vez.',
+      },
+      hazards: ['blade'],
+      precaution: {
+        en: 'The blade is sharp enough to cut you without resistance. Cut away from your holding hand, put the knife down between cuts, and never catch a falling blade.',
+        es: 'La hoja corta sin que notes resistencia. Corta en dirección contraria a la mano que sujeta, deja el bisturí en la mesa entre corte y corte, y nunca intentes agarrar una hoja que se cae.',
+      },
+      image: {
+        asset: 'cutting-cleanly-4',
+        alt: {
+          en: 'A craft knife held flat against thin paste, trimming a ragged edge, the other hand well clear.',
+          es: 'Un bisturí apoyado plano sobre la pasta fina, recortando un borde irregular, con la otra mano bien apartada.',
+        },
+      },
+    },
+    {
+      position: 5,
+      instruction: {
+        en: 'Mark the veins with the veining tool while the piece is still soft, pressing from the centre outwards.',
+        es: 'Marca los nervios con el marcador mientras la pieza siga blanda, apretando desde el centro hacia fuera.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-5',
+        alt: {
+          en: 'A veining tool drawing a line from the centre of a cut petal towards its edge.',
+          es: 'Un marcador de nervios trazando una línea desde el centro de un pétalo recortado hacia el borde.',
+        },
+      },
+    },
+    {
+      position: 6,
+      instruction: {
+        en: 'Brush away the loose cornstarch with the dry brush before the piece sets, or it dries into the surface.',
+        es: 'Barre la maicena suelta con el pincel seco antes de que la pieza endurezca, o se queda seca en la superficie.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-6',
+        alt: {
+          en: 'A small dry brush sweeping powder from the surface of a cut flower.',
+          es: 'Un pincel fino y seco barriendo el polvo de la superficie de una flor recortada.',
+        },
+      },
+    },
+    {
+      position: 7,
+      instruction: {
+        en: 'Leave the piece to firm up somewhere it is not touched. It holds its shape once it stops yielding to a light press at the edge.',
+        es: 'Deja la pieza endureciendo donde nadie la toque. Mantiene la forma cuando deja de ceder a una presión suave en el borde.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-7',
+        alt: {
+          en: 'A cut flower resting undisturbed on a board, a fingertip testing the firmness of one petal edge.',
+          es: 'Una flor recortada reposando sin que nadie la toque, con la yema probando la firmeza del borde de un pétalo.',
+        },
+      },
+    },
+    {
+      position: 8,
+      instruction: {
+        en: 'Wash and dry the cutter and the knife at once. Dried paste in a cutter is what ruins the next clean edge.',
+        es: 'Lava y seca el cortador y el bisturí en el acto. La pasta seca dentro de un cortador es lo que arruina el siguiente borde limpio.',
+      },
+      hazards: [],
+      image: {
+        asset: 'cutting-cleanly-8',
+        alt: {
+          en: 'A washed flower cutter and craft knife drying on a cloth, both free of paste.',
+          es: 'Un cortador de flor y un bisturí lavados secándose sobre un paño, los dos sin restos de pasta.',
+        },
+      },
+      tip: {
+        en: 'In cold porcelain the same cuts work, and the paste firms up harder, so trim before it sets rather than after.',
+        es: 'En porcelanicrón los mismos cortes funcionan, y la pasta endurece más, así que recorta antes de que fragüe y no después.',
+      },
+    },
+  ],
+  produces: ['fondant-cut-flower'],
+};

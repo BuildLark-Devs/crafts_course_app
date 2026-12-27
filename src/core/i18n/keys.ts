@@ -42,6 +42,7 @@ export const MESSAGE_KEYS = [
   'root.chooseLanguage',
   'safety.edible',
   'safety.notEdible',
+  'safety.chokingHazard',
   'safety.keepFromFood',
   'safety.precautionHeading',
   'hazard.heat',
