@@ -291,7 +291,7 @@ Turn the keep-awake option on and confirm the screen does not sleep.
       browser checks for touch targets, keep-awake and the screen reader, and record the results
 - [X] T074 Measure `npm run check` and `npm run check:built` and record both against the T001
       baselines in `specs/004-lesson-player/plan.md`
-- [ ] T075 Open the pull request for branch `004-lesson-player` against `main`, describing what the
+- [X] T075 Open the pull request for branch `004-lesson-player` against `main`, describing what the
       feature guarantees, what it changed in earlier specs' work, and what the gates do not prove.
       Do not merge
 
