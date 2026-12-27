@@ -40,69 +40,69 @@ files so that no two phases edit one file.
 
 ### The model change
 
-- [ ] T004 Define `StepImage` in `src/core/content/step.ts` with required `asset` (identifier of the
+- [X] T004 Define `StepImage` in `src/core/content/step.ts` with required `asset` (identifier of the
       asset, as `Step.image` carried before) and required `alt` (`LocalisedText`, what the image
       shows in both languages), and change `Step.image` from `string` to `StepImage`, keeping it
       optional: a step may have no image
-- [ ] T005 Extend `R-EMPTY-TEXT` in `src/core/validation/rules/structure.ts` to check a step image's
+- [X] T005 Extend `R-EMPTY-TEXT` in `src/core/validation/rules/structure.ts` to check a step image's
       `alt` per locale, naming the locale, exactly as it already does every other localised field
-- [ ] T006 Extend `R-EMPTY-ASSET` in `src/core/validation/rules/structure.ts` to check a step image's
+- [X] T006 Extend `R-EMPTY-ASSET` in `src/core/validation/rules/structure.ts` to check a step image's
       `asset`, as it already does a template's
-- [ ] T007 [P] Add an assertion to `tests/types/unrepresentable.ts` that a step image without `alt`
+- [X] T007 [P] Add an assertion to `tests/types/unrepresentable.ts` that a step image without `alt`
       does not compile, with the `@ts-expect-error` directive on the property rather than the
       declaration: TypeScript reports a missing property at the object literal and a mistyped one at
       the property, which spec 003 learned the hard way
-- [ ] T008 Add an image to one step of `src/content/course.ts`, pointing at
+- [X] T008 Add an image to one step of `src/content/course.ts`, pointing at
       `public/placeholder-step.svg`, with `alt` in both locales, so the slot is exercised rather than
       only typed
-- [ ] T009 [P] Add an image to one step of `tests/fixtures/sample-course.ts` on the same terms
+- [X] T009 [P] Add an image to one step of `tests/fixtures/sample-course.ts` on the same terms
 
 ### The engine
 
-- [ ] T010 Implement `lessonOutlines(course)` in `src/engine/outline.ts` returning every lesson in
+- [X] T010 Implement `lessonOutlines(course)` in `src/engine/outline.ts` returning every lesson in
       course order with its `lessonId`, `unitId` and `stepCount`, per data-model.md
-- [ ] T011 [P] Implement `findLesson(course, lessonId)` in `src/engine/outline.ts` returning the
+- [X] T011 [P] Implement `findLesson(course, lessonId)` in `src/engine/outline.ts` returning the
       lesson or nothing
-- [ ] T012 Implement `stepPosition(lesson, position)` in `src/engine/position.ts` returning
+- [X] T012 Implement `stepPosition(lesson, position)` in `src/engine/position.ts` returning
       `position`, `total`, `previous` and `next`, where `previous` and `next` are **absent rather
       than clamped** at the ends, so the UI can omit a control instead of rendering a dead one
       (FR-003)
-- [ ] T013 Implement `stepBlocks(step)` in `src/engine/blocks.ts` returning the ordered blocks
+- [X] T013 Implement `stepBlocks(step)` in `src/engine/blocks.ts` returning the ordered blocks
       `hazards`, `precaution`, `image`, `instruction`, `tip`, omitting those the step does not carry.
       This function is where constitution principle VI enters the interface: the order lives here and
       nowhere else (research D2)
-- [ ] T014 [P] Implement `isComplete(position, total)` in `src/engine/position.ts`, the one
+- [X] T014 [P] Implement `isComplete(position, total)` in `src/engine/position.ts`, the one
       definition of reaching the end, which FR-015 and FR-016 both read
-- [ ] T015 Implement `openingView(progress, total)` in `src/engine/position.ts` returning the
+- [X] T015 Implement `openingView(progress, total)` in `src/engine/position.ts` returning the
       materials when there is no progress or the end was reached, and the remembered step otherwise,
       per the table in data-model.md (FR-014, FR-015, FR-016)
-- [ ] T016 Export the engine surface from `src/engine/index.ts` per contract C1, importing nothing
+- [X] T016 Export the engine surface from `src/engine/index.ts` per contract C1, importing nothing
       but `core` and nothing that renders
-- [ ] T017 [P] Write `tests/unit/step-blocks.test.ts` asserting a precaution precedes an instruction,
+- [X] T017 [P] Write `tests/unit/step-blocks.test.ts` asserting a precaution precedes an instruction,
       hazards precede the precaution, a tip follows the instruction and is never of kind
       `precaution`, and that a step carrying none of them yields only an instruction
-- [ ] T018 [P] Write `tests/unit/step-position.test.ts` asserting no `previous` on the first step, no
+- [X] T018 [P] Write `tests/unit/step-position.test.ts` asserting no `previous` on the first step, no
       `next` on the last, a single-step lesson having neither, and `total` matching the lesson
-- [ ] T019 [P] Write `tests/unit/opening-view.test.ts` covering all three rows of data-model.md's
+- [X] T019 [P] Write `tests/unit/opening-view.test.ts` covering all three rows of data-model.md's
       table, including that a finished lesson opens at the materials rather than the last step
 
 ### Making the craft-free test able to fail
 
-- [ ] T020 Add a guard to `tests/unit/engine-craft-free.test.ts` asserting that `src/engine` exports
+- [X] T020 Add a guard to `tests/unit/engine-craft-free.test.ts` asserting that `src/engine` exports
       the functions contract C1 names and that there is a meaningful amount of source to scan. The
       test has passed for three specs by scanning an empty directory; without this it would go back
       to passing vacuously the day somebody empties the engine
-- [ ] T021 Prove the guard: empty `src/engine`, confirm `npm run test -- engine-craft-free` **fails**,
+- [X] T021 Prove the guard: empty `src/engine`, confirm `npm run test -- engine-craft-free` **fails**,
       then restore it
 
 ### The first styling in this repository
 
-- [ ] T022 Create `src/app/global.css` with a reset and the custom properties, including the minimum
+- [X] T022 Create `src/app/global.css` with a reset and the custom properties, including the minimum
       touch size declared once so the number in FR-004 exists in exactly one place, and import it
       from both root layouts
-- [ ] T023 Create `src/ui/player.module.css` with the shared class every interactive control carries,
+- [X] T023 Create `src/ui/player.module.css` with the shared class every interactive control carries,
       setting `min-width` and `min-height` to the declared minimum (FR-004)
-- [ ] T024 Run `npm run check` and confirm all four gates pass before any user story begins
+- [X] T024 Run `npm run check` and confirm all four gates pass before any user story begins
 
 **Checkpoint**: The model carries alternative text, the engine answers every question about order and
 position, and the craft-free rule is load-bearing.

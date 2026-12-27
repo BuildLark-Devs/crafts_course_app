@@ -47,6 +47,23 @@ export const precautionInOneLanguage: Step = {
   precaution: { en: 'The knife is sharp.' },
 };
 
+/**
+ * An image must say what it shows.
+ *
+ * A learner who cannot see the picture depends entirely on this text, and a step whose image has
+ * none is a step that teaches them less than it teaches everyone else (FR-021). The obligation is
+ * unconditional, so it needs no union: a required field on a required object is enough.
+ */
+export const imageWithoutAlternativeText: Step = {
+  position: 1,
+  instruction: { en: 'Roll the paste out.', es: 'Extiende la pasta.' },
+  hazards: [],
+  // The directive is on the property for the reason given above: a missing property inside an
+  // object is reported at that property, not at the declaration.
+  // @ts-expect-error an image cannot omit the text describing it
+  image: { asset: 'placeholder-step' },
+};
+
 /** A material must say whether it can be eaten. There is no default and no omitting it. */
 // @ts-expect-error a material cannot omit its edibility
 export const materialWithoutEdibility: Material = {

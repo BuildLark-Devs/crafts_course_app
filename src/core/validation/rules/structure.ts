@@ -178,10 +178,17 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
   }
 
   for (const context of walkSteps(bundle)) {
+    const fields: [string, LocalisedText][] = [['instruction', context.step.instruction]];
+    // An image's describing text is text a learner depends on, so it is checked like any other.
+    // The type system already refuses an image with no `alt` at all (research D3); what is left
+    // here is the half a type cannot see, an `alt` that is present and says nothing.
+    if (context.step.image !== undefined) {
+      fields.push(['image alternative text', context.step.image.alt]);
+    }
     check(
       context.stepPath,
       `step ${context.step.position} of lesson "${context.lesson.id}"`,
-      [['instruction', context.step.instruction]],
+      fields,
       context.order,
     );
   }
@@ -224,6 +231,22 @@ const catalogueCompleteness: Rule = (bundle: ContentBundle): readonly Diagnostic
         message: `template "${template.id}" names no asset.`,
         severity: 'error',
         order,
+      });
+    }
+  }
+
+  // A step's image names an asset on the same terms as a template does, so the same rule covers
+  // it. It lives here, beside the template's, rather than with the text rules: an asset is a file
+  // and not a sentence.
+  for (const context of walkSteps(bundle)) {
+    const { image } = context.step;
+    if (image !== undefined && blank(image.asset)) {
+      found.push({
+        rule: 'R-EMPTY-ASSET',
+        path: context.stepPath,
+        message: `step ${context.step.position} of lesson "${context.lesson.id}" has an image that names no asset.`,
+        severity: 'error',
+        order: context.order,
       });
     }
   }

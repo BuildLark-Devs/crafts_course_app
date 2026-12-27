@@ -131,6 +131,13 @@ export const course: Course = {
                 en: 'Roll it thin enough to see your hand through it.',
                 es: 'Extiéndela tan delgada que puedas ver tu mano a través.',
               },
+              image: {
+                asset: 'placeholder-step',
+                alt: {
+                  en: 'A thin sheet of paste with a hand visible behind it.',
+                  es: 'Una lámina delgada de pasta con una mano visible por detrás.',
+                },
+              },
               hazards: [],
               tip: {
                 en: 'Dust the board with cornstarch, not with more paste.',
