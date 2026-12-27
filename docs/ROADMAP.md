@@ -81,15 +81,16 @@ checked by hand.
 
 **Goal** The maintainer can produce the course's imagery reliably, know what it cost, and ship it
 inside the application.
-**Scope** The existing standalone Higgsfield prototype is rewritten as a documented authoring
-tool inside the repository, in English: generation with the cost shown before spending, a ledger
-recording model, prompt, request id and cost, a defined location and naming convention for
-imagery that ships as course content, and an optimisation step before anything is committed. The
-published application never calls a generation API. The Spanish-named prototype scripts at the
-repository root are retired by this spec.
+**Scope** The standalone Higgsfield prototype was rewritten as a documented authoring tool in
+`tools/imagery`, in English: generation with the cost shown before spending, a ledger recording
+model, prompt, request id and cost, a defined location and naming convention for imagery that
+ships as course content, and an optimisation step before anything is committed. The published
+application cannot call a generation API, and three checks say so. The Spanish-named prototype
+scripts are gone.
 **Depends on** 001.
-**Imagery** pipeline validation and style tests, ~10 images · ~$0.10
-**Status** planned.
+**Imagery** pipeline validation and style tests, ~10 images · ~$0.10 — budgeted and **not yet
+spent**: the pipeline is ready and was never run against the provider.
+**Status** complete.
 
 ### 006 · First real unit of content
 

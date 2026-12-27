@@ -35,7 +35,8 @@ playwright-report/
 test-results/
 
 # ---------------------------------------------------------------- generated media and indexes
-# Output of the Higgsfield prototype: regenerable, large, and not source.
+# Residue of the retired prototype (spec 005). The scripts are gone; these entries stay because a
+# maintainer who ran them still has the files, and they must not be committed now any more than then.
 Imágenes y Videos/
 galeria-datos.js
 generaciones.json

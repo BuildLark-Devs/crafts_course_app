@@ -298,16 +298,16 @@ allowed to be is allowed on purpose.
 
 **Independent Test**: The prototype's files are absent and nothing refers to them.
 
-- [ ] T070 [US5] Delete `generar.ps1`, `actualizar-galeria.ps1` and `galeria.html` from the
+- [X] T070 [US5] Delete `generar.ps1`, `actualizar-galeria.ps1` and `galeria.html` from the
       repository root (FR-025, FR-028). The gallery is not replaced: reviewing generated imagery is
       out of scope by the maintainer's decision
-- [ ] T071 [P] [US5] Correct every reference to the prototype in `.specify/memory/constitution.md`
+- [X] T071 [P] [US5] Correct every reference to the prototype in `.specify/memory/constitution.md`
       (FR-026)
-- [ ] T072 [P] [US5] Correct every reference to the prototype in `docs/ROADMAP.md`, and mark spec 005
+- [X] T072 [P] [US5] Correct every reference to the prototype in `docs/ROADMAP.md`, and mark spec 005
       complete
-- [ ] T073 [P] [US5] Replace the prototype row in the "Where things are" table of `CLAUDE.md` with
+- [X] T073 [P] [US5] Replace the prototype row in the "Where things are" table of `CLAUDE.md` with
       the authoring tool, and add the facts about this feature that are easy to get wrong
-- [ ] T074 [US5] Search the whole repository for `generar`, `galeria`, `generaciones.json` and
+- [X] T074 [US5] Search the whole repository for `generar`, `galeria`, `generaciones.json` and
       `.ps1`, and confirm nothing outside `specs/` still refers to them
 
 **Checkpoint**: One way to produce an image, and the documentation names it.
