@@ -23,19 +23,19 @@ last task is to leave the pipeline ready and say so.
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm run check` and `npm run check:built` on branch `005-imagery-pipeline` before any
+- [X] T001 Run `npm run check` and `npm run check:built` on branch `005-imagery-pipeline` before any
       change and record both baselines in the Measurements table of
       `specs/005-imagery-pipeline/plan.md`
-- [ ] T002 Declare `sharp` at `^0.35.6` in `devDependencies` in `package.json`, matching the version
+- [X] T002 Declare `sharp` at `^0.35.6` in `devDependencies` in `package.json`, matching the version
       npm already resolves as an optional dependency of `next@16.5.3`, and confirm with
       `npm ls sharp` that the install does not change. It is declared because an optional dependency
       may be skipped (research D2)
-- [ ] T003 [P] Create `imagery/` with `ledger.jsonl` (empty) and `originals/.gitkeep`, and
+- [X] T003 [P] Create `imagery/` with `ledger.jsonl` (empty) and `originals/.gitkeep`, and
       `public/assets/photograph/` and `public/assets/line-art/`, the one stated location under the
       one stated naming convention, per contract C5 (FR-013)
-- [ ] T004 [P] Add `imagery/originals/` to `.gitignore`, so the provider's original cannot enter the
+- [X] T004 [P] Add `imagery/originals/` to `.gitignore`, so the provider's original cannot enter the
       repository (FR-017)
-- [ ] T005 Change the lint invocation in `package.json` from `depcruise src tests` to
+- [X] T005 Change the lint invocation in `package.json` from `depcruise src tests` to
       `depcruise src tests tools`, so the tool is cruised and cannot import `src/app`, `src/ui` or
       `src/content`. Adding files under `tools/` puts them under no rule without this (research D1)
 

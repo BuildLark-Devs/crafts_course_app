@@ -100,4 +100,4 @@ Filled during implementation.
 
 | Gate | Before | After |
 | --- | --- | --- |
-| Baseline, before this feature (T001) | — | — |
+| Baseline, before this feature (T001) | 8706 ms | 4696 ms |

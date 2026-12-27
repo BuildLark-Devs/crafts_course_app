@@ -50,3 +50,10 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# ---------------------------------------------------------------- imagery originals
+# What the provider returns, before optimisation. Only the optimised file ships, so the original
+# never enters the repository (spec 005, FR-017). The directory itself is kept so the tool has
+# somewhere to write without creating it, and so the convention is visible to the next person.
+imagery/originals/*
+!imagery/originals/.gitkeep
