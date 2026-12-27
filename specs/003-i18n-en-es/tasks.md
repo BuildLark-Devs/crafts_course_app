@@ -272,7 +272,7 @@ the other language. Close and reopen the browser and confirm the choice survived
 - [X] T071 Run every scenario in `specs/003-i18n-en-es/quickstart.md` and record the result
 - [X] T072 Measure `npm run check` and record the figure in `specs/003-i18n-en-es/plan.md` against
       the baseline from T002, confirming the run stays inside spec 001's 120 s budget
-- [ ] T073 Open the pull request for branch `003-i18n-en-es` against `main`, describing what the
+- [X] T073 Open the pull request for branch `003-i18n-en-es` against `main`, describing what the
       feature guarantees and what it changed in spec 002's work. Do not merge
 
 ---
