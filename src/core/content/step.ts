@@ -9,13 +9,31 @@ import type { Hazard } from './taxonomies';
  * right one, so hazards are data and the obligation is carried by the type: a step that declares a
  * hazard and omits its precaution does not compile (research D2).
  */
+/**
+ * A step's image.
+ *
+ * `alt` is required and has no default, on the same terms as a material's edibility in spec 002:
+ * an image without text describing it cannot be expressed at all rather than merely being
+ * discouraged (FR-021).
+ *
+ * This needs no discriminated union. The one below exists because a precaution is required *only
+ * when* a hazard is declared, which is a conditional obligation; an image having alternative text
+ * is not conditional (research D3).
+ */
+export interface StepImage {
+  /** Identifier of the asset. Whether the file exists is spec 008's check, not ours. */
+  readonly asset: string;
+  /** What the image shows, in both languages. */
+  readonly alt: LocalisedText;
+}
+
 interface StepBase {
   /** 1-based. Contiguous within a lesson, no gaps and no duplicates. */
   readonly position: number;
   /** What the learner does. Required and never empty. */
   readonly instruction: LocalisedText;
   /** Absent means the step is understandable from its text alone. */
-  readonly image?: string;
+  readonly image?: StepImage;
   /** Absent means the step is not separately timed; the lesson's total still applies. */
   readonly durationMinutes?: number;
   /** Absent means there is nothing to add. A tip is never a substitute for a precaution. */

@@ -66,8 +66,16 @@ expiring with this spec, has ended: the project carries no outstanding deviation
 shown before the first step, instructional images with alt text, estimated time and difficulty,
 large touch targets, and an option to keep the screen awake.
 **Depends on** 002, 003.
-**Imagery** one sample lesson, ~8 images · ~$0.08
-**Status** planned.
+**Imagery** none · $0.00 — the eight sample-lesson images are moved to spec 006, because spec 005
+builds the imagery pipeline and generating them first would mean doing that work by hand and then
+again. The image slot and its alternative text are built here and verified with a committed
+placeholder asset, which is a test fixture and not generated imagery.
+**Status** complete. Spec 002's rule that the engine names no craft had held vacuously for three
+specifications, because `src/engine` was a stub and the test scanned an empty directory; the engine
+now carries the course logic and the test fails if it is emptied. One thing this spec could not
+prove: no gate measures a 44 by 44 pixel control, because jsdom does no layout. The gates check that
+every control carries the shared class and that the class sets the minimum, and the rendered size is
+checked by hand.
 
 ### 005 · Reference imagery pipeline
 
@@ -90,7 +98,8 @@ repository root are retired by this spec.
 conservation, colouring, tools, and the basic shapes every figure is built from, for both
 fondant and cold porcelain, with substitutions stated explicitly.
 **Depends on** 004, 005.
-**Imagery** about six lessons of roughly eight steps, plus covers, ~60 images · ~$0.60
+**Imagery** about six lessons of roughly eight steps, plus covers, ~60 images, plus the eight the
+lesson player's sample lesson needed and did not generate, ~68 images · ~$0.68
 **Status** planned.
 
 ### 007 · Learner progress
@@ -169,9 +178,9 @@ tuning, and offline availability of visited lessons and their templates.
 | 001 · Scaffold and CI | 0 | $0.00 |
 | 002 · Content model | 0 | $0.00 |
 | 003 · Internationalisation | 0 | $0.00 |
-| 004 · Lesson player | 8 | $0.08 |
+| 004 · Lesson player | 0 | $0.00 |
 | 005 · Imagery pipeline | 10 | $0.10 |
-| 006 · First real unit | 60 | $0.60 |
+| 006 · First real unit | 68 | $0.68 |
 | 007 · Learner progress | 0 | $0.00 |
 | 008 · Printable templates | 0 | $0.00 |
 | 009 · Design library | 45 | $0.45 |

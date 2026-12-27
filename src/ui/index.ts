@@ -4,6 +4,19 @@
  * May import engine and core, never content; see data-model.md, rule R4.
  */
 export type { LanguageSwitcherProps } from './LanguageSwitcher';
+export type { MaterialRow, MaterialsViewProps } from './MaterialsView';
+export { MaterialsView } from './MaterialsView';
+export type { KeepAwakeToggleProps } from './KeepAwakeToggle';
+export { KeepAwakeToggle } from './KeepAwakeToggle';
+export { readProgress, recordVisit, storeProgress } from './lesson-progress';
+export type { ResumeLinkProps } from './ResumeLink';
+export { ResumeLink } from './ResumeLink';
+export type { StepNavigationProps } from './StepNavigation';
+export type { StepVisitProps } from './StepVisit';
+export { StepVisit } from './StepVisit';
+export { StepNavigation } from './StepNavigation';
+export type { StepViewProps } from './StepView';
+export { StepView } from './StepView';
 export { LanguageSwitcher } from './LanguageSwitcher';
 export {
   preferredLocale,

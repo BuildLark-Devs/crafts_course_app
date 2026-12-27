@@ -266,3 +266,41 @@ path can show a Spanish reader the English one.
 `edibilityKey` and `hazardKey` in `src/core/content/labels.ts` map a structured fact to one key.
 Never build such a label from pieces: "no comestible" is not "not" plus "comestible" in the order an
 English-shaped template would assume.
+
+## The lesson player
+
+Added by spec 004. Two more things the platform already does, so again no dependency:
+
+- **Styling is plain CSS and CSS Modules**, both built into Next.js. One global stylesheet carries the
+  reset and the custom properties, including the minimum touch size, declared once so the number in
+  FR-004 exists in a single place. Components use CSS Modules, which are scoped and need no naming
+  discipline. A utility framework would be a large dependency for a handful of pages, and runtime
+  CSS-in-JS would ship a runtime to a static site.
+- **Keeping the screen awake is the Screen Wake Lock API.** It is feature-detected, off unless the
+  learner asks, released when they leave a lesson, and re-acquired when the page becomes visible
+  again, because browsers drop the lock on a hidden tab. When the device will not honour it the
+  learner is told, rather than shown a control that claims to be on.
+
+### How the player divides the work
+
+| Layer | What it decides |
+| --- | --- |
+| `src/engine` | Which step, in what order, and what finishing means |
+| `src/ui` | How it looks and what a screen reader hears |
+| `src/app` | What the addresses are, and resolving references against the catalogue |
+
+Addresses are `/{locale}/lesson/{lessonId}` and `/{locale}/lesson/{lessonId}/step/{position}`,
+with no unit segment: a lesson identifier is unique within its kind, and an address carrying the
+unit would break every bookmark the day a lesson moves between units.
+
+### What each gate refuses, and what none of them does
+
+- `npm run typecheck` refuses a step image with no `alt`.
+- `npm run test` refuses an `alt` that is blank in either language, a precaution rendered after
+  its instruction, a collapsed or hidden precaution, a tip in a precaution's place, an engine with
+  nothing in it, and a component added to `src/ui` without somebody looking at the list.
+- `npm run check:built` refuses a built step page whose precaution arrives after its instruction in
+  the bytes, and a build whose page count is not `2 × (1 + lessons + steps)`.
+- **Nothing refuses a control smaller than 44 by 44 pixels.** jsdom does no layout, so the gates check
+  that every control carries the shared class and that the class sets the minimum; the rendered size
+  is checked by hand. See `specs/004-lesson-player/contracts/player.md`.

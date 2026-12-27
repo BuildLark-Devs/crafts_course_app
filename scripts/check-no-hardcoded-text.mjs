@@ -67,7 +67,11 @@ function findings(file) {
   // A JSX text node: between a closing > and an opening <, containing no braces or tags.
   for (const match of stripped.matchAll(/>([^<>{}]*)</g)) {
     const text = (match[1] ?? '').trim();
-    if (HAS_WORDS.test(text) && PROSE_ONLY.test(text)) {
+    // Not a text node if that > closed an arrow. "=> Promise<void>" in a type annotation looks
+    // exactly like prose between two tags, and spec 004 hit it writing the wake lock's types.
+    // Real JSX after an arrow begins with its own tag, so the match there holds no words.
+    const arrow = stripped[(match.index ?? 0) - 1] === '=';
+    if (!arrow && HAS_WORDS.test(text) && PROSE_ONLY.test(text)) {
       found.push({
         line: lineOf(match.index ?? 0),
         what: `user-facing text "${text}" is not resolved through the i18n layer`,

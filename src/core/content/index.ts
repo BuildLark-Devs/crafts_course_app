@@ -10,6 +10,6 @@ export type { Decoration } from './decoration';
 export { edibilityKey, hazardKey } from './labels';
 export type { CraftId, EntityId, OccasionId } from './ids';
 export type { Lesson, LessonMaterial, Quantity } from './lesson';
-export type { HazardousStep, SafeStep, Step } from './step';
+export type { HazardousStep, SafeStep, Step, StepImage } from './step';
 export type { Difficulty, Hazard, UnitOfMeasure } from './taxonomies';
 export { compareDifficulty, DIFFICULTY_ORDER } from './taxonomies';

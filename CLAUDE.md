@@ -87,6 +87,32 @@ Added by spec 003. The facts that are easy to get wrong:
 - **`npm run check:built` is a second gate.** It builds, then reads `out/`. CI runs it after
   `npm run check`.
 
+## The lesson player
+
+Added by spec 004. The facts that are easy to get wrong:
+
+- **The UI is handed ordered blocks, never a step.** `stepBlocks` in the engine puts hazards, then
+  the precaution, then the image, then the instruction, then the tip. A component that received a
+  step would have a precaution and an instruction to arrange, and arranging them is the decision the
+  design removes. `src/ui` exports no component that renders an instruction alone, and
+  `tests/unit/player-surface.test.ts` fails when a component is added so that somebody looks.
+- **The engine owns order, position and completion; `src/app` owns addresses.** A function
+  returning which step comes next has no reason to know what a URL looks like. Addresses carry no
+  unit segment: a lesson identifier is unique within its kind, and the unit in the address would
+  break every bookmark when a lesson moves.
+- **An image cannot exist without alternative text.** `Step.image` is an object with a required
+  `asset` and a required `alt` per locale. No union is needed; unlike a precaution, which is
+  required *only when* a hazard is declared, this obligation is unconditional.
+- **The precaution's place is checked four times, on purpose**: in the engine, in the rendered view,
+  in the accessibility tree, and at byte offsets in every built step page in both locales. With the
+  blocks reversed, all of them fail; that was confirmed rather than assumed.
+- **A client component takes plain values only.** `Messages` holds functions and cannot cross the
+  boundary. Resolve the strings and build the addresses in `src/app` and pass those.
+- **No gate measures a touch target.** jsdom does no layout. The gates check the class and the
+  stylesheet rule; 44 by 44 pixels is checked by hand at 375 pixels, per the quickstart.
+- **The materials page offers a resume control and does not redirect**, because redirecting would
+  make returning to the materials impossible, which is the one thing FR-013 protects.
+
 ## Before asking for review
 
 ```bash

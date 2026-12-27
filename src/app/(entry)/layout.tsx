@@ -1,3 +1,4 @@
+import '../global.css';
 import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import { DEFAULT_LOCALE, localeOf } from '../../core/index';

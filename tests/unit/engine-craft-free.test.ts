@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import * as engine from '../../src/engine/index';
 import {
   CRAFTS,
   DECORATIONS,
@@ -62,6 +63,43 @@ function forbiddenWords(): string[] {
   }
   return [...words].filter((word) => word.length > 3);
 }
+
+/**
+ * The engine has something in it.
+ *
+ * Added by spec 004, and it is a correction rather than an addition. For three specifications this
+ * file scanned `src/engine` while `src/engine` was a seven-line stub, found no craft name in an
+ * empty directory, and passed. That is not a test, and the pull request for spec 002 said so.
+ *
+ * The engine now answers every question about a learner's position in a lesson, so the rule is
+ * load-bearing. This guard is what keeps it that way: emptying the engine must fail here rather
+ * than quietly returning the check to scanning nothing.
+ */
+describe('the engine is not empty, so the check above means something', () => {
+  const EXPECTED_EXPORTS = [
+    'stepBlocks',
+    'stepPosition',
+    'isComplete',
+    'openingView',
+    'lessonOutlines',
+    'findLesson',
+  ] as const;
+
+  it('exports what contract C1 names', () => {
+    for (const name of EXPECTED_EXPORTS) {
+      expect(Object.keys(engine), `src/engine should export ${name}`).toContain(name);
+    }
+  });
+
+  it('has a meaningful amount of source to scan', () => {
+    const source = sourceFiles('src/engine')
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    // Not a style rule. A stub passes the craft-free check for the same reason an empty file does,
+    // and the point of this number is that the check cannot go back to scanning nothing.
+    expect(withoutComments(source).trim().length).toBeGreaterThan(500);
+  });
+});
 
 describe('the engine knows no craft', () => {
   const words = forbiddenWords();

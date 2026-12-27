@@ -69,6 +69,15 @@ export const course: AuthoredCourse = {
                 en: 'Roll it out to an even thickness, dusting with cornstarch.',
                 es: 'Extiéndela con el rodillo a un grosor parejo, espolvoreando maicena.',
               },
+              // Points at the committed placeholder. The real images arrive with spec 006, once
+              // spec 005 has built the pipeline; what is exercised here is the slot and its text.
+              image: {
+                asset: 'placeholder-step',
+                alt: {
+                  en: 'A rolled disc of paste on a dusted board, seen from above.',
+                  es: 'Un disco de pasta extendido sobre una tabla espolvoreada, visto desde arriba.',
+                },
+              },
               hazards: [],
               tip: {
                 en: 'Turn the paste a quarter turn between rolls so it stays round.',

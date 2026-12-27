@@ -1,0 +1,86 @@
+/*
+ * The player's own styling.
+ *
+ * `.control` is the shared class every interactive element carries. The gates assert that it is
+ * present and that it sets the minimum; they do not measure anything, because jsdom does no layout
+ * (research D7). The quickstart carries a manual check at 375 pixels, and the plan records that the
+ * minimum is checked rather than measured.
+ */
+
+.control {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  gap: var(--touch-gap);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--step-gap);
+}
+
+/*
+ * A precaution. It is never collapsed, never behind a control, and never below the instruction:
+ * the order comes from the engine and this only has to avoid undoing it (research D2).
+ */
+.precaution {
+  border: 2px solid var(--warning-edge);
+  border-left-width: 6px;
+  background: var(--warning-paper);
+  color: var(--warning-ink);
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  margin: 0 0 var(--step-gap);
+  font-weight: 600;
+}
+
+.hazards {
+  margin: 0 0 0.5rem;
+  color: var(--warning-ink);
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* A tip is quiet and plain, so it cannot be mistaken for the box above (FR-007). */
+.tip {
+  border-left: 3px solid var(--rule);
+  padding-left: 0.75rem;
+  margin-top: var(--step-gap);
+  color: var(--quiet);
+  font-style: italic;
+}
+
+.instruction {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.position {
+  color: var(--quiet);
+  margin: 0 0 0.5rem;
+}
+
+.list {
+  padding-left: 1.25rem;
+}
+
+.substitutes {
+  color: var(--quiet);
+}
+
+.inedible {
+  color: var(--warning-ink);
+  font-weight: 600;
+}

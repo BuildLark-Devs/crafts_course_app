@@ -1,15 +1,17 @@
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
+import { lessonAddress } from '../../addresses';
 import { content } from '../../content';
 
 /**
- * The placeholder page, now in whichever language its address states.
+ * The course, in whichever language its address states.
  *
  * Importing `../../content` is what puts validation into the build graph, so `next build` runs it
- * while generating this page. A validation step nothing imports validates nothing (T032).
+ * while generating this page. A validation step nothing imports validates nothing (spec 003, T032).
  *
- * Spec 004 replaces this with the lesson player.
+ * Spec 004 gives this page the one thing the player needed from it: a link to every lesson. A
+ * player nothing links to is a player a learner never finds (FR-025).
  */
 export default async function LocalisedHomePage({
   params,
@@ -22,25 +24,44 @@ export default async function LocalisedHomePage({
   }
 
   // One catalogue, chosen once, for this page's language. Nothing downstream holds the pair, which
-  // is what keeps a fallback unrepresentable rather than merely discouraged (research D2).
+  // is what keeps a fallback unrepresentable rather than merely discouraged (spec 003, research D2).
   const messages = createMessages(locale, catalogueFor(locale));
   const { course } = content;
-  const lessons = course.units.reduce((total, unit) => total + unit.lessons.length, 0);
+  const lessonCount = course.units.reduce(
+    (total, unit) => total + unit.lessons.length,
+    0,
+  );
 
   return (
     <main>
       <h1>{localise(course.title, locale)}</h1>
       <p>{localise(course.description, locale)}</p>
-      <h2>{messages.t('home.unitsHeading')}</h2>
+      <h2>{messages.t('course.lessonsHeading')}</h2>
+      {/* How big the course is, which is worth knowing before committing to it. One whole
+          sentence from one key, pluralised by the locale's own rules (spec 003). */}
+      <p>{messages.count('course.lessonCount', lessonCount)}</p>
       {/*
-        Two whole sentences in two elements, not one sentence assembled from two translated pieces
-        joined by a literal comma. The first draft of this page did exactly that, and it is the
-        mistake FR-009 exists to prevent: the join reads naturally in English and the comma lands in
-        the wrong place in another language.
+        Every lesson, by name, linked, grouped under its unit. Spec 003 counted the units and the
+        lessons here as two whole sentences; a count is no use to somebody who came to make
+        something, so the counts give way to the lessons themselves.
+
+        The unit is shown but is not part of the address: see src/app/addresses.ts.
       */}
       <ul>
-        <li>{messages.count('home.unitCount', course.units.length)}</li>
-        <li>{messages.count('home.lessonCount', lessons)}</li>
+        {course.units.map((unit) => (
+          <li key={unit.id}>
+            {localise(unit.title, locale)}
+            <ul>
+              {unit.lessons.map((lesson) => (
+                <li key={lesson.id}>
+                  <a href={lessonAddress(locale, lesson.id)}>
+                    {localise(lesson.title, locale)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </main>
   );

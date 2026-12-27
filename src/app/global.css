@@ -1,0 +1,58 @@
+/*
+ * The first styling in this repository, added by spec 004.
+ *
+ * Plain CSS and CSS Modules, both built into Next.js, so this costs no dependency. The minimum
+ * touch size is declared here, once, so the number in FR-004 exists in a single place: a learner
+ * with fondant on their fingers hits a control without looking closely, and a value repeated at
+ * every call site is a value that drifts.
+ */
+
+:root {
+  /* FR-004. Changing this changes every control; see src/ui/player.module.css. */
+  --touch-min: 44px;
+  --touch-gap: 8px;
+
+  --ink: #2b2420;
+  --paper: #fdfbf8;
+  --warning-ink: #5a1f12;
+  --warning-paper: #fdeee8;
+  --warning-edge: #c2402a;
+  --quiet: #6d625a;
+  --rule: #e4d9cd;
+
+  --measure: 34rem;
+  --step-gap: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Large enough to read at arm's length with a phone propped against something. */
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* The learner is working, not reading a document: nothing should need a horizontal scroll. */
+html {
+  overflow-x: hidden;
+}
