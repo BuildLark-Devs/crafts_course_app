@@ -90,6 +90,7 @@ Lives only in `specs/006-course-content/claims.md`. Never in `src/content`, neve
 | `id` | `C01`…, unique, stable |
 | `claim` | The assertion as a learner meets it, in English |
 | `where` | `lesson-id#step-position`, or `lesson-id#materials`, or `decoration:<id>` |
+| `safety` | `yes` when the claim is safety-critical as FR-011 defines it, else `no` |
 | `tier` | `measured`, `corroborated`, or `unsupported` |
 | `source` | URL, or `—` when the tier is `unsupported` |
 | `checked` | ISO date the source was last read, or `—` |

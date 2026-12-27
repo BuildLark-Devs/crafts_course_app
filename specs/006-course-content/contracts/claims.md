@@ -7,13 +7,16 @@
 `specs/006-course-content/claims.md` holds exactly one markdown table. Columns, in this order:
 
 ```text
-| id | claim | where | tier | source | checked | resolution |
+| id | claim | where | safety | tier | source | checked | resolution |
 ```
 
 - `id` — `C` followed by two digits. Unique within the register and never reused.
 - `claim` — one sentence, the assertion as a learner meets it, in English.
 - `where` — one of `<lesson-id>#<step-position>`, `<lesson-id>#materials`, or
   `decoration:<decoration-id>`.
+- `safety` — `yes` or `no`. `yes` when the claim is safety-critical as FR-011 defines it:
+  whether something may be eaten, whether it may be given to or left with a child, anything about
+  heat, blades or wire, and any storage or reuse advice whose being wrong could make somebody ill.
 - `tier` — `measured`, `corroborated` or `unsupported`, as FR-009 defines them.
 - `source` — a URL, or `—`.
 - `checked` — `YYYY-MM-DD`, or `—`.
@@ -25,7 +28,7 @@ It runs inside `npm run lint`. It needs no build, no network and no credential.
 
 | # | It fails when | Requirement |
 | --- | --- | --- |
-| 1 | The table is missing, or a row does not parse into seven columns | FR-007 |
+| 1 | The table is missing, or a row does not parse into eight columns | FR-007 |
 | 2 | Two rows share an `id` | FR-007 (once) |
 | 3 | A `where` names a lesson that does not exist in the shipped content | FR-007 |
 | 4 | A `where` names a step position outside that lesson's range | FR-007 |
@@ -34,6 +37,7 @@ It runs inside `npm run lint`. It needs no build, no network and no credential.
 | 7 | An `unsupported` row has an empty `resolution` | FR-010 |
 | 8 | The table holds more than fifty rows | FR-015 |
 | 9 | A digit appears in learner-facing prose at a location no row points at | FR-007 |
+| 10 | A row with `safety` = `yes` has tier `unsupported` | **FR-011** |
 
 It prints which lessons, steps and decorations it resolved against, and how many rows it checked, so
 a run that examined nothing cannot read like a run that passed — the lesson spec 005 learned when
@@ -41,7 +45,8 @@ a run that examined nothing cannot read like a run that passed — the lesson sp
 
 ## C3 · What it establishes
 
-That every recorded claim points at content that exists; that a sourced claim has a source and a
+That no safety-critical claim ships unsupported — check 10, which is the one check here that
+enforces a requirement rather than a shape; that every recorded claim points at content that exists; that a sourced claim has a source and a
 date; that an unsupported claim left a trail saying what was done about it; and that the register is
 small enough to read in one sitting.
 
