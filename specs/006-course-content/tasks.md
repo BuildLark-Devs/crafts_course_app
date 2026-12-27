@@ -33,17 +33,17 @@ Single project. `src/core`, `src/engine`, `src/ui`, `src/content`, `src/app`, `t
 
 **Purpose**: baselines, the two corrections research names, and the places new files will live.
 
-- [ ] T001 Record the gate baselines in `specs/006-course-content/plan.md`: `npm run check`
+- [X] T001 Record the gate baselines in `specs/006-course-content/plan.md`: `npm run check`
       11,415 ms and `npm run check:built` 3,949 ms, both measured on this branch before any change
-- [ ] T002 [P] Correct the doc comment in `src/content/catalogue/items.ts` whose continuation lines
+- [X] T002 [P] Correct the doc comment in `src/content/catalogue/items.ts` whose continuation lines
       lost their leading asterisks, so the whole block is a comment again (research, final section)
-- [ ] T003 [P] Correct the comment on `StepImage.asset` in `src/core/content/step.ts`: it says
+- [X] T003 [P] Correct the comment on `StepImage.asset` in `src/core/content/step.ts`: it says
       "whether the file exists is spec 008's check, not ours", which spec 005 made false —
       `R-UNKNOWN-ASSET` fails the build and the built-output test confirms the file is served
-- [ ] T004 Create `src/content/course/` for the per-lesson modules, and
+- [X] T004 Create `src/content/course/` for the per-lesson modules, and
       `specs/006-course-content/prompts.md` with its header row only, so no image is generated
       before its prompt is written (contract C5)
-- [ ] T005 Confirm `imagery/budgets.json` declares `006` as 68 images and $0.68, and that
+- [X] T005 Confirm `imagery/budgets.json` declares `006` as 68 images and $0.68, and that
       `npm run lint` agrees it matches the table in `docs/ROADMAP.md`
 
 **Checkpoint**: the branch is clean, the baselines are recorded, and nothing is referenced yet.

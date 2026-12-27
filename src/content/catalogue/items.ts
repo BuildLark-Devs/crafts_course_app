@@ -9,8 +9,8 @@ import type { Craft, Material, Occasion, Template, Tool } from '../../core/index
  * that was never declared still fails to typecheck, here.
  *
  * Every name carries both languages. `Fondant` is deliberately identical in the two, and is still
-stated twice: inferring a translation from a match would make a forgotten field look finished
-(spec 003, FR-005).
+ * stated twice: inferring a translation from a match would make a forgotten field look finished
+ * (spec 003, FR-005).
  */
 
 export const CRAFTS = [
