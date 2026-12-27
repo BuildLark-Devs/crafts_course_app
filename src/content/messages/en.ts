@@ -14,6 +14,8 @@ import type { MessageCatalogue } from '../../core/index';
 export const EN_MESSAGES = {
   'step.position': 'Step {position} of {total}',
   'step.next': 'Next step',
+  'progress.finishLesson': 'I have finished this lesson',
+  'progress.lessonFinished': 'Finished',
   'step.previous': 'Previous step',
   'step.produces': 'You have made {name}.',
   'step.producesHeading': 'What you have made',

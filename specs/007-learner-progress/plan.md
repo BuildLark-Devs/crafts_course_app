@@ -82,6 +82,27 @@ Recorded rather than quietly filled, because both were absences in the design an
 | --- | --- | --- |
 | **FR-006** | Nothing would have noticed a timestamp being added. The decision not to record one is the spec's single privacy decision, and it existed only as a sentence in the assumptions | Task T031: a test asserting the stored record holds no field containing a time. A future convenience that wanted one would now have to delete a test that says why, which is the point |
 
+## Two things implementation changed about this plan
+
+Recorded here rather than quietly done, because both alter what the plan said would happen.
+
+**`FinishLesson` became `StepAdvance`, and the count of new components is unchanged.**
+`StepNavigation` renders its onward control as a link in a built page, so recording a completion when
+a learner leaves a step needs something that runs in the browser. Research D5 had already placed the
+finish control "where the next-step control would be", and implementation found that those are the
+same control wearing two faces: on any step but the last it moves the learner on, and on the last one
+it is how they say they are done. One component, named for what it does. Two would have been two
+components that are never both present, each needing to know about the other's absence.
+
+**The surface test is updated in the phase that adds each component, not once in phase 7.**
+The plan accepted a red window from phase 3 to phase 7 on the grounds that one diff showing three
+components together reads better. That is true and it is worth less than the rule every spec here has
+followed: no phase ends on a red gate and no commit is made on one. The test exists so that somebody
+looks when the shared surface grows, and looking three times is more faithful to that than looking
+once. It failed for real when `StepAdvance` landed — `expected [ 'KeepAwakeToggle', …(7) ] to deeply
+equal [ 'KeepAwakeToggle', …(6) ]`, naming the addition — and it will fail again in phases 4 and 5.
+T080 in phase 7 becomes the check that the final list is complete and still load-bearing.
+
 ## Artifacts
 
 | File | What |

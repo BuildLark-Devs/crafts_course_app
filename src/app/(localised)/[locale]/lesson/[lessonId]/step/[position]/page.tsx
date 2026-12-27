@@ -18,6 +18,7 @@ import {
   KeepAwakeToggle,
   StepNavigation,
   StepView,
+  StepAdvance,
   StepVisit,
 } from '../../../../../../../ui/index';
 import { lessonAddress, stepAddress } from '../../../../../../addresses';
@@ -146,10 +147,19 @@ export default async function StepPage({
         materialsHref={lessonAddress(locale, lesson.id)}
         materialsLabel={messages.t('lesson.materials')}
         messages={messages}
-        nextHref={
-          place.next === undefined
-            ? undefined
-            : stepAddress(locale, lesson.id, place.next)
+        advance={
+          <StepAdvance
+            finishLabel={messages.t('progress.finishLesson')}
+            finishedLabel={messages.t('progress.lessonFinished')}
+            lessonId={lesson.id}
+            nextHref={
+              place.next === undefined
+                ? undefined
+                : stepAddress(locale, lesson.id, place.next)
+            }
+            nextLabel={messages.t('step.next')}
+            position={place.position}
+          />
         }
         position={place.position}
         previousHref={

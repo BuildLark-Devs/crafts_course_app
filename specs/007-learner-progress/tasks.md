@@ -153,34 +153,34 @@ fake storage with no page rendered.
 **Independently testable**: open a lesson, move through steps, return, and be offered the step you
 left.
 
-- [ ] T035 [US1] Make `openingView` consult `finished` where it consulted `reachedEnd`, keeping its
+- [X] T035 [US1] Make `openingView` consult `finished` where it consulted `reachedEnd`, keeping its
       signature and its promise: materials when there is nothing to resume or the lesson is finished,
       otherwise the step, clamped into range (FR-004, FR-016)
-- [ ] T036 [US1] **Must not break.** Confirm spec 004's promise still holds after T035: the materials
+- [X] T036 [US1] **Must not break.** Confirm spec 004's promise still holds after T035: the materials
       page *offers* and never redirects. If this fails, FR-013 of spec 004 has been undone and the
       cause is in `openingView`, not in the test
-- [ ] T037 [US1] Implement D5a in `src/ui/StepVisit.tsx` or its successor: the step the learner is on
+- [X] T037 [US1] Implement D5a in `src/ui/StepVisit.tsx` or its successor: the step the learner is on
       joins `completed` when they activate the control that leaves it — the next-step control, or on
       the last step the finish control. Never on arrival, never on a timer, never on scroll (FR-002)
-- [ ] T038 [US1] Test that arriving at a step completes nothing, and that activating the control that
+- [X] T038 [US1] Test that arriving at a step completes nothing, and that activating the control that
       leaves it completes exactly that step
-- [ ] T039 [US1] Test the edge D5a names: jumping straight to step 5 by its address and moving on
+- [X] T039 [US1] Test the edge D5a names: jumping straight to step 5 by its address and moving on
       completes step 5 and leaves 1 to 4 untouched, which is true rather than convenient
-- [ ] T040 [US1] Add `src/ui/FinishLesson.tsx`: the control reading "I have finished this lesson",
+- [X] T040 [US1] Add `src/ui/FinishLesson.tsx`: the control reading "I have finished this lesson",
       sitting in the navigation block where the next-step control would be — **not** inside spec
       004's ordered content blocks, which are what the step is (research D5, FR-003)
-- [ ] T041 [US1] Make pressing it twice a no-op, and make it show its finished state on return rather
+- [X] T041 [US1] Make pressing it twice a no-op, and make it show its finished state on return rather
       than disappearing: removing it would make "did that register?" look exactly like a failure
-- [ ] T042 [US1] Add the message keys this phase needs to `src/core/i18n/keys.ts` and both catalogues:
+- [X] T042 [US1] Add the message keys this phase needs to `src/core/i18n/keys.ts` and both catalogues:
       `progress.finishLesson`, `progress.lessonFinished` (FR-017)
-- [ ] T043 [US1] Prove a blank half fails: empty the `es` half of one new key, watch the catalogue
+- [X] T043 [US1] Prove a blank half fails: empty the `es` half of one new key, watch the catalogue
       completeness test fail naming the key and the locale, and restore
-- [ ] T044 [US1] Wire the resume offer and the finish control from the composition root at
+- [X] T044 [US1] Wire the resume offer and the finish control from the composition root at
       `src/app/(localised)/[locale]/lesson/[lessonId]/`
-- [ ] T045 [US1] Test resume returning the learner to the step they were last on even when it is
+- [X] T045 [US1] Test resume returning the learner to the step they were last on even when it is
       behind the furthest they reached — spec.md's user story 1, scenario 2
-- [ ] T046 [US1] Run `npm run check`
-- [ ] T047 [US1] Run `npm run check:built`
+- [X] T046 [US1] Run `npm run check`
+- [X] T047 [US1] Run `npm run check:built`
 
 **Checkpoint**: a learner can leave and come back. The goal of the spec is met; everything after this
 makes it visible and reversible.

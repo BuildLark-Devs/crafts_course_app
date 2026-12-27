@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import type { Messages } from '../core/index';
 import styles from './player.module.css';
 
@@ -12,12 +12,17 @@ import styles from './player.module.css';
  * Every control carries the shared class that sets the minimum touch size. The gates assert the
  * class is there and that it sets the minimum; nothing measures the rendered size, because jsdom
  * does no layout (research D7).
+ *
+ * Spec 007 took the onward control out of here and into `advance`, because leaving a step now writes
+ * something to the learner's device and this component is built, not run. What arrives is a finished
+ * element: this one still decides where it sits.
  */
 export interface StepNavigationProps {
   readonly position: number;
   readonly total: number;
   readonly previousHref: string | undefined;
-  readonly nextHref: string | undefined;
+  /** The control that leaves this step: onward, or on the last step, finishing. */
+  readonly advance: ReactNode;
   readonly materialsHref: string;
   readonly materialsLabel: string;
   readonly messages: Messages;
@@ -27,7 +32,7 @@ export function StepNavigation({
   position,
   total,
   previousHref,
-  nextHref,
+  advance,
   materialsHref,
   materialsLabel,
   messages,
@@ -42,11 +47,7 @@ export function StepNavigation({
       <a className={styles.control} href={materialsHref}>
         {materialsLabel}
       </a>
-      {nextHref !== undefined ? (
-        <a className={styles.control} href={nextHref}>
-          {messages.t('step.next')}
-        </a>
-      ) : null}
+      {advance}
       <span className={styles.position}>
         {messages.t('step.position', { position, total })}
       </span>

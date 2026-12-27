@@ -17,6 +17,8 @@ export const MESSAGE_KEYS = [
   'step.producesHeading',
   'lesson.open',
   'course.lessonsHeading',
+  'progress.finishLesson',
+  'progress.lessonFinished',
   'course.lessonCount.one',
   'course.lessonCount.other',
   'lesson.materials',
