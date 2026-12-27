@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import { createMessages } from '../../src/core/index';
-import { LanguageSwitcher, StepNavigation } from '../../src/ui/index';
+import { LanguageSwitcher, StepAdvance, StepNavigation } from '../../src/ui/index';
 
 /**
  * What these tests do NOT do: measure anything.
@@ -30,7 +30,16 @@ describe('every control carries the shared class', () => {
         materialsHref="/es/lesson/l1"
         materialsLabel={ES_MESSAGES['lesson.materials']}
         messages={messages}
-        nextHref="/es/lesson/l1/step/3"
+        advance={
+          <StepAdvance
+            finishLabel={ES_MESSAGES['progress.finishLesson']}
+            finishedLabel={ES_MESSAGES['progress.lessonFinished']}
+            lessonId="l1"
+            nextHref="/es/lesson/l1/step/3"
+            nextLabel={ES_MESSAGES['step.next']}
+            position={2}
+          />
+        }
         position={2}
         previousHref="/es/lesson/l1/step/1"
         total={3}

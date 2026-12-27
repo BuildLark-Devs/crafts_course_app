@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
+import { ClearProgress, ProgressSummary } from '../../../ui/index';
 import { lessonAddress } from '../../addresses';
 import { content } from '../../content';
 
@@ -31,6 +32,12 @@ export default async function LocalisedHomePage({
     (total, unit) => total + unit.lessons.length,
     0,
   );
+  // What the engine needs to count progress, and nothing more. A summary cannot be computed when
+  // this page is built, so the shapes cross into the browser and the arithmetic happens there.
+  const everyLesson = course.units.flatMap((unit) =>
+    unit.lessons.map((lesson) => ({ id: lesson.id, totalSteps: lesson.steps.length })),
+  );
+  const catalogue = catalogueFor(locale);
 
   return (
     <main>
@@ -40,6 +47,18 @@ export default async function LocalisedHomePage({
       {/* How big the course is, which is worth knowing before committing to it. One whole
           sentence from one key, pluralised by the locale's own rules (spec 003). */}
       <p>{messages.count('course.lessonCount', lessonCount)}</p>
+      {/*
+        How much of it this device remembers. The lesson identifiers and step counts come from here
+        because this is the only layer that may read src/content; the engine is handed the list and
+        counts it, knowing nothing about which lessons exist (FR-013).
+      */}
+      <ProgressSummary
+        locale={locale}
+        notStartedLabel={messages.t('progress.notStarted')}
+        one={catalogue['progress.lessonsDone.one']}
+        other={catalogue['progress.lessonsDone.other']}
+        scope={{ kind: 'lessons', lessons: everyLesson }}
+      />
       {/*
         Every lesson, by name, linked, grouped under its unit. Spec 003 counted the units and the
         lessons here as two whole sentences; a count is no use to somebody who came to make
@@ -51,6 +70,19 @@ export default async function LocalisedHomePage({
         {course.units.map((unit) => (
           <li key={unit.id}>
             {localise(unit.title, locale)}
+            <ProgressSummary
+              locale={locale}
+              notStartedLabel={messages.t('progress.notStarted')}
+              one={catalogue['progress.lessonsDone.one']}
+              other={catalogue['progress.lessonsDone.other']}
+              scope={{
+                kind: 'lessons',
+                lessons: unit.lessons.map((lesson) => ({
+                  id: lesson.id,
+                  totalSteps: lesson.steps.length,
+                })),
+              }}
+            />
             <ul>
               {unit.lessons.map((lesson) => (
                 <li key={lesson.id}>
@@ -63,6 +95,17 @@ export default async function LocalisedHomePage({
           </li>
         ))}
       </ul>
+      {/*
+        A store a learner cannot empty is a store they cannot consent to. The whole-course scope
+        lives here because this is where the whole course is (FR-019).
+      */}
+      <ClearProgress
+        confirmLabel={messages.t('progress.confirmClear')}
+        keepLabel={messages.t('progress.keepIt')}
+        label={messages.t('progress.clearAll')}
+        scope={{ kind: 'everything' }}
+        warning={messages.t('progress.cannotBeUndone')}
+      />
     </main>
   );
 }

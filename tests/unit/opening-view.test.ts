@@ -15,7 +15,7 @@ describe('what a lesson opens at', () => {
   });
 
   it('opens at the step the learner stopped on', () => {
-    expect(openingView({ position: 2, reachedEnd: false }, 3)).toEqual({
+    expect(openingView({ completed: [], lastVisited: 2, finished: false }, 3)).toEqual({
       kind: 'step',
       position: 2,
     });
@@ -24,14 +24,14 @@ describe('what a lesson opens at', () => {
   it('opens at the materials again once the learner has finished', () => {
     // Not at the last step: a learner returning to a finished lesson is making the thing again,
     // and needs to know what to gather before they start.
-    expect(openingView({ position: 3, reachedEnd: true }, 3)).toEqual({
+    expect(openingView({ completed: [], lastVisited: 3, finished: true }, 3)).toEqual({
       kind: 'materials',
     });
   });
 
   it('distinguishes finishing from stopping on the last step', () => {
-    const stopped = openingView({ position: 3, reachedEnd: false }, 3);
-    const finished = openingView({ position: 3, reachedEnd: true }, 3);
+    const stopped = openingView({ completed: [], lastVisited: 3, finished: false }, 3);
+    const finished = openingView({ completed: [], lastVisited: 3, finished: true }, 3);
     expect(stopped).not.toEqual(finished);
   });
 });
@@ -40,14 +40,14 @@ describe('progress that does not fit the lesson', () => {
   it('clamps a position past the end rather than opening nothing', () => {
     // A lesson can lose a step between one visit and the next, and a learner should not be shown
     // an empty page because the curriculum was edited.
-    expect(openingView({ position: 9, reachedEnd: false }, 3)).toEqual({
+    expect(openingView({ completed: [], lastVisited: 9, finished: false }, 3)).toEqual({
       kind: 'step',
       position: 3,
     });
   });
 
   it('clamps a position below the first', () => {
-    expect(openingView({ position: 0, reachedEnd: false }, 3)).toEqual({
+    expect(openingView({ completed: [], lastVisited: 0, finished: false }, 3)).toEqual({
       kind: 'step',
       position: 1,
     });

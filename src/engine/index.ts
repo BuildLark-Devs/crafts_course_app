@@ -14,5 +14,19 @@ export type { StepBlock } from './blocks';
 export { stepBlocks } from './blocks';
 export type { LessonOutline } from './outline';
 export { findLesson, lessonOutlines } from './outline';
-export type { LessonProgress, OpeningView, StepPositionInfo } from './position';
-export { isComplete, openingView, stepPosition } from './position';
+export type {
+  LessonProgress,
+  LessonShape,
+  LessonsSummary,
+  LessonSummary,
+  OpeningView,
+  ProgressRecord,
+  StepPositionInfo,
+} from './position';
+export {
+  isComplete,
+  lessonSummary,
+  openingView,
+  stepPosition,
+  summariseLessons,
+} from './position';

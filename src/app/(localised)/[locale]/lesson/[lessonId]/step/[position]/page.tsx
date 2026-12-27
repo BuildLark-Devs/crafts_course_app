@@ -18,7 +18,9 @@ import {
   KeepAwakeToggle,
   StepNavigation,
   StepView,
+  StepAdvance,
   StepVisit,
+  StorageNotice,
 } from '../../../../../../../ui/index';
 import { lessonAddress, stepAddress } from '../../../../../../addresses';
 import { assetHref, resolveAsset } from '../../../../../../assets';
@@ -146,10 +148,19 @@ export default async function StepPage({
         materialsHref={lessonAddress(locale, lesson.id)}
         materialsLabel={messages.t('lesson.materials')}
         messages={messages}
-        nextHref={
-          place.next === undefined
-            ? undefined
-            : stepAddress(locale, lesson.id, place.next)
+        advance={
+          <StepAdvance
+            finishLabel={messages.t('progress.finishLesson')}
+            finishedLabel={messages.t('progress.lessonFinished')}
+            lessonId={lesson.id}
+            nextHref={
+              place.next === undefined
+                ? undefined
+                : stepAddress(locale, lesson.id, place.next)
+            }
+            nextLabel={messages.t('step.next')}
+            position={place.position}
+          />
         }
         position={place.position}
         previousHref={
@@ -160,14 +171,17 @@ export default async function StepPage({
         total={place.total}
       />
       {/*
-        Renders nothing; records that the learner reached this step, and that they reached the end
-        if this is the last one. FR-015 cannot be satisfied without the second half.
+        Renders nothing; records where the learner is, so that "continue" comes back here. It no
+        longer records reaching the end: spec 007's FR-002 says arriving at a step is not doing it,
+        so completion is written by the control that leaves the step and finishing by the control
+        the learner presses on the last one.
       */}
-      <StepVisit
-        isLast={place.next === undefined}
-        lessonId={lesson.id}
-        position={place.position}
-      />
+      <StepVisit lessonId={lesson.id} position={place.position} />
+      {/*
+        Nothing at all unless a write has failed. A learner whose browser works never learns that
+        this message exists (FR-024, FR-025).
+      */}
+      <StorageNotice message={messages.t('storage.cannotSave')} />
     </main>
   );
 }

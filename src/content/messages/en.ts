@@ -14,6 +14,25 @@ import type { MessageCatalogue } from '../../core/index';
 export const EN_MESSAGES = {
   'step.position': 'Step {position} of {total}',
   'step.next': 'Next step',
+  // A fact about the browser, not an error the learner caused. One whole sentence (FR-017).
+  'storage.cannotSave':
+    'This browser cannot save your place, so you will start each lesson from the beginning.',
+  'progress.notStarted': 'Not started',
+  'progress.clearLesson': "Clear this lesson's progress",
+  'progress.clearAll': 'Clear all progress',
+  // A fact about the action. No countdown, no deadline, and nothing suggesting that waiting costs
+  // the learner anything (FR-021, constitution principle VI).
+  'progress.cannotBeUndone': 'This cannot be undone.',
+  'progress.confirmClear': 'Yes, clear it',
+  'progress.keepIt': 'Keep it',
+  // One sentence with parameters, never three pieces joined. "3", "of" and "8 steps" do not divide
+  // the same way in Spanish, where the plural agreement reaches the noun (research D9).
+  'progress.stepsDone.one': '{done} of {total} step done',
+  'progress.stepsDone.other': '{done} of {total} steps done',
+  'progress.lessonsDone.one': '{done} of {total} lesson finished',
+  'progress.lessonsDone.other': '{done} of {total} lessons finished',
+  'progress.finishLesson': 'I have finished this lesson',
+  'progress.lessonFinished': 'Finished',
   'step.previous': 'Previous step',
   'step.produces': 'You have made {name}.',
   'step.producesHeading': 'What you have made',

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import { createMessages } from '../../src/core/index';
-import { StepNavigation } from '../../src/ui/index';
+import { StepAdvance, StepNavigation } from '../../src/ui/index';
 
 /**
  * A control a learner cannot use is not rendered.
@@ -20,7 +20,16 @@ function renderAt(position: number, total: number) {
       materialsHref="/es/lesson/l1"
       materialsLabel={ES_MESSAGES['lesson.materials']}
       messages={messages}
-      nextHref={position < total ? `/es/lesson/l1/step/${position + 1}` : undefined}
+      advance={
+        <StepAdvance
+          finishLabel={ES_MESSAGES['progress.finishLesson']}
+          finishedLabel={ES_MESSAGES['progress.lessonFinished']}
+          lessonId="l1"
+          nextHref={position < total ? `/es/lesson/l1/step/${position + 1}` : undefined}
+          nextLabel={ES_MESSAGES['step.next']}
+          position={position}
+        />
+      }
       position={position}
       previousHref={position > 1 ? `/es/lesson/l1/step/${position - 1}` : undefined}
       total={total}

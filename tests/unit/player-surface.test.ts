@@ -24,13 +24,30 @@ describe('the UI layer offers no way to render an instruction alone', () => {
     // components each failed it on the way in, and each had to be looked at. None of them renders
     // a step's text, and StepVisit renders nothing at all.
     expect(components.sort()).toEqual([
+      // Spec 007. How a learner forgets what this device remembers. A store nobody can empty is a
+      // store nobody can consent to, and the confirmation it shows is a second deliberate action
+      // rather than a dialog, because a dialog is harder to leave than the thing it guards.
+      'ClearProgress',
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      // Spec 007. One summary used three times — per lesson, per unit, and for the course — because
+      // those differ only in their numbers and their noun, and three components would be three
+      // places for the same question to be answered slightly differently.
+      'ProgressSummary',
       'ResumeLink',
+      // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
+      // they have finished. It must run in the browser because it writes to the learner's device
+      // and because the finished state it shows is not knowable when the page is built.
+      'StepAdvance',
       'StepNavigation',
       'StepView',
       'StepVisit',
+      // Spec 007, and a fourth component where the plan named three. It tells a learner, once, that
+      // this browser cannot save their place. It is not folded into StepVisit because that
+      // component renders nothing at all by contract — the comment above depends on it — and
+      // because what it reports is about the browser rather than about the step.
+      'StorageNotice',
     ]);
   });
 

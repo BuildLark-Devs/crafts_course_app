@@ -17,6 +17,19 @@ export const MESSAGE_KEYS = [
   'step.producesHeading',
   'lesson.open',
   'course.lessonsHeading',
+  'storage.cannotSave',
+  'progress.notStarted',
+  'progress.clearLesson',
+  'progress.clearAll',
+  'progress.cannotBeUndone',
+  'progress.confirmClear',
+  'progress.keepIt',
+  'progress.stepsDone.one',
+  'progress.stepsDone.other',
+  'progress.lessonsDone.one',
+  'progress.lessonsDone.other',
+  'progress.finishLesson',
+  'progress.lessonFinished',
   'course.lessonCount.one',
   'course.lessonCount.other',
   'lesson.materials',
@@ -68,4 +81,5 @@ export type MessageCatalogue = Record<MessageKey, string>;
 /**
  * A message that varies by quantity. Each form is a whole sentence, never half of one (FR-009).
  */
-export type PluralBase = 'course.lessonCount';
+export type PluralBase =
+  'course.lessonCount' | 'progress.lessonsDone' | 'progress.stepsDone';
