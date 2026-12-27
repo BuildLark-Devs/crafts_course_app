@@ -12,13 +12,6 @@ import type { AuthoredLesson } from '../authoring';
  * learner can see or feel instead, which is FR-010 applied rather than promised, and the register
  * records what each unsupported claim turned into. The one measured fact in it — what heating PVA
  * does — came from manufacturers' safety data sheets, and it is the one that matters most.
- *
- * **Every step points at `placeholder-step`, and that is a gap, not a choice.** The real images could
- * not be generated: spec 005's HTTP provider cannot complete a request against the provider, and
- * four separate faults in it were fixed here without getting an image out. So FR-026, one image per
- * step, and FR-027, a cover per lesson, are **unmet**. The prompts for the eight that belong to
- * lesson 1 are written in specs/006-course-content/prompts.md, and the alternative text below is the
- * real text for the picture that is meant to be there, so only the file is missing.
  */
 export const coldPorcelainMaking: AuthoredLesson = {
   id: 'cold-porcelain-making',
@@ -57,7 +50,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-1',
         alt: {
           en: 'Cornstarch and white glue being stirred together in an unheated saucepan with a palette knife.',
           es: 'Maicena y cola blanca mezclándose en un cazo sin calentar con una espátula.',
@@ -76,7 +69,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-2',
         alt: {
           en: 'Oil and lemon juice being stirred into a pale mixture in a saucepan, the surface smooth and without lumps.',
           es: 'Aceite y zumo de limón incorporándose a una mezcla clara en un cazo, con la superficie lisa y sin grumos.',
@@ -95,7 +88,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
         es: 'Mantén el fuego bajo y no dejes el cazo solo. La cola blanca se manipula sin riesgo en frío, pero calentarla en seco o con fuerza la descompone y el vapor que suelta irrita los ojos y las vías respiratorias. Abre una ventana, mantén la cara lejos del cazo y no dejes que se agarre al fondo.',
       },
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-3',
         alt: {
           en: 'A saucepan on a low flame with a hand stirring continuously, a window open behind it.',
           es: 'Un cazo a fuego bajo con una mano removiendo sin parar y una ventana abierta detrás.',
@@ -110,7 +103,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-4',
         alt: {
           en: 'A pale mass lifted clear of the pan wall by a palette knife, holding together in one piece.',
           es: 'Una masa clara despegada de la pared del cazo con una espátula, aguantando unida en una sola pieza.',
@@ -133,7 +126,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
         es: 'Sale del cazo lo bastante caliente como para quemar. Pruébala primero con el dorso de un dedo, no con la palma, y no tengas prisa: una quemadura en la mano con la que amasas acaba la lección.',
       },
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-5',
         alt: {
           en: 'A warm pale mass turned out onto an oiled surface, with the back of a finger testing its heat.',
           es: 'Una masa clara y caliente volcada sobre una superficie aceitada, con el dorso de un dedo probando su temperatura.',
@@ -148,7 +141,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-6',
         alt: {
           en: 'Hands kneading a smooth white paste on an oiled surface, the paste leaving the hands clean.',
           es: 'Unas manos amasando una pasta blanca y lisa sobre una superficie aceitada, dejando las manos limpias.',
@@ -167,7 +160,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-7',
         alt: {
           en: 'A warm white paste being wrapped tightly in film, the film pressed flat against it to exclude air.',
           es: 'Una pasta blanca templada envolviéndose bien en film, con el film apretado contra ella para dejar fuera el aire.',
@@ -186,7 +179,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
       },
       hazards: [],
       image: {
-        asset: 'placeholder-step',
+        asset: 'cold-porcelain-8',
         alt: {
           en: 'A wrapped block of white paste inside a closed box on a shelf, well away from a fridge.',
           es: 'Un bloque de pasta blanca envuelto dentro de una caja cerrada en una estantería, lejos de un frigorífico.',

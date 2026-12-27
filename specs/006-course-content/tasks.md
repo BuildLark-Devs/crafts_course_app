@@ -319,7 +319,7 @@ of the imagery.
       shipped unit has an image carrying both halves of its alternative text, and that every lesson
       has a cover (**FR-026**, **FR-027**). The model allows a step without an image; this unit does
       not
-- [ ] T072 [US1] Run `npm run check` and `npm run check:built`
+- [X] T072 [US1] Run `npm run check` and `npm run check:built`
 
 **Checkpoint**: the unit is complete and illustrated.
 
@@ -331,18 +331,18 @@ of the imagery.
 
 **Independent Test**: search the shipped content for the placeholder identifiers and find none.
 
-- [ ] T073 [US5] Remove the placeholder unit, lesson and decoration from `src/content/course.ts` and
+- [X] T073 [US5] Remove the placeholder unit, lesson and decoration from `src/content/course.ts` and
       confirm no shipped content refers to `placeholder-step` (FR-032)
-- [ ] T074 [US5] Prove the first wrong order of research D9: remove
+- [X] T074 [US5] Prove the first wrong order of research D9: remove
       `public/assets/line-art/placeholder-step.svg` **while** a step still refers to it, confirm the
       build fails with `R-UNKNOWN-ASSET`, restore
-- [ ] T075 [US5] Prove the second wrong order: remove the asset after content stops referring to it
+- [X] T075 [US5] Prove the second wrong order: remove the asset after content stops referring to it
       but **without** regenerating the manifest, confirm `npm run imagery:check` fails with
       `asset "placeholder-step" is declared at ..., where there is no file`, restore
-- [ ] T076 [US5] Remove the asset in the right order and regenerate the manifest with
+- [X] T076 [US5] Remove the asset in the right order and regenerate the manifest with
       `npm run imagery:check -- --write`, so `src/content/assets.ts` declares the unit's sixty-eight
       and nothing else (FR-033)
-- [ ] T077 [US5] **Confirm `tests/fixtures/sample-course.ts` still passes untouched.** It declares
+- [X] T077 [US5] **Confirm `tests/fixtures/sample-course.ts` still passes untouched.** It declares
       its own manifest and needs no file on disk. If it fails, something real broke: say so rather
       than editing the fixture to make it green
 - [ ] T078 [US5] Run `npm run check` and `npm run check:built`

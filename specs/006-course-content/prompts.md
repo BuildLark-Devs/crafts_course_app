@@ -64,3 +64,11 @@ no watermarks, no brand marks. Hands appear only where the step is about what th
 | `simple-figure-6` | — | A tapered fondant arm being pressed against the shoulder of a seated figure. |
 | `simple-figure-7` | — | The small end of a ball tool pressing two round hollows into a fondant head. |
 | `simple-figure-8` | — | A finished seated fondant figure alone on a board in a quiet corner of the work surface. |
+| `cold-porcelain-1` | lesson:cold-porcelain-making | Cornstarch and white glue being stirred together in an unheated saucepan with a palette knife. |
+| `cold-porcelain-2` | lesson:cold-porcelain-making | Oil and lemon juice being stirred into a pale mixture in a saucepan, the surface smooth and without lumps. |
+| `cold-porcelain-3` | lesson:cold-porcelain-making | A saucepan on a low flame with a hand stirring continuously, a window open behind it. |
+| `cold-porcelain-4` | lesson:cold-porcelain-making | A pale mass lifted clear of the pan wall by a palette knife, holding together in one piece. |
+| `cold-porcelain-5` | lesson:cold-porcelain-making | A warm pale mass turned out onto an oiled surface, with the back of a finger testing its heat. |
+| `cold-porcelain-6` | lesson:cold-porcelain-making | Hands kneading a smooth white paste on an oiled surface, the paste leaving the hands clean. |
+| `cold-porcelain-7` | lesson:cold-porcelain-making | A warm white paste being wrapped tightly in film, the film pressed flat against it to exclude air. |
+| `cold-porcelain-8` | lesson:cold-porcelain-making | A wrapped block of white paste inside a closed box on a shelf, well away from a fridge. |
