@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assertContentValid } from '../../src/core/index';
-import { catalogue, course } from '../fixtures/sample-course';
+import { assets, catalogue, course } from '../fixtures/sample-course';
 import { at, firstUnit, lessonAt, mutate } from '../helpers/content-draft';
 
 /**
@@ -12,7 +12,7 @@ import { at, firstUnit, lessonAt, mutate } from '../helpers/content-draft';
  */
 describe('the content guard', () => {
   it('passes valid content without complaint', () => {
-    expect(() => assertContentValid({ course, catalogue })).not.toThrow();
+    expect(() => assertContentValid({ course, catalogue, assets })).not.toThrow();
   });
 
   it('throws on an error, and the message carries the whole report', () => {

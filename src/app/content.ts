@@ -1,3 +1,4 @@
+import { ASSETS } from '../content/assets';
 import { catalogue, course } from '../content/index';
 import type { ContentBundle } from '../core/index';
 import { assertContentValid, validateContent } from '../core/index';
@@ -11,7 +12,7 @@ import { assertContentValid, validateContent } from '../core/index';
  * The assertion runs at module scope on purpose: `next build` imports this module while generating
  * pages, so malformed content fails the build rather than reaching a learner (research D4, FR-003).
  */
-const bundle: ContentBundle = { course, catalogue };
+const bundle: ContentBundle = { course, catalogue, assets: ASSETS };
 
 assertContentValid(bundle);
 

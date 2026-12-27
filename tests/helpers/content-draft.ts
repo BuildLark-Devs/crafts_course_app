@@ -1,7 +1,13 @@
 import { expect } from 'vitest';
-import type { Catalogue, ContentBundle, Course, Diagnostic } from '../../src/core/index';
+import type {
+  AssetManifest,
+  Catalogue,
+  ContentBundle,
+  Course,
+  Diagnostic,
+} from '../../src/core/index';
 import { renderReport, validateContent } from '../../src/core/index';
-import { catalogue, course } from '../fixtures/sample-course';
+import { assets, catalogue, course } from '../fixtures/sample-course';
 
 /**
  * Taking the valid fixture apart, one defect at a time.
@@ -26,11 +32,12 @@ export type Mutable<T> = T extends readonly (infer U)[]
 export interface Draft {
   course: Mutable<Course>;
   catalogue: Mutable<Catalogue>;
+  assets: Mutable<AssetManifest>;
 }
 
 /** Deep clone, so a defect in one case cannot leak into another. */
 export function mutate(change: (draft: Draft) => void): ContentBundle {
-  const draft = structuredClone({ course, catalogue }) as unknown as Draft;
+  const draft = structuredClone({ course, catalogue, assets }) as unknown as Draft;
   change(draft);
   return draft as unknown as ContentBundle;
 }

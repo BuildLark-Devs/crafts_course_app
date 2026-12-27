@@ -1,3 +1,4 @@
+import type { AssetManifest } from '../content/asset';
 import type { Catalogue, Course } from '../content/index';
 import type { Diagnostic } from './diagnostic';
 
@@ -14,6 +15,14 @@ import type { Diagnostic } from './diagnostic';
 export interface ContentBundle {
   readonly course: Course;
   readonly catalogue: Catalogue;
+  /**
+   * What the repository actually holds.
+   *
+   * Required, not optional. An optional manifest would let a bundle be built without one and the
+   * asset rule would then pass by examining nothing — the way `engine-craft-free` passed for three
+   * specs by scanning an empty directory. A required field makes forgetting it a compile error.
+   */
+  readonly assets: AssetManifest;
 }
 
 /** One rule. Returns every violation it finds, in the order it walked the content. */

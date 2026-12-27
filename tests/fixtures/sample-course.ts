@@ -1,4 +1,4 @@
-import type { Catalogue, Course } from '../../src/core/index';
+import type { AssetManifest, Catalogue, Course } from '../../src/core/index';
 
 /**
  * The fixture course.
@@ -212,5 +212,34 @@ export const course: Course = {
   ],
 };
 
+/**
+ * The assets the fixture's content names.
+ *
+ * Declared here rather than imported from `src/content`, because rule R6 keeps this file importing
+ * `core` only. The dimensions are a fixture's dimensions: nothing reads them for layout here.
+ */
+export const assets: AssetManifest = [
+  {
+    id: 'placeholder-step',
+    file: 'assets/line-art/placeholder-step.svg',
+    kind: 'line-art',
+    format: 'svg',
+    width: 160,
+    height: 120,
+    bytes: 886,
+    origin: 'fixture',
+  },
+  {
+    id: 'petal-outlines-a4',
+    file: 'assets/line-art/petal-outlines-a4.svg',
+    kind: 'line-art',
+    format: 'svg',
+    width: 595,
+    height: 842,
+    bytes: 1024,
+    origin: 'fixture',
+  },
+];
+
 /** The fixture as the validator takes it. */
-export const sampleBundle = { course, catalogue };
+export const sampleBundle = { course, catalogue, assets };

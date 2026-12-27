@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateContent } from '../../src/core/index';
-import { catalogue, course } from '../fixtures/sample-course';
+import { assets, catalogue, course } from '../fixtures/sample-course';
 import {
   at,
   decorationAt,
@@ -20,7 +20,7 @@ import {
 
 describe('the valid fixture', () => {
   it('produces no diagnostics at all, not even a warning', () => {
-    expect(validateContent({ course, catalogue })).toEqual([]);
+    expect(validateContent({ course, catalogue, assets })).toEqual([]);
   });
 });
 

@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import type { AssetEntry, AssetFormat } from '../../src/core/index';
 import { assetFiles, FORMAT_FOR } from './assets.ts';
+import { REPOSITORY, type Workspace } from './workspace.ts';
 import { readLedger } from './ledger.ts';
 import { svgDimensions } from './optimise.ts';
 
@@ -15,8 +16,6 @@ import { svgDimensions } from './optimise.ts';
  * a `fixture`. That is the only inference here, and it is the right way round — the ledger is the
  * record of what money bought.
  */
-
-const MANIFEST_PATH = 'src/content/assets.ts';
 
 const HEADER = `import type { AssetManifest } from '../core/index';
 
@@ -33,11 +32,13 @@ export const ASSETS = [
 `;
 
 /** Every asset the repository actually holds, in a stable order. */
-export async function buildManifest(): Promise<readonly AssetEntry[]> {
-  const paid = new Set(readLedger().map((entry) => entry.assetId));
+export async function buildManifest(
+  workspace: Workspace = REPOSITORY,
+): Promise<readonly AssetEntry[]> {
+  const paid = new Set(readLedger(workspace.ledgerPath).map((entry) => entry.assetId));
   const entries: AssetEntry[] = [];
 
-  for (const file of [...assetFiles()].sort((a, b) => a.id.localeCompare(b.id))) {
+  for (const file of [...assetFiles(workspace)].sort((a, b) => a.id.localeCompare(b.id))) {
     const expected: AssetFormat = FORMAT_FOR[file.kind];
     if (file.extension !== expected) {
       // Left out on purpose rather than guessed at. imagery:check reports it as a file with no
@@ -49,10 +50,10 @@ export async function buildManifest(): Promise<readonly AssetEntry[]> {
     let height = 0;
     if (file.extension === 'svg') {
       const { readFileSync } = await import('node:fs');
-      ({ width, height } = svgDimensions(readFileSync(`public/${file.file}`, 'utf8')));
+      ({ width, height } = svgDimensions(readFileSync(`${workspace.publicRoot}/${file.file}`, 'utf8')));
     } else {
       const { default: sharp } = await import('sharp');
-      const metadata = await sharp(`public/${file.file}`).metadata();
+      const metadata = await sharp(`${workspace.publicRoot}/${file.file}`).metadata();
       width = metadata.width ?? 0;
       height = metadata.height ?? 0;
     }
@@ -90,6 +91,9 @@ export function renderManifest(entries: readonly AssetEntry[]): string {
   return `${HEADER}${body}\n] as const satisfies AssetManifest;\n`;
 }
 
-export function writeManifest(entries: readonly AssetEntry[], path: string = MANIFEST_PATH): void {
+export function writeManifest(
+  entries: readonly AssetEntry[],
+  path: string = REPOSITORY.manifestPath,
+): void {
   writeFileSync(path, renderManifest(entries), 'utf8');
 }

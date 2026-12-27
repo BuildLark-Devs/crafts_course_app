@@ -7,6 +7,7 @@ import { optimise } from './optimise.ts';
 import type { GenerationPlan } from './generate.ts';
 import type { Provider } from './provider.ts';
 import { formatUsd } from './rates.ts';
+import { REPOSITORY, type Workspace } from './workspace.ts';
 
 /**
  * Carrying out a plan the maintainer confirmed.
@@ -15,8 +16,6 @@ import { formatUsd } from './rates.ts';
  * be tested without a credential. The provider is injected, which is the whole reason no test in
  * this repository has ever sent a request.
  */
-
-const ORIGINALS = 'imagery/originals';
 
 export interface RunOutcome {
   readonly delivered: readonly string[];
@@ -30,8 +29,9 @@ export async function carryOut(
   generationPlan: GenerationPlan,
   provider: Provider,
   kind: AssetKind = 'photograph',
+  workspace: Workspace = REPOSITORY,
 ): Promise<RunOutcome> {
-  mkdirSync(ORIGINALS, { recursive: true });
+  mkdirSync(workspace.originalsRoot, { recursive: true });
 
   const delivered: string[] = [];
   const failed: string[] = [];
@@ -69,9 +69,9 @@ export async function carryOut(
     };
 
     if (outcome.status === 'delivered') {
-      const original = join(ORIGINALS, `${assetId}.original`);
+      const original = join(workspace.originalsRoot, `${assetId}.original`);
       await provider.download(outcome.url, original);
-      await optimise(original, assetId, kind);
+      await optimise(original, assetId, kind, workspace);
       delivered.push(assetId);
     } else if (outcome.status === 'failed') {
       failed.push(assetId);
@@ -79,12 +79,12 @@ export async function carryOut(
       unresolved.push(assetId);
     }
 
-    appendEntry(entry);
+    appendEntry(entry, workspace.ledgerPath);
     incurredUsd += perOutput;
   }
 
   if (delivered.length > 0) {
-    writeManifest(await buildManifest());
+    writeManifest(await buildManifest(workspace), workspace.manifestPath);
   }
 
   return { delivered, failed, unresolved, incurredUsd };

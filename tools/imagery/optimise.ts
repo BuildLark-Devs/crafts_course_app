@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from '
 import { dirname } from 'node:path';
 import type { AssetEntry, AssetKind } from '../../src/core/index';
 import { FORMAT_FOR, pathFor } from './assets.ts';
+import { REPOSITORY, type Workspace } from './workspace.ts';
 
 /**
  * Turning what the provider returned into what ships.
@@ -31,8 +32,9 @@ export async function optimise(
   originalPath: string,
   id: string,
   kind: AssetKind,
+  workspace: Workspace = REPOSITORY,
 ): Promise<OptimiseResult> {
-  const destination = pathFor(id, kind);
+  const destination = pathFor(id, kind, workspace);
   mkdirSync(dirname(destination), { recursive: true });
   const originalBytes = statSync(originalPath).size;
 
@@ -43,7 +45,7 @@ export async function optimise(
     return {
       entry: {
         id,
-        file: destination.replace(/\\/g, '/').replace(/^public\//, ''),
+        file: destination.replace(/\\/g, '/').slice(`${workspace.publicRoot}/`.length),
         kind,
         format: FORMAT_FOR[kind],
         width,
@@ -66,7 +68,7 @@ export async function optimise(
   return {
     entry: {
       id,
-      file: destination.replace(/\\/g, '/').replace(/^public\//, ''),
+      file: destination.replace(/\\/g, '/').slice(`${workspace.publicRoot}/`.length),
       kind,
       format: FORMAT_FOR[kind],
       width: metadata.width ?? 0,

@@ -1,5 +1,6 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 
+
 /**
  * What this project has produced and what it cost.
  *
@@ -27,7 +28,9 @@ export interface LedgerEntry {
   readonly status: LedgerStatus;
 }
 
-const LEDGER_PATH = 'imagery/ledger.jsonl';
+import { REPOSITORY } from './workspace.ts';
+
+const LEDGER_PATH = REPOSITORY.ledgerPath;
 
 export function readLedger(path: string = LEDGER_PATH): readonly LedgerEntry[] {
   if (!existsSync(path)) return [];

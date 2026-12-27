@@ -236,18 +236,18 @@ money spent.
 **Independent Test**: Point a step at an identifier with no file and confirm the build fails naming
 it; then serve a real asset end to end.
 
-- [ ] T055 [US3] Add a rule to `src/core/validation/rules/` that content naming an asset with no
+- [X] T055 [US3] Add a rule to `src/core/validation/rules/` that content naming an asset with no
       manifest entry fails validation, naming the asset and the content that referred to it (FR-015,
       contract C7)
-- [ ] T056 [US3] Pass the manifest into the validator from `src/app/content.ts`, so the check is in
+- [X] T056 [US3] Pass the manifest into the validator from `src/app/content.ts`, so the check is in
       the build graph: a validation step nothing imports validates nothing, as spec 003 established
-- [ ] T057 [P] [US3] Write `tests/unit/asset-reference.test.ts` asserting the new rule fires with the
+- [X] T057 [P] [US3] Write `tests/unit/asset-reference.test.ts` asserting the new rule fires with the
       asset and the referring content both named, and does not fire for a declared asset
-- [ ] T058 [US3] Prove it at the build: point a step in `src/content/course.ts` at an identifier with
+- [X] T058 [US3] Prove it at the build: point a step in `src/content/course.ts` at an identifier with
       no file, confirm `npm run build` fails naming the asset, then restore it
-- [ ] T059 [US3] Assert in `tests/built/built-pages.test.ts` that every asset the content references
+- [X] T059 [US3] Assert in `tests/built/built-pages.test.ts` that every asset the content references
       is present in `out/` at the path the manifest declares
-- [ ] T060 [US3] Run `npm run check` and `npm run check:built`
+- [X] T060 [US3] Run `npm run check` and `npm run check:built`
 
 **Checkpoint**: Content cannot refer to an asset a learner would not receive.
 

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AssetFormat, AssetKind } from '../../src/core/index';
+import { REPOSITORY, type Workspace } from './workspace.ts';
 
 /**
  * What is on disk under the asset convention.
@@ -14,7 +15,6 @@ import type { AssetFormat, AssetKind } from '../../src/core/index';
  * compares.
  */
 
-const PUBLIC_ROOT = 'public';
 const ASSET_ROOT = 'assets';
 
 export const KINDS: readonly AssetKind[] = ['photograph', 'line-art'];
@@ -35,10 +35,10 @@ export interface AssetFileOnDisk {
 }
 
 /** Every file under `public/assets`, whatever its extension. */
-export function assetFiles(): readonly AssetFileOnDisk[] {
+export function assetFiles(workspace: Workspace = REPOSITORY): readonly AssetFileOnDisk[] {
   const found: AssetFileOnDisk[] = [];
   for (const kind of KINDS) {
-    const directory = join(PUBLIC_ROOT, ASSET_ROOT, kind);
+    const directory = join(workspace.publicRoot, ASSET_ROOT, kind);
     if (!existsSync(directory)) continue;
     for (const entry of readdirSync(directory)) {
       const path = join(directory, entry);
@@ -57,6 +57,6 @@ export function assetFiles(): readonly AssetFileOnDisk[] {
 }
 
 /** Where a new asset of this kind belongs. */
-export function pathFor(id: string, kind: AssetKind): string {
-  return join(PUBLIC_ROOT, ASSET_ROOT, kind, `${id}.${FORMAT_FOR[kind]}`);
+export function pathFor(id: string, kind: AssetKind, workspace: Workspace = REPOSITORY): string {
+  return join(workspace.publicRoot, ASSET_ROOT, kind, `${id}.${FORMAT_FOR[kind]}`);
 }
