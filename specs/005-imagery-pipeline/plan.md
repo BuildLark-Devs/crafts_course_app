@@ -101,3 +101,16 @@ Filled during implementation.
 | Gate | Before | After |
 | --- | --- | --- |
 | Baseline, before this feature (T001) | 8706 ms | 4696 ms |
+
+### Gate timings after implementation (T082)
+
+| Gate | T001 baseline | After | Change |
+| --- | ---: | ---: | ---: |
+| `npm run check` | 8,706 ms | 11,408 ms | +2,702 ms |
+| `npm run check:built` | 4,696 ms | 3,936 ms | −760 ms |
+
+`check` grew by about a third. It now runs three more things: the generation check, the budget
+check and `imagery:check`, and the suite gained 68 tests. None of the three needs a network or a
+credential, and `imagery:check` reads three files and compares them, so the cost is the extra Node
+startups more than the work. `check:built` did not grow; it was measured on a warm build both times
+and the difference is noise.

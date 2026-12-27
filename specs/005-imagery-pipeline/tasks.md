@@ -316,26 +316,26 @@ allowed to be is allowed on purpose.
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T075 Give `scripts/check-no-secrets.mjs` a second scan surface, the committed files under
+- [X] T075 Give `scripts/check-no-secrets.mjs` a second scan surface, the committed files under
       `imagery/`, and invoke it in `lint` as well as `postbuild`. It has only ever looked at `out/`,
       so a credential pasted into a prompt and committed to the ledger would pass today. The ledger
       is committed and must contain no credential, which is the half of FR-021 no gate covers yet
       (research D7)
-- [ ] T076 Make `scripts/check-no-secrets.mjs` name the surfaces it scanned, and skip the built output
+- [X] T076 Make `scripts/check-no-secrets.mjs` name the surfaces it scanned, and skip the built output
       in `lint` where it is usually absent rather than failing, since the `postbuild` run covers it
-- [ ] T077 Prove the second surface: write a local env value into `imagery/ledger.jsonl`, confirm
+- [X] T077 Prove the second surface: write a local env value into `imagery/ledger.jsonl`, confirm
       `npm run lint` fails naming the file, then remove it
-- [ ] T078 [P] Record in `docs/DEVELOPMENT.md` the remaining hole, named: the scan compares against
+- [X] T078 [P] Record in `docs/DEVELOPMENT.md` the remaining hole, named: the scan compares against
       values in local env files, so a credential from another account typed by hand matches nothing
       and would pass. It is a backstop against the likely mistake, not a secret scanner
-- [ ] T079 [P] Assert in `tests/unit/gitignore.test.ts` that `.gitignore` carries `imagery/originals/`
+- [X] T079 [P] Assert in `tests/unit/gitignore.test.ts` that `.gitignore` carries `imagery/originals/`
       and that no file under it is tracked
-- [ ] T080 Document the tool in `docs/DEVELOPMENT.md`: how to produce an image, what it costs, what
+- [X] T080 Document the tool in `docs/DEVELOPMENT.md`: how to produce an image, what it costs, what
       each gate refuses, what the gates do not prove, and what to do when a run fails part-way
       (FR-008, FR-027)
-- [ ] T081 Run every scenario in `specs/005-imagery-pipeline/quickstart.md` sections 1 to 9 and record
+- [X] T081 Run every scenario in `specs/005-imagery-pipeline/quickstart.md` sections 1 to 9 and record
       the results there, including that section 6's checks were each seen to fail
-- [ ] T082 Measure `npm run check` and `npm run check:built` and record both against the T001
+- [X] T082 Measure `npm run check` and `npm run check:built` and record both against the T001
       baselines in `specs/005-imagery-pipeline/plan.md`
 - [ ] T083 Open the pull request for branch `005-imagery-pipeline` against `main`. State that the
       pipeline is ready and **not run**: the ten validation images are the maintainer's to generate

@@ -130,3 +130,31 @@ npm run imagery:generate -- --spec 005 --asset style-test-01 --prompt "..." --co
 **Expect** ten cents quoted, ten entries in the ledger charged to spec 005, ten optimised files, and
 the manifest regenerated. Then `npm run imagery:check` and `npm run check` should both pass with no
 further edits.
+
+## Results, recorded during implementation (T081)
+
+Sections 1 to 9 were run on branch `005-imagery-pipeline`. Sections 1 to 5 and 7 to 9 pass. Section 6
+is the set of negative checks, and each was made to fail before being restored.
+
+| § | Scenario | Result |
+| --- | --- | --- |
+| 1 | The tool exists, the prototype does not | Pass. `generar.ps1`, `actualizar-galeria.ps1` and `galeria.html` are gone; nothing tracked refers to them |
+| 2 | A dry run quotes and spends nothing | Pass. "Images: 3 · Cost: $0.03 · Charged to: spec 006", then "Dry run: nothing has been sent and nothing was written." |
+| 3 | Declining writes nothing | Pass. "Declined. Nothing has been sent and nothing was written." The ledger stayed at 0 bytes |
+| 4 | A budget refuses a run | Pass. "spec 005 declared $0.10 for 10 images … this run would add $0.50, which is $0.40 over." |
+| 5 | A credential failure discloses nothing | Pass, read by eye. "the credential is absent. Set HIGGSFIELD_API_KEY in .env, which is not in the repository and must never be." and "the credential is not in the expected id:secret form. Check HIGGSFIELD_API_KEY in .env. Nothing about its value is shown here, deliberately." No prefix, no length, no hash |
+| 6 | The application cannot generate | Each of the four made to fail; see the table above |
+| 7 | The manifest and the ledger cannot drift | Pass. Five failures proved against the real repository and restored; the sixth reported and exited 0 |
+| 8 | No credential reaches a published or committed file | Pass. Both surfaces scanned. An invented value written into the ledger failed `lint` naming `imagery/ledger.jsonl` |
+| 9 | Both gates | Pass. 282 tests, 16 built |
+
+**Section 10 was not run.** It generates the ten validation images, and it is the maintainer's to run
+after review. Nothing in this branch has contacted the provider and no image has been generated: the
+whole suite runs against the stub in `tools/imagery/provider.ts`.
+
+**One thing in §8 was proved differently than written.** The scenario says to write a value from the
+local `.env` into the ledger. The implementer is forbidden to read that file, and a script reading it
+on their behalf was correctly refused as the same act. It was proved instead with an invented value in
+a temporary, ignored `.env.local` — which tests the same mechanism, since the check compares env-file
+values against the surfaces and does not care which file they came from, and it is deterministic
+besides. The real credential was never read, by anyone or anything.

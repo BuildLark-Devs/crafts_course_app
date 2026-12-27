@@ -158,6 +158,97 @@ local `.env` file appears anywhere in `out/`. Next.js loads `.env` automatically
 `NEXT_PUBLIC_` variable into the browser bundle, so one mis-prefixed name would publish a
 credential to anyone who opens the site. The check is the net under that mistake.
 
+## Producing imagery
+
+Spec 005. Generation is **authoring**: it runs when a maintainer types a command, never in a gate,
+never in a build, and never in the published application.
+
+### Making an image
+
+```bash
+npm run imagery:generate -- --spec 006 --asset sugar-rose-01 --prompt "a sugar rose, overhead" --count 3
+```
+
+It quotes before it spends:
+
+```text
+This run would request:
+
+  Images     : 3
+  Model      : muse-image
+  Cost       : $0.03
+  Charged to : spec 006
+  Asset      : sugar-rose-01
+
+Spend this? [y/N]
+```
+
+Anything but an explicit `y` declines, and declining writes nothing. Add `--dry-run` to see the
+quote and stop; a dry run is free, needs no credential beyond its presence, and is how to check a
+command before committing to it. Use `--kind line-art` for a template: line art is passed through
+rather than re-encoded, because a template a learner prints at a measured scale must not be resampled.
+
+### What it refuses, before anything is sent
+
+| Refused when | Because |
+| --- | --- |
+| The model's rate is unknown | Guessing a price is guessing with somebody else's money |
+| The asset identifier already exists | Overwriting silently would leave the ledger describing a picture that is gone |
+| The credential is absent or malformed | Nothing about its value is shown, deliberately |
+| The run would exceed the specification's declared budget | A warning that can be ignored is not a budget |
+| The specification has no declared budget | A run charged to a spec nobody declared is a run nobody agreed to |
+
+Budgets live in `imagery/budgets.json` and must agree with the table in `docs/ROADMAP.md`;
+`npm run lint` fails when they drift, so raising one means editing both in a single commit where a
+reviewer sees it.
+
+### When a run fails part-way
+
+Every outcome is recorded, including failures and requests the provider accepted and never answered.
+The report prints the **incurred** cost beside the quoted one, and a partly failed run exits non-zero.
+An unresolved request is the case worth knowing about: the provider may have charged for it, so its
+request identifier goes in the ledger and the report says in words that money may have been spent.
+Take that identifier to the provider's own record to dispute a charge.
+
+If a result arrived and was worse than the input, `npm run imagery:optimise -- --asset <id>` re-encodes
+the original without spending anything — as long as the original is still in `imagery/originals/`,
+which is ignored by git and yours to clear. Once it is gone, regenerating costs about a cent.
+
+### Accounting
+
+```bash
+npm run imagery:check
+```
+
+Runs inside `npm run check` and in CI. No credential, no build, no network. It fails when a declared
+file is missing, when a file is undeclared, when a generated asset has no ledger entry, when a
+fixture has one, when a format is neither `.webp` nor `.svg`, or when `src/content/assets.ts` is not
+what the disk and the ledger would generate — regenerate that with `npm run imagery:check -- --write`.
+
+It **reports and passes** for one case: a ledger entry whose image is gone. Deleting an image that
+turned out wrong should stay cheap, and what was paid for was paid for.
+
+### What the gates prove, and what they do not
+
+Three checks establish that the published application cannot generate: rule R7 (`src` may not import
+`tools`), rule R8 (`tools` may not import the application), and `scripts/check-no-generation.mjs`,
+which asserts the production dependency list is exactly `next`, `react`, `react-dom` and scans
+`out/` for the provider's host, the credential variable and any path to the tool. Each was made to
+fail during implementation; `specs/005-imagery-pipeline/quickstart.md` §6 records what each printed.
+
+**They argue from absence.** They show the shipped bytes hold no endpoint, no credential and no path
+to one. They are **not** a behavioural test of a learner using the application, and no such test
+exists or is planned. A generation path reaching the output by a route none of them examines — a
+third-party script, a redirect, an endpoint assembled at runtime — would not be noticed.
+
+**`scripts/check-no-secrets.mjs` has the same shape of limit, and it is worth knowing exactly.** It
+compares against the values in local `.env` files *on the machine running it*, over two surfaces:
+`out/` and the committed files under `imagery/`. A credential belonging to another account, typed by
+hand into a prompt and committed to the ledger, matches nothing and would pass. It is a backstop under
+the likely mistake — a mis-prefixed `NEXT_PUBLIC_` variable, or a key pasted into a prompt on this
+machine — and not a secret scanner. Nothing in this repository is one. Treat the ledger as a public
+file, because it is committed.
+
 ## Publish
 
 Publishing is manual and deliberately so. No deployment credential exists in this repository or
