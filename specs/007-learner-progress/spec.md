@@ -93,7 +93,7 @@ because nothing is lost by it arriving with the indicators rather than before th
 1. **Given** a learner asks to clear one lesson, **when** they confirm, **then** that lesson's
    record is gone and every other lesson's is untouched.
 2. **Given** a learner asks to clear everything, **when** they confirm, **then** no progress remains
-   and their language choice and their screen-awake preference are **unchanged**.
+   and their language choice is **unchanged**.
 3. **Given** a learner asks to clear something, **when** they have not yet confirmed, **then**
    nothing has been deleted, and the warning states that it cannot be undone without urgency,
    countdown or any suggestion that they will lose something else by waiting.
@@ -178,8 +178,9 @@ and not optional.
   second, explicit confirmation.
 - **FR-021**: That statement MUST NOT use a countdown, a deadline, or any suggestion that waiting
   costs the learner something.
-- **FR-022**: Clearing progress MUST NOT change the learner's language choice or their screen-awake
-  preference.
+- **FR-022**: Clearing progress MUST NOT change the learner's language choice, which is the only
+  other thing this site stores. The screen-awake control keeps nothing between visits, so there is
+  nothing there to protect — verified rather than assumed.
 - **FR-023**: Clearing one lesson MUST leave every other lesson's record untouched.
 
 **When storage will not work**
@@ -223,8 +224,8 @@ and not optional.
 - **SC-004**: Two tabs completing different steps of one lesson end with both completions recorded.
 - **SC-005**: The course page states lessons complete per unit and overall, and reads as not started
   before anything is done.
-- **SC-006**: Clearing all progress leaves the language choice and the screen-awake preference in
-  place, shown by reading them afterwards.
+- **SC-006**: Clearing all progress leaves the language choice in place, shown by reading it
+  afterwards, and removes every stored item this site owns other than that one.
 - **SC-007**: With storage unavailable, a learner can still open every lesson and move through every
   step, and is told once.
 - **SC-008**: Nothing in the published site sends a learner's progress anywhere, established by a
@@ -251,8 +252,10 @@ Decisions taken here rather than asked, each with its reason, so that disagreein
   had finished. Nothing more is claimed, and the result may understate what a learner actually did by
   one step. Understating is the safe direction: it shows work left to do rather than crediting work
   nobody did.
-- **Clearing progress does not clear preferences.** Language and screen-awake are not progress, and a
-  learner clearing their place does not expect to be asked which language they read.
+- **Clearing progress does not clear the language choice.** It is not progress, and a learner
+  clearing their place does not expect to be asked again which language they read. The specification
+  first said "and the screen-awake preference"; checking found that control stores nothing between
+  visits, so the claim was removed rather than planned around.
 - **Storage failure is reported once per visit**, because a message on every step is noise that
   teaches a learner to ignore messages.
 
