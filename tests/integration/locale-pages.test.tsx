@@ -33,7 +33,7 @@ describe('a page shows one language throughout', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
-        name: CATALOGUES[locale]['home.unitsHeading'],
+        name: CATALOGUES[locale]['course.lessonsHeading'],
         level: 2,
       }),
     ).toBeInTheDocument();

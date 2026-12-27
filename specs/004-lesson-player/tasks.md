@@ -116,36 +116,36 @@ position, and the craft-free rule is load-bearing.
 **Independent Test**: Work through the sample lesson from first step to last with one finger on a
 375-pixel screen, without zooming.
 
-- [ ] T025 [US1] Create `src/app/(localised)/[locale]/lesson/[lessonId]/step/[position]/page.tsx`
+- [X] T025 [US1] Create `src/app/(localised)/[locale]/lesson/[lessonId]/step/[position]/page.tsx`
       rendering one step, with `generateStaticParams` enumerating every `(lessonId, position)` pair
       from the content and `dynamicParams` false, per contracts/addresses.md
-- [ ] T026 [US1] Create `src/ui/StepView.tsx`, which receives the ordered blocks and **loops** over
+- [X] T026 [US1] Create `src/ui/StepView.tsx`, which receives the ordered blocks and **loops** over
       them, rendering each by kind. It must not receive a step, and must export no component that
       renders an instruction alone (contract C2)
-- [ ] T027 [P] [US1] Render the image block in `src/ui/StepView.tsx` with its `alt` read in the
+- [X] T027 [P] [US1] Render the image block in `src/ui/StepView.tsx` with its `alt` read in the
       page's locale, and render nothing at all when the step has no image, so no gap is left where
       one would be (FR-021)
-- [ ] T028 [US1] Create `src/ui/StepNavigation.tsx` showing which step this is out of how many, with
+- [X] T028 [US1] Create `src/ui/StepNavigation.tsx` showing which step this is out of how many, with
       next and previous controls, each carrying the shared touch class, and **no control rendered**
       where `stepPosition` gave no `previous` or `next` (FR-002, FR-003)
-- [ ] T029 [US1] Announce the step and its position on change in `src/ui/StepView.tsx` through a live
+- [X] T029 [US1] Announce the step and its position on change in `src/ui/StepView.tsx` through a live
       region, so a screen reader is told where the learner now is (FR-020)
-- [ ] T030 [US1] Show what the lesson produces, including whether it may be eaten, on the last step
+- [X] T030 [US1] Show what the lesson produces, including whether it may be eaten, on the last step
       in `src/ui/StepView.tsx`, reading `edibilityKey` from `src/core/content/labels.ts` (FR-011)
-- [ ] T031 [US1] List every lesson by name, linked, in
+- [X] T031 [US1] List every lesson by name, linked, in
       `src/app/(localised)/[locale]/page.tsx`, replacing the unit and lesson counts. A player nothing
       links to is a player a learner never finds (FR-025)
-- [ ] T032 [P] [US1] Add the message keys this story needs to `src/core/i18n/keys.ts` and both
+- [X] T032 [P] [US1] Add the message keys this story needs to `src/core/i18n/keys.ts` and both
       catalogues, each a whole sentence: step position, next, previous, and the heading for what the
       lesson produces
-- [ ] T033 [P] [US1] Write `tests/unit/step-view.test.tsx` asserting the rendered order matches the
+- [X] T033 [P] [US1] Write `tests/unit/step-view.test.tsx` asserting the rendered order matches the
       block order, that a step with no image renders no image element, and that the live region
       carries the new position
-- [ ] T034 [P] [US1] Write `tests/unit/step-navigation.test.tsx` asserting no previous control on the
+- [X] T034 [P] [US1] Write `tests/unit/step-navigation.test.tsx` asserting no previous control on the
       first step, no next control on the last, and the position text on both
-- [ ] T035 [US1] Write `tests/integration/lesson-pages.test.tsx` asserting a step page renders in both
+- [X] T035 [US1] Write `tests/integration/lesson-pages.test.tsx` asserting a step page renders in both
       locales with content text in the page's locale and interface text from that catalogue
-- [ ] T036 [US1] Assert in `tests/integration/lesson-pages.test.tsx` that the course page links every
+- [X] T036 [US1] Assert in `tests/integration/lesson-pages.test.tsx` that the course page links every
       lesson by its name in the page's locale
 
 **Checkpoint**: A learner can reach a lesson and work through it.

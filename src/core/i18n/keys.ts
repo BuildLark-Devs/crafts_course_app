@@ -10,11 +10,28 @@
  * needs one to catch a key that exists in a catalogue and not here.
  */
 export const MESSAGE_KEYS = [
-  'home.unitsHeading',
-  'home.unitCount.one',
-  'home.unitCount.other',
-  'home.lessonCount.one',
-  'home.lessonCount.other',
+  'step.position',
+  'step.next',
+  'step.previous',
+  'step.produces',
+  'step.producesHeading',
+  'lesson.open',
+  'course.lessonsHeading',
+  'course.lessonCount.one',
+  'course.lessonCount.other',
+  'lesson.materials',
+  'lesson.tools',
+  'lesson.templates',
+  'lesson.substitutes',
+  'lesson.time',
+  'lesson.start',
+  'lesson.objective',
+  'difficulty.beginner',
+  'difficulty.intermediate',
+  'difficulty.advanced',
+  'keepAwake.on',
+  'keepAwake.off',
+  'keepAwake.unavailable',
   'switcher.label',
   'switcher.changeLanguage',
   'root.chooseLanguage',
@@ -45,4 +62,4 @@ export type MessageCatalogue = Record<MessageKey, string>;
 /**
  * A message that varies by quantity. Each form is a whole sentence, never half of one (FR-009).
  */
-export type PluralBase = 'home.unitCount' | 'home.lessonCount';
+export type PluralBase = 'course.lessonCount';
