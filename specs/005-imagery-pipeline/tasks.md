@@ -47,41 +47,41 @@ last task is to leave the pipeline ready and say so.
 
 **⚠️ CRITICAL**: No user story can begin until this phase is complete and both gates are green.
 
-- [ ] T006 Define `AssetKind` in `src/core/content/asset.ts` as exactly `'photograph' | 'line-art'`,
+- [X] T006 Define `AssetKind` in `src/core/content/asset.ts` as exactly `'photograph' | 'line-art'`,
       two kinds because photography is raster and compresses lossily while line art is vector and
       must not, and spec 008's templates are line art reaching the learner by the same mechanism
       (FR-019)
-- [ ] T007 Define `AssetFormat` in `src/core/content/asset.ts` as exactly `'webp' | 'svg'`. The
+- [X] T007 Define `AssetFormat` in `src/core/content/asset.ts` as exactly `'webp' | 'svg'`. The
       provider returns PNG or JPEG and neither is on this list, which is how an unoptimised original
       becomes undeclarable rather than merely discouraged (FR-016, FR-017)
-- [ ] T008 Define `AssetEntry` in `src/core/content/asset.ts` with every field required: `id`
+- [X] T008 Define `AssetEntry` in `src/core/content/asset.ts` with every field required: `id`
       (string), `file` (string, the path served relative to the public root), `kind` (`AssetKind`),
       `format` (`AssetFormat`), `width` (number, pixels), `height` (number, pixels), `bytes`
       (number), and `origin` as exactly `'generated' | 'fixture'`
-- [ ] T009 Define `AssetManifest` in `src/core/content/asset.ts` as `readonly AssetEntry[]` and
+- [X] T009 Define `AssetManifest` in `src/core/content/asset.ts` as `readonly AssetEntry[]` and
       export all four from `src/core/content/index.ts` and the `src/core` barrel
-- [ ] T010 Move `public/placeholder-step.svg` to `public/assets/line-art/placeholder-step.svg` per
+- [X] T010 Move `public/placeholder-step.svg` to `public/assets/line-art/placeholder-step.svg` per
       contract C5
-- [ ] T011 Create `src/content/assets.ts` declaring the manifest with
+- [X] T011 Create `src/content/assets.ts` declaring the manifest with
       `as const satisfies AssetManifest`, containing the placeholder with `origin: 'fixture'`, and a
       header saying the file is generated and which command regenerates it. `origin` is what lets
       FR-018 and FR-021 both hold: the placeholder was never generated, needs no ledger entry, and is
       exempt by declaration rather than by a name hardcoded into a script
-- [ ] T012 Replace `assetAddress` in `src/app/addresses.ts` with a lookup that resolves an identifier
+- [X] T012 Replace `assetAddress` in `src/app/addresses.ts` with a lookup that resolves an identifier
       through the manifest and returns the whole entry, throwing with the identifier named when it is
       unknown. No layer may assume a file extension (FR-014, contract C6)
-- [ ] T013 Pass the entry's `width` and `height` into the image element in `src/ui/StepView.tsx`, so
+- [X] T013 Pass the entry's `width` and `height` into the image element in `src/ui/StepView.tsx`, so
       a step's instruction does not move down the page while the image loads and a learner is reading
       it with their hands full
-- [ ] T014 [P] Write `tests/unit/asset-manifest.test.ts` asserting that every manifest entry's `file`
+- [X] T014 [P] Write `tests/unit/asset-manifest.test.ts` asserting that every manifest entry's `file`
       matches contract C5's shape for its kind, that identifiers are unique across kinds, and that a
       `photograph` is `webp` while `line-art` is `svg`
-- [ ] T015 [P] Write `tests/unit/asset-address.test.ts` asserting that a known identifier resolves to
+- [X] T015 [P] Write `tests/unit/asset-address.test.ts` asserting that a known identifier resolves to
       the declared path with its dimensions, and that an unknown identifier throws naming it rather
       than returning a guessed path
-- [ ] T016 Update `tests/unit/step-view.test.tsx` and `tests/integration/lesson-pages.test.tsx` for
+- [X] T016 Update `tests/unit/step-view.test.tsx` and `tests/integration/lesson-pages.test.tsx` for
       the resolved entry, and confirm the placeholder still resolves (FR-018)
-- [ ] T017 Run `npm run check` and `npm run check:built` and confirm both pass before any user story
+- [X] T017 Run `npm run check` and `npm run check:built` and confirm both pass before any user story
       begins
 
 **Checkpoint**: An asset identifier resolves to a declared file with known dimensions, and nothing

@@ -1,3 +1,10 @@
+export type {
+  AssetEntry,
+  AssetFormat,
+  AssetKind,
+  AssetManifest,
+  AssetOrigin,
+} from './asset';
 /**
  * The content vocabulary: eleven entity types and three closed taxonomies.
  *

@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import type { LocaleCode, Messages } from '../core/index';
+import type { AssetEntry, LocaleCode, Messages } from '../core/index';
 import { hazardKey, localise } from '../core/index';
 import type { StepBlock } from '../engine/index';
 import styles from './player.module.css';
@@ -25,14 +25,24 @@ export interface StepViewProps {
   readonly blocks: readonly StepBlock[];
   readonly locale: LocaleCode;
   readonly messages: Messages;
-  readonly assetPath: (asset: string) => string;
+  /**
+   * The asset this step's image names, already resolved, and where it is served from.
+   *
+   * Resolved by src/app because only that layer may see the manifest. The view receives the whole
+   * entry so it cannot have the path without the dimensions: a step image of unknown height moves
+   * the instruction down the page while a learner reads it with their hands full.
+   */
+  readonly resolveImage: (asset: string) => {
+    readonly entry: AssetEntry;
+    readonly href: string;
+  };
 }
 
 export function StepView({
   blocks,
   locale,
   messages,
-  assetPath,
+  resolveImage,
 }: StepViewProps): ReactElement {
   return (
     <div>
@@ -58,7 +68,8 @@ export function StepView({
                 {localise(block.text, locale)}
               </p>
             );
-          case 'image':
+          case 'image': {
+            const { entry, href } = resolveImage(block.image.asset);
             return (
               /*
                 next/image is the wrong trade here. The site is fully pre-rendered with
@@ -70,10 +81,13 @@ export function StepView({
               // biome-ignore lint/performance/noImgElement: pre-rendered export; see above
               <img
                 alt={localise(block.image.alt, locale)}
+                height={entry.height}
                 key={key}
-                src={assetPath(block.image.asset)}
+                src={href}
+                width={entry.width}
               />
             );
+          }
           case 'instruction':
             return (
               <p className={styles.instruction} key={key}>
