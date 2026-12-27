@@ -97,3 +97,77 @@ export function writeManifest(
 ): void {
   writeFileSync(path, renderManifest(entries), 'utf8');
 }
+
+/**
+ * Reads the committed manifest back.
+ *
+ * The check needs what the manifest *says*, not what the disk would say: comparing a disk-derived
+ * manifest against the disk is a tautology, and the first version of the check did exactly that, so
+ * a declared file that had been deleted could not be detected. The tests found it.
+ *
+ * Parsed with a focused reader rather than imported, because the committed module imports `src/core`
+ * and a copy of it in a temporary directory cannot resolve that. The shape is fixed because
+ * `renderManifest` above writes it, so this parses one known format and fails loudly on anything
+ * else rather than guessing.
+ */
+export function parseManifest(text: string): readonly AssetEntry[] {
+  // Only the array body. Parsing the whole file matched the import's own braces first, which is
+  // what the suite reported as "a manifest entry is missing a field".
+  const opening = text.indexOf('export const ASSETS = [');
+  const closing = text.lastIndexOf('] as const');
+  if (opening < 0 || closing < 0) {
+    throw new Error(
+      'the committed manifest does not declare ASSETS in the generated shape. ' +
+        'Regenerate it with "npm run imagery:check -- --write".',
+    );
+  }
+  const body = text.slice(opening, closing);
+
+  const entries: AssetEntry[] = [];
+  for (const block of body.matchAll(/\{([^{}]*)\}/g)) {
+    const fields = block[1] ?? '';
+    const field = (name: string): string | undefined =>
+      new RegExp(`\\b${name}:\\s*'([^']*)'`).exec(fields)?.[1];
+    const count = (name: string): number | undefined => {
+      const found = new RegExp(`\\b${name}:\\s*(\\d+)`).exec(fields)?.[1];
+      return found === undefined ? undefined : Number(found);
+    };
+
+    const id = field('id');
+    const file = field('file');
+    const kind = field('kind');
+    const format = field('format');
+    const origin = field('origin');
+    const width = count('width');
+    const height = count('height');
+    const bytes = count('bytes');
+
+    if (
+      id === undefined ||
+      file === undefined ||
+      kind === undefined ||
+      format === undefined ||
+      origin === undefined ||
+      width === undefined ||
+      height === undefined ||
+      bytes === undefined
+    ) {
+      throw new Error(
+        'a manifest entry is missing a field, so the committed manifest is not in the generated ' +
+          'shape. Regenerate it with "npm run imagery:check -- --write".',
+      );
+    }
+
+    entries.push({
+      id,
+      file,
+      kind: kind as AssetEntry['kind'],
+      format: format as AssetEntry['format'],
+      width,
+      height,
+      bytes,
+      origin: origin as AssetEntry['origin'],
+    });
+  }
+  return entries;
+}

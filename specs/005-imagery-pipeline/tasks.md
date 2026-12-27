@@ -260,32 +260,32 @@ it; then serve a real asset end to end.
 **Independent Test**: Break the correspondence in five ways and confirm five failures; break it in
 the sixth way and confirm a report rather than a failure.
 
-- [ ] T061 [US4] Create `tools/imagery/check.ts` implementing contract C2: read
+- [X] T061 [US4] Create `tools/imagery/check.ts` implementing contract C2: read
       `src/content/assets.ts`, `imagery/ledger.jsonl` and the files in `public/assets/`, and enforce
       the correspondence in research D5. It needs no build and no credential
-- [ ] T062 [US4] Fail in `tools/imagery/check.ts` when a manifest entry's file is missing, when a
+- [X] T062 [US4] Fail in `tools/imagery/check.ts` when a manifest entry's file is missing, when a
       file has no manifest entry, when a `generated` asset has no ledger entry (FR-022), when a
       `fixture` has one, and when a file's format is neither `webp` nor `svg`, naming what differs in
       each case (contract C7)
-- [ ] T063 [US4] **Report rather than fail** in `tools/imagery/check.ts` when a ledger entry's asset
+- [X] T063 [US4] **Report rather than fail** in `tools/imagery/check.ts` when a ledger entry's asset
       is in neither the manifest nor the directory. FR-023 says reported, and it is right: deleting an
       unwanted image is expected, the entry stays because what was paid for was paid for, and failing
       here would demand the maintainer keep every image they ever generated
-- [ ] T064 [US4] Regenerate the manifest inside `tools/imagery/check.ts` and compare it with the
+- [X] T064 [US4] Regenerate the manifest inside `tools/imagery/check.ts` and compare it with the
       committed one, failing when they differ, so a generated file cannot go stale silently
-- [ ] T065 [US4] Total the ledger's costs per specification in `tools/imagery/check.ts` and print
+- [X] T065 [US4] Total the ledger's costs per specification in `tools/imagery/check.ts` and print
       them beside the declared budgets, so FR-024's comparison with the roadmap's declared budgets
       needs no spreadsheet
-- [ ] T066 [P] [US4] Write `tests/unit/imagery-check.test.ts` covering all five failures and the one
+- [X] T066 [P] [US4] Write `tests/unit/imagery-check.test.ts` covering all five failures and the one
       report, each against a fabricated manifest, ledger and directory
-- [ ] T067 [US4] Prove the five failures for real against the repository, one at a time, restoring
+- [X] T067 [US4] Prove the five failures for real against the repository, one at a time, restoring
       between each: delete a declared file; add an undeclared file; flip the placeholder's `origin`
       to `generated`; give the placeholder a ledger entry; put a `.png` in
       `public/assets/photograph/`
-- [ ] T068 [US4] Prove the asymmetry for real: delete a ledger entry's asset and confirm
+- [X] T068 [US4] Prove the asymmetry for real: delete a ledger entry's asset and confirm
       `npm run imagery:check` **reports and passes**. A task that made this fail would contradict
       FR-023
-- [ ] T069 [US4] Run `npm run check`
+- [X] T069 [US4] Run `npm run check`
 
 **Checkpoint**: Nothing in the repository's imagery is unaccounted for, and the one thing that is
 allowed to be is allowed on purpose.
