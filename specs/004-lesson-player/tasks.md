@@ -21,12 +21,12 @@ files so that no two phases edit one file.
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm run check` and `npm run check:built` on branch `004-lesson-player` before any
+- [X] T001 Run `npm run check` and `npm run check:built` on branch `004-lesson-player` before any
       change and record both baselines in the Measurements table of `specs/004-lesson-player/plan.md`
-- [ ] T002 [P] Add `public/placeholder-step.svg`, a plain shape with no text, as the asset the image
+- [X] T002 [P] Add `public/placeholder-step.svg`, a plain shape with no text, as the asset the image
       slot points at. It is a committed test fixture and not generated imagery: this spec's image
       budget is zero and nothing here calls a generation API
-- [ ] T003 [P] Confirm no dependency is needed for styling or for the wake lock, and note in
+- [X] T003 [P] Confirm no dependency is needed for styling or for the wake lock, and note in
       `docs/DEVELOPMENT.md` that CSS Modules and the Screen Wake Lock API are built in. If any task
       below appears to need a package, stop and report it rather than installing it
 

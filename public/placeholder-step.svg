@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-hidden="true">
+  <!--
+    A placeholder for a step image, so that the image slot and its alternative text are exercised
+    rather than only typed.
+
+    This is a committed test fixture, not generated imagery. Spec 004's image budget is zero and
+    nothing in the application calls a generation API. The real step images arrive with spec 006,
+    once spec 005 has built the pipeline that produces them.
+
+    It carries no text, so it needs no translation and cannot drift out of step with a catalogue.
+    The describing text lives in the content, as the step image's `alt`.
+  -->
+  <rect width="160" height="120" fill="#efe7df" />
+  <circle cx="80" cy="60" r="34" fill="none" stroke="#b9a692" stroke-width="4" />
+  <path d="M52 86 L80 44 L108 86 Z" fill="none" stroke="#b9a692" stroke-width="4" />
+</svg>

@@ -140,7 +140,7 @@ authoring types, the switcher, and the layer rules R1 to R6.
 
 | When | `npm run check` | `npm run check:built` |
 | --- | --- | --- |
-| Baseline, before this feature | — | — |
+| Baseline, before this feature (T001) | 6503 ms | 3811 ms |
 | After this feature | — | — |
 
 Filled in during implementation. Spec 001's SC-003 allows 120 s; spec 003 left the two gates at about

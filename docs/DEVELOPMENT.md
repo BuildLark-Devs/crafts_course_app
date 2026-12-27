@@ -266,3 +266,17 @@ path can show a Spanish reader the English one.
 `edibilityKey` and `hazardKey` in `src/core/content/labels.ts` map a structured fact to one key.
 Never build such a label from pieces: "no comestible" is not "not" plus "comestible" in the order an
 English-shaped template would assume.
+
+## The lesson player
+
+Added by spec 004. Two more things the platform already does, so again no dependency:
+
+- **Styling is plain CSS and CSS Modules**, both built into Next.js. One global stylesheet carries the
+  reset and the custom properties, including the minimum touch size, declared once so the number in
+  FR-004 exists in a single place. Components use CSS Modules, which are scoped and need no naming
+  discipline. A utility framework would be a large dependency for a handful of pages, and runtime
+  CSS-in-JS would ship a runtime to a static site.
+- **Keeping the screen awake is the Screen Wake Lock API.** It is feature-detected, off unless the
+  learner asks, released when they leave a lesson, and re-acquired when the page becomes visible
+  again, because browsers drop the lock on a hidden tab. When the device will not honour it the
+  learner is told, rather than shown a control that claims to be on.
