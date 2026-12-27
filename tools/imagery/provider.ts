@@ -26,7 +26,12 @@ export type GenerationOutcome =
    * Money may have been spent and there is nothing to show for it. This outcome exists so that case
    * is visible rather than lost (FR-007).
    */
-  | { readonly status: 'unresolved'; readonly requestId: string };
+  | {
+      readonly status: 'unresolved';
+      readonly requestId: string;
+      /** The last thing the provider said, so the next run is not another blind guess. */
+      readonly lastSeen: string;
+    };
 
 export interface Provider {
   generate(request: GenerationRequest, credential: Credential): Promise<GenerationOutcome>;

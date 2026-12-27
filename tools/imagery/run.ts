@@ -17,10 +17,29 @@ import { REPOSITORY, type Workspace } from './workspace.ts';
  * this repository has ever sent a request.
  */
 
+/**
+ * What this model's endpoint accepts.
+ *
+ * Named rather than inline so that the next person to change one has to read why it is what it is.
+ */
+const RESOLUTION = '1k';
+const ASPECT_RATIO = '1:1';
+
+/** What failed, and the reason the provider gave for it. */
+export interface Failure {
+  readonly assetId: string;
+  readonly reason: string;
+}
+
 export interface RunOutcome {
   readonly delivered: readonly string[];
-  readonly failed: readonly string[];
-  readonly unresolved: readonly string[];
+  /**
+   * The reason used to be dropped here while the provider was already returning one, so a run that
+   * spent money and produced nothing would say only that it had. Found by spending two cents on
+   * spec 006 and having nothing to diagnose it with.
+   */
+  readonly failed: readonly Failure[];
+  readonly unresolved: readonly Failure[];
   /** What was actually charged, which is not what was quoted when anything went wrong (FR-006). */
   readonly incurredUsd: number;
 }
@@ -34,8 +53,8 @@ export async function carryOut(
   mkdirSync(workspace.originalsRoot, { recursive: true });
 
   const delivered: string[] = [];
-  const failed: string[] = [];
-  const unresolved: string[] = [];
+  const failed: Failure[] = [];
+  const unresolved: Failure[] = [];
   let incurredUsd = 0;
   const perOutput = generationPlan.quotedUsd / generationPlan.count;
 
@@ -49,11 +68,26 @@ export async function carryOut(
       {
         endpoint: generationPlan.endpoint,
         prompt: generationPlan.prompt,
-        resolution: '1080p',
-        aspectRatio: '1:1',
+        // '1k', not '1080p'. This model's endpoint takes the first and rejects the second with a
+        // bare 400 and no message body. That is what spec 005 shipped: http-provider.ts is the only
+        // networked code, no test exercises it, and nothing caught that the tool as delivered could
+        // not have produced a single image. '1k' is the value the prototype used successfully
+        // against this exact endpoint, which is the only evidence available that any value works.
+        resolution: RESOLUTION,
+        aspectRatio: ASPECT_RATIO,
       },
       generationPlan.credential,
     );
+
+    // A request the provider refused outright was never billed: http-provider.ts returns no request
+    // identifier for one, and says so. Charging for it anyway made the ledger claim money that was
+    // never spent, which is the opposite of what the ledger is for — found when three rejected
+    // requests on spec 006 showed up as three cents charged.
+    //
+    // A failure the provider *accepted* and then could not deliver is still charged, because that
+    // one is real and FR-006's quoted-versus-incurred distinction exists for it.
+    const accepted = outcome.requestId !== 'none';
+    const charged = accepted ? perOutput : 0;
 
     const entry: LedgerEntry = {
       assetId,
@@ -63,7 +97,7 @@ export async function carryOut(
       requestId: outcome.requestId,
       // Every outcome is charged. The provider may bill for a request that produced nothing, and a
       // ledger that recorded zero for those would understate what this project actually spent.
-      costUsd: perOutput,
+      costUsd: charged,
       producedAt: new Date().toISOString(),
       status: outcome.status,
     };
@@ -74,13 +108,13 @@ export async function carryOut(
       await optimise(original, assetId, kind, workspace);
       delivered.push(assetId);
     } else if (outcome.status === 'failed') {
-      failed.push(assetId);
+      failed.push({ assetId, reason: outcome.reason });
     } else {
-      unresolved.push(assetId);
+      unresolved.push({ assetId, reason: outcome.lastSeen });
     }
 
     appendEntry(entry, workspace.ledgerPath);
-    incurredUsd += perOutput;
+    incurredUsd += charged;
   }
 
   if (delivered.length > 0) {
@@ -98,11 +132,15 @@ export function report(outcome: RunOutcome, quotedUsd: number): string {
     }`,
   ];
   if (outcome.failed.length > 0) {
-    lines.push(`  Failed     : ${outcome.failed.length} (${outcome.failed.join(', ')})`);
+    lines.push(`  Failed     : ${outcome.failed.length}`);
+    for (const { assetId, reason } of outcome.failed) {
+      lines.push(`    ${assetId}: ${reason}`);
+    }
   }
   if (outcome.unresolved.length > 0) {
     lines.push(
-      `  Unresolved : ${outcome.unresolved.length} (${outcome.unresolved.join(', ')})`,
+      `  Unresolved : ${outcome.unresolved.length}`,
+      ...outcome.unresolved.map(({ assetId, reason }) => `    ${assetId}, last seen: ${reason}`),
       `               The provider accepted these and returned nothing before the tool stopped`,
       `               waiting. Money may have been spent. Their request identifiers are in the`,
       `               ledger so the charges can be checked against the provider's own record.`,

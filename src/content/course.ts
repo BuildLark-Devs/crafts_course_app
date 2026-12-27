@@ -1,4 +1,6 @@
 import type { AuthoredCourse } from './authoring';
+import { coldPorcelainMaking } from './course/cold-porcelain-making';
+import { fondantConditioning } from './course/fondant-conditioning';
 
 /**
  * The course.
@@ -29,6 +31,8 @@ export const course: AuthoredCourse = {
       },
       difficulty: 'beginner',
       lessons: [
+        fondantConditioning,
+        coldPorcelainMaking,
         {
           id: 'fondant-disc-lesson',
           title: { en: 'A fondant disc', es: 'Un disco de fondant' },

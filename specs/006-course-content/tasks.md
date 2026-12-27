@@ -200,61 +200,61 @@ settled before sixty more images are bought.
 
 ### Lesson 1 — Fondant: conditioning and keeping it
 
-- [ ] T039 [US1] Author lesson 1 in Spanish in `src/content/course/lesson-fondant-basics.ts`: about
+- [X] T039 [US1] Author lesson 1 in Spanish in `src/content/course/lesson-fondant-basics.ts`: about
       eight steps, `craft: 'fondant'`, producing `fondant-disc`, declaring its craft, difficulty,
       estimated minutes, materials, tools and objective (FR-003), and saying in that objective that
       it requires fondant so FR-004 holds
-- [ ] T040 [US1] Write the English half of lesson 1 as its own text, not word for word, with the
+- [X] T040 [US1] Write the English half of lesson 1 as its own text, not word for word, with the
       craft's own vocabulary in each language (FR-024)
-- [ ] T041 [US1] Record every verifiable claim in lesson 1 in `claims.md` with its tier, source and
+- [X] T041 [US1] Record every verifiable claim in lesson 1 in `claims.md` with its tier, source and
       check date. Fondant has manufacturer data — composition, water activity, shelf life — so most
       of these should reach `measured` or `corroborated`. Where a source measured sealed commercial
       product, say so or do not make the claim (FR-012); where two reliable sources disagree, state
       the more cautious and record both (FR-013)
-- [ ] T042 [US1] Resolve any `unsupported` claim in lesson 1 by dropping it or rewriting it as an
+- [X] T042 [US1] Resolve any `unsupported` claim in lesson 1 by dropping it or rewriting it as an
       observable test the learner can perform, and record which in the `resolution` column (FR-010)
 
 ### Imagery batch one — *this spends money*
 
-- [ ] T043 [US4] Write the eight prompts for lesson 1 into `specs/006-course-content/prompts.md`,
+- [X] T043 [US4] Write the eight prompts for lesson 1 into `specs/006-course-content/prompts.md`,
       each with the fixed style preamble and its own subject line. A prompt is a description of a
       picture, never the instruction reworded (contract C6)
-- [ ] T044 [US4] Write the alternative text for lesson 1's eight images, in both languages,
+- [X] T044 [US4] Write the alternative text for lesson 1's eight images, in both languages,
       describing what is in the picture rather than what to do about it. Not derived from the prompt
-- [ ] T045 [US4] Generate **lesson 1's eight step images and nothing else**, with
+- [X] T045 [US4] Generate **lesson 1's eight step images and nothing else**, with
       `npm run imagery:generate -- --spec 006 ...`, confirming the quoted cost before each run.
       About $0.08
 - [ ] T046 [US4] **STOP.** Put the eight images in front of the maintainer, say what they cost, and
       wait for them to accept or reject the style. **Generate nothing further until they answer.** A
       style that is wrong is wrong for all sixty-eight, and this is the cheap place to find out
-- [ ] T047 [US4] Confirm all eight are in `imagery/ledger.jsonl` charged to spec `006`, each with
+- [X] T047 [US4] Confirm all eight are in `imagery/ledger.jsonl` charged to spec `006`, each with
       its request identifier (FR-029), and that `npm run imagery:check` reports `006` with eight images and
       $0.08 against its declared budget
 
 ### Lesson 2 — Cold porcelain: making it and keeping it
 
-- [ ] T048 [US1] Author lesson 2 in Spanish in `src/content/course/lesson-porcelain-basics.ts`:
+- [X] T048 [US1] Author lesson 2 in Spanish in `src/content/course/lesson-porcelain-basics.ts`:
       `craft: 'cold-porcelain'`, producing `cold-porcelain-disc`, listing the ingredients rather
       than the paste, declaring in its objective that it requires them (FR-004)
-- [ ] T049 [US1] Declare `hazards: ['heat']` with its precaution on any step that cooks the paste,
+- [X] T049 [US1] Declare `hazards: ['heat']` with its precaution on any step that cooks the paste,
       in both languages. Overheating PVA is the reason, and the precaution must say so without
       describing the material as safe (FR-018, FR-020)
-- [ ] T050 [US1] Write the English half of lesson 2 as its own text
-- [ ] T051 [US1] Record lesson 2's claims in `claims.md`. **Expect most of them to be
+- [X] T050 [US1] Write the English half of lesson 2 as its own text
+- [X] T051 [US1] Record lesson 2's claims in `claims.md`. **Expect most of them to be
       `unsupported`**: cold porcelain's sources are craft blogs and forums, not measurements, and
       their safety claims are not from testing. This is the expected outcome, not a failure of
       research
-- [ ] T052 [US1] Resolve lesson 2's unsupported claims as observable tests — *ready when it no
+- [X] T052 [US1] Resolve lesson 2's unsupported claims as observable tests — *ready when it no
       longer sticks to your hands*, *dry when it no longer feels cool to the touch* — rather than
       durations nobody measured, and record each resolution (FR-010, research D5)
-- [ ] T053 [US1] Confirm lesson 2 never offers cold porcelain's harmlessness as reassurance, in
+- [X] T053 [US1] Confirm lesson 2 never offers cold porcelain's harmlessness as reassurance, in
       either language, and that `tests/unit/edibility-warnings.test.tsx` passes with real content
 
 ### Negative checks for the content model
 
-- [ ] T054 [US1] Prove `R-UNKNOWN-ASSET`: point a lesson 1 step at an asset that was not generated,
+- [X] T054 [US1] Prove `R-UNKNOWN-ASSET`: point a lesson 1 step at an asset that was not generated,
       confirm `npm run build` fails naming the asset, the step and what is declared, restore
-- [ ] T055 [US1] Prove `R-EMPTY-TEXT`: blank the Spanish half of a lesson 2 instruction, confirm the
+- [X] T055 [US1] Prove `R-EMPTY-TEXT`: blank the Spanish half of a lesson 2 instruction, confirm the
       build fails naming the locale and the field, restore. Both halves are required and neither
       may be blank (FR-023)
 - [ ] T056 [US1] Prove the type: remove the precaution from lesson 2's heat step and confirm

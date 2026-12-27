@@ -45,6 +45,14 @@ a run that examined nothing cannot read like a run that passed — the lesson sp
 
 ## C3 · What it establishes
 
+**Found during implementation, and worth stating here rather than discovering twice.** The check
+resolves a location against the *files* in `src/content/course`, not against the assembled course,
+because Node's type stripping cannot import `src/content` from a script. So a row may point at a
+lesson module that exists on disk and is not in the published course, and the check will accept it.
+What it does catch is the reverse and the commoner mistake: a location naming a lesson, a step
+position or a decoration that does not exist at all. Importing the bundle would close the gap and
+would mean either a build step before `lint` or a new dependency, and the plan forbids the second.
+
 That no safety-critical claim ships unsupported — check 10, which is the one check here that
 enforces a requirement rather than a shape; that every recorded claim points at content that exists; that a sourced claim has a source and a
 date; that an unsupported claim left a trail saying what was done about it; and that the register is
