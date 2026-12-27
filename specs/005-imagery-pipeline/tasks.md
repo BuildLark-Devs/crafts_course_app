@@ -337,7 +337,7 @@ allowed to be is allowed on purpose.
       the results there, including that section 6's checks were each seen to fail
 - [X] T082 Measure `npm run check` and `npm run check:built` and record both against the T001
       baselines in `specs/005-imagery-pipeline/plan.md`
-- [ ] T083 Open the pull request for branch `005-imagery-pipeline` against `main`. State that the
+- [X] T083 Open the pull request for branch `005-imagery-pipeline` against `main`. State that the
       pipeline is ready and **not run**: the ten validation images are the maintainer's to generate
       after review, because a cost-confirmation step whose first real use is by its own author on the
       maintainer's account is a step nobody has checked. Do not merge, and do not generate
