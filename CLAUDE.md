@@ -178,3 +178,32 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
 | `specs/<nnn>-<slug>/` | One spec: spec, plan, research, tasks, contracts |
 | `tools/imagery/` | The authoring tool: the only code here that can generate an image |
 | `imagery/ledger.jsonl`, `imagery/budgets.json` | What was produced and what it cost; what each spec may spend |
+
+## Learner progress
+
+Added by spec 007. The facts that are easy to get wrong:
+
+- **The shape version lives in the key's NAME**, `crafts-course.progress.v2`, not only in its value.
+  A reader therefore only ever opens its own key and never has to decide what to do with a record it
+  cannot parse. That is what makes FR-008 — an unreadable record is left byte-for-byte alone —
+  structural rather than something the code must remember. A future `v3` writes to its own key.
+- **No function replaces a record.** Every write is read-merge-write: `completed` unions, `finished`
+  ors. Last-write-wins over a union loses nothing; over a replace it loses everything the other tab
+  did. There is deliberately nothing to call wrongly.
+- **The reset removes the spec 004 keys too, and must.** They are left in place in every other
+  circumstance, so if the reset spared them the next read would migrate them back and resurrect what
+  the learner destroyed. There is a test that fails exactly that way when the line is removed.
+- **A step is completed by activating the control that leaves it**, never on arrival. A learner who
+  opens step 5 by its address has not done steps 1 to 4. A lesson is finished only when the learner
+  says so on the last step.
+- **This course navigates with plain anchors, so every step is a whole page load.** Anything that
+  needs to survive a step change cannot live in a module variable. Research D7 assumed otherwise and
+  a real browser disproved it.
+- **`summariseLessons` is one function called with different lists**, once per unit and once for the
+  course. Two functions could disagree about the same thing.
+- **There is no time anywhere in the stored record and FR-006 forbids adding one.** Completed steps
+  are a set and sets merge by union. `tests/unit/progress-store.test.ts` scans the stored bytes for
+  anything that looks like a date, an epoch or a field named for a clock.
+- **`scripts/check-no-exfiltration.mjs` scans `src/`, not `out/`,** for network primitives. Next.js's
+  own runtime contains `fetch`, so a scan of the built output would have to pass something it cannot
+  distinguish from an exfiltration. It is an argument from absence over this project's own code.

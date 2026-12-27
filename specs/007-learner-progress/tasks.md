@@ -282,35 +282,35 @@ makes it visible and reversible.
 
 ## Phase 7 · Polish
 
-- [ ] T080 **The one check that must fail, exactly once, on purpose.** `tests/unit/player-surface.test.ts`
+- [X] T080 **The one check that must fail, exactly once, on purpose.** `tests/unit/player-surface.test.ts`
       asserts the exact list of components `src/ui` exports and has been failing since phase 3 added
       the first of three. Update its list to name `ProgressSummary`, `ClearProgress` and
       `FinishLesson`, in one task so the diff shows all three together. **Loosening the test instead
       of updating its list would destroy the only thing it does**, which is to make somebody look when
       the shared surface grows (FR-030)
-- [ ] T081 Confirm the three components are the only additions to `src/ui`'s exported surface, and
+- [X] T081 Confirm the three components are the only additions to `src/ui`'s exported surface, and
       that each earns its place by holding state the server cannot have — what this device remembers
-- [ ] T082 Run `npm run lint` and confirm dependency-cruiser reports no violation: the engine still
+- [X] T082 Run `npm run lint` and confirm dependency-cruiser reports no violation: the engine still
       imports no content, `src/ui` still imports no content, and nothing imports `tools`
-- [ ] T083 Time `npm run check` and `npm run check:built` against the baselines of 13,111 ms and
+- [X] T083 Time `npm run check` and `npm run check:built` against the baselines of 13,111 ms and
       6,361 ms and record both in plan.md
-- [ ] T084 Confirm `package.json`'s dependency list is unchanged (FR-029, SC-009)
-- [ ] T085 Run quickstart §2 by hand in a real browser: store unparseable bytes under the `v2` key,
+- [X] T084 Confirm `package.json`'s dependency list is unchanged (FR-029, SC-009)
+- [X] T085 Run quickstart §2 by hand in a real browser: store unparseable bytes under the `v2` key,
       reload, and read the key back. Record that it is unchanged
-- [ ] T086 Run quickstart §4 by hand with two real tabs on one lesson, completing a different step in
+- [X] T086 Run quickstart §4 by hand with two real tabs on one lesson, completing a different step in
       each, and record what both show after a reload
-- [ ] T087 Run quickstart §6 by hand in a window with storage blocked, and record that the message
+- [X] T087 Run quickstart §6 by hand in a window with storage blocked, and record that the message
       appeared once, that a reload showed it again, and that every step still worked
-- [ ] T088 Read the reset's wording in both languages and judge whether it reads as a plain fact
+- [X] T088 Read the reset's wording in both languages and judge whether it reads as a plain fact
       rather than as a warning. No gate can do this; record the judgement
-- [ ] T089 Read "Not started" in both languages and judge whether it reads as failure. Record it
-- [ ] T090 Update `CLAUDE.md` with what a future agent would otherwise get wrong about this spec: the
+- [X] T089 Read "Not started" in both languages and judge whether it reads as failure. Record it
+- [X] T090 Update `CLAUDE.md` with what a future agent would otherwise get wrong about this spec: the
       version lives in the key's name, an unreadable record is left alone, the reset removes legacy
       keys *because* they are otherwise migrated back, and `summariseLessons` is one function
-- [ ] T091 Write the pull request so it leads with research D1 and the migration table of D2, because
+- [X] T091 Write the pull request so it leads with research D1 and the migration table of D2, because
       those are the two decisions that are expensive to reverse once a learner's device holds a `v2`
       record (plan.md's recommended review order)
-- [ ] T092 Confirm every requirement FR-001 to FR-030 is met or is one of the six in plan.md's table
+- [X] T092 Confirm every requirement FR-001 to FR-030 is met or is one of the six in plan.md's table
       that no gate can establish, and that no requirement is quietly in neither list
 
 ---

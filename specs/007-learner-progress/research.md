@@ -191,11 +191,26 @@ the thing that is broken is not a plan.
 FR-025 is what makes this a decision rather than a detail: being told again on every step is what the
 flag exists to prevent.
 
-**What "a visit" therefore means**: from this load of the application until the learner reloads the
-page or returns later. Moving between steps and lessons is a client-side transition in this
-application, so the flag survives it; a hard reload shows the message again. That is the honest
-boundary and the quickstart states it, because a reader who expected "once, ever" would be wrong and
-would have no way to find out.
+**Corrected during implementation, by a real browser.** The paragraph that stood here said a visit
+lasted from one load of the application until a reload, on the grounds that moving between steps is
+a client-side transition. **It is not.** This course navigates with plain anchors, so every step is
+a whole new page: a marker set on `window` was gone after one click on *next*. A module-level flag
+would therefore have told a learner with storage blocked on **every single step**, which is what
+FR-025 exists to prevent.
+
+So the fact that the learner has been told is kept in `sessionStorage`, and this decision's original
+objection to that is answered rather than dropped. It said the conditions that break `localStorage`
+break `sessionStorage` too. That is true of one condition and false of the other:
+
+| | What happens |
+| --- | --- |
+| **Quota exhausted** — the ordinary case | `sessionStorage` has its own quota and holds one
+character. The learner is told once per visit, as FR-025 asks |
+| **All storage disabled** | `sessionStorage` fails too. There is nowhere left to remember anything,
+so the learner is told once per page. Nothing can do better, and quickstart §6 says so |
+
+**What "a visit" therefore means**: until the tab is closed. Longer and more honest than the page
+load this decision first promised.
 
 **Where it appears**: at the top of the step page, which is the only place a write is attempted, and
 phrased as a fact about the browser rather than as an error the learner caused.

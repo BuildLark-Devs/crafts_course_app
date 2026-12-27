@@ -222,22 +222,50 @@ function migrateLegacy(): ProgressRecord | undefined {
 
 let writeFailed = false;
 
+/** Where "the learner has been told" is remembered across a page load. See below for why. */
+const TOLD_KEY = 'crafts-course.progress.told';
+
 /**
- * Whether a write has failed since this page loaded.
+ * Whether a write has failed and the learner has not yet been told.
  *
- * Not stored anywhere, because the conditions that stop storage working generally stop every part of
- * it working, and remembering "I already said this" in the thing that is broken is not a plan
- * (research D7). So "once" means once per load of the application: moving between steps is a
- * client-side transition and keeps this flag, while a hard reload clears it and the learner is told
- * again. That is the honest boundary and quickstart.md states it.
+ * **Research D7 was wrong about this application and a real browser found it.** D7 reasoned that a
+ * module-level flag was enough because moving between steps is a client-side transition. It is not:
+ * this course navigates with plain anchors, every step is a full page load, and a module flag dies
+ * with it. With storage genuinely blocked, that would have told the learner on every single step,
+ * which is what FR-025 exists to prevent.
+ *
+ * So the fact is remembered in `sessionStorage`, and D7's objection to that is answered rather than
+ * ignored. It said the conditions that break `localStorage` break `sessionStorage` too. That is true
+ * of one of them and false of the other:
+ *
+ *   - **Storage full, or `localStorage` quota exhausted** — the ordinary case. `sessionStorage` has
+ *     its own quota and one character fits in it. The learner is told once per visit, as FR-025 asks.
+ *   - **All storage disabled** — then this fails too, and the learner is told once per page load.
+ *     Nothing can do better: there is nowhere left to remember anything. quickstart.md §6 says so.
+ *
+ * A visit is therefore until the tab closes, which is longer and more honest than the page load D7
+ * promised.
  */
 export function progressWriteFailed(): boolean {
-  return writeFailed;
+  if (!writeFailed) return false;
+  try {
+    const told = globalThis.sessionStorage?.getItem(TOLD_KEY);
+    if (told !== null && told !== undefined) return false;
+    globalThis.sessionStorage?.setItem(TOLD_KEY, '1');
+  } catch {
+    // Nowhere to remember it. The learner is told again on the next page, which is the limit above.
+  }
+  return true;
 }
 
-/** For tests, which need each case to start from a page that has said nothing yet. */
+/** For tests, which need each case to start from a visit in which nothing has been said yet. */
 export function resetWriteFailureFlag(): void {
   writeFailed = false;
+  try {
+    globalThis.sessionStorage?.removeItem(TOLD_KEY);
+  } catch {
+    // Nothing to clear.
+  }
 }
 
 /**

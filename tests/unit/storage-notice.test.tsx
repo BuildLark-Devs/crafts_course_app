@@ -35,8 +35,17 @@ describe('a browser that can save', () => {
 
 describe('a browser that cannot', () => {
   beforeEach(() => {
-    vi.spyOn(globalThis.Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('storage disabled');
+    // The ordinary failure: the progress record will not fit, while sessionStorage — which has its
+    // own quota and holds one character — still works. The case where both are gone has its own
+    // test at the end, because the two behave differently and that difference is the point.
+    const store = globalThis.Storage.prototype.setItem;
+    vi.spyOn(globalThis.Storage.prototype, 'setItem').mockImplementation(function (
+      this: Storage,
+      key: string,
+      value: string,
+    ) {
+      if (key.startsWith('crafts-course.progress.v2')) throw new Error('quota exceeded');
+      store.call(this, key, value);
     });
   });
 
@@ -47,17 +56,20 @@ describe('a browser that cannot', () => {
     expect(screen.getAllByText(ES_MESSAGES['storage.cannotSave'])).toHaveLength(1);
   });
 
-  it('does not tell them again on four more steps', () => {
-    // The flag is set, so a later step re-checks it and shows the same single notice rather than
-    // accumulating one per step. What FR-025 forbids is being told repeatedly.
+  it('does not tell them again on four more steps, across whole page loads', () => {
+    // A real browser found that this course navigates with plain anchors, so every step is a whole
+    // new page and a module-level flag dies with it. What must survive that is the fact that the
+    // learner has already been told (FR-025), which is why it lives in sessionStorage.
     completeStep('fondant-conditioning', 1);
-    const first = renderNotice();
-    first.unmount();
+    renderNotice().unmount();
 
     for (const position of [2, 3, 4, 5]) {
       completeStep('fondant-conditioning', position);
       const view = renderNotice();
-      expect(screen.getAllByText(ES_MESSAGES['storage.cannotSave'])).toHaveLength(1);
+      expect(
+        screen.queryByText(ES_MESSAGES['storage.cannotSave']),
+        'the learner was told again on a later step',
+      ).toBeNull();
       view.unmount();
     }
   });
@@ -82,13 +94,33 @@ describe('a browser that cannot', () => {
     }).not.toThrow();
   });
 
-  it('starts quiet again after a reload', () => {
-    // A hard reload is a new module instance, which is what resetting the flag stands in for. The
-    // honest consequence of research D7, and quickstart.md §6 states it.
+  it('tells them again in a new visit, once the tab is closed and reopened', () => {
+    // A visit lasts until the tab closes, which is what clearing the flag stands in for. Longer
+    // and more honest than the page load research D7 promised. quickstart.md §6 states it.
     completeStep('fondant-conditioning', 1);
+    renderNotice().unmount();
+
     resetWriteFailureFlag();
+    completeStep('fondant-conditioning', 2);
     renderNotice();
 
-    expect(screen.queryByText(ES_MESSAGES['storage.cannotSave'])).toBeNull();
+    expect(screen.getByText(ES_MESSAGES['storage.cannotSave'])).toBeInTheDocument();
+  });
+
+  it('still speaks when all storage is blocked and it cannot remember having spoken', () => {
+    // The limit that cannot be removed. With sessionStorage gone there is nowhere to remember
+    // anything, so the learner is told once per page rather than once per visit. This test states
+    // the behaviour rather than hiding it, so a reader is not surprised by it.
+    vi.spyOn(globalThis.sessionStorage, 'getItem').mockImplementation(() => {
+      throw new Error('storage disabled');
+    });
+    vi.spyOn(globalThis.sessionStorage, 'setItem').mockImplementation(() => {
+      throw new Error('storage disabled');
+    });
+
+    completeStep('fondant-conditioning', 1);
+    renderNotice();
+
+    expect(screen.getByText(ES_MESSAGES['storage.cannotSave'])).toBeInTheDocument();
   });
 });

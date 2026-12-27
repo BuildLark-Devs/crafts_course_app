@@ -67,12 +67,18 @@ application — research D7 says so, and this is the limit it describes.
 
 Every lesson and every step must still work. Only the coming back does not.
 
-**What "once" is, exactly.** Once per load of the application. Moving between steps is a client-side
-transition and the message does not come back; reloading the page clears the flag and you are told
-again. That is as much as research D7 can honestly promise: the conditions that stop `localStorage`
-working generally stop `sessionStorage` working too, and remembering "I already said this" in the
-thing that is broken is not a plan. A reader who expected "once, ever" would be wrong, and this
-paragraph is how they find out.
+**What "once" is, exactly.** Once per visit, where a visit lasts until the tab is closed. The fact
+that you have been told is kept in `sessionStorage`, which survives the whole page load that every
+step of this course causes.
+
+If storage is blocked *entirely* rather than merely full, `sessionStorage` fails too and you are told
+once per page instead. Nothing can do better: there is nowhere left to remember anything. A reader
+who expected "once, ever" would be wrong, and this paragraph is how they find out.
+
+**This scenario has not been run in a real browser.** A JavaScript override of `setItem` does not
+survive the full page load that every step causes — which is the same fact that made the first
+design wrong — so blocking storage needs the browser's own settings. Both branches are covered by
+tests/unit/storage-notice.test.tsx; this confirmation is the maintainer's.
 
 ## 7 · The absence check, made to fail
 
@@ -97,6 +103,33 @@ It fails until its list names the three new components, and that failure is the 
 that somebody looks when the shared interface grows. Update the list; do not loosen the test.
 
 ---
+
+## What a real browser showed, on 2026-12-27
+
+Scenarios 1 to 5 were run against `npm run dev`. What each printed:
+
+| | Result |
+| --- | --- |
+| §2, the one that matters | Stored `not json at all` under the v2 key, reloaded. The key still held
+`not json at all`, the legacy key was untouched, the language choice was untouched, and the page read
+*Sin empezar* rather than *0 de 6* |
+| §3, the old shape | A real spec 004 record, `{"position":4,"reachedEnd":false}`, became
+`{"completed":[1,2,3],"lastVisited":4,"finished":false}`. The page said **3 de 8 pasos hechos** —
+three, not four — and offered *Seguir en el paso 4 de 8* **and** *Empezar por el primer paso*. It
+offers; it does not redirect |
+| Finishing | Pressing *He terminado esta lección* on step 8 wrote `finished:true`, the control became
+*Terminada*, and the course page counted **1 de 6 lecciones terminadas** |
+| §4, two tabs | Two real tabs on one lesson, each advancing from a different step, ended with
+`completed:[2,5]`. Neither lost the other's work |
+| §5, the reset | After clearing everything the only key left was `crafts-course.locale`. The v2 key
+and the spec 004 key were both gone, and reloading did not bring them back |
+| The confirmation | *Esto no se puede deshacer.* with *Sí, bórralo* and *Consérvalo* as two controls
+of equal weight. No countdown, no red, nothing louder than anything else |
+
+**And one failure, which is why these are run.** A marker set on `window` did not survive one click
+on *next*: this course navigates with plain anchors, so every step is a whole page load. The
+storage-unavailable notice had been built on the opposite assumption and would have spoken on every
+step. Research D7 is corrected and the fix is in `sessionStorage`.
 
 ## What no command here can establish
 

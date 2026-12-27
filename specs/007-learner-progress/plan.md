@@ -119,6 +119,24 @@ step, and it takes no lesson and no position for that reason.
 So this spec adds four: `StepAdvance`, `ProgressSummary`, `ClearProgress` and `StorageNotice`. The
 surface test failed four times, each in the phase that caused it, and was looked at each time.
 
+## What the real browser found, and what it cost
+
+Running quickstart §1 to §5 by hand confirmed the migration, the byte guarantee, resume, finishing,
+two real tabs and the reset. It also found one thing no gate could.
+
+**Research D7 was wrong about this application.** It reasoned that a module-level flag was enough to
+say something once, because moving between steps is a client-side transition. This course navigates
+with plain anchors: a marker set on `window` was gone after one click on *next*. With storage
+genuinely blocked, the notice would have appeared on every single step — exactly what FR-025 exists
+to prevent. The fact is now kept in `sessionStorage`, D7's objection to which is answered in the
+table there rather than dropped: it covers an exhausted quota and cannot cover storage being
+disabled outright, and the second case is recorded rather than hidden.
+
+**Scenario §6 could not be run in a real browser**, and the reason is the same fact: a JavaScript
+override of `setItem` does not survive the page load that every step causes, so blocking storage
+needs the browser's own settings. Both branches have tests. The confirmation is the maintainer's,
+and quickstart §6 says so.
+
 ## Artifacts
 
 | File | What |
