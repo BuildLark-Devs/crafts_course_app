@@ -63,15 +63,20 @@ describe('every decoration', () => {
     }
   });
 
-  it('comes in pairs for the lessons that work with either paste', () => {
-    // Five objects, each in both materials, with opposite edibility. The pairing is the teaching.
-    const pairs = ['colour-strip', 'cut-flower', 'shape-set', 'figure'];
-    for (const object of pairs) {
-      const fondant = DECORATIONS.find((d) => d.id === `fondant-${object}`);
-      const porcelain = DECORATIONS.find((d) => d.id === `porcelain-${object}`);
-      expect(fondant?.edible).toBe(true);
-      expect(porcelain?.edible).toBe(false);
-    }
+  it('pairs the one object two lessons really make, and claims no more than that', () => {
+    // Research D8 wanted four more pairs, one per craft for lessons 3 to 6. **The content model
+    // cannot express them.** A lesson declares exactly one craft, and offering cold porcelain as a
+    // substitute for an edible material is refused by R-SUBSTITUTE-EDIBILITY — rightly, since that
+    // rule is what stops a learner being told an inedible paste will do. So the unit was reduced
+    // rather than the model bent, and this asserts what survives: the disc pair, which lessons 1
+    // and 2 really do make one per craft, with opposite edibility.
+    const fondant = DECORATIONS.find((d) => d.id === 'fondant-disc');
+    const porcelain = DECORATIONS.find((d) => d.id === 'porcelain-disc');
+    expect(fondant?.edible).toBe(true);
+    expect(porcelain?.edible).toBe(false);
+
+    // And no decoration is declared that no lesson produces, because that is drift.
+    expect(DECORATIONS).toHaveLength(6);
   });
 });
 

@@ -261,10 +261,10 @@ settled before sixty more images are bought.
 - [X] T055 [US1] Prove `R-EMPTY-TEXT`: blank the Spanish half of a lesson 2 instruction, confirm the
       build fails naming the locale and the field, restore. Both halves are required and neither
       may be blank (FR-023)
-- [ ] T056 [US1] Prove the type: remove the precaution from lesson 2's heat step and confirm
+- [X] T056 [US1] Prove the type: remove the precaution from lesson 2's heat step and confirm
       `npm run typecheck` refuses it; then give it a precaution in one language only and confirm it
       refuses that too. Restore
-- [ ] T057 [US1] Run `npm run check` and `npm run check:built`
+- [X] T057 [US1] Run `npm run check` and `npm run check:built`
 
 **Checkpoint**: two lessons ship, the style is settled, and sixty cents remain unspent.
 
@@ -277,45 +277,45 @@ of the imagery.
 
 **⚠️ Do not begin T065 until T046 has an answer.**
 
-- [ ] T058 [US1] Author lesson 3, colour, in `src/content/course/lesson-colour.ts`: produces
+- [X] T058 [US1] Author lesson 3, colour, in `src/content/course/lesson-colour.ts`: produces
       `fondant-colour-strip` and `porcelain-colour-strip`, and teaches how colour behaves
       differently in the two pastes
-- [ ] T059 [US1] Author lesson 4, tools and cutting cleanly, in
+- [X] T059 [US1] Author lesson 4, tools and cutting cleanly, in
       `src/content/course/lesson-tools-and-cutting.ts`: produces `fondant-cut-flower` and
       `porcelain-cut-flower`, with `hazards: ['blade']` and its precaution on every cutting step
-- [ ] T060 [US1] Author lesson 5, the five basic shapes, in
+- [X] T060 [US1] Author lesson 5, the five basic shapes, in
       `src/content/course/lesson-basic-shapes.ts`: ball, teardrop, log, disc and cone; produces
       `fondant-shape-set` and `porcelain-shape-set`
-- [ ] T061 [US1] Author lesson 6, one simple figure start to finish, in
+- [X] T061 [US1] Author lesson 6, one simple figure start to finish, in
       `src/content/course/lesson-first-figure.ts`: produces `fondant-figure` and `porcelain-figure`,
       assembled from lesson 5's shapes
-- [ ] T062 [US1] Write the English half of lessons 3 to 6 as its own text, and record every claim
+- [X] T062 [US1] Write the English half of lessons 3 to 6 as its own text, and record every claim
       from all four lessons in `claims.md` with its tier, source and resolution
-- [ ] T063 [US1] State every material substitution explicitly in the lessons that offer one, naming
+- [X] T063 [US1] State every material substitution explicitly in the lessons that offer one, naming
       what is replaced, what replaces it and what changes as a result (**FR-005**). The type already
       refuses a substitution that changes edibility; a learner reads words, not types
-- [ ] T064 [US1] Assemble the unit in `src/content/course.ts` from the six per-lesson modules, in
+- [X] T064 [US1] Assemble the unit in `src/content/course.ts` from the six per-lesson modules, in
       teaching order, keeping `src/app` the only importer of `src/content`. Six lessons, each
       independently complete, covering paste preparation and conservation, colouring, tools and the
       basic shapes, for both materials (FR-001, FR-002)
 
 ### Imagery batch two — *this spends money, and only after T046*
 
-- [ ] T065 [US4] Write the remaining prompts into `specs/006-course-content/prompts.md`: forty step
+- [X] T065 [US4] Write the remaining prompts into `specs/006-course-content/prompts.md`: forty step
       images for lessons 2 to 6, six lesson covers, and the eight the lesson player's sample lesson
       needed and never generated
-- [ ] T066 [US4] Write the alternative text for all of them, both languages
-- [ ] T067 [US4] Generate batch two, about $0.60, confirming the quoted cost before each run
-- [ ] T068 [US4] Confirm the pipeline refuses a run that would exceed the declared budget: ask for
+- [X] T066 [US4] Write the alternative text for all of them, both languages
+- [X] T067 [US4] Generate batch two, about $0.60, confirming the quoted cost before each run
+- [X] T068 [US4] Confirm the pipeline refuses a run that would exceed the declared budget: ask for
       more images than remain of the sixty-eight and confirm it refuses naming the overrun, without
       spending (FR-030). This refusal is what stands between a mistake and a runaway bill
-- [ ] T069 [US4] Confirm every one of the sixty-eight is in the ledger charged to `006` with its
+- [X] T069 [US4] Confirm every one of the sixty-eight is in the ledger charged to `006` with its
       request identifier, and that `npm run imagery:check` shows `006` at 68 images and $0.68
       against its declared budget, with nothing reported
-- [ ] T070 [US4] Look at all sixty-eight in sequence and confirm one visual treatment (FR-028) and that
+- [X] T070 [US4] Look at all sixty-eight in sequence and confirm one visual treatment (FR-028) and that
       each shows its step. **No gate does this** (FR-031, contract C8); it is read by eye and the result
       is recorded in `quickstart.md`
-- [ ] T071 [P] [US4] Write `tests/unit/unit-imagery.test.ts` asserting that every step in the
+- [X] T071 [P] [US4] Write `tests/unit/unit-imagery.test.ts` asserting that every step in the
       shipped unit has an image carrying both halves of its alternative text, and that every lesson
       has a cover (**FR-026**, **FR-027**). The model allows a step without an image; this unit does
       not

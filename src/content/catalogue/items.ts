@@ -46,6 +46,11 @@ export const MATERIALS = [
   },
   { id: 'white-glue', name: { en: 'White PVA glue', es: 'Cola blanca' }, edible: false },
   { id: 'mineral-oil', name: { en: 'Mineral oil', es: 'Aceite mineral' }, edible: false },
+  {
+    id: 'gel-colour',
+    name: { en: 'Gel food colour', es: 'Colorante en gel' },
+    edible: true,
+  },
 ] as const satisfies readonly Material[];
 
 export const TOOLS = [
@@ -53,6 +58,11 @@ export const TOOLS = [
   { id: 'craft-knife', name: { en: 'Craft knife', es: 'Bisturí' } },
   { id: 'smoother', name: { en: 'Smoother', es: 'Alisador' } },
   { id: 'palette-knife', name: { en: 'Palette knife', es: 'Espátula' } },
+  { id: 'ball-tool', name: { en: 'Ball tool', es: 'Bolillo' } },
+  { id: 'veining-tool', name: { en: 'Veining tool', es: 'Marcador de nervios' } },
+  { id: 'small-brush', name: { en: 'Small brush', es: 'Pincel fino' } },
+  { id: 'toothpick', name: { en: 'Toothpick', es: 'Palillo' } },
+  { id: 'flower-cutter', name: { en: 'Flower cutter', es: 'Cortador de flor' } },
   { id: 'saucepan', name: { en: 'Saucepan', es: 'Cazo' } },
 ] as const satisfies readonly Tool[];
 

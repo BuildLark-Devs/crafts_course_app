@@ -24,6 +24,13 @@ export const fondantConditioning: AuthoredLesson = {
   craft: 'fondant',
   difficulty: 'beginner',
   estimatedMinutes: 35,
+  cover: {
+    asset: 'fondant-conditioning-cover',
+    alt: {
+      en: 'A finished white fondant disc on a board beside a rolling pin and a light dusting of cornstarch.',
+      es: 'Un disco de fondant blanco terminado sobre una tabla, junto a un rodillo y un poco de maicena espolvoreada.',
+    },
+  },
   materials: [
     { material: 'fondant-paste', quantity: { amount: 200, unit: 'g' }, substitutes: [] },
     { material: 'cornstarch', quantity: { amount: 15, unit: 'g' }, substitutes: [] },

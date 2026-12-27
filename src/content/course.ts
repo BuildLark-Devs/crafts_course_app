@@ -1,5 +1,9 @@
 import type { AuthoredCourse } from './authoring';
+import { basicShapes } from './course/basic-shapes';
 import { coldPorcelainMaking } from './course/cold-porcelain-making';
+import { colourBasics } from './course/colour-basics';
+import { cuttingCleanly } from './course/cutting-cleanly';
+import { simpleFigure } from './course/simple-figure';
 import { fondantConditioning } from './course/fondant-conditioning';
 
 /**
@@ -33,6 +37,10 @@ export const course: AuthoredCourse = {
       lessons: [
         fondantConditioning,
         coldPorcelainMaking,
+        colourBasics,
+        cuttingCleanly,
+        basicShapes,
+        simpleFigure,
         {
           id: 'fondant-disc-lesson',
           title: { en: 'A fondant disc', es: 'Un disco de fondant' },
@@ -43,6 +51,13 @@ export const course: AuthoredCourse = {
           craft: 'fondant',
           difficulty: 'beginner',
           estimatedMinutes: 20,
+          cover: {
+            asset: 'placeholder-step',
+            alt: {
+              en: 'Placeholder cover. It leaves with the rest of the placeholder unit.',
+              es: 'Portada provisional. Se va con el resto de la unidad provisional.',
+            },
+          },
           materials: [
             {
               material: 'fondant-paste',

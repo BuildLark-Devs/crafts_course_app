@@ -33,6 +33,13 @@ export const coldPorcelainMaking: AuthoredLesson = {
   craft: 'cold-porcelain',
   difficulty: 'intermediate',
   estimatedMinutes: 50,
+  cover: {
+    asset: 'cold-porcelain-cover',
+    alt: {
+      en: 'A wrapped block of smooth white cold porcelain paste beside a saucepan and a palette knife.',
+      es: 'Un bloque envuelto de pasta de porcelanicrón blanca y lisa, junto a un cazo y una espátula.',
+    },
+  },
   materials: [
     { material: 'cornstarch', quantity: { amount: 200, unit: 'g' }, substitutes: [] },
     { material: 'white-glue', quantity: { amount: 200, unit: 'ml' }, substitutes: [] },
