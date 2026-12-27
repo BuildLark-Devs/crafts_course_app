@@ -22,6 +22,8 @@ export {
 } from './lesson-progress';
 export type { ResumeLinkProps } from './ResumeLink';
 export { ResumeLink } from './ResumeLink';
+export type { ClearProgressProps, ClearScope } from './ClearProgress';
+export { ClearProgress } from './ClearProgress';
 export type { ProgressScope, ProgressSummaryProps } from './ProgressSummary';
 export { ProgressSummary } from './ProgressSummary';
 export type { StepAdvanceProps } from './StepAdvance';

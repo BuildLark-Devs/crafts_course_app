@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
-import { ProgressSummary } from '../../../ui/index';
+import { ClearProgress, ProgressSummary } from '../../../ui/index';
 import { lessonAddress } from '../../addresses';
 import { content } from '../../content';
 
@@ -95,6 +95,17 @@ export default async function LocalisedHomePage({
           </li>
         ))}
       </ul>
+      {/*
+        A store a learner cannot empty is a store they cannot consent to. The whole-course scope
+        lives here because this is where the whole course is (FR-019).
+      */}
+      <ClearProgress
+        confirmLabel={messages.t('progress.confirmClear')}
+        keepLabel={messages.t('progress.keepIt')}
+        label={messages.t('progress.clearAll')}
+        scope={{ kind: 'everything' }}
+        warning={messages.t('progress.cannotBeUndone')}
+      />
     </main>
   );
 }

@@ -229,32 +229,32 @@ makes it visible and reversible.
 
 **Goal**: the reset, at two granularities, with a second deliberate action and no urgency.
 
-- [ ] T061 [US4] Implement clearing one lesson: remove that lesson's entry from the `v2` record and
+- [X] T061 [US4] Implement clearing one lesson: remove that lesson's entry from the `v2` record and
       that lesson's legacy key, and touch nothing else (FR-018, FR-023)
-- [ ] T062 [US4] Implement clearing everything: remove the `v2` key and **every** legacy key
+- [X] T062 [US4] Implement clearing everything: remove the `v2` key and **every** legacy key
       (FR-019). Per research D2 this is not a contradiction of FR-012 but an instance of it — the
       learner asked
-- [ ] T063 [US4] **Must not break.** After both resets, read `crafts-course.locale` back from storage
+- [X] T063 [US4] **Must not break.** After both resets, read `crafts-course.locale` back from storage
       and assert it is still there. Read it, do not assume it (FR-022)
-- [ ] T064 [US4] Prove the legacy removal is load-bearing: take the legacy keys out of the reset,
+- [X] T064 [US4] Prove the legacy removal is load-bearing: take the legacy keys out of the reset,
       clear everything, read again, and watch the migration resurrect exactly what the learner
       destroyed — the failure D2 predicts. Restore, so the reason they are cleared is demonstrated
       rather than asserted
-- [ ] T065 [US4] C2 behaviours 8 and 9 as tests: one lesson cleared leaves the rest and the locale;
+- [X] T065 [US4] C2 behaviours 8 and 9 as tests: one lesson cleared leaves the rest and the locale;
       everything cleared leaves the locale
-- [ ] T066 [US4] Add `src/ui/ClearProgress.tsx`, one component for both scopes, differing in what it
+- [X] T066 [US4] Add `src/ui/ClearProgress.tsx`, one component for both scopes, differing in what it
       clears and what it says
-- [ ] T067 [US4] Make the confirmation a second explicit action in the page rather than a dialog,
+- [X] T067 [US4] Make the confirmation a second explicit action in the page rather than a dialog,
       revealing a plain sentence and a confirm control beside it (research D6, FR-020)
-- [ ] T068 [US4] Use no countdown, no deadline and nothing suggesting that waiting costs the learner
+- [X] T068 [US4] Use no countdown, no deadline and nothing suggesting that waiting costs the learner
       anything (FR-021, constitution principle VI). The sentence states a fact about the action and
       does not try to make the learner feel anything about it
-- [ ] T069 [US4] Add the message keys: `progress.clearLesson`, `progress.clearAll`,
+- [X] T069 [US4] Add the message keys: `progress.clearLesson`, `progress.clearAll`,
       `progress.cannotBeUndone`, `progress.confirmClear`, `progress.keepIt`, in both locales
-- [ ] T070 [US4] Test that nothing is deleted before the second action — spec.md user story 4,
+- [X] T070 [US4] Test that nothing is deleted before the second action — spec.md user story 4,
       scenario 3
-- [ ] T071 [US4] Run `npm run check`
-- [ ] T072 [US4] Run `npm run check:built`
+- [X] T071 [US4] Run `npm run check`
+- [X] T072 [US4] Run `npm run check:built`
 
 **Checkpoint**: a learner can undo everything this spec stores.
 

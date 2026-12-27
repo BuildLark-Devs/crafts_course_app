@@ -11,6 +11,7 @@ import {
 } from '../../../../../core/index';
 import { findLesson, lessonOutlines } from '../../../../../engine/index';
 import {
+  ClearProgress,
   type MaterialRow,
   MaterialsView,
   ProgressSummary,
@@ -128,6 +129,14 @@ export default async function LessonPage({
         on the learner's device. It offers rather than redirects: see src/ui/ResumeLink.tsx for why
         a redirect would make FR-013 impossible.
       */}
+      {/* This lesson only; every other lesson's record is untouched (FR-018, FR-023). */}
+      <ClearProgress
+        confirmLabel={messages.t('progress.confirmClear')}
+        keepLabel={messages.t('progress.keepIt')}
+        label={messages.t('progress.clearLesson')}
+        scope={{ kind: 'lesson', lessonId: lesson.id }}
+        warning={messages.t('progress.cannotBeUndone')}
+      />
       <ResumeLink
         lessonId={lesson.id}
         startLabel={messages.t('lesson.start')}

@@ -16,3 +16,36 @@
 .summary[data-started="true"] {
   color: var(--text, #222);
 }
+
+/**
+ * Clearing.
+ *
+ * The confirm and the keep controls are styled alike on purpose. Making one louder than the other
+ * would be steering a learner towards an answer, and FR-021 is about not doing that. The minimum
+ * touch size is the same as every other control in this course.
+ */
+
+.clear {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border, #999);
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.confirm p {
+  flex-basis: 100%;
+  margin: 0;
+}
