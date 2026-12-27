@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ASSETS as assets } from '../../src/content/assets';
 import { catalogue, course } from '../../src/content/index';
 import { renderReport, validateContent } from '../../src/core/index';
 
@@ -10,7 +11,7 @@ import { renderReport, validateContent } from '../../src/core/index';
  * should see it here, in the gate they run before asking for review (research D4).
  */
 describe('the published content', () => {
-  const diagnostics = validateContent({ course, catalogue });
+  const diagnostics = validateContent({ course, catalogue, assets });
 
   it('has no errors', () => {
     const errors = diagnostics.filter((diagnostic) => diagnostic.severity === 'error');

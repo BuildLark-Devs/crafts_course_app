@@ -1,0 +1,182 @@
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { check } from '../../tools/imagery/check.ts';
+import type { LedgerEntry } from '../../tools/imagery/ledger.ts';
+import { buildManifest, writeManifest } from '../../tools/imagery/manifest.ts';
+import { type Workspace, workspaceAt } from '../../tools/imagery/workspace.ts';
+
+/**
+ * Five disagreements that must fail, and one that must not.
+ *
+ * Each runs against a fabricated manifest, ledger and directory in a temporary workspace, so the
+ * assertions are about the check's behaviour rather than about this repository happening to be
+ * tidy — and so none of them can disturb the repository while another test file reads it.
+ */
+
+const PLACEHOLDER = 'public/assets/line-art/placeholder-step.svg';
+let root: string | undefined;
+
+function entry(overrides: Partial<LedgerEntry> = {}): LedgerEntry {
+  return {
+    assetId: 'a-picture',
+    spec: '005',
+    model: 'muse-image',
+    prompt: 'x',
+    requestId: 'req-1',
+    costUsd: 0.01,
+    producedAt: '2026-01-01T00:00:00.000Z',
+    status: 'delivered',
+    ...overrides,
+  };
+}
+
+/** A workspace holding one line-art asset, with the manifest regenerated to match. */
+async function workspace(
+  options: {
+    files?: readonly { name: string; kind?: string }[];
+    ledger?: readonly LedgerEntry[];
+  } = {},
+): Promise<Workspace> {
+  root = mkdtempSync(join(tmpdir(), 'check-'));
+  const space = workspaceAt(root);
+  for (const kind of ['line-art', 'photograph']) {
+    mkdirSync(join(space.publicRoot, 'assets', kind), { recursive: true });
+  }
+  writeFileSync(space.budgetsPath, JSON.stringify({ '005': { images: 10, usd: 0.1 } }));
+  writeFileSync(
+    space.ledgerPath,
+    (options.ledger ?? []).map((line) => JSON.stringify(line)).join('\n'),
+  );
+
+  for (const file of options.files ?? [{ name: 'a-picture.svg' }]) {
+    copyFileSync(
+      PLACEHOLDER,
+      join(space.publicRoot, 'assets', file.kind ?? 'line-art', file.name),
+    );
+  }
+  writeManifest(await buildManifest(space), space.manifestPath);
+  return space;
+}
+
+afterEach(() => {
+  if (root !== undefined) rmSync(root, { recursive: true, force: true });
+  root = undefined;
+});
+
+describe('a repository that agrees with itself', () => {
+  it('passes, with nothing reported', async () => {
+    const result = await check(await workspace());
+    expect(result.failures).toEqual([]);
+    expect(result.reports).toEqual([]);
+  });
+});
+
+describe('a manifest entry whose file is missing', () => {
+  it('fails, naming the asset and the path', async () => {
+    const space = await workspace();
+    rmSync(join(space.publicRoot, 'assets', 'line-art', 'a-picture.svg'));
+    const result = await check(space);
+    expect(result.failures.join('\n')).toContain('a-picture');
+    expect(result.failures.some((failure) => failure.includes('no file'))).toBe(true);
+  });
+});
+
+describe('a file with no manifest entry', () => {
+  it('fails, naming the file', async () => {
+    const space = await workspace();
+    copyFileSync(
+      PLACEHOLDER,
+      join(space.publicRoot, 'assets', 'line-art', 'undeclared.svg'),
+    );
+    const result = await check(space);
+    expect(result.failures.join('\n')).toContain('undeclared.svg');
+  });
+});
+
+describe('a generated asset with no ledger entry', () => {
+  it('fails, because what it cost is then unknown', async () => {
+    const space = await workspace();
+    // Declared generated while the ledger is empty: either it was not generated, or a line is gone.
+    const manifest = await buildManifest(space);
+    writeManifest(
+      manifest.map((asset) => ({ ...asset, origin: 'generated' as const })),
+      space.manifestPath,
+    );
+    const result = await check(space);
+    expect(result.failures.some((failure) => failure.includes('no ledger entry'))).toBe(
+      true,
+    );
+  });
+});
+
+describe('a fixture that has a ledger entry', () => {
+  it('fails, because a fixture costs nothing by definition', async () => {
+    const space = await workspace({ ledger: [entry()] });
+    // buildManifest infers generated from the ledger, so the manifest must be forced back.
+    const manifest = await buildManifest(space);
+    writeManifest(
+      manifest.map((asset) => ({ ...asset, origin: 'fixture' as const })),
+      space.manifestPath,
+    );
+    const result = await check(space);
+    expect(result.failures.some((failure) => failure.includes('paid for'))).toBe(true);
+  });
+});
+
+describe('a file whose format no kind ships', () => {
+  it('fails, naming the extension and the one expected', async () => {
+    const space = await workspace({ files: [{ name: 'a-picture.svg' }] });
+    copyFileSync(
+      PLACEHOLDER,
+      join(space.publicRoot, 'assets', 'photograph', 'photo.png'),
+    );
+    const result = await check(space);
+    const message = result.failures.join('\n');
+    expect(message).toContain('.png');
+    expect(message).toContain('webp');
+  });
+});
+
+describe('a stale manifest', () => {
+  it('fails, because a generated file cannot go stale silently', async () => {
+    const space = await workspace();
+    writeFileSync(space.manifestPath, '// not what the disk would generate\n');
+    const result = await check(space);
+    expect(result.failures.some((failure) => failure.includes('would generate'))).toBe(
+      true,
+    );
+  });
+});
+
+describe('a ledger entry whose asset is gone', () => {
+  it('is REPORTED and does not fail', async () => {
+    // FR-023, and the asymmetry is the design. Deleting an image that turned out wrong is expected
+    // and must stay cheap; the entry stays because what was paid for was paid for. Failing here
+    // would demand the maintainer keep every image they ever generated to keep the build green,
+    // which turns an honest record into a reason not to record.
+    const space = await workspace({ ledger: [entry({ assetId: 'deleted-picture' })] });
+    const result = await check(space);
+
+    expect(result.failures).toEqual([]);
+    expect(result.reports).toHaveLength(1);
+    expect(result.reports[0]).toContain('deleted-picture');
+    expect(result.reports[0]).toContain('$0.01');
+    expect(result.reports[0]).toContain('not a failure');
+  });
+});
+
+describe('the spending summary', () => {
+  it('prints what was spent per specification beside what it declared', async () => {
+    const space = await workspace({
+      files: [{ name: 'a-picture.svg' }],
+      ledger: [entry({ assetId: 'a-picture' })],
+    });
+    const result = await check(space);
+    const summary = result.summary.join('\n');
+    expect(summary).toContain('005');
+    expect(summary).toContain('$0.01');
+    expect(summary).toContain('$0.10 for 10');
+  });
+});

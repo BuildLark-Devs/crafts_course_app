@@ -164,3 +164,21 @@ describe('the build emitted a page for everything and nothing more', () => {
     }
   });
 });
+
+describe('every asset the content references', () => {
+  /**
+   * The last link in the chain.
+   *
+   * The validator proves content names only declared assets; this proves a declared asset is in the
+   * built output at the path the manifest states. Between them, a reference a learner cannot resolve
+   * cannot reach a learner. Neither check alone establishes that: the manifest could declare a path
+   * the export does not produce, which is exactly what this catches.
+   */
+  for (const entry of content.assets) {
+    it(`${entry.id} is in the built output at ${entry.file}`, () => {
+      const served = join(OUT, entry.file);
+      expect(existsSync(served), `${served} is not in the build`).toBe(true);
+      expect(readFileSync(served).byteLength).toBe(entry.bytes);
+    });
+  }
+});

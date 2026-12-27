@@ -35,7 +35,8 @@ playwright-report/
 test-results/
 
 # ---------------------------------------------------------------- generated media and indexes
-# Output of the Higgsfield prototype: regenerable, large, and not source.
+# Residue of the retired prototype (spec 005). The scripts are gone; these entries stay because a
+# maintainer who ran them still has the files, and they must not be committed now any more than then.
 Imágenes y Videos/
 galeria-datos.js
 generaciones.json
@@ -50,3 +51,10 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# ---------------------------------------------------------------- imagery originals
+# What the provider returns, before optimisation. Only the optimised file ships, so the original
+# never enters the repository (spec 005, FR-017). The directory itself is kept so the tool has
+# somewhere to write without creating it, and so the convention is visible to the next person.
+imagery/originals/*
+!imagery/originals/.gitkeep

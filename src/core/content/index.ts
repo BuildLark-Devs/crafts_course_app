@@ -4,6 +4,13 @@
  * This module names no craft, no material and no decoration, and it never will. Crafts and
  * occasions are declared in `src/content` (research D1).
  */
+export type {
+  AssetEntry,
+  AssetFormat,
+  AssetKind,
+  AssetManifest,
+  AssetOrigin,
+} from './asset';
 export type { Catalogue, Craft, Material, Occasion, Template, Tool } from './catalogue';
 export type { Course, Unit } from './course';
 export type { Decoration } from './decoration';

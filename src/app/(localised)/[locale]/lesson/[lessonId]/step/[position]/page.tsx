@@ -20,7 +20,8 @@ import {
   StepView,
   StepVisit,
 } from '../../../../../../../ui/index';
-import { assetAddress, lessonAddress, stepAddress } from '../../../../../../addresses';
+import { lessonAddress, stepAddress } from '../../../../../../addresses';
+import { assetHref, resolveAsset } from '../../../../../../assets';
 import { content } from '../../../../../../content';
 
 /**
@@ -109,7 +110,10 @@ export default async function StepPage({
         comes before an instruction, and could not reorder them if it wanted to (research D2).
       */}
       <StepView
-        assetPath={assetAddress}
+        resolveImage={(asset) => {
+          const entry = resolveAsset(asset);
+          return { entry, href: assetHref(entry) };
+        }}
         blocks={stepBlocks(place.step)}
         locale={locale}
         messages={messages}

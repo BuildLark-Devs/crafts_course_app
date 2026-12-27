@@ -25,12 +25,8 @@ export function stepAddress(
   return `/${locale}/lesson/${lessonId}/step/${position}`;
 }
 
-/**
- * Where an asset is served from.
- *
- * Passed into the step view rather than built there, so the UI layer holds no knowledge of this
- * site's directory layout.
- */
-export function assetAddress(asset: string): string {
-  return `/${asset}.svg`;
-}
+/*
+  assetAddress used to live here and turned an identifier into a path by appending '.svg'. It was
+  correct for one committed placeholder and wrong for photography. Resolution now goes through the
+  manifest in src/app/assets.ts, which is where it belongs: nothing assumes an extension (FR-014).
+*/

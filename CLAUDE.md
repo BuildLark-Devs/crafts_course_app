@@ -87,6 +87,37 @@ Added by spec 003. The facts that are easy to get wrong:
 - **`npm run check:built` is a second gate.** It builds, then reads `out/`. CI runs it after
   `npm run check`.
 
+## The imagery pipeline
+
+Added by spec 005. The facts that are easy to get wrong:
+
+- **`tools/imagery` is outside the application and must stay there.** Rule R7 forbids `src` from
+  importing `tools`; rule R8 forbids `tools` from importing `src/app`, `src/ui` or `src/content`,
+  because the tool may share types with the application and nothing else. R8 exists because the
+  first draft of the tool imported `src/content/assets.ts` and no rule caught it.
+- **The three absence checks are arguments from absence.** `scripts/check-no-generation.mjs` and the
+  two layer rules establish that the shipped bytes hold no provider host, no credential and no path
+  to one. They are **not** a behavioural test of a learner using the application, and no such test
+  exists. Quickstart §6 records what each one printed when it was made to fail.
+- **A check that scanned nothing prints that it scanned nothing.** The generation check says
+  `out/ NOT SCANNED` rather than passing silently, because a green gate that examined nothing looks
+  exactly like a real pass.
+- **`src/content/assets.ts` is generated and committed.** Regenerate with
+  `npm run imagery:check -- --write`. `imagery:check` parses the committed file and compares it
+  field by field with what the disk and the ledger would produce.
+- **A ledger entry whose image is gone is reported, not failed.** That asymmetry is FR-023 and it is
+  deliberate: deleting an image that turned out wrong must stay cheap, and what was paid for was
+  paid for. Five other disagreements do fail.
+- **The credential module never reveals any part of a value** — not the value, not its length, not a
+  prefix or a hash. Read it from the environment through Node's own `--env-file`; never add dotenv.
+- **The manifest is a required field of `ContentBundle`.** Optional would let the asset rule pass by
+  examining nothing, which is how `engine-craft-free` passed vacuously for three specs.
+- **Nothing in the pipeline runs in a gate.** `npm run check` runs `imagery:check`, which needs no
+  credential and cannot spend. `imagery:generate` is typed by a person, quotes the cost, and spends
+  only on an explicit yes.
+- **The tool's own imports carry `.ts`** because Node's type stripping resolves ESM specifiers
+  literally. `src` keeps its extensionless imports.
+
 ## The lesson player
 
 Added by spec 004. The facts that are easy to get wrong:
@@ -145,4 +176,5 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
 | `docs/ROADMAP.md` | Every planned spec, in order, with its image budget |
 | `docs/DEVELOPMENT.md` | Setup, the gates, publishing, dependency justifications |
 | `specs/<nnn>-<slug>/` | One spec: spec, plan, research, tasks, contracts |
-| `galeria.html`, `generar.ps1`, `actualizar-galeria.ps1` | The Spanish prototype that predates the constitution. Retired by spec 005. Do not extend it |
+| `tools/imagery/` | The authoring tool: the only code here that can generate an image |
+| `imagery/ledger.jsonl`, `imagery/budgets.json` | What was produced and what it cost; what each spec may spend |

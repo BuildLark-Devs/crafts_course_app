@@ -28,7 +28,19 @@ const hazardous: Step = {
 function renderStep(step: Step): HTMLElement {
   const { container } = render(
     <StepView
-      assetPath={(asset) => `/${asset}.svg`}
+      resolveImage={(asset) => ({
+        entry: {
+          id: asset,
+          file: `assets/line-art/${asset}.svg`,
+          kind: 'line-art',
+          format: 'svg',
+          width: 160,
+          height: 120,
+          bytes: 886,
+          origin: 'fixture',
+        },
+        href: `/assets/line-art/${asset}.svg`,
+      })}
       blocks={stepBlocks(step)}
       locale="es"
       messages={messages}
@@ -117,6 +129,16 @@ describe('the image slot', () => {
   it('reads its alternative text in the page’s language', () => {
     renderStep(hazardous);
     expect(screen.getByAltText('Un cuchillo junto a una plantilla.')).toBeInTheDocument();
+  });
+
+  it('carries the declared width and height, so the instruction does not move as it loads', () => {
+    // The whole reason the view receives a resolved entry rather than a path. A browser that knows
+    // the dimensions reserves the space before the bytes arrive; one that does not pushes the
+    // instruction down the page while the learner is reading it.
+    renderStep(hazardous);
+    const image = screen.getByAltText('Un cuchillo junto a una plantilla.');
+    expect(image).toHaveAttribute('width', '160');
+    expect(image).toHaveAttribute('height', '120');
   });
 
   it('renders no image element at all when the step has none', () => {
