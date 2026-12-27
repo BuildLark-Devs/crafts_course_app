@@ -76,6 +76,12 @@ Recorded rather than quietly filled, because both were absences in the design an
 | **FR-002** | The plan decided what *finishing a lesson* means and never decided what *completing a step* means. A requirement forbidding completion-by-display had nothing opposite it | Research **D5a**: a step is completed when the learner activates the control that leaves it. The rejected alternative — completing a step on arrival at the next — is the same event from the other side and breaks on the last step, which is where spec 004 had to invent `reachedEnd` |
 | **FR-013** | It asks for a figure **per unit and** for the whole course. `courseSummary` could only count a flat list, so half the requirement had no design | One function, `summariseLessons`, called once per unit and once with every lesson. Two functions could disagree; one cannot |
 
+## A third gap, found while walking the task list
+
+| | What was missing | What it is now |
+| --- | --- | --- |
+| **FR-006** | Nothing would have noticed a timestamp being added. The decision not to record one is the spec's single privacy decision, and it existed only as a sentence in the assumptions | Task T031: a test asserting the stored record holds no field containing a time. A future convenience that wanted one would now have to delete a test that says why, which is the point |
+
 ## Artifacts
 
 | File | What |
