@@ -143,49 +143,49 @@ order; render its edible pair and see one.
 **Independent Test**: break each of the nine checks in [contracts/claims.md](contracts/claims.md) §C2
 and see nine failures.
 
-- [ ] T020 [US2] Create `specs/006-course-content/claims.md` with the table header from contract C1:
+- [X] T020 [US2] Create `specs/006-course-content/claims.md` with the table header from contract C1:
       `id`, `claim`, `where`, `tier`, `source`, `checked`, `resolution`, and nothing else yet
-- [ ] T021 [US2] Write `scripts/check-claims.mjs` implementing checks 1 to 8 of contract C2 (FR-007,
+- [X] T021 [US2] Write `scripts/check-claims.mjs` implementing checks 1 to 8 of contract C2 (FR-007,
       FR-009): parse
       failure, duplicate `id`, a `where` naming a lesson that does not exist, a step position out of
       range, an undeclared decoration, a `measured` or `corroborated` row with no source or date, an
       `unsupported` row with an empty `resolution`, and more than fifty rows
-- [ ] T022 [US2] Add check 9 to `scripts/check-claims.mjs`: scan learner-facing prose — step
+- [X] T022 [US2] Add check 9 to `scripts/check-claims.mjs`: scan learner-facing prose — step
       instructions, tips and lesson objectives — for digits, and fail when one appears at a location
       no register row points at. A digit in an instruction is nearly always a claim as FR-008 defines
       one
-- [ ] T023 [US2] Add check 10 to `scripts/check-claims.mjs`: a row whose `safety` column is `yes`
+- [X] T023 [US2] Add check 10 to `scripts/check-claims.mjs`: a row whose `safety` column is `yes`
       may not have tier `unsupported` (**FR-011**). This is the only check here that enforces a
       requirement rather than a shape, and the register gained the `safety` column for it
-- [ ] T024 [US2] Make `scripts/check-claims.mjs` report what it scanned — how many rows, which
+- [X] T024 [US2] Make `scripts/check-claims.mjs` report what it scanned — how many rows, which
       lessons and decorations it resolved against — so a run that examined nothing cannot read like
       a run that passed, the lesson spec 005 learned when `out/` was absent
-- [ ] T025 [US2] Wire `node scripts/check-claims.mjs` into the `lint` script in `package.json`
-- [ ] T026 [P] [US2] Write `tests/unit/check-claims.test.ts` driving the script in a temporary
+- [X] T025 [US2] Wire `node scripts/check-claims.mjs` into the `lint` script in `package.json`
+- [X] T026 [P] [US2] Write `tests/unit/check-claims.test.ts` driving the script in a temporary
       directory against fabricated registers and content, so its behaviour is asserted rather than
       this repository happening to be tidy
-- [ ] T027 [US2] Prove check 1 for real: malform a row in `claims.md`, confirm `npm run lint` fails
+- [X] T027 [US2] Prove check 1 for real: malform a row in `claims.md`, confirm `npm run lint` fails
       naming the row, restore
-- [ ] T028 [US2] Prove check 2: duplicate an `id`, confirm the failure names it, restore
-- [ ] T029 [US2] Prove check 3: point a `where` at a lesson that does not exist, confirm the failure
+- [X] T028 [US2] Prove check 2: duplicate an `id`, confirm the failure names it, restore
+- [X] T029 [US2] Prove check 3: point a `where` at a lesson that does not exist, confirm the failure
       names the lesson, restore
-- [ ] T030 [US2] Prove check 4: point a `where` at a step position past the end of its lesson,
+- [X] T030 [US2] Prove check 4: point a `where` at a step position past the end of its lesson,
       confirm the failure names the position and the range, restore
-- [ ] T031 [US2] Prove check 5: point a `where` at an undeclared decoration, confirm the failure,
+- [X] T031 [US2] Prove check 5: point a `where` at an undeclared decoration, confirm the failure,
       restore
-- [ ] T032 [US2] Prove check 6: strip the source from a `measured` row, confirm the failure, restore
-- [ ] T033 [US2] Prove check 7: empty the `resolution` of an `unsupported` row, confirm the failure,
+- [X] T032 [US2] Prove check 6: strip the source from a `measured` row, confirm the failure, restore
+- [X] T033 [US2] Prove check 7: empty the `resolution` of an `unsupported` row, confirm the failure,
       restore. This is the one that keeps FR-010 from being a drafting rule nobody keeps
-- [ ] T034 [US2] Prove check 8: pad the register past fifty rows, confirm the failure names the
+- [X] T034 [US2] Prove check 8: pad the register past fifty rows, confirm the failure names the
       count and the limit, restore
-- [ ] T035 [US2] Prove check 9: write a digit into a step instruction that no register row points
+- [X] T035 [US2] Prove check 9: write a digit into a step instruction that no register row points
       at, confirm the failure names the location, restore
-- [ ] T036 [US2] Prove check 10: mark an `unsupported` row as safety-critical, confirm the failure
+- [X] T036 [US2] Prove check 10: mark an `unsupported` row as safety-critical, confirm the failure
       names the row and says a safety-critical claim may not be unsupported, restore (FR-011)
-- [ ] T037 [US2] Record in `plan.md` and in `quickstart.md` §6 what the check establishes and what
+- [X] T037 [US2] Record in `plan.md` and in `quickstart.md` §6 what the check establishes and what
       it cannot — that it never compares a row with a sentence, never fetches a source, and cannot
       see a claim nobody recorded, and that check 9 narrows the last of those for digits only
-- [ ] T038 [US2] Run `npm run check`
+- [X] T038 [US2] Run `npm run check`
 
 **Checkpoint**: the register is enforced. Every claim written from here is written against a gate.
 
