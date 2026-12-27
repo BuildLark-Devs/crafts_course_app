@@ -1,0 +1,102 @@
+# Quickstart: Learner progress
+
+**Branch**: `007-learner-progress`. How to see that this works, and what no command can show you.
+
+## Both gates
+
+```bash
+npm run check
+npm run check:built
+```
+
+Baselines to beat or match, measured on this branch before any change: recorded in `plan.md`.
+
+## 1 · A learner comes back
+
+```bash
+npm run dev
+```
+
+Open a lesson, move through three steps, close the tab, open it again. The materials page offers to
+continue from step 3 and does not redirect. Go back to step 2 before closing: it offers step 2, and
+the summary still says three steps done.
+
+## 2 · Nothing is thrown away (the one that matters)
+
+In the browser's console, with progress already stored:
+
+```js
+localStorage.setItem('crafts-course.progress.v2', 'not json at all');
+```
+
+Reload. Every lesson reads as not started — **and the key still contains `not json at all`**. Check
+it. If it has been replaced, FR-008 is broken and so is the promise this spec is built on.
+
+## 3 · The old shape survives
+
+```js
+localStorage.clear();
+localStorage.setItem('crafts-course.progress.fondant-conditioning', '{"position":4,"reachedEnd":false}');
+```
+
+Reload. The fondant lesson offers to continue from step 4 and reports three steps done — three, not
+four, because step 4 is where the learner was, not something they finished. The legacy key is still
+present.
+
+## 4 · Two tabs
+
+Open the same lesson in two tabs. Complete a different step in each. Reload both: both completions
+are there.
+
+**What this does not show.** The remaining window is the microseconds between a read and its store
+inside one function; two clicks timed that closely by hand will not reproduce it. Research D3 states
+what is lost when it happens and why `localStorage` offers nothing better.
+
+## 5 · The reset
+
+Clear one lesson, then check in the console that the other lessons' entries and
+`crafts-course.locale` are untouched. Clear everything, then check that `crafts-course.locale` is
+still there and that reloading does not resurrect the legacy records.
+
+## 6 · Storage unavailable
+
+In the browser's settings, block storage for the site, or use a window where it is blocked. Open a
+step. You are told once that this browser cannot save your place. Move through four more steps: you
+are not told again. Reload: you are told again, because "once" means once per load of the
+application — research D7 says so, and this is the limit it describes.
+
+Every lesson and every step must still work.
+
+## 7 · The absence check, made to fail
+
+```bash
+node scripts/check-no-exfiltration.mjs
+```
+
+Then add `fetch('https://example.com')` to any file under `src/`, run it again, and watch it name the
+file and the line. Remove it. Then rename a dependency in `package.json` and watch it refuse that
+too. Record what each printed.
+
+Delete `out/` and run it again: it must say `out/ NOT SCANNED` and still fail or pass on the other
+surfaces, never pass quietly on nothing. That is spec 005's lesson and this check inherits it.
+
+## 8 · The surface test
+
+```bash
+npm run test -- player-surface
+```
+
+It fails until its list names the three new components, and that failure is the point: it exists so
+that somebody looks when the shared interface grows. Update the list; do not loosen the test.
+
+---
+
+## What no command here can establish
+
+| | Who has to look |
+| --- | --- |
+| That a real second browsing context behaves as the tests model. jsdom has no second tab; the tests drive two store instances over one fake storage and dispatch the event by hand | The maintainer, scenario 4 |
+| That a real private window throws where the tests make it throw | The maintainer, scenario 6 |
+| That the reset's wording reads as a plain fact rather than as a warning, in both languages | The maintainer |
+| That "Not started" does not read as failure | The maintainer |
+| That progress is never sent anywhere. The check is an argument from absence over this project's own code and says nothing about the framework, a future dependency, an extension or the host | Nobody. The limit is recorded rather than covered |
