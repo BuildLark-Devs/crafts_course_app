@@ -66,3 +66,26 @@ one catalogue, or read from content it was handed.
 What the gates do **not** catch, and the plan says so where it is stated: the actual rendered size of
 a touch target. jsdom does no layout, so the minimum is checked as a class and a stylesheet rule
 rather than measured (research D7).
+
+## What is enforced by construction, and what by test
+
+Recorded during implementation (T046), because the distinction is the whole of research D2 and is
+easy to overstate.
+
+**By construction.** `StepView` takes `blocks`, never a step. It therefore has no precaution and
+no instruction to arrange, and a page cannot pass it the two separately. `src/ui/index.ts` exports
+exactly three components, none of which renders an instruction, a precaution or a hazard on its own,
+so there is no second path to the same screen. The order itself is produced by `stepBlocks` and
+the view loops over the array rather than sorting or filtering it.
+
+**By test.** That the view does not undo the order it was given; that the precaution is not
+collapsed, hidden or behind a control; that it precedes the instruction in the accessibility tree
+and not only in the DOM; and that in the built HTML of every step page in both locales its text
+appears at a lower byte offset than the instruction's.
+
+**Confirmed able to fail.** With the blocks reversed in `src/engine/blocks.ts`, the engine ordering
+test failed three assertions, the view test failed two, and the built-output check failed naming the
+page and the offsets: `out\es\lesson\fondant-disc-lesson\step\3.html delivers the instruction
+before the precaution, so a learner meets the warning after the cut: expected 1356 to be less than
+1293`, and the same for `en`. An ordering test that cannot fail is the failure mode this design
+exists to avoid, so it was made to fail on purpose before being trusted.

@@ -1,0 +1,41 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import * as ui from '../../src/ui/index';
+
+/**
+ * What the UI layer does *not* offer.
+ *
+ * Research D2's claim is that a precaution cannot be rendered after its instruction because nothing
+ * in the interface takes an instruction on its own to render. Every other test in this feature
+ * checks that the ordering is right; this one checks that there is no second way to do it wrongly.
+ *
+ * It reads source rather than types because the thing being asserted is the absence of an export,
+ * and a type cannot be absent in a way a test can see.
+ */
+
+const SURFACE = readFileSync('src/ui/index.ts', 'utf8');
+
+describe('the UI layer offers no way to render an instruction alone', () => {
+  it('exports StepView and nothing else that renders a step’s text', () => {
+    const components = Object.keys(ui).filter((name) => /^[A-Z]/.test(name));
+    expect(components).toContain('StepView');
+    // If a component is added here that renders part of a step, this list is where the decision
+    // becomes visible, and the comment above says why that matters.
+    expect(components.sort()).toEqual(['LanguageSwitcher', 'StepNavigation', 'StepView']);
+  });
+
+  it('exports no component named for an instruction, a precaution or a block', () => {
+    for (const forbidden of ['Instruction', 'Precaution', 'StepBlock', 'Hazard']) {
+      expect(Object.keys(ui)).not.toContain(forbidden);
+      expect(SURFACE).not.toContain(`export { ${forbidden}`);
+    }
+  });
+
+  it('hands StepView blocks rather than a step', () => {
+    // The props are the guarantee: a component given a step would have a precaution and an
+    // instruction to arrange, and arranging them is the decision this design removes.
+    const source = readFileSync('src/ui/StepView.tsx', 'utf8');
+    expect(source).toContain('readonly blocks: readonly StepBlock[];');
+    expect(source).not.toMatch(/readonly step\s*:/);
+  });
+});

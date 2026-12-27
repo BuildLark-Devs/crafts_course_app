@@ -160,32 +160,32 @@ fail.
 **Independent Test**: Reach every hazardous step by every route the player offers and confirm the
 precaution is above the instruction each time.
 
-- [ ] T037 [US2] Assert in `tests/unit/step-view.test.tsx` that no precaution is inside a `details`
+- [X] T037 [US2] Assert in `tests/unit/step-view.test.tsx` that no precaution is inside a `details`
       element, carries `aria-hidden`, or is hidden by any attribute: a precaution behind an action is
       a precaution met after the cut (FR-005)
-- [ ] T038 [P] [US2] Assert in `tests/unit/step-view.test.tsx` that a step's hazards are rendered as
+- [X] T038 [P] [US2] Assert in `tests/unit/step-view.test.tsx` that a step's hazards are rendered as
       words and not only as an icon or a colour (FR-008)
-- [ ] T039 [P] [US2] Assert in `tests/unit/step-view.test.tsx` that a tip is a different element and
+- [X] T039 [P] [US2] Assert in `tests/unit/step-view.test.tsx` that a tip is a different element and
       role from a precaution, and never appears before the instruction (FR-007)
-- [ ] T040 [US2] Assert in `tests/unit/step-view.test.tsx` that a step declaring no hazard but
+- [X] T040 [US2] Assert in `tests/unit/step-view.test.tsx` that a step declaring no hazard but
       carrying a precaution renders it the same way and in the same place: an author may be more
       cautious (FR-005, scenario 4)
-- [ ] T041 [US2] Assert in `tests/unit/step-view.test.tsx` that the precaution precedes the
+- [X] T041 [US2] Assert in `tests/unit/step-view.test.tsx` that the precaution precedes the
       instruction in the accessibility tree, not only in the DOM, so what a screen reader reads is
       what a reader sees (FR-005, SC-009)
-- [ ] T042 [US2] Write `tests/built/precaution-order.test.ts` asserting that in the built HTML of
+- [X] T042 [US2] Write `tests/built/precaution-order.test.ts` asserting that in the built HTML of
       **every** step page in **both** locales, the precaution's text appears at a lower byte offset
       than the instruction's. Every step is pre-rendered, so this settles FR-006's "by every route"
       without enumerating routes (research D2)
-- [ ] T043 [US2] Assert in `tests/built/precaution-order.test.ts` that the test found the hazardous
+- [X] T043 [US2] Assert in `tests/built/precaution-order.test.ts` that the test found the hazardous
       step pages it claims to check, so it cannot pass by finding nothing
-- [ ] T044 [US2] Prove the engine ordering test can fail: reverse the precaution and instruction
+- [X] T044 [US2] Prove the engine ordering test can fail: reverse the precaution and instruction
       blocks in `src/engine/blocks.ts`, confirm `npm run test -- step-blocks` fails, then restore.
       An ordering test that cannot fail is the exact failure mode this decision exists to avoid
-- [ ] T045 [US2] Prove the built-output check can fail: with the blocks still reversed, run
+- [X] T045 [US2] Prove the built-output check can fail: with the blocks still reversed, run
       `npm run check:built` and confirm `tests/built/precaution-order.test.ts` fails naming the page,
       then restore
-- [ ] T046 [US2] Prove there is no way around it: confirm `src/ui/index.ts` exports no component that
+- [X] T046 [US2] Prove there is no way around it: confirm `src/ui/index.ts` exports no component that
       takes an instruction without its preceding blocks, and record in
       `specs/004-lesson-player/contracts/player.md` what is enforced by construction and what by test
 
