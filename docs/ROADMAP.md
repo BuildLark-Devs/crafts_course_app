@@ -173,6 +173,7 @@ tuning, and offline availability of visited lessons and their templates.
 
 ## Imagery budget for the whole roadmap
 
+<!-- BUDGET TABLE: checked against imagery/budgets.json. Do not reformat. -->
 | Spec | Images | Estimated cost |
 | --- | ---: | ---: |
 | 001 · Scaffold and CI | 0 | $0.00 |
@@ -188,6 +189,7 @@ tuning, and offline availability of visited lessons and their templates.
 | 011 · Final project | 5 | $0.05 |
 | 012 · Hardening | 0 | $0.00 |
 | **Total** | **140** | **$1.40** |
+<!-- END BUDGET TABLE -->
 
 Costed at $0.01 per image, the published rate for Muse Image 2.0, which charges the same for 1K
 and 2K output. These figures count images that ship. Discarded candidates are billed too: plan

@@ -13,7 +13,7 @@
     "build": "next build",
     "postbuild": "node scripts/check-no-secrets.mjs && node scripts/check-no-generation.mjs",
     "preview": "firebase emulators:start --only hosting",
-    "lint": "biome lint . && depcruise src tests tools --config .dependency-cruiser.cjs && node scripts/check-no-hardcoded-text.mjs && node scripts/check-no-generation.mjs",
+    "lint": "biome lint . && depcruise src tests tools --config .dependency-cruiser.cjs && node scripts/check-no-hardcoded-text.mjs && node scripts/check-no-generation.mjs && node scripts/check-imagery-budgets.mjs",
     "format": "biome format .",
     "format:fix": "biome format --write .",
     "typecheck": "tsc --noEmit",
@@ -21,7 +21,8 @@
     "check": "npm run lint && npm run format && npm run typecheck && npm run test",
     "deploy": "npm run build && firebase deploy --only hosting",
     "test:built": "vitest run --config vitest.built.config.ts",
-    "check:built": "npm run build && npm run test:built"
+    "check:built": "npm run build && npm run test:built",
+    "imagery:generate": "node --env-file=.env --experimental-strip-types tools/imagery/cli.ts"
   },
   "dependencies": {
     "next": "16.5.3",

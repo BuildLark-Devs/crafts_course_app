@@ -143,47 +143,47 @@ seen to fail.
 **Independent Test**: Ask for five images and decline; ask with an unknown rate, over budget, and
 with no credential. Nothing is sent in any case.
 
-- [ ] T030 [US1] Create `tools/imagery/rates.ts` mapping a model identifier to the cost of one
+- [X] T030 [US1] Create `tools/imagery/rates.ts` mapping a model identifier to the cost of one
       output, carrying only rates that are known
-- [ ] T031 [US1] Create `tools/imagery/budgets.ts` reading `imagery/budgets.json`, which maps a
+- [X] T031 [US1] Create `tools/imagery/budgets.ts` reading `imagery/budgets.json`, which maps a
       specification number to `{ images, usd }` and is the authority for FR-003
-- [ ] T032 [P] [US1] Seed `imagery/budgets.json` from the roadmap's table, including spec 005's own
+- [X] T032 [P] [US1] Seed `imagery/budgets.json` from the roadmap's table, including spec 005's own
       ten images and $0.10
-- [ ] T033 [US1] Create `scripts/check-imagery-budgets.mjs` comparing `imagery/budgets.json` against
+- [X] T033 [US1] Create `scripts/check-imagery-budgets.mjs` comparing `imagery/budgets.json` against
       the budget table in `docs/ROADMAP.md`, parsing only that one table between explicit markers,
       and failing with the specification and both numbers named when a row disagrees
-- [ ] T034 [US1] Add the explicit markers around the budget table in `docs/ROADMAP.md` that T033
+- [X] T034 [US1] Add the explicit markers around the budget table in `docs/ROADMAP.md` that T033
       parses between, and wire the check into `lint`
-- [ ] T035 [US1] Create `tools/imagery/credential.ts` reading `process.env.HIGGSFIELD_API_KEY`,
+- [X] T035 [US1] Create `tools/imagery/credential.ts` reading `process.env.HIGGSFIELD_API_KEY`,
       loaded by Node's own `--env-file=.env` and no package, checking presence and then shape —
       exactly one colon with a non-empty half on each side — and reporting *absent* or *not in the
       expected `id:secret` form* without printing the value, its length, a prefix, a suffix or a hash
       (FR-004, FR-005, research D7)
-- [ ] T036 [US1] Create `tools/imagery/provider.ts` as the only module that names the endpoint, with
+- [X] T036 [US1] Create `tools/imagery/provider.ts` as the only module that names the endpoint, with
       a stubbed implementation used by every test so that no test and no gate ever sends a request or
       needs a credential
-- [ ] T037 [US1] Create `tools/imagery/generate.ts` implementing contract C1's steps 1 to 4: resolve
+- [X] T037 [US1] Create `tools/imagery/generate.ts` implementing contract C1's steps 1 to 4: resolve
       the rate, check the credential, check the budget, print the count, the model and the total cost,
       and wait for confirmation. Declining sends nothing and writes nothing (FR-001)
-- [ ] T038 [US1] Refuse an unknown model rate in `tools/imagery/generate.ts`, naming the model,
+- [X] T038 [US1] Refuse an unknown model rate in `tools/imagery/generate.ts`, naming the model,
       rather than guessing a cost or spending an unknown amount (FR-002)
-- [ ] T039 [US1] Refuse a run that would exceed the declared budget in `tools/imagery/generate.ts`,
+- [X] T039 [US1] Refuse a run that would exceed the declared budget in `tools/imagery/generate.ts`,
       naming the budget, what the ledger has already charged to that specification, and the overrun
       (FR-003)
-- [ ] T040 [US1] Refuse an asset identifier that already exists in the manifest, in
+- [X] T040 [US1] Refuse an asset identifier that already exists in the manifest, in
       `tools/imagery/generate.ts`, rather than silently replacing it (contract C1)
-- [ ] T041 [P] [US1] Write `tests/unit/imagery-refusals.test.ts` covering all four refusals — unknown
+- [X] T041 [P] [US1] Write `tests/unit/imagery-refusals.test.ts` covering all four refusals — unknown
       rate, over budget, absent credential, malformed credential — and asserting that the stubbed
       provider received no call in any of them
-- [ ] T042 [P] [US1] Write `tests/unit/imagery-cost-quote.test.ts` asserting that the quoted cost is
+- [X] T042 [P] [US1] Write `tests/unit/imagery-cost-quote.test.ts` asserting that the quoted cost is
       the rate times the count, that declining writes no file and appends no ledger line, and that the
       quote names the model
-- [ ] T043 [US1] Run `npm run imagery:generate` twice, once with `HIGGSFIELD_API_KEY` unset and once
+- [X] T043 [US1] Run `npm run imagery:generate` twice, once with `HIGGSFIELD_API_KEY` unset and once
       with it set to `nocolon`, and read both outputs by eye: confirm neither contains any part of a
       value — no prefix, no suffix, no length, no hash — and that the refusal comes from
       `tools/imagery/credential.ts`. A test cannot assert the absence of a string it does not know,
       so this is a task and not an assertion, and quickstart §5 carries it as a manual check
-- [ ] T044 [US1] Run `npm run check`
+- [X] T044 [US1] Run `npm run check`
 
 **Checkpoint**: Every path that could spend money refuses before it spends, and nothing has been
 spent.

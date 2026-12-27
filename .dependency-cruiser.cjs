@@ -64,6 +64,17 @@ module.exports = {
       to: { path: '^src/(content|app)' },
     },
     {
+      name: 'R8-tools-import-core-only',
+      comment:
+        'research D1. The authoring tool may share types with the application and nothing else: it ' +
+        'may import src/core, never src/app, src/ui or src/content. The first draft of ' +
+        'tools/imagery/generate.ts imported src/content/assets and no rule caught it, because none ' +
+        'existed. Importing the generated manifest would also be circular, since the tool writes it.',
+      severity: 'error',
+      from: { path: '^tools' },
+      to: { path: '^src/(app|ui|content)' },
+    },
+    {
       name: 'R7-src-never-imports-tools',
       comment:
         'FR-010 and FR-011. tools/imagery talks to a generation API and spends money. Nothing the ' +

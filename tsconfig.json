@@ -13,6 +13,10 @@
     "skipLibCheck": true,
     "incremental": true,
     "noEmit": true,
+    // The authoring tool under tools/ is run directly by Node, whose type stripping resolves ESM
+    // specifiers literally and so requires the extension. Permission, not obligation: src keeps its
+    // extensionless imports, which Next and Vitest resolve.
+    "allowImportingTsExtensions": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
