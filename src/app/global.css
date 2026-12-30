@@ -56,3 +56,74 @@ img {
 html {
   overflow-x: hidden;
 }
+
+/*
+ * Printing a template.
+ *
+ * Spec 008. Everything here exists so that a drawing reaches paper at the size it declares, and
+ * nothing here can promise that it did — a browser's "fit to page" and a driver's own scaling are
+ * outside this stylesheet's reach. That is why every sheet carries a 100 mm square and why the
+ * course tells a learner to measure it rather than telling them the sheet is to scale.
+ *
+ * `size: auto` and NEVER a named paper size. Naming A4 makes the browser scale a Letter sheet to
+ * fit it, which is precisely the failure this feature exists to prevent.
+ *
+ * 12.7 mm (0.5 in) all round: a common browser default, and comfortably outside the roughly 6.4 mm
+ * band domestic printers cannot reach. That margin is where 184 x 254 mm comes from — A4's width
+ * (210) and US Letter's height (279.4), less 25.4, rounded down because a template that exactly
+ * fills the margin is one driver away from being clipped.
+ */
+@page {
+  size: auto;
+  margin: 12.7mm;
+}
+
+@media print {
+  /*
+   * Only the sheet. Everything else on the page is navigation and explanation a learner has already
+   * read; printing it would waste the paper the template needs.
+   *
+   * **One rule, and it took a real browser to get right.** The first version hid every direct child
+   * of `body` that was not `.print-root` — a class that did not exist anywhere, so it hid `main`,
+   * and the sheet lives inside `main`. Printing would have produced a blank page. Adding the class
+   * would not have fixed it either: the sheet sits two levels down, so hiding `main`'s other
+   * children would still have hidden the wrapper holding it.
+   *
+   * So the rule asks the question that actually matters at any depth: hide anything that is neither
+   * a sheet, nor inside one, nor an ancestor of one. `:has()` is what makes "ancestor of one"
+   * expressible in CSS, and it was confirmed in a browser rather than assumed.
+   */
+  body *:not(:has(.print-sheet)):not(.print-sheet):not(.print-sheet *),
+  [data-print="omit"] {
+    display: none !important;
+  }
+
+  body,
+  main {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    background: #fff;
+    color: #000;
+  }
+
+  /*
+   * The drawing keeps the millimetres its element declares inline. The screen rule that caps it at
+   * `max-width: 100%` is overridden here on purpose: on paper the container is the paper, and a
+   * drawing constrained to a proportion of anything is a drawing of unknown size.
+   */
+  .print-sheet img {
+    max-width: none;
+    border: 0;
+    break-inside: avoid;
+  }
+
+  /* One template per sheet. A second drawing sharing a page is a second thing to align. */
+  .print-sheet {
+    break-after: page;
+  }
+
+  .print-sheet:last-of-type {
+    break-after: auto;
+  }
+}

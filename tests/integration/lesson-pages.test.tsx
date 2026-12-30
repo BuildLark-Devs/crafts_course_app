@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import LocalisedHomePage from '../../src/app/(localised)/[locale]/page';
 import StepPage, {
   generateMetadata,
   generateStaticParams,
 } from '../../src/app/(localised)/[locale]/lesson/[lessonId]/step/[position]/page';
+import LocalisedHomePage from '../../src/app/(localised)/[locale]/page';
 import { content } from '../../src/app/content';
 import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';

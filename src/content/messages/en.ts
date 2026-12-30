@@ -43,6 +43,20 @@ export const EN_MESSAGES = {
   'lesson.materials': 'What you need',
   'lesson.tools': 'Tools',
   'lesson.templates': 'Templates',
+  'template.outlineUse': 'Cut along the line.',
+  'template.sizeGuideUse': 'Hold each piece against its outline until it matches.',
+  'template.print': 'Print this template',
+  'template.beforePrinting': 'Printers usually resize what they print.',
+  // One sentence with two parameters, never assembled from "100", "mm", "which is", "3.94" and
+  // "inches": those five pieces do not divide the same way in Spanish. No pluralisation, because
+  // the number is fixed at one hundred.
+  'template.checkSquare':
+    'Measure the square on the sheet: it should be {millimetres} mm, which is {inches} inches.',
+  'template.doNotMeasureOnSheet':
+    'Measure against a ruler, never against anything printed on the sheet.',
+  'template.ifWrong':
+    'If it does not measure right, set your printer to print at actual size and print it again.',
+  'template.download': 'Get the file',
   'lesson.substitutes': 'Or instead:',
   'lesson.time': 'About {minutes} minutes',
   'lesson.start': 'Start the first step',
@@ -68,6 +82,11 @@ export const EN_MESSAGES = {
   'safety.edible': 'Edible: this decoration is made from food and may be eaten.',
   'safety.notEdible': 'Not edible: this must not be eaten.',
   'safety.chokingHazard': 'Small dried pieces can cause choking.',
+  // Two sentences, two keys, two elements. Spec 006 learned for real that warning sentences joined
+  // by a literal are refused: a sentence is one translatable unit.
+  'safety.inkNotFood': 'Printed ink is not food.',
+  'safety.useBarrier':
+    'Put baking paper or a plastic sleeve over the sheet before you put paste on it.',
   'safety.keepFromFood':
     'Keep this piece away from food and out of the reach of small children.',
   'safety.precautionHeading': 'Read this before you start the step',

@@ -19,6 +19,7 @@ export type StepBlock =
   | { readonly kind: 'hazards'; readonly hazards: readonly [Hazard, ...Hazard[]] }
   | { readonly kind: 'precaution'; readonly text: LocalisedText }
   | { readonly kind: 'image'; readonly image: StepImage }
+  | { readonly kind: 'template'; readonly template: string }
   | { readonly kind: 'instruction'; readonly text: LocalisedText }
   | { readonly kind: 'tip'; readonly text: LocalisedText };
 
@@ -45,6 +46,16 @@ export function stepBlocks(step: Step): readonly StepBlock[] {
   if (step.image !== undefined) {
     blocks.push({ kind: 'image', image: step.image });
   }
+  // After the image and before the instruction, which is to say **after the precaution**. That
+  // is the ordering this course protects: nothing may come between a learner and a warning
+  // about a blade. Inserting a block between the precaution and the instruction moves
+  // neither, so tests/built/precaution-order.test.ts must pass untouched. If it ever needs
+  // editing to accommodate a template, the template is in the wrong place and the fix is
+  // this function.
+  if (step.template !== undefined) {
+    blocks.push({ kind: 'template', template: step.template });
+  }
+
   blocks.push({ kind: 'instruction', text: step.instruction });
   if (step.tip !== undefined) {
     blocks.push({ kind: 'tip', text: step.tip });

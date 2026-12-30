@@ -11,12 +11,19 @@ export type {
   AssetManifest,
   AssetOrigin,
 } from './asset';
-export type { Catalogue, Craft, Material, Occasion, Template, Tool } from './catalogue';
+export type { Catalogue, Craft, Material, Occasion, Tool } from './catalogue';
 export type { Course, Unit } from './course';
 export type { Decoration } from './decoration';
-export { edibilityKey, hazardKey } from './labels';
 export type { CraftId, EntityId, OccasionId } from './ids';
+export { edibilityKey, hazardKey } from './labels';
 export type { Lesson, LessonMaterial, Quantity } from './lesson';
 export type { HazardousStep, SafeStep, Step, StepImage } from './step';
 export type { Difficulty, Hazard, UnitOfMeasure } from './taxonomies';
 export { compareDifficulty, DIFFICULTY_ORDER } from './taxonomies';
+export type {
+  OutlineTemplate,
+  SizeGuideTemplate,
+  Template,
+  TemplateFigure,
+} from './template';
+export { SQUARE_INCHES, SQUARE_MM } from './template';

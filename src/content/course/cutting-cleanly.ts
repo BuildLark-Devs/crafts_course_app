@@ -23,7 +23,7 @@ export const cuttingCleanly: AuthoredLesson = {
     { material: 'cornstarch', quantity: { amount: 10, unit: 'g' }, substitutes: [] },
   ],
   tools: ['rolling-pin', 'flower-cutter', 'craft-knife', 'veining-tool', 'small-brush'],
-  templates: [],
+  templates: ['fondant-cut-flower-template'],
   steps: [
     {
       position: 1,
@@ -57,6 +57,7 @@ export const cuttingCleanly: AuthoredLesson = {
     },
     {
       position: 3,
+      template: 'fondant-cut-flower-template',
       instruction: {
         en: 'Press the cutter straight down, then twist it a few degrees before lifting. The twist is what frees the edge.',
         es: 'Aprieta el cortador recto hacia abajo y luego gíralo unos pocos grados antes de levantarlo. Ese giro es lo que libera el borde.',

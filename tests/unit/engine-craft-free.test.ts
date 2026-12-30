@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import * as engine from '../../src/engine/index';
 import {
   CRAFTS,
   DECORATIONS,
@@ -9,6 +8,7 @@ import {
   OCCASIONS,
   TOOLS,
 } from '../../src/content/catalogue/index';
+import * as engine from '../../src/engine/index';
 
 /**
  * SC-005: the engine names no craft.

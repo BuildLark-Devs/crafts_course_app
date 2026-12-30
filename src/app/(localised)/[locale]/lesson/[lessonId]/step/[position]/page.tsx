@@ -5,8 +5,8 @@ import {
   createMessages,
   edibilityKey,
   isLocaleCode,
-  localise,
   LOCALE_CODES,
+  localise,
 } from '../../../../../../../core/index';
 import {
   findLesson,
@@ -16,15 +16,16 @@ import {
 } from '../../../../../../../engine/index';
 import {
   KeepAwakeToggle,
+  StepAdvance,
   StepNavigation,
   StepView,
-  StepAdvance,
   StepVisit,
   StorageNotice,
 } from '../../../../../../../ui/index';
 import { lessonAddress, stepAddress } from '../../../../../../addresses';
 import { assetHref, resolveAsset } from '../../../../../../assets';
 import { content } from '../../../../../../content';
+import { sheetFor } from '../../../../../../template-sheet';
 
 /**
  * One step of one lesson, pre-rendered.
@@ -112,6 +113,9 @@ export default async function StepPage({
         comes before an instruction, and could not reorder them if it wanted to (research D2).
       */}
       <StepView
+        // The same function the materials page calls, so a learner meets one description of one
+        // sheet in both places.
+        resolveSheet={(template) => sheetFor(template, locale, messages)}
         resolveImage={(asset) => {
           const entry = resolveAsset(asset);
           return { entry, href: assetHref(entry) };

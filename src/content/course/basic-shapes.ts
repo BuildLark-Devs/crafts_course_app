@@ -22,7 +22,7 @@ export const basicShapes: AuthoredLesson = {
     { material: 'fondant-paste', quantity: { amount: 150, unit: 'g' }, substitutes: [] },
   ],
   tools: ['smoother', 'ball-tool'],
-  templates: [],
+  templates: ['fondant-shape-set-template'],
   steps: [
     {
       position: 1,
@@ -41,6 +41,7 @@ export const basicShapes: AuthoredLesson = {
     },
     {
       position: 2,
+      template: 'fondant-shape-set-template',
       instruction: {
         en: 'Roll a ball between your palms in circles until no crease shows anywhere on it.',
         es: 'Rueda una bola entre las palmas en círculos hasta que no se vea ningún pliegue en ninguna parte.',

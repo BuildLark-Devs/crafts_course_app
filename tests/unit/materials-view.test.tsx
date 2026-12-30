@@ -2,7 +2,11 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import { createMessages } from '../../src/core/index';
-import { type MaterialRow, MaterialsView } from '../../src/ui/index';
+import {
+  type MaterialRow,
+  MaterialsView,
+  type TemplateSheetProps,
+} from '../../src/ui/index';
 
 /**
  * What a learner gathers before they start.
@@ -101,6 +105,31 @@ describe('a material that cannot be eaten says so', () => {
 });
 
 describe('an empty list is absent, not empty', () => {
+  /** One sheet, shaped as src/app resolves it. Overridable so a test can vary one field. */
+  function sheet(overrides: Partial<TemplateSheetProps> = {}): TemplateSheetProps {
+    return {
+      id: 'petal-template',
+      name: 'Contorno de pétalo',
+      use: 'Corta siguiendo la línea.',
+      figures: [],
+      widthMm: 120,
+      heightMm: 90,
+      src: '/assets/line-art/petal-outlines-a4.svg',
+      alt: 'Contorno de pétalo',
+      labels: {
+        print: ES_MESSAGES['template.print'],
+        download: ES_MESSAGES['template.download'],
+        beforePrinting: ES_MESSAGES['template.beforePrinting'],
+        checkSquare:
+          'Mide el cuadrado de la hoja: debe medir 100 mm, que son 3.94 pulgadas.',
+        doNotMeasureOnSheet: ES_MESSAGES['template.doNotMeasureOnSheet'],
+        ifWrong: ES_MESSAGES['template.ifWrong'],
+      },
+      barrier: undefined,
+      ...overrides,
+    };
+  }
+
   it('omits the templates heading when there are none', () => {
     renderView();
     expect(screen.queryByText(ES_MESSAGES['lesson.templates'])).toBeNull();
@@ -112,7 +141,23 @@ describe('an empty list is absent, not empty', () => {
   });
 
   it('shows the heading when there is something under it', () => {
-    renderView({ templates: ['Plantilla de pétalo'] });
+    renderView({ templates: [sheet()] });
     expect(screen.getByText(ES_MESSAGES['lesson.templates'])).toBeInTheDocument();
+  });
+
+  it('renders the sheet itself, not just its name', () => {
+    // Spec 008 turned this prop from a list of names into the sheets themselves. A name alone told a
+    // learner a template existed and nothing about how to get it or what to do with it.
+    renderView({ templates: [sheet()] });
+    expect(
+      screen.getByRole('heading', { name: 'Contorno de pétalo' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Corta siguiendo la línea.')).toBeInTheDocument();
+  });
+
+  it('shows a size guide figure list', () => {
+    renderView({ templates: [sheet({ figures: ['Bola', 'Lágrima'] })] });
+    expect(screen.getByText('Bola')).toBeInTheDocument();
+    expect(screen.getByText('Lágrima')).toBeInTheDocument();
   });
 });

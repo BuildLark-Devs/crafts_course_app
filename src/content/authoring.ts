@@ -3,9 +3,9 @@ import type {
   DeclaredCraftId,
   DeclaredMaterialId,
   DeclaredOccasionId,
-  DeclaredTemplateId,
   DeclaredToolId,
 } from './catalogue/items';
+import type { DeclaredTemplateId } from './catalogue/templates';
 
 /**
  * The authoring types.

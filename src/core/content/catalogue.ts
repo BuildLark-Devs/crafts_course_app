@@ -1,6 +1,7 @@
 import type { LocalisedText } from '../i18n/text';
 import type { Decoration } from './decoration';
 import type { CraftId, EntityId, OccasionId } from './ids';
+import type { Template } from './template';
 
 /**
  * The catalogue: things defined once and referred to by identifier everywhere else.
@@ -39,14 +40,6 @@ export interface Material {
 export interface Tool {
   readonly id: EntityId;
   readonly name: LocalisedText;
-}
-
-/** A shape a learner traces, prints or cuts around. */
-export interface Template {
-  readonly id: EntityId;
-  readonly name: LocalisedText;
-  /** Identifier of the printable asset. Whether the file exists is spec 008's check, not ours. */
-  readonly asset: string;
 }
 
 /** Everything the validator resolves references against. */

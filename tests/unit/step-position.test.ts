@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isComplete, stepPosition } from '../../src/engine/index';
-import { at } from '../helpers/content-draft';
 import { course } from '../fixtures/sample-course';
+import { at } from '../helpers/content-draft';
 
 /**
  * Where a learner is, and where there is nowhere to go.

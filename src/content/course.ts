@@ -3,8 +3,8 @@ import { basicShapes } from './course/basic-shapes';
 import { coldPorcelainMaking } from './course/cold-porcelain-making';
 import { colourBasics } from './course/colour-basics';
 import { cuttingCleanly } from './course/cutting-cleanly';
-import { simpleFigure } from './course/simple-figure';
 import { fondantConditioning } from './course/fondant-conditioning';
+import { simpleFigure } from './course/simple-figure';
 
 /**
  * The course.

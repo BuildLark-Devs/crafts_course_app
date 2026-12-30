@@ -3,7 +3,8 @@ export type {
   DeclaredCraftId,
   DeclaredMaterialId,
   DeclaredOccasionId,
-  DeclaredTemplateId,
   DeclaredToolId,
 } from './items';
-export { CRAFTS, MATERIALS, OCCASIONS, TEMPLATES, TOOLS } from './items';
+export { CRAFTS, MATERIALS, OCCASIONS, TOOLS } from './items';
+export type { DeclaredTemplateId } from './templates';
+export { TEMPLATES } from './templates';

@@ -49,7 +49,11 @@ export const catalogue: Catalogue = {
   templates: [
     {
       id: 'petal-template',
+      kind: 'outline',
       name: { en: 'Petal outlines', es: 'Contornos de pétalo' },
+      decoration: 'fondant-rose',
+      widthMm: 120,
+      heightMm: 90,
       asset: 'petal-outlines-a4',
     },
   ],
@@ -245,13 +249,15 @@ export const assets: AssetManifest = [
   },
   {
     id: 'petal-outlines-a4',
+    // `drawn` rather than `fixture`: R-TEMPLATE-NOT-DRAWN refuses a template whose asset was not
+    // drawn, and this fixture stands in for a real printable sheet.
     file: 'assets/line-art/petal-outlines-a4.svg',
     kind: 'line-art',
     format: 'svg',
     width: 595,
     height: 842,
     bytes: 1024,
-    origin: 'fixture',
+    origin: 'drawn',
   },
 ];
 

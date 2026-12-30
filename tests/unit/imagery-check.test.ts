@@ -48,6 +48,13 @@ async function workspace(
   options: {
     files?: readonly { name: string; kind?: string }[];
     ledger?: readonly LedgerEntry[];
+    /**
+     * What `imagery/origins.json` declares. Omitted, every asset is declared to agree with the
+     * ledger — paid for means generated, unpaid means fixture — which is the scenario most of
+     * these tests want and was, until spec 008, the only one the tool could produce. Pass it to
+     * build a workspace where the declaration and the ledger genuinely disagree.
+     */
+    origins?: Readonly<Record<string, string>>;
   } = {},
 ): Promise<Workspace> {
   root = mkdtempSync(join(tmpdir(), 'check-'));
@@ -61,12 +68,26 @@ async function workspace(
     (options.ledger ?? []).map((line) => JSON.stringify(line)).join('\n'),
   );
 
-  for (const file of options.files ?? [{ name: 'a-picture.svg' }]) {
+  const files = options.files ?? [{ name: 'a-picture.svg' }];
+  for (const file of files) {
     writeFileSync(
       join(space.publicRoot, 'assets', file.kind ?? 'line-art', file.name),
       SVG,
     );
   }
+
+  const paid = new Set((options.ledger ?? []).map((entry) => entry.assetId));
+  const declared: Record<string, string> =
+    options.origins === undefined
+      ? Object.fromEntries(
+          files.map((file) => {
+            const id = file.name.replace(/\.[^.]+$/, '');
+            return [id, paid.has(id) ? 'generated' : 'fixture'];
+          }),
+        )
+      : { ...options.origins };
+  writeFileSync(space.originsPath, JSON.stringify(declared));
+
   writeManifest(await buildManifest(space), space.manifestPath);
   return space;
 }
@@ -97,9 +118,48 @@ describe('a manifest entry whose file is missing', () => {
 describe('a file with no manifest entry', () => {
   it('fails, naming the file', async () => {
     const space = await workspace();
+    // Its origin IS declared, so the run gets past the origins check and reaches the one being
+    // tested: a file on disk that the committed manifest does not mention. Without the declaration
+    // the earlier refusal fires first and this one is never exercised, which is how spec 008 nearly
+    // left it unreachable.
     writeFileSync(join(space.publicRoot, 'assets', 'line-art', 'undeclared.svg'), SVG);
+    writeFileSync(
+      space.originsPath,
+      JSON.stringify({ 'a-picture': 'fixture', undeclared: 'fixture' }),
+    );
     const result = await check(space);
     expect(result.failures.join('\n')).toContain('undeclared.svg');
+  });
+});
+
+describe('a file whose origin nobody declared', () => {
+  it('fails, naming the asset and what to declare it as', async () => {
+    const space = await workspace();
+    writeFileSync(join(space.publicRoot, 'assets', 'line-art', 'nobody-said.svg'), SVG);
+    const result = await check(space);
+    const said = result.failures.join('\n');
+    expect(said).toContain('nobody-said');
+    expect(said).toContain('drawn');
+    expect(said).toContain('fixture');
+  });
+
+  it('fails rather than throwing, as an unreadable manifest does', async () => {
+    const space = await workspace();
+    writeFileSync(join(space.publicRoot, 'assets', 'line-art', 'nobody-said.svg'), SVG);
+    await expect(check(space)).resolves.toBeDefined();
+  });
+});
+
+describe('a drawn asset the ledger paid for', () => {
+  it('fails, because a drawing costs nothing by definition', async () => {
+    const space = await workspace({
+      ledger: [entry({ assetId: 'a-picture' })],
+      origins: { 'a-picture': 'drawn' },
+    });
+    const result = await check(space);
+    const said = result.failures.join('\n');
+    expect(said).toContain('a-picture');
+    expect(said).toContain('drawn');
   });
 });
 

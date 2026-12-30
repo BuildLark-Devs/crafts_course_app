@@ -5,8 +5,8 @@ import { content } from '../../src/app/content';
 import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import {
-  type LocaleCode,
   LOCALE_CODES,
+  type LocaleCode,
   localise,
   otherLocale,
 } from '../../src/core/index';

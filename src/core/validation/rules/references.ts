@@ -112,7 +112,74 @@ const resolvableReferences: Rule = (bundle: ContentBundle): readonly Diagnostic[
     }
   }
 
+  for (const { lesson, path, order: lessonOrder } of walkLessons(bundle)) {
+    for (const step of lesson.steps) {
+      if (step.template === undefined) continue;
+      check(
+        'template',
+        step.template,
+        `${path}.steps[${step.position}]`,
+        `step ${step.position} of lesson "${lesson.id}" offers`,
+        lessonOrder,
+      );
+    }
+  }
+
+  for (const template of bundle.catalogue.templates) {
+    order += 1;
+    check(
+      'decoration',
+      template.decoration,
+      cataloguePath('template', template.id),
+      `template "${template.id}" is for`,
+      order,
+    );
+  }
+
   return found;
 };
 
-export const referenceRules: readonly Rule[] = [uniqueIds, resolvableReferences];
+/**
+ * A step may only offer a sheet for what its own lesson makes.
+ *
+ * The type system cannot see this: a step names a template identifier, and a type cannot follow it
+ * to a decoration and ask whether this lesson produces it. Without the rule a step could hand a
+ * learner another lesson's outline, which no reader would notice and which would send them cutting
+ * the wrong shape.
+ *
+ * Checked separately from `resolvableReferences` because it is not a dangling reference: the
+ * template exists, the decoration exists, and they belong to somebody else.
+ */
+const templatesMatchTheirLesson: Rule = (
+  bundle: ContentBundle,
+): readonly Diagnostic[] => {
+  const found: Diagnostic[] = [];
+  const forDecoration = new Map(
+    bundle.catalogue.templates.map((template) => [template.id, template.decoration]),
+  );
+
+  for (const { lesson, path, order } of walkLessons(bundle)) {
+    for (const step of lesson.steps) {
+      const named = step.template;
+      if (named === undefined) continue;
+      const decoration = forDecoration.get(named);
+      // A template nothing declares is R-DANGLING-REF's business, not this rule's.
+      if (decoration === undefined || lesson.produces.includes(decoration)) continue;
+      found.push({
+        rule: 'R-TEMPLATE-NOT-FOR-LESSON',
+        path: `${path}.steps[${step.position}]`,
+        message: `step ${step.position} of lesson "${lesson.id}" offers template "${named}", which is for decoration "${decoration}". That lesson produces ${lesson.produces.map((id) => `"${id}"`).join(', ')}.`,
+        severity: 'error',
+        order,
+      });
+    }
+  }
+
+  return found;
+};
+
+export const referenceRules: readonly Rule[] = [
+  uniqueIds,
+  resolvableReferences,
+  templatesMatchTheirLesson,
+];

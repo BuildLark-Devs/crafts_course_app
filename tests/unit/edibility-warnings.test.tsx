@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ES_MESSAGES } from '../../src/content/messages/es';
 import { EN_MESSAGES } from '../../src/content/messages/en';
-import { MaterialsView } from '../../src/ui/index';
+import { ES_MESSAGES } from '../../src/content/messages/es';
 import { createMessages } from '../../src/core/index';
+import { MaterialsView } from '../../src/ui/index';
 
 /**
  * An inedible decoration carries all three warnings, always.

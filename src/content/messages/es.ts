@@ -36,6 +36,18 @@ export const ES_MESSAGES = {
   'lesson.materials': 'Lo que necesitas',
   'lesson.tools': 'Herramientas',
   'lesson.templates': 'Plantillas',
+  'template.outlineUse': 'Corta siguiendo la línea.',
+  'template.sizeGuideUse': 'Apoya cada pieza sobre su contorno hasta que coincida.',
+  'template.print': 'Imprime esta plantilla',
+  'template.beforePrinting':
+    'Las impresoras suelen cambiar el tamaño de lo que imprimen.',
+  'template.checkSquare':
+    'Mide el cuadrado de la hoja: debe medir {millimetres} mm, que son {inches} pulgadas.',
+  'template.doNotMeasureOnSheet':
+    'Mídelo con una regla, nunca contra nada que esté impreso en la misma hoja.',
+  'template.ifWrong':
+    'Si no mide bien, pon la impresora en tamaño real y vuelve a imprimirla.',
+  'template.download': 'Descarga el fichero',
   'lesson.substitutes': 'O en su lugar:',
   'lesson.time': 'Unos {minutes} minutos',
   'lesson.start': 'Empezar por el primer paso',
@@ -60,6 +72,9 @@ export const ES_MESSAGES = {
     'Comestible: esta decoración está hecha con alimentos y se puede comer.',
   'safety.notEdible': 'No comestible: esto no se debe comer.',
   'safety.chokingHazard': 'Las piezas pequeñas y secas pueden provocar atragantamiento.',
+  'safety.inkNotFood': 'La tinta impresa no es comida.',
+  'safety.useBarrier':
+    'Pon papel de horno o una funda de plástico sobre la hoja antes de poner masa encima.',
   'safety.keepFromFood':
     'Mantén esta pieza lejos de los alimentos y fuera del alcance de los niños pequeños.',
   'safety.precautionHeading': 'Lee esto antes de empezar el paso',

@@ -1,0 +1,100 @@
+/*
+ * A printable sheet.
+ *
+ * Screen presentation only. Everything about paper lives in src/app/global.css, because `@page` is a
+ * global at-rule and a module would make it look scoped when it is not.
+ */
+
+.sheet {
+  margin-block: 1.5rem;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-left: 1.25rem;
+}
+
+/*
+ * The drawing is sized in millimetres by an inline style, which the print stylesheet needs and which
+ * must survive into the printed page.
+ *
+ * **The `!important` is load-bearing and was found in a real browser at 375 pixels.** An inline
+ * style beats a stylesheet, so `height: auto` here lost to the inline `height: 136mm` while
+ * `max-width: 100%` still capped the width — and the drawing rendered 343 by 514 instead of keeping
+ * its 0.912 ratio. A learner judging the sheet on screen would have been looking at a squashed
+ * shape. Scoped to `screen` so the millimetres are untouched on paper, which is where they matter.
+ *
+ * `max-width` rather than `width`: overriding the declared size with a proportion is the mistake
+ * this whole feature exists to prevent, and it must not happen on screen either.
+ */
+@media screen {
+  .drawing {
+    max-width: 100%;
+    height: auto !important;
+  }
+}
+
+.drawing {
+  background: #fff;
+  border: 1px solid #d8d2cc;
+}
+
+/*
+ * What the course says about scale. Omitted from the printed sheet by `data-print="omit"`: a
+ * learner holding the paper has already read it, and the words would crowd the drawing they are
+ * about to measure.
+ */
+.scale {
+  margin-block-start: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.scale p {
+  margin-block: 0.35rem;
+}
+
+/*
+ * The print control. 44 by 44 pixels minimum, like every other control in this course: a learner's
+ * hands are covered in fondant and a 30-pixel target is a target they will miss.
+ */
+.print {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+/*
+ * Ink and food. Printed on the sheet as well as shown on screen — unlike the scale text, which a
+ * learner has already read by the time they hold the paper, this one is about what they are about
+ * to do with the paper in their hand.
+ */
+.barrier {
+  margin-block: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #000;
+}
+
+.barrier p {
+  margin-block: 0.25rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-block-start: 0.5rem;
+}
+
+/* Same 44-pixel floor as every other control: a learner's hands are covered in fondant. */
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+}

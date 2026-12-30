@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { AssetKind } from '../../src/core/index';
 import { appendEntry, type LedgerEntry } from './ledger.ts';
 import { buildManifest, writeManifest } from './manifest.ts';
+import { declareGenerated } from './origins.ts';
 import { optimise } from './optimise.ts';
 import type { GenerationPlan } from './generate.ts';
 import type { Provider } from './provider.ts';
@@ -118,6 +119,11 @@ export async function carryOut(
   }
 
   if (delivered.length > 0) {
+    // Declared before the manifest is rebuilt, and not after: the generator refuses an asset whose
+    // origin nobody declared, and the tool is the one authority that genuinely knows this one was
+    // generated. Leaving it to a person to notice would make the next gate fail for a reason that
+    // has nothing to do with what they did.
+    declareGenerated(delivered, workspace.originsPath);
     writeManifest(await buildManifest(workspace), workspace.manifestPath);
   }
 

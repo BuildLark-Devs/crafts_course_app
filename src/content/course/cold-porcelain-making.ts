@@ -40,7 +40,7 @@ export const coldPorcelainMaking: AuthoredLesson = {
     { material: 'lemon-juice', quantity: { amount: 10, unit: 'ml' }, substitutes: [] },
   ],
   tools: ['saucepan', 'palette-knife', 'smoother'],
-  templates: [],
+  templates: ['porcelain-disc-template'],
   steps: [
     {
       position: 1,
