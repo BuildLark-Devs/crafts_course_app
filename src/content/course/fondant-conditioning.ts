@@ -112,6 +112,7 @@ export const fondantConditioning: AuthoredLesson = {
     },
     {
       position: 5,
+      template: 'fondant-disc-template',
       instruction: {
         en: 'Cut a disc with the craft knife, drawing the blade towards you in one pass rather than sawing at it.',
         es: 'Recorta un disco con el bisturí, tirando de la hoja hacia ti de una sola pasada en lugar de serrar.',

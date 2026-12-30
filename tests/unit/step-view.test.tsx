@@ -28,6 +28,26 @@ const hazardous: Step = {
 function renderStep(step: Step): HTMLElement {
   const { container } = render(
     <StepView
+      resolveSheet={(template) => ({
+        id: template,
+        name: 'Contorno de la flor recortada',
+        use: 'Corta siguiendo la línea.',
+        figures: [],
+        widthMm: 124,
+        heightMm: 136,
+        src: '/assets/line-art/fondant-cut-flower-outline.svg',
+        alt: 'Contorno de la flor recortada',
+        labels: {
+          print: 'Imprime esta plantilla',
+          beforePrinting: 'Las impresoras suelen cambiar el tamaño de lo que imprimen.',
+          checkSquare:
+            'Mide el cuadrado de la hoja: debe medir 100 mm, que son 3.94 pulgadas.',
+          doNotMeasureOnSheet:
+            'Mídelo con una regla, nunca contra nada que esté impreso en la misma hoja.',
+          ifWrong:
+            'Si no mide bien, pon la impresora en tamaño real y vuelve a imprimirla.',
+        },
+      })}
       resolveImage={(asset) => ({
         entry: {
           id: asset,
@@ -150,5 +170,59 @@ describe('the image slot', () => {
       hazards: [],
     });
     expect(container.querySelector('img')).toBeNull();
+  });
+});
+
+/**
+ * Spec 008's block in the rendered view and in the accessibility tree.
+ *
+ * The second and third of the four places the order is checked. The engine's own assertion is in
+ * tests/unit/step-blocks.test.ts; the fourth reads byte offsets in every built page.
+ */
+describe('a printable sheet inside a step', () => {
+  const withTemplate: Step = { ...hazardous, template: 'fondant-cut-flower-template' };
+
+  it('renders the sheet, with what to do with it', () => {
+    const container = renderStep(withTemplate);
+    expect(container.textContent).toContain('Corta siguiendo la línea.');
+    expect(
+      screen.getByRole('heading', { name: 'Contorno de la flor recortada' }),
+    ).toBeInTheDocument();
+  });
+
+  it('places it after the image and before the instruction in the rendered order', () => {
+    const container = renderStep(withTemplate);
+    const html = container.innerHTML;
+    const image = html.indexOf('placeholder-step');
+    const sheet = html.indexOf('fondant-cut-flower-outline');
+    const instruction = html.indexOf('Corta los pétalos.');
+    expect(image).toBeLessThan(sheet);
+    expect(sheet).toBeLessThan(instruction);
+  });
+
+  it('places it after the precaution, which is the ordering that matters', () => {
+    const container = renderStep(withTemplate);
+    const html = container.innerHTML;
+    expect(html.indexOf('El cuchillo está afilado.')).toBeLessThan(
+      html.indexOf('fondant-cut-flower-outline'),
+    );
+  });
+
+  it('reaches the accessibility tree in that order too', () => {
+    renderStep(withTemplate);
+    // The precaution is a paragraph and the sheet is a labelled region; what matters is which the
+    // tree presents first, because a screen reader follows the tree and not the stylesheet.
+    const texts = screen
+      .getAllByText(
+        /El cuchillo está afilado\.|Contorno de la flor recortada|Corta los pétalos\./,
+      )
+      .map((node) => node.textContent ?? '');
+    expect(texts[0]).toContain('El cuchillo está afilado.');
+    expect(texts.at(-1)).toContain('Corta los pétalos.');
+  });
+
+  it('renders no sheet for a step that names none', () => {
+    const container = renderStep(hazardous);
+    expect(container.innerHTML).not.toContain('fondant-cut-flower-outline');
   });
 });

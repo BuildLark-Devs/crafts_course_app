@@ -120,3 +120,71 @@ describe('every built page', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+/**
+ * Where a sheet sits in the bytes a learner's browser receives.
+ *
+ * **The fourth check, and it had to be written.** Breaking `stepBlocks` on purpose showed that
+ * `tests/built/precaution-order.test.ts` does *not* fail when the template block moves above the
+ * precaution — and it cannot, because it asserts that the precaution precedes the instruction, a
+ * relation moving the template does not disturb. Six unit tests in the engine and the view did catch
+ * it. So the built-byte half of FR-024 was missing, and this is it. The existing test stays
+ * untouched: it protects a different thing and protects it well.
+ *
+ * Asserted on byte offsets, for the reason the precaution's own test gives: the component tree, the
+ * accessibility tree and the engine are each checked in their own place, and each could be right
+ * while the delivered page was wrong.
+ */
+describe('a printable sheet in a built step page', () => {
+  function stepPages(): readonly { path: string; html: string }[] {
+    const pages: { path: string; html: string }[] = [];
+    const walk = (directory: string): void => {
+      for (const entry of readdirSync(directory, { withFileTypes: true })) {
+        const path = join(directory, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith('.html')) {
+          const html = readFileSync(path, 'utf8');
+          if (html.includes('print-sheet')) pages.push({ path, html });
+        }
+      }
+    };
+    expect(existsSync('out'), 'out/ does not exist: run "npm run build" first.').toBe(
+      true,
+    );
+    walk('out');
+    return pages;
+  }
+
+  const pages = stepPages();
+
+  it('finds pages carrying a sheet at all', () => {
+    // Without this the two assertions below would pass over an empty list, which is how a gate comes
+    // to examine nothing and still look green (spec 005).
+    expect(pages.length, 'no built page carries a printable sheet').toBeGreaterThan(0);
+  });
+
+  it('never places a sheet before a precaution on the same page', () => {
+    const offenders: string[] = [];
+    for (const { path, html } of pages) {
+      const precaution = html.indexOf('precaution');
+      if (precaution < 0) continue;
+      const sheet = html.indexOf('print-sheet');
+      if (sheet < precaution) offenders.push(path);
+    }
+    expect(
+      offenders,
+      'a sheet reached a learner before the warning about a blade',
+    ).toEqual([]);
+  });
+
+  it('places the sheet before the instruction it belongs to', () => {
+    const offenders: string[] = [];
+    for (const { path, html } of pages) {
+      const instruction = html.indexOf('instruction');
+      if (instruction < 0) continue;
+      const sheet = html.indexOf('print-sheet');
+      if (sheet > instruction) offenders.push(path);
+    }
+    expect(offenders).toEqual([]);
+  });
+});

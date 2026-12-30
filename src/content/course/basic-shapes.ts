@@ -41,6 +41,7 @@ export const basicShapes: AuthoredLesson = {
     },
     {
       position: 2,
+      template: 'fondant-shape-set-template',
       instruction: {
         en: 'Roll a ball between your palms in circles until no crease shows anywhere on it.',
         es: 'Rueda una bola entre las palmas en círculos hasta que no se vea ningún pliegue en ninguna parte.',

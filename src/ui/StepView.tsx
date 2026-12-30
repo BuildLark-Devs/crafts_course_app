@@ -3,6 +3,7 @@ import type { AssetEntry, LocaleCode, Messages } from '../core/index';
 import { hazardKey, localise } from '../core/index';
 import type { StepBlock } from '../engine/index';
 import styles from './player.module.css';
+import { TemplateSheet, type TemplateSheetProps } from './TemplateSheet';
 
 /**
  * One step, as a learner reads it.
@@ -36,6 +37,15 @@ export interface StepViewProps {
     readonly entry: AssetEntry;
     readonly href: string;
   };
+  /**
+   * The printable sheet this step offers, already resolved.
+   *
+   * Resolved by src/app for the same reason as the image, and by the same function the materials
+   * page uses, so a learner meets one description of one sheet in both places. The sentence saying
+   * what to do with it is chosen there from the template's kind — there is no field here or in the
+   * content where an author could write *cut around this* on a size guide.
+   */
+  readonly resolveSheet: (template: string) => TemplateSheetProps;
 }
 
 export function StepView({
@@ -43,6 +53,7 @@ export function StepView({
   locale,
   messages,
   resolveImage,
+  resolveSheet,
 }: StepViewProps): ReactElement {
   return (
     <div>
@@ -88,6 +99,10 @@ export function StepView({
               />
             );
           }
+          case 'template':
+            // Between the image and the instruction, because that is where the engine put it. This
+            // view never reorders: the array it receives is the contract.
+            return <TemplateSheet key={key} {...resolveSheet(block.template)} />;
           case 'instruction':
             return (
               <p className={styles.instruction} key={key}>

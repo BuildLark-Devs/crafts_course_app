@@ -39,6 +39,10 @@ export const TEMPLATES = [
       es: 'Contorno del disco de porcelanicrón',
     },
     decoration: 'porcelain-disc',
+    // No step of the cold porcelain lesson uses this sheet: that lesson makes the paste and ends
+    // with wrapping and storing it, and the disc is cut later. So it is listed on the materials page,
+    // where a learner gathers what they need, and no step shows it. FR-022 asks the step that uses a
+    // sheet to show it; where no step uses one, none does.
     widthMm: 124,
     heightMm: 130,
     asset: 'porcelain-disc-outline',

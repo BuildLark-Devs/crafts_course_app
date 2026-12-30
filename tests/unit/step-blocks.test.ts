@@ -81,3 +81,56 @@ describe('a step carrying little carries no empty blocks', () => {
     }
   });
 });
+
+/**
+ * Spec 008's block, and where it may never go.
+ *
+ * The template sits after the image and before the instruction, which is to say after the
+ * precaution. That is the ordering this course protects, and it is checked here, in the rendered
+ * view, in the accessibility tree and at byte offsets in every built page. This is the first of the
+ * four.
+ */
+describe('a printable sheet inside a step', () => {
+  const withTemplate: Step = {
+    ...hazardousStep,
+    template: 'fondant-cut-flower-template',
+  };
+
+  it('appears after the image and before the instruction', () => {
+    expect(kinds(withTemplate)).toEqual([
+      'hazards',
+      'precaution',
+      'image',
+      'template',
+      'instruction',
+      'tip',
+    ]);
+  });
+
+  it('still comes after the precaution, which is the ordering that matters', () => {
+    const order = kinds(withTemplate);
+    expect(order.indexOf('precaution')).toBeLessThan(order.indexOf('template'));
+  });
+
+  it('never comes between a learner and a warning about a blade', () => {
+    // Stated as its own assertion rather than left implied by the full sequence above: if somebody
+    // reorders the array, this is the line that says why they must not.
+    const order = kinds(withTemplate);
+    expect(order.indexOf('hazards')).toBeLessThan(order.indexOf('template'));
+    expect(order.indexOf('precaution')).toBeLessThan(order.indexOf('template'));
+  });
+
+  it('is absent from a step that names none', () => {
+    expect(kinds(hazardousStep)).not.toContain('template');
+    expect(kinds(plainStep)).not.toContain('template');
+  });
+
+  it('carries the identifier the step named, and nothing resolved', () => {
+    // The engine does not know what a template looks like or where its file is. It passes the name
+    // through; src/app resolves it, because only that layer may see the content.
+    const blocks = stepBlocks(withTemplate).filter((block) => block.kind === 'template');
+    expect(blocks).toEqual([
+      { kind: 'template', template: 'fondant-cut-flower-template' },
+    ]);
+  });
+});
