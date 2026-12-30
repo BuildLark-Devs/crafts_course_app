@@ -76,19 +76,19 @@ No story. **This phase ends by stopping.**
 
 No story. **Only on an explicit yes from T028.**
 
-- [ ] T029 Generate the six images with `npm run imagery:generate`, quoting the cost before spending. The credential is read by the tool through Node's own `--env-file` and is **never seen, printed, logged or committed**. If the cost comes out different from the $0.06 quoted, say so plainly and stop rather than continuing
-- [ ] T030 Declare all six in `imagery/origins.json` as `generated`, and confirm each has a ledger entry in `imagery/ledger.jsonl`. An asset nobody declared is refused by the manifest, and an origin nobody wrote is refused too
-- [ ] T031 Regenerate `src/content/assets.ts` with `npm run imagery:check -- --write`, and confirm fifty-eight assets became **sixty-four**
-- [ ] T032 Add `image` to `Decoration` in `src/core/content/decoration.ts`, quoting [data-model.md](./data-model.md) verbatim: **`image` — new, required — `StepImage`: a required `asset` that must resolve in the manifest, and required `alt` text non-blank per locale.** Reuse `StepImage`, which `Lesson.cover` already uses; do not create a third type of the same shape
-- [ ] T033 Comment in `src/core/content/decoration.ts` why the field is **required and not optional**: an optional picture would let the library's checks pass by examining nothing, which is the failure specs 005 and 008 both recorded. Note that the name `StepImage` is now wrong for two of its three uses and that renaming it was rejected as churn with nothing a learner can see
-- [ ] T034 Give all six decorations their picture in `src/content/catalogue/decorations.ts`, each with `alt` written in both locales. **The field and the content land in the same commit** — a required field added before the pictures exist is a red type gate with nothing to fix it
-- [ ] T035 Confirm `tests/unit/optional-fields-documented.test.ts` **passes untouched**. `image` is required, so it needs no row in `specs/002-content-model/data-model.md`'s registry. If this test fails, the field was declared optional and data-model.md was contradicted: fix the field, never the test
-- [ ] T036 [P] Add the contract C4 **refusal 3** assertion to `tests/types/unrepresentable.ts`: a decoration with no `image` does not compile
-- [ ] T037 [P] Break **refusal 4**: point one decoration's `image.asset` at an identifier nothing declares, confirm `R-UNKNOWN-ASSET` fires naming it, restore, record what it printed
-- [ ] T038 [P] Break **refusal 5**: blank the `es` half of one `alt`, confirm `R-EMPTY-TEXT` fires **per locale** naming that path, restore, record what it printed
-- [ ] T039 Break **refusal 6** twice: put a picture on disk that `src/content/assets.ts` does not declare, confirm `imagery:check` refuses it; then remove one declaration's origin from `imagery/origins.json`, confirm it refuses that too. Restore both, record what each printed
-- [ ] T040 [P] Assert in `tests/unit/design-pictures.test.ts` that the six share **one aspect ratio**. The assertion must say **in its own words that this is necessary and nowhere near sufficient**: what is in the frame is a person's judgement and is in the plan's honest table
-- [ ] T041 Run `npm run check` and `npm run check:built`. Both green
+- [X] T029 Generate the six images with `npm run imagery:generate`, quoting the cost before spending. The credential is read by the tool through Node's own `--env-file` and is **never seen, printed, logged or committed**. If the cost comes out different from the $0.06 quoted, say so plainly and stop rather than continuing
+- [X] T030 Declare all six in `imagery/origins.json` as `generated`, and confirm each has a ledger entry in `imagery/ledger.jsonl`. An asset nobody declared is refused by the manifest, and an origin nobody wrote is refused too
+- [X] T031 Regenerate `src/content/assets.ts` with `npm run imagery:check -- --write`, and confirm fifty-eight assets became **sixty-four**
+- [X] T032 Add `image` to `Decoration` in `src/core/content/decoration.ts`, quoting [data-model.md](./data-model.md) verbatim: **`image` — new, required — `StepImage`: a required `asset` that must resolve in the manifest, and required `alt` text non-blank per locale.** Reuse `StepImage`, which `Lesson.cover` already uses; do not create a third type of the same shape
+- [X] T033 Comment in `src/core/content/decoration.ts` why the field is **required and not optional**: an optional picture would let the library's checks pass by examining nothing, which is the failure specs 005 and 008 both recorded. Note that the name `StepImage` is now wrong for two of its three uses and that renaming it was rejected as churn with nothing a learner can see
+- [X] T034 Give all six decorations their picture in `src/content/catalogue/decorations.ts`, each with `alt` written in both locales. **The field and the content land in the same commit** — a required field added before the pictures exist is a red type gate with nothing to fix it
+- [X] T035 Confirm `tests/unit/optional-fields-documented.test.ts` **passes untouched**. `image` is required, so it needs no row in `specs/002-content-model/data-model.md`'s registry. If this test fails, the field was declared optional and data-model.md was contradicted: fix the field, never the test
+- [X] T036 [P] Add the contract C4 **refusal 3** assertion to `tests/types/unrepresentable.ts`: a decoration with no `image` does not compile
+- [X] T037 [P] Break **refusal 4**: point one decoration's `image.asset` at an identifier nothing declares, confirm `R-UNKNOWN-ASSET` fires naming it, restore, record what it printed
+- [X] T038 [P] Break **refusal 5**: blank the `es` half of one `alt`, confirm `R-EMPTY-TEXT` fires **per locale** naming that path, restore, record what it printed
+- [X] T039 Break **refusal 6** twice: put a picture on disk that `src/content/assets.ts` does not declare, confirm `imagery:check` refuses it; then remove one declaration's origin from `imagery/origins.json`, confirm it refuses that too. Restore both, record what each printed
+- [X] T040 [P] Assert in `tests/unit/design-pictures.test.ts` that the six share **one aspect ratio**. The assertion must say **in its own words that this is necessary and nowhere near sufficient**: what is in the frame is a person's judgement and is in the plan's honest table
+- [X] T041 Run `npm run check` and `npm run check:built`. Both green
 
 ---
 
