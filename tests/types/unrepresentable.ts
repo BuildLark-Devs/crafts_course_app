@@ -1,15 +1,18 @@
 import type { AuthoredLesson } from '../../src/content/index';
 import type {
+  Checkpoint,
+  ComparisonQuestion,
   Decoration,
   Material,
   OutlineTemplate,
   SizeGuideTemplate,
   Step,
   Template,
+  TextQuestion,
 } from '../../src/core/index';
 
 /**
- * Three things the model must make impossible to write, not merely wrong to write.
+ * The things the model must make impossible to write, not merely wrong to write.
  *
  * Each `@ts-expect-error` below is an assertion, not a suppression: if the line underneath ever
  * stops being an error, TypeScript reports the directive itself as unused and `npm run typecheck`
@@ -178,4 +181,132 @@ export const decorationWithoutAlt: Decoration = {
   edible: true,
   // @ts-expect-error a picture cannot omit its alternative text
   image: { asset: 'fondant-disc-design' },
+};
+
+/**
+ * A checkpoint cannot hold no question at all.
+ *
+ * The non-empty tuple `HazardousStep.hazards` has used since spec 002. A rule counting questions
+ * could say *at least one*, but then an author would learn it from a failing build rather than from
+ * the editor, and the zero case would be one more thing a validator has to remember to look at.
+ */
+export const checkpointWithoutQuestions: Checkpoint = {
+  // @ts-expect-error a checkpoint cannot declare an empty list of questions
+  questions: [],
+};
+
+/**
+ * A question cannot offer only one option.
+ *
+ * Two is what makes it a question. The two-plus tuple says so, so the one-option case has no shape
+ * and needs no rule, exactly as the zero-question case above.
+ */
+export const questionWithOneOption: TextQuestion = {
+  kind: 'text',
+  id: 'single',
+  step: 1,
+  prompt: { en: 'Which one?', es: '¿Cuál?' },
+  answer: 'only',
+  // @ts-expect-error a text question cannot offer fewer than two options
+  options: [
+    {
+      id: 'only',
+      label: { en: 'The only one.', es: 'La única.' },
+      reason: {
+        en: 'There is nothing to choose between.',
+        es: 'No hay entre qué elegir.',
+      },
+    },
+  ],
+};
+
+/**
+ * A comparison carries exactly two options, never three.
+ *
+ * A fixed pair rather than a two-plus tuple with a rule, because *compare these three pictures* is
+ * not a longer version of the same task: FR-036 requires a matched pair differing in the fault, and
+ * a third picture has nothing to be the pair of.
+ */
+export const comparisonWithThreeOptions: ComparisonQuestion = {
+  kind: 'comparison',
+  id: 'three-pictures',
+  step: 1,
+  prompt: { en: 'Which one is right?', es: '¿Cuál está bien?' },
+  answer: 'a',
+  // @ts-expect-error a comparison cannot carry other than exactly two options
+  options: [
+    {
+      id: 'a',
+      label: { en: 'The first.', es: 'La primera.' },
+      reason: { en: 'Because it is.', es: 'Porque sí.' },
+      image: { asset: 'placeholder', alt: { en: 'One.', es: 'Una.' } },
+    },
+    {
+      id: 'b',
+      label: { en: 'The second.', es: 'La segunda.' },
+      reason: { en: 'Because it is not.', es: 'Porque no.' },
+      image: { asset: 'placeholder', alt: { en: 'Two.', es: 'Dos.' } },
+    },
+    {
+      id: 'c',
+      label: { en: 'The third.', es: 'La tercera.' },
+      reason: { en: 'There is no third.', es: 'No hay tercera.' },
+      image: { asset: 'placeholder', alt: { en: 'Three.', es: 'Tres.' } },
+    },
+  ],
+};
+
+/**
+ * A comparison option cannot be a sentence where a picture belongs.
+ *
+ * `ComparisonOption` declares `image` required, so a comparison with one illustrated half and one
+ * bare half — which no gate would notice, because each half is individually well formed — cannot be
+ * written at all.
+ */
+export const comparisonOptionWithoutImage: ComparisonQuestion = {
+  kind: 'comparison',
+  id: 'half-illustrated',
+  step: 1,
+  prompt: { en: 'Which one is right?', es: '¿Cuál está bien?' },
+  answer: 'shown',
+  options: [
+    {
+      id: 'shown',
+      label: { en: 'This one.', es: 'Esta.' },
+      reason: { en: 'It is the one pictured.', es: 'Es la de la foto.' },
+      image: { asset: 'placeholder', alt: { en: 'Shown.', es: 'Mostrada.' } },
+    },
+    // @ts-expect-error a comparison option cannot omit its picture
+    {
+      id: 'unshown',
+      label: { en: 'The other one.', es: 'La otra.' },
+      reason: { en: 'There is no picture of it.', es: 'No hay foto de ella.' },
+    },
+  ],
+};
+
+/**
+ * An option cannot omit the reason it is what it is.
+ *
+ * Required on every option and not only the wrong ones: a learner who guessed right still needs to
+ * know why, and FR-016 makes that an obligation of the data rather than of whoever authors it.
+ */
+export const optionWithoutReason: TextQuestion = {
+  kind: 'text',
+  id: 'unexplained',
+  step: 1,
+  prompt: { en: 'Which one?', es: '¿Cuál?' },
+  answer: 'right',
+  options: [
+    {
+      id: 'right',
+      label: { en: 'This one.', es: 'Esta.' },
+      reason: { en: 'Because the step says so.', es: 'Porque lo dice el paso.' },
+    },
+    // @ts-expect-error an option cannot omit its reason
+    {
+      id: 'wrong',
+      label: { en: 'That one.', es: 'Esa.' },
+    },
+  ],
 };

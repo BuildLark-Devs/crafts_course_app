@@ -174,4 +174,106 @@ export const colourBasics: AuthoredLesson = {
     },
   ],
   produces: ['fondant-colour-strip'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions here, each naming the step it checks, each option carrying its own reason
+   * in both languages. The comparison question this checkpoint must hold arrives with its two
+   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
+   * rule would fail every build.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'colour-all-through',
+        step: 4,
+        prompt: {
+          en: 'How do you check the colour has gone all the way through?',
+          es: '¿Cómo compruebas que el color llegó hasta el centro?',
+        },
+        answer: 'cut-in-half',
+        options: [
+          {
+            id: 'cut-in-half',
+            label: {
+              en: 'Cut the ball in half and look at the cut face.',
+              es: 'Corta la bola por la mitad y mira la cara del corte.',
+            },
+            reason: {
+              en: 'The cut face shows the streaks the outside hides. A surface can look finished while the middle is still marbled.',
+              es: 'La cara del corte enseña las vetas que el exterior esconde. La superficie puede parecer terminada mientras el centro sigue veteado.',
+            },
+          },
+          {
+            id: 'look-at-surface',
+            label: {
+              en: 'Look at the outside until no streak shows.',
+              es: 'Mira el exterior hasta que no se vea ninguna veta.',
+            },
+            reason: {
+              en: 'That is exactly the surface that hides the streaks, which is why the ball gets cut.',
+              es: 'Esa es justo la superficie que esconde las vetas, y por eso la bola se corta.',
+            },
+          },
+          {
+            id: 'hold-to-light',
+            label: {
+              en: 'Hold it up to the light.',
+              es: 'Ponla a contraluz.',
+            },
+            reason: {
+              en: 'A ball of paste is not translucent enough for light to tell you anything.',
+              es: 'Una bola de pasta no es lo bastante translúcida para que la luz diga nada.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'fresh-toothpick',
+        step: 2,
+        prompt: {
+          en: 'You need a little more gel. What do you do with the toothpick?',
+          es: 'Hace falta un poco más de gel. ¿Qué haces con el palillo?',
+        },
+        answer: 'fresh-one',
+        options: [
+          {
+            id: 'fresh-one',
+            label: {
+              en: 'Take a fresh one.',
+              es: 'Coges uno nuevo.',
+            },
+            reason: {
+              en: 'Going back into the pot with a used toothpick is how a whole pot of colour gets spoiled, and the pot outlasts the piece by months.',
+              es: 'Volver al bote con un palillo usado es como se estropea un bote entero de color, y el bote dura meses más que la pieza.',
+            },
+          },
+          {
+            id: 'same-one',
+            label: {
+              en: 'Use the same one again.',
+              es: 'Usas el mismo otra vez.',
+            },
+            reason: {
+              en: 'It has been in the paste, and whatever is now on it goes into the pot with it.',
+              es: 'Ya estuvo en la pasta, y todo lo que lleva encima entra al bote con él.',
+            },
+          },
+          {
+            id: 'wipe-and-reuse',
+            label: {
+              en: 'Wipe it and use it again.',
+              es: 'Lo limpias y lo vuelves a usar.',
+            },
+            reason: {
+              en: 'Wiping is not cleaning, and the pot cannot be inspected once it is spoiled.',
+              es: 'Limpiar de pasada no es limpiar, y el bote ya no se puede revisar una vez estropeado.',
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

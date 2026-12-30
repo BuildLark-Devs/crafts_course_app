@@ -160,4 +160,106 @@ export const cuttingCleanly: AuthoredLesson = {
     },
   ],
   produces: ['fondant-cut-flower'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions here, each naming the step it checks, each option carrying its own reason
+   * in both languages. The comparison question this checkpoint must hold arrives with its two
+   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
+   * rule would fail every build.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'what-frees-the-edge',
+        step: 3,
+        prompt: {
+          en: 'What frees the edge when you lift the cutter?',
+          es: '¿Qué libera el borde al levantar el cortador?',
+        },
+        answer: 'the-twist',
+        options: [
+          {
+            id: 'the-twist',
+            label: {
+              en: 'A twist of a few degrees before you lift.',
+              es: 'Un giro de unos pocos grados antes de levantar.',
+            },
+            reason: {
+              en: 'Lifting without the twist is what tears an edge and leaves it looking chewed.',
+              es: 'Levantar sin girar es lo que desgarra el borde y lo deja con aspecto mordido.',
+            },
+          },
+          {
+            id: 'press-harder',
+            label: {
+              en: 'Pressing down harder.',
+              es: 'Apretar más fuerte.',
+            },
+            reason: {
+              en: 'Pressing harder only drives the paste into the cutter, which is the thing that holds the edge.',
+              es: 'Apretar más solo mete la pasta dentro del cortador, que es justo lo que retiene el borde.',
+            },
+          },
+          {
+            id: 'lift-straight',
+            label: {
+              en: 'Lifting straight up in one go.',
+              es: 'Levantar recto de una vez.',
+            },
+            reason: {
+              en: 'Straight up is the lift that tears, because nothing has released the edge first.',
+              es: 'Levantar recto es el gesto que desgarra, porque nada soltó el borde antes.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'when-to-wash',
+        step: 8,
+        prompt: {
+          en: 'When do the cutter and the knife get washed?',
+          es: '¿Cuándo se lavan el cortador y el bisturí?',
+        },
+        answer: 'at-once',
+        options: [
+          {
+            id: 'at-once',
+            label: {
+              en: 'At once, before the paste on them dries.',
+              es: 'En seguida, antes de que se seque la pasta que llevan.',
+            },
+            reason: {
+              en: 'Dried paste in a cutter is what ruins the next clean edge, and it comes out far harder than it went in.',
+              es: 'La pasta seca dentro de un cortador es lo que arruina el siguiente borde limpio, y sale mucho peor de lo que entró.',
+            },
+          },
+          {
+            id: 'end-of-day',
+            label: {
+              en: 'At the end of the session, with everything else.',
+              es: 'Al final de la sesión, con todo lo demás.',
+            },
+            reason: {
+              en: 'By then it has dried into the shape of the cutter, which is the one place a brush cannot reach.',
+              es: 'Para entonces ya se secó con la forma del cortador, que es justo donde no llega un cepillo.',
+            },
+          },
+          {
+            id: 'next-time',
+            label: {
+              en: 'Next time you use them.',
+              es: 'La próxima vez que los uses.',
+            },
+            reason: {
+              en: 'Then the next clean edge is the one that pays for it.',
+              es: 'Entonces el que lo paga es el siguiente borde limpio.',
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

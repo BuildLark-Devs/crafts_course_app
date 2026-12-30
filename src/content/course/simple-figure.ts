@@ -170,4 +170,106 @@ export const simpleFigure: AuthoredLesson = {
     },
   ],
   produces: ['fondant-figure'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions here, each naming the step it checks, each option carrying its own reason
+   * in both languages. The comparison question this checkpoint must hold arrives with its two
+   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
+   * rule would fail every build.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'how-much-water',
+        step: 4,
+        prompt: {
+          en: 'How much water goes on the joint before the head is pressed down?',
+          es: '¿Cuánta agua va en la unión antes de apretar la cabeza?',
+        },
+        answer: 'a-trace',
+        options: [
+          {
+            id: 'a-trace',
+            label: {
+              en: 'A trace, brushed on, and no more.',
+              es: 'Un rastro, pasado con el pincel, y nada más.',
+            },
+            reason: {
+              en: 'Water is the glue here, and too much of it dissolves the surface into a slick instead of sticking.',
+              es: 'Aquí el agua es el pegamento, y de más disuelve la superficie en una capa resbaladiza en vez de pegar.',
+            },
+          },
+          {
+            id: 'a-brushful',
+            label: {
+              en: 'A loaded brush, so the joint is thoroughly wet.',
+              es: 'El pincel bien cargado, para mojar bien la unión.',
+            },
+            reason: {
+              en: 'That is the amount that turns the joint slippery, and a slipped head takes the shoulder with it.',
+              es: 'Esa es la cantidad que vuelve la unión resbaladiza, y una cabeza que resbala se lleva el hombro con ella.',
+            },
+          },
+          {
+            id: 'none',
+            label: {
+              en: 'None: the toothpick holds it.',
+              es: 'Nada: el palillo la sujeta.',
+            },
+            reason: {
+              en: 'The toothpick carries the weight; the water is what closes the seam around it.',
+              es: 'El palillo aguanta el peso; el agua es lo que cierra la junta a su alrededor.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'body-first',
+        step: 1,
+        prompt: {
+          en: 'Why does the body firm up before anything is attached to it?',
+          es: '¿Por qué el cuerpo endurece antes de pegarle nada?',
+        },
+        answer: 'slumps',
+        options: [
+          {
+            id: 'slumps',
+            label: {
+              en: 'A body still soft under the weight of a head slumps while you are not looking.',
+              es: 'Un cuerpo todavía blando bajo el peso de una cabeza se vence mientras no miras.',
+            },
+            reason: {
+              en: 'It happens slowly and out of sight, so by the time you notice, the figure has already set leaning.',
+              es: 'Pasa despacio y sin que lo veas, así que cuando te das cuenta la figura ya endureció inclinada.',
+            },
+          },
+          {
+            id: 'dries-evenly',
+            label: {
+              en: 'So that the whole figure dries evenly.',
+              es: 'Para que toda la figura seque pareja.',
+            },
+            reason: {
+              en: 'Even drying is welcome, but it is not what the waiting is for.',
+              es: 'Que seque pareja está bien, pero no es para eso la espera.',
+            },
+          },
+          {
+            id: 'sticks-better',
+            label: {
+              en: 'A firm surface takes the water better.',
+              es: 'Una superficie firme recibe mejor el agua.',
+            },
+            reason: {
+              en: 'A firm surface takes the water no better; it just does not fold under the head.',
+              es: 'Una superficie firme no recibe mejor el agua; simplemente no se hunde bajo la cabeza.',
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

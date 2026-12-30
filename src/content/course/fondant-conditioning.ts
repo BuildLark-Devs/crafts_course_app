@@ -185,4 +185,106 @@ export const fondantConditioning: AuthoredLesson = {
     },
   ],
   produces: ['fondant-disc'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions here, each naming the step it checks, each option carrying its own reason
+   * in both languages. The comparison question this checkpoint must hold arrives with its two
+   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
+   * rule would fail every build.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'ready-to-roll',
+        step: 3,
+        prompt: {
+          en: 'How do you know the paste is ready to roll out?',
+          es: '¿Cómo sabes que la pasta está lista para estirar?',
+        },
+        answer: 'dent-stays',
+        options: [
+          {
+            id: 'dent-stays',
+            label: {
+              en: 'Press a thumb in: the dent stays put and its edges do not tear.',
+              es: 'Hundes el pulgar: la marca se queda y los bordes no se rompen.',
+            },
+            reason: {
+              en: 'It is a test you can feel, and it answers both questions at once — paste that tears needs more kneading, paste that clings needs a few minutes uncovered.',
+              es: 'Es una prueba que se nota con la mano, y responde a las dos cosas a la vez: si se rompe, le falta amasado; si se pega, le faltan unos minutos destapada.',
+            },
+          },
+          {
+            id: 'looks-shiny',
+            label: {
+              en: 'The outside has turned smooth and shiny.',
+              es: 'Por fuera queda lisa y brillante.',
+            },
+            reason: {
+              en: 'The surface smooths over long before the inside gives way, which is why the thumb goes in rather than along.',
+              es: 'La superficie se alisa mucho antes de que el interior ceda, y por eso el pulgar entra en vez de pasar por encima.',
+            },
+          },
+          {
+            id: 'ten-minutes',
+            label: {
+              en: 'You have kneaded it for ten minutes.',
+              es: 'Llevas diez minutos amasándola.',
+            },
+            reason: {
+              en: 'A time is not a test. The same ten minutes do different things to cold paste and to warm paste.',
+              es: 'Un tiempo no es una prueba. Esos mismos diez minutos no hacen lo mismo con una pasta fría que con una templada.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'how-much-cornstarch',
+        step: 1,
+        prompt: {
+          en: 'How much cornstarch belongs on the work surface?',
+          es: '¿Cuánta maicena va en la mesa de trabajo?',
+        },
+        answer: 'enough-not-white',
+        options: [
+          {
+            id: 'enough-not-white',
+            label: {
+              en: 'Enough to stop the paste sticking, not enough to see a white layer.',
+              es: 'La justa para que la pasta no se pegue, no tanta como para ver una capa blanca.',
+            },
+            reason: {
+              en: 'You can always add more, and that is the point: too much cannot be taken back out.',
+              es: 'Siempre puedes añadir más, y de eso se trata: lo que sobra ya no se saca.',
+            },
+          },
+          {
+            id: 'white-layer',
+            label: {
+              en: 'Enough to coat the surface white.',
+              es: 'La suficiente para dejar la mesa blanca.',
+            },
+            reason: {
+              en: 'That much dries the paste and makes it crack later, when the cracking is no longer fixable by kneading.',
+              es: 'Esa cantidad reseca la pasta y la agrieta más tarde, cuando amasar ya no lo arregla.',
+            },
+          },
+          {
+            id: 'none',
+            label: {
+              en: 'None: a clean surface is better.',
+              es: 'Ninguna: mejor la mesa limpia.',
+            },
+            reason: {
+              en: 'With none the paste sticks to the board and tears when you lift it.',
+              es: 'Sin nada, la pasta se pega a la tabla y se rompe al levantarla.',
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

@@ -159,4 +159,106 @@ export const basicShapes: AuthoredLesson = {
     },
   ],
   produces: ['fondant-shape-set'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions here, each naming the step it checks, each option carrying its own reason
+   * in both languages. The comparison question this checkpoint must hold arrives with its two
+   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
+   * rule would fail every build.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'why-no-crease',
+        step: 2,
+        prompt: {
+          en: 'Why does a crease left in the ball matter?',
+          es: '¿Por qué importa una arruga que quede en la bola?',
+        },
+        answer: 'crack-later',
+        options: [
+          {
+            id: 'crack-later',
+            label: {
+              en: 'It is a crack later, and every other shape inherits it.',
+              es: 'Es una grieta más tarde, y todas las demás formas la heredan.',
+            },
+            reason: {
+              en: 'All five shapes start from the ball, so whatever the ball had, they have.',
+              es: 'Las cinco formas salen de la bola, así que lo que tenía la bola lo tienen ellas.',
+            },
+          },
+          {
+            id: 'only-looks',
+            label: {
+              en: 'It only affects how the ball looks now.',
+              es: 'Solo afecta a cómo se ve la bola ahora.',
+            },
+            reason: {
+              en: 'It affects what happens to the piece days later, which is when it is least fixable.',
+              es: 'Afecta a lo que le pasa a la pieza días después, que es cuando menos arreglo tiene.',
+            },
+          },
+          {
+            id: 'dries-faster',
+            label: {
+              en: 'It makes the ball dry faster.',
+              es: 'Hace que la bola se seque más rápido.',
+            },
+            reason: {
+              en: 'Drying is not what a crease changes. Where the paste splits is.',
+              es: 'Lo que una arruga cambia no es el secado, sino por dónde se parte la pasta.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'uneven-log',
+        step: 4,
+        prompt: {
+          en: 'A log comes out fat in the middle and thin at the ends. What went wrong?',
+          es: 'Un cilindro sale gordo en el centro y fino en las puntas. ¿Qué pasó?',
+        },
+        answer: 'hand-still',
+        options: [
+          {
+            id: 'hand-still',
+            label: {
+              en: 'The hand stayed in one place instead of moving along it.',
+              es: 'La mano se quedó en un sitio en vez de desplazarse a lo largo.',
+            },
+            reason: {
+              en: 'Rolling with the hand still is exactly what thins the ends and leaves the middle.',
+              es: 'Rodar con la mano quieta es justo lo que adelgaza las puntas y deja el centro.',
+            },
+          },
+          {
+            id: 'too-much-paste',
+            label: {
+              en: 'There was too much paste for one log.',
+              es: 'Había demasiada pasta para un solo cilindro.',
+            },
+            reason: {
+              en: 'The amount changes how long the log is, not where it is fat.',
+              es: 'La cantidad cambia lo largo que sale, no dónde queda gordo.',
+            },
+          },
+          {
+            id: 'surface-too-dry',
+            label: {
+              en: 'The surface was too dry.',
+              es: 'La mesa estaba demasiado seca.',
+            },
+            reason: {
+              en: 'A dry surface makes a log stick or tear, not swell in the middle.',
+              es: 'Una mesa seca hace que el cilindro se pegue o se rompa, no que engorde en el centro.',
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

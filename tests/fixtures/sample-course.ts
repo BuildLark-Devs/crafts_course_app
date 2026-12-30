@@ -183,6 +183,46 @@ export const course: Course = {
             },
           ],
           produces: ['fondant-rose'],
+          // A text-only checkpoint. The fixture declares no comparison, because a comparison needs
+          // two pictures and the fixture's manifest holds one placeholder.
+          checkpoint: {
+            questions: [
+              {
+                kind: 'text',
+                id: 'thin-enough',
+                step: 2,
+                prompt: {
+                  en: 'How thin is thin enough?',
+                  es: '¿Cuánto es lo bastante delgado?',
+                },
+                answer: 'see-hand',
+                options: [
+                  {
+                    id: 'see-hand',
+                    label: {
+                      en: 'Thin enough to see your hand through it.',
+                      es: 'Tan delgada que puedas ver tu mano a través.',
+                    },
+                    reason: {
+                      en: 'That is the test the step gives, and it needs no ruler.',
+                      es: 'Es la prueba que da el paso, y no hace falta regla.',
+                    },
+                  },
+                  {
+                    id: 'two-fingers',
+                    label: {
+                      en: 'About two fingers thick.',
+                      es: 'Como dos dedos de grosor.',
+                    },
+                    reason: {
+                      en: 'A petal that thick will not bend into a curl.',
+                      es: 'Un pétalo así de grueso no se curva.',
+                    },
+                  },
+                ],
+              },
+            ],
+          },
         },
         {
           id: 'porcelain-figure-lesson',
@@ -238,6 +278,44 @@ export const course: Course = {
             },
           ],
           produces: ['porcelain-figure'],
+          checkpoint: {
+            questions: [
+              {
+                kind: 'text',
+                id: 'where-to-dry',
+                step: 2,
+                prompt: {
+                  en: 'Where does the figure dry?',
+                  es: '¿Dónde se seca la figura?',
+                },
+                answer: 'away-from-food',
+                options: [
+                  {
+                    id: 'away-from-food',
+                    label: {
+                      en: 'Away from food and out of reach of children.',
+                      es: 'Lejos de los alimentos y fuera del alcance de los niños.',
+                    },
+                    reason: {
+                      en: 'Cold porcelain is not edible, and a drying figure looks like a sweet.',
+                      es: 'El porcelanicrón no se come, y una figura secándose parece un dulce.',
+                    },
+                  },
+                  {
+                    id: 'on-the-table',
+                    label: {
+                      en: 'On the kitchen table, beside the cake.',
+                      es: 'En la mesa de la cocina, junto a la torta.',
+                    },
+                    reason: {
+                      en: 'Beside something edible is exactly where it must not be.',
+                      es: 'Junto a algo comestible es justo donde no debe estar.',
+                    },
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },

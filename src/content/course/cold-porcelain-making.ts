@@ -192,4 +192,106 @@ export const coldPorcelainMaking: AuthoredLesson = {
     },
   ],
   produces: ['porcelain-disc'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions here, each naming the step it checks, each option carrying its own reason
+   * in both languages. The comparison question this checkpoint must hold arrives with its two
+   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
+   * rule would fail every build.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'when-it-is-cooked',
+        step: 4,
+        prompt: {
+          en: 'How do you know the paste has cooked long enough?',
+          es: '¿Cómo sabes que la pasta ya se coció bastante?',
+        },
+        answer: 'pulls-away',
+        options: [
+          {
+            id: 'pulls-away',
+            label: {
+              en: 'The mass pulls away from the sides of the pan and follows the spoon as one piece.',
+              es: 'La masa se despega de las paredes de la olla y sigue a la cuchara en una sola pieza.',
+            },
+            reason: {
+              en: 'It is something you can see happen. Hobs and pans differ far more than any recipe admits, so the pan is what tells you and not the clock.',
+              es: 'Es algo que se ve ocurrir. Las hornillas y las ollas varían mucho más de lo que admite cualquier receta, así que quien avisa es la olla y no el reloj.',
+            },
+          },
+          {
+            id: 'by-the-clock',
+            label: {
+              en: 'The recipe says how many minutes it takes.',
+              es: 'La receta dice cuántos minutos lleva.',
+            },
+            reason: {
+              en: 'No recipe can know your hob. A minute too long on a strong heat is what breaks the glue down.',
+              es: 'Ninguna receta conoce tu hornilla. Un minuto de más a fuego fuerte es lo que descompone la cola.',
+            },
+          },
+          {
+            id: 'turns-white',
+            label: {
+              en: 'It turns a brighter white.',
+              es: 'Se pone de un blanco más vivo.',
+            },
+            reason: {
+              en: 'The colour barely changes. What changes is how it holds together.',
+              es: 'El color apenas cambia. Lo que cambia es cómo se sostiene.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'still-sticky',
+        step: 6,
+        prompt: {
+          en: 'It still sticks to your hands however long you knead it. What now?',
+          es: 'Se sigue pegando a las manos por mucho que amases. ¿Y ahora?',
+        },
+        answer: 'more-cornstarch',
+        options: [
+          {
+            id: 'more-cornstarch',
+            label: {
+              en: 'Knead a little more cornstarch in.',
+              es: 'Amasa un poco más de maicena dentro.',
+            },
+            reason: {
+              en: 'Sticking that will not knead out means there was too much glue for the cornstarch, and that is a balance you can still correct.',
+              es: 'Que se pegue y no deje de pegarse significa que había demasiada cola para la maicena, y ese equilibrio todavía se corrige.',
+            },
+          },
+          {
+            id: 'start-again',
+            label: {
+              en: 'Throw it out and start again.',
+              es: 'Tírala y empieza de nuevo.',
+            },
+            reason: {
+              en: 'Nothing is wrong with it that a little cornstarch will not fix, and a batch costs a morning.',
+              es: 'No le pasa nada que un poco de maicena no arregle, y una tanda cuesta una mañana.',
+            },
+          },
+          {
+            id: 'more-glue',
+            label: {
+              en: 'Work in a little more glue.',
+              es: 'Añade un poco más de cola.',
+            },
+            reason: {
+              en: 'More glue is more of what is already in excess.',
+              es: 'Más cola es más de lo que ya sobra.',
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

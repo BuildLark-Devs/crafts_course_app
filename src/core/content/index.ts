@@ -12,6 +12,14 @@ export type {
   AssetOrigin,
 } from './asset';
 export type { Catalogue, Craft, Material, Occasion, Tool } from './catalogue';
+export type {
+  Checkpoint,
+  CheckpointOption,
+  CheckpointQuestion,
+  ComparisonOption,
+  ComparisonQuestion,
+  TextQuestion,
+} from './checkpoint';
 export type { Course, Unit } from './course';
 export type { Decoration } from './decoration';
 export type { CraftId, EntityId, OccasionId } from './ids';
