@@ -300,6 +300,34 @@ The constitution requires every dependency to be justified.
 | `@testing-library/react`, `@testing-library/jest-dom` | Component rendering and assertions. Tests written against it move between runners unchanged |
 | `firebase-tools` | Publishing and local preview, pinned so the version cannot drift between machines the way a global install does |
 
+### The three `overrides`, and why they are not new dependencies
+
+`package.json` pins `glob`, `minimatch` and `tar` through npm's `overrides`. All three were already
+in the tree; none is declared as a dependency and none is imported by any code in this repository.
+
+They exist because `npm audit` reported eight advisories — seven moderate, one low — and **every one
+of them reached the tree through `firebase-tools`**, which was already on its latest published
+version, 16.0.1. There was nothing to upgrade. The advisories were in packages three and four levels
+down (`archiver` → `archiver-utils` → `readdir-glob` → `glob`), and upstream had not released a
+release that moved off them.
+
+| Override | Was | Advisory |
+| --- | --- | --- |
+| `glob: ^15.0.20` | 10.5.0 | AbortSignal cancellation bypass allows filesystem traversal after a timeout; vulnerable 9.0.0 – 13.0.7 |
+| `minimatch: ^11.0.31` | 9.0.9 and 11.0.27 | Denial of service via globparts amplification, and `escape()` matching more or less than its literal input; vulnerable 7.0.0 – 11.0.7 |
+| `tar: ^8.2.3` | 8.2.1 | On Windows, `extract()` writes through a symbolic link whose target does not exist |
+
+After the overrides, `npm audit` reports **zero** vulnerabilities.
+
+**What this does not establish.** None of these packages is in the application's dependency graph, so
+both gates passing says nothing about them either way — `firebase-tools` is a tool the maintainer runs
+by hand, and nothing in CI deploys. The checks that were run are that the install resolves without
+conflict, that `firebase --version` still reports 16.0.1, and that `glob`, `minimatch` and `tar` now
+resolve to one version each across the whole tree. **That a real deployment still works was not
+checked and cannot be checked here**, because deploying publishes the site and needs a credential
+this repository does not hold. The first `firebase deploy` after this change is the test; if it
+fails, remove the `overrides` block and the eight advisories come back with it.
+
 ## Internationalisation
 
 Added by spec 003. The interface and the course content both carry English and Spanish.
