@@ -8,10 +8,11 @@
 
 **Input**: User description: "010 Practice checkpoints. A learner can check their understanding before spending materials on a mistake. Short checks tied to lesson outcomes, immediate feedback with the reason, and contribution to progress without gating the next lesson."
 
-## Why this specification keeps the roadmap's number and drops one of its promises
+## Why this specification keeps both of the roadmap's promises, one of them differently
 
 The roadmap budgets **12 images and $0.12** for this feature and says a checkpoint will contribute
-to progress. One of those survived being checked against the repository and the other did not.
+to progress. Both were checked against the repository. The figure survived for a reason the roadmap
+did not give, and the contribution survives in a shape the roadmap did not describe.
 
 **The twelve images are right, for a reason the roadmap did not give.** There are sixty photographs
 in this course and every one of them shows the correct state: *hands working a ball of white fondant
@@ -22,14 +23,19 @@ question has no wrong half to show, and two correct photographs compared teach n
 pair for each of the six lessons is twelve pictures. The figure stands; `imagery/budgets.json` and
 the roadmap's table already agree on it, and nothing has to move.
 
-**The contribution to progress does not survive.** Spec 007 stores exactly which steps a learner
-completed and whether each lesson is finished, under a key whose name carries its shape version, and
-forbids any time in the record. An answer to a question is not a step a learner did. Storing one
-would mean a new key by name, a migration, and merge rules for something that has none sensible —
-two devices answering the same question differently cannot both be kept, and keeping the later one
-discards a learner's actual latest thought just as surely. **So nothing is stored, and FR-030
-corrects the roadmap entry** the way spec 009 corrected its own budget. What a checkpoint contributes
-is understanding, before the paste is cut, which is the goal the roadmap states one line earlier.
+**The contribution to progress survives, in a record of its own and in the only shape that merges.**
+Spec 007 stores which steps a learner completed and whether each lesson is finished, under a key whose
+name carries its shape version, and forbids any time in the record. An answer is not a step a learner
+did, so it does not belong inside that shape: it goes under **its own key**, beside the progress
+record and not inside it, which leaves spec 007 byte for byte as it is and leaves nothing to migrate,
+because there is no earlier shape to come from.
+
+What is kept is **the set of questions this device has answered correctly** — identifiers only. That
+is the one shape that follows spec 007's rule that every write is read-merge-write and no write
+replaces a record: two sets union, and two tabs can never lose each other's work. Storing the option
+a learner chose would mean last-write-wins, which discards a learner's actual latest thought as
+surely as discarding it on reload. And a wrong answer is never kept at all, which is both the
+merge-safe shape and the one that cannot be turned into a record of how somebody failed.
 
 **There is no question in the content model.** A step declares an instruction, an optional picture, a
 tip, hazards and a precaution; a lesson declares a title, one objective sentence, materials, tools,
@@ -41,8 +47,24 @@ just read and a gate can find.
 
 ## Clarifications
 
-None yet. Three decisions in Assumptions contradict a committed artefact or cost money, and are
-listed in the quality checklist's notes as the ones the maintainer must agree or reject.
+### Session 2026-12-30
+
+- Q: Is what a learner answers on a checkpoint kept on the device? → A: Yes — stored, under a new key
+  named for its own shape, which the maintainer confirmed should be a record of its own rather than a
+  version 3 of spec 007's progress record.
+- Q: Which key, the progress record as a version 3 with a migration, or a record of its own beside it?
+  → A: A record of its own, under its own key named for its own shape, beside the progress record
+  rather than a version of it. Spec 007's record keeps its key, its shape and its guarantee of holding
+  no time, and there is no earlier shape to migrate from. Clearing all progress clears this record too.
+  The literal name belongs in the plan, as spec 007 kept its own out of its specification.
+- Q: How many comparison pictures are made, and who decides which fault each one shows? → A: Twelve, a
+  matched pair per lesson, and **the maintainer chooses the fault for each lesson from a shortlist this
+  specification proposes, before any prompt is written**.
+- Q: How many questions does each of the six checkpoints hold? → A: Between one and three, chosen per
+  lesson by what that lesson needs — an authoring decision recorded with the content, never one made
+  during implementation.
+- Q: Must every lesson have a checkpoint, or may a lesson have none? → A: Required of every lesson, so
+  that "every lesson can be checked" is true rather than hoped for.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -67,6 +89,11 @@ belongs to that lesson and names a step that lesson has.
    the course would choose, and which one is never ambiguous.
 4. **Given** any lesson in the course, **When** a learner looks for its checkpoint, **Then** there is
    one.
+5. **Given** a learner who answered a question correctly and comes back later, **When** they open that
+   checkpoint, **Then** that question is shown as already answered correctly, with its reason, and the
+   questions they have not answered correctly are shown unanswered.
+6. **Given** a learner who answered a question incorrectly and comes back later, **When** they open
+   that checkpoint, **Then** that question is shown unanswered. A wrong answer is kept nowhere.
 
 ### User Story 2 - A learner who answers is told why, whichever answer they gave (Priority: P1)
 
@@ -173,15 +200,21 @@ pictures are a matched pair made for it, and that each has alternative text in b
   representable; they cannot be written down, so no rule is needed.
 - **More than three questions.** Refused by the build. *Short* is the only promise the roadmap makes
   about length and a number is the only testable form of it.
-- **A learner who answers and then reloads.** Their answers are gone, and the page says plainly that
-  nothing here is kept. This is a cost of storing nothing and is stated rather than hidden.
+- **A learner who answers and then reloads.** Every question they answered correctly is still shown
+  as answered correctly. Anything else is shown unanswered, because only correct answers are kept.
 - **A learner who opens the disclosure before answering.** Permitted. Nothing is withheld from
   somebody who has not answered, exactly as spec 008 withholds nothing from a learner who has not
   measured.
 - **A question about a step that carries a hazard.** It uses the caution the course already has, word
   for word. A check never writes a second wording of a safety warning.
-- **Two tabs open on the same checkpoint.** They do not see each other, because nothing is stored.
-  Neither can overwrite the other, which is the point.
+- **Two tabs open on the same checkpoint.** Neither can lose the other's work: what is stored is a
+  set of question identifiers and two sets union. There is deliberately nothing to call wrongly.
+- **A browser that cannot store anything.** The checkpoint still works for the whole visit and says
+  so using the sentence the course already has for exactly this, rather than a second wording of it.
+- **A learner who clears all their progress.** The stored answers go with it. Leaving them would mean
+  the course still knew what somebody had deliberately destroyed.
+- **A learner who opens a checkpoint before reading a single step of its lesson.** Nothing stops them
+  and nothing remarks on it. The lesson is one link away on the page.
 
 ## Requirements *(mandatory)*
 
@@ -196,6 +229,9 @@ pictures are a matched pair made for it, and that each has alternative text in b
   violate rather than refused by a rule.
 - **FR-003**: A checkpoint MUST hold at most three questions, and the build MUST refuse more, naming
   the lesson and the number found.
+- **FR-003a**: How many questions each lesson's checkpoint holds, within that bound, MUST be an
+  authoring decision taken per lesson and written into the content, never a number settled during
+  implementation.
 - **FR-004**: A checkpoint MUST declare nothing about scores, marks, passing, retries or time.
 - **FR-005**: A checkpoint MUST NOT be one of its lesson's numbered steps, and adding or removing one
   MUST change no step's address.
@@ -237,7 +273,11 @@ pictures are a matched pair made for it, and that each has alternative text in b
   grade, a streak, a time taken, a pass or a fail, and MUST NOT compare one learner with another.
 - **FR-020**: With nothing answered, a checkpoint MUST NOT state a count of what is unanswered, by
   the same rule spec 007 set for a lesson not started.
-- **FR-021**: A checkpoint MUST state plainly that nothing a learner does on it is kept.
+- **FR-021**: A checkpoint MUST state plainly that the questions it has answered correctly are
+  remembered on that device alone and are sent nowhere.
+- **FR-021a**: Where the browser cannot store anything, the checkpoint MUST still work for the whole
+  visit and MUST say so using the sentence the course already has for a browser that cannot save,
+  never a second wording of it.
 - **FR-022**: Where a question concerns a step that declares a hazard, the caution MUST be the one
   the course already states, word for word, and MUST NOT be re-worded.
 
@@ -257,13 +297,26 @@ pictures are a matched pair made for it, and that each has alternative text in b
 - **FR-029**: Answering MUST change nothing about which step a learner has completed or whether a
   lesson is finished.
 
-**What is not kept**
+**What is kept, and what is not**
 
-- **FR-030**: Nothing this feature adds MUST write to stored progress, and no answer MUST be stored
-  anywhere. The roadmap's statement that a checkpoint contributes to progress MUST be corrected in
-  `docs/ROADMAP.md` to say what this specification does instead.
-- **FR-031**: Spec 007's stored record MUST be unchanged in shape, key and content, and its guarantee
-  that the record holds no time MUST keep holding.
+- **FR-030**: What a learner answers correctly MUST be remembered on their own device, under a key
+  **named for its own shape** and separate from spec 007's progress record.
+- **FR-030a**: The record MUST hold, per lesson, the identifiers of the questions answered correctly,
+  and nothing else. It MUST NOT hold which option was chosen, how many attempts were made, how many
+  questions were answered, any score, or anything resembling a date, a timestamp or a field named for
+  a clock.
+- **FR-030b**: A wrong answer MUST NOT be stored, in any form. The record says what a learner has got
+  right and is incapable of saying how they failed.
+- **FR-030c**: Every write MUST read, merge and write: two sets of identifiers MUST union, and no
+  write MUST replace the record. Two tabs MUST be incapable of losing each other's work.
+- **FR-030d**: Clearing all progress MUST clear this record too. Leaving it would mean the course
+  still knew what a learner deliberately destroyed.
+- **FR-030e**: A record this feature cannot read MUST be left byte for byte alone, and the learner
+  MUST be treated as having answered nothing.
+- **FR-031**: Spec 007's stored record MUST be unchanged in key, shape and content, its guarantee that
+  it holds no time MUST keep holding, and **this feature MUST add no version of it**. There is no
+  earlier shape of the checkpoint record, so there MUST be no migration.
+- **FR-031a**: Nothing a learner answers MUST leave their device.
 
 **Without scripts**
 
@@ -280,6 +333,24 @@ pictures are a matched pair made for it, and that each has alternative text in b
 - **FR-035**: Each lesson's checkpoint MUST hold exactly one comparison, giving six in the course.
 - **FR-036**: A comparison's two pictures MUST be a matched pair made for it: the same subject, the
   same framing and the same distance, differing in the fault being shown.
+- **FR-036a**: For each lesson, this specification MUST propose a shortlist of candidate faults drawn
+  from what that lesson's own steps warn about, and **the maintainer MUST choose which fault each
+  comparison shows before any prompt is written**. A picture of the wrong thing passes every automated
+  check there is, so the subject MUST be settled by a person in advance and never by whoever writes
+  the prompts.
+The shortlist FR-036a requires, drawn from what each lesson's own steps and tips already warn
+about. One per lesson is chosen by the maintainer before any prompt is written; the left column is
+what the wrong half shows and the right what the correct half shows.
+
+| Lesson | Candidate faults, in the lesson's own terms |
+| --- | --- |
+| Fondant: getting it ready | Paste stiff and cracking from too much cornstarch, against paste that gives under the thumb · paste left uncovered and skinned over, against paste kept wrapped |
+| Cold porcelain: making it | Paste still sticky because there was too much glue for the cornstarch, against paste that comes away clean · paste caught and scorched on the bottom of the pan, against paste cooked low and moved |
+| Colour | Gel kneaded in from the outside — streaky, and on the hands — against gel folded inside the ball first and kneaded even |
+| Tools, and cutting cleanly | Loose cornstarch dried into the surface, against cornstarch brushed away before the piece set · a dragged edge from a cutter with dried paste in it, against a clean edge from a washed one |
+| The five basic shapes | A ball with a crease left in it, against a smooth ball · a log fat in the middle and thin at the ends from rolling with the hand still, against a log even end to end |
+| One simple figure | A head set on a body still soft and slumping under its weight, against one set on a body left to firm · a join flooded with water and slick instead of sticking, against a join barely damped |
+
 - **FR-037**: A comparison picture MUST NOT be an existing step photograph. A picture framed to
   illustrate an instruction and one framed to be compared answer different questions, and placing
   them side by side teaches the framing rather than the fault.
@@ -309,6 +380,11 @@ pictures are a matched pair made for it, and that each has alternative text in b
   named, so that no option needs to declare its own correctness and no two can disagree.
 - **Comparison picture**: the picture an option of a comparison carries, with its alternative text.
   Half of a matched pair made for that question and for nothing else.
+- **Answered-correctly record**: what one device remembers — per lesson, the identifiers of the
+  questions answered correctly, and nothing else. Lives under its own key, named for its own shape,
+  beside spec 007's progress record and never inside it. Two of them merge by union, so no write can
+  lose another's. Holds no chosen option, no count, no score and no time, and so cannot describe how
+  anybody failed.
 
 ## Success Criteria *(mandatory)*
 
@@ -330,8 +406,15 @@ pictures are a matched pair made for it, and that each has alternative text in b
   template, and is told nowhere that they have skipped anything.
 - **SC-008**: A checkpoint's address can be opened directly, reloaded and shared, and no step's
   address changed when checkpoints were added.
-- **SC-009**: Nothing this feature adds writes to the stored progress record, which keeps its key, its
-  shape and its guarantee of holding no time.
+- **SC-009**: Spec 007's progress record keeps its key, its shape, its content and its guarantee of
+  holding no time, and nothing this feature adds writes to it.
+- **SC-009a**: A question answered correctly is still shown as answered correctly after a reload, and a
+  question answered incorrectly is shown unanswered.
+- **SC-009b**: The stored checkpoint record holds nothing but question identifiers per lesson: no
+  chosen option, no attempt count, no score, and nothing resembling a date, an epoch or a field named
+  for a clock.
+- **SC-009c**: Two tabs answering different questions of one checkpoint both keep their answers.
+- **SC-009d**: Clearing all progress removes the checkpoint record as well.
 - **SC-010**: A checkpoint with no question, a comparison with other than two pictures, an option with
   no reason, a question with no answer and a question whose every answer is correct are each
   impossible to write down rather than refused at build time.
@@ -349,8 +432,10 @@ pictures are a matched pair made for it, and that each has alternative text in b
 - **Spec 004, lesson player** (merged). Supplies the lesson and step addresses a checkpoint sits
   beside, the rule that the engine owns order while the interface owns addresses, and the rule that a
   component receiving blocks never arranges them itself.
-- **Spec 007, learner progress** (merged). Supplies the stored record this feature reads nothing from
-  and writes nothing to, and the rule that nothing in this course is a judgement.
+- **Spec 007, learner progress** (merged). Supplies the progress record this feature leaves byte for
+  byte as it is, the rule that a shape version lives in the key's name so a reader only ever opens its
+  own, the rule that every write reads, merges and writes rather than replacing, the clearing that must
+  take this feature's record with it, and the rule that nothing in this course is a judgement.
 - **Spec 002, content model** (merged). Supplies the lesson and step this feature extends, the
   identifier and reference vocabulary, and the registry that records what an optional field means when
   absent.
@@ -373,7 +458,9 @@ pictures are a matched pair made for it, and that each has alternative text in b
   imagery pipeline's spending controls.
 - Any change to spec 008's printable sheets.
 - Anything that scores, ranks, certifies, awards or compares one learner with another.
-- Remembering an answer, in any form, anywhere.
+- Remembering which option a learner chose, how many attempts they made, or anything about a wrong
+  answer. Only what was answered correctly is kept.
+- Any version of spec 007's progress record, and any migration of it.
 - A question whose answer is free text, which cannot be checked without judging a learner's words.
 - Questions authored by a learner, and any way to add a question without changing the content.
 
@@ -385,24 +472,41 @@ Each of these was decided rather than discovered, with what was rejected beside 
   would make *every lesson can be checked* uncheckable and would need a row in spec 002's
   optional-field registry stating what absence means; and a checkpoint per step, which would be
   forty-eight checks for a course of six lessons and is not *short*.
+- **Each lesson's checkpoint holds one to three questions, and its author decides how many.**
+  Decided with the maintainer. Rejected: fixing the number at two or at three for every lesson, which
+  would make a lesson's check a function of a rule rather than of the lesson; and leaving the number
+  unstated, which is how it becomes a decision somebody makes silently during implementation.
 - **A question names the step it checks, not an outcome.** Rejected: adding a list of outcomes to the
   lesson, which would be a second description of what the lesson teaches, free to drift from the steps
   with nothing keeping the two in step.
 - **Exactly one correct answer, named by the question.** Rejected: a correctness flag on each option,
   which can express no correct answer and every answer correct, both of which then need a rule to
   catch what a different shape makes impossible.
-- **Nothing is stored.** Rejected: a new `v3` key with a migration, which is most of a specification
-  on its own, has no sensible merge for an answer, and would store the one thing — how a learner
-  performed — that FR-019 says the course must not reason about. **This contradicts the roadmap and
-  FR-030 corrects it.** The cost is real and stated: a learner who reloads loses their answers.
-- **The answer and the reasons are in the page for everyone, revealed by a disclosure.** Rejected:
-  hiding them behind a control that needs scripts, which would leave a learner without scripts holding
-  a question they cannot learn from; and showing them unconditionally, which would make choosing
-  pointless for everyone.
-- **One comparison per lesson, twelve new pictures, $0.12.** Rejected: six pictures reusing an
-  existing step photograph as the right half, because the two halves would differ in framing and the
-  comparison would teach the framing; and no comparison at all, which drops what the roadmap names and
-  what a photograph does better than prose.
+- **What was answered correctly is stored, in a record of its own.** Decided with the maintainer.
+  Rejected: storing nothing, which cost a learner their answers on every reload; a version 3 of spec
+  007's progress record with a migration from version 2, which would put this feature's data inside
+  spec 007's shape and add the most code of any option; and writing into the existing version 2 key
+  without renaming it, which would break spec 007's rule that the shape version lives in the key's
+  name and would hand another tab's version 2 reader fields it does not understand.
+- **Only correct answers are kept, as a set of identifiers.** Rejected: storing the option a learner
+  chose, which merges by last-write-wins and therefore loses; and storing attempts or results, which
+  would be a record of how somebody failed and the thing FR-019 forbids the course to reason about.
+- **The answer and the reasons are in the page for everyone, revealed by a disclosure, and reachable
+  before answering as well as after.** This follows spec 008, which withholds nothing from a learner
+  who has not measured, and the constitution's requirement that the course make no unverifiable
+  claim about what it is doing. Rejected: hiding them behind a control that needs scripts, which would
+  leave a learner without scripts holding a question they cannot learn from; and hiding them until an
+  answer is chosen, which is theatre, since the reasons are in the page the browser was sent either
+  way and anybody who looks will find them. The cost is real: a learner who wants to be tested can
+  read the answer first, and the course trusts them not to.
+- **One comparison per lesson, twelve new pictures, $0.12, and the maintainer names the fault.**
+  Decided with the maintainer: this specification proposes a shortlist of candidate faults per lesson,
+  drawn from what that lesson's steps already warn about, and the choice is made before any prompt is
+  written. Rejected: six pictures reusing an existing step photograph as the right half, because the
+  two halves would differ in framing and the comparison would teach the framing; no comparison at all,
+  which drops what the roadmap names and what a photograph does better than prose; and leaving the
+  fault to whoever writes the prompts, because a picture of the wrong thing passes every automated
+  check there is.
 - **The checkpoint gets an address of its own.** Rejected: a numbered step, which would renumber every
   step after it and break every bookmark; and a section of the lesson page, which a learner meets
   before the lesson rather than after it.

@@ -31,30 +31,35 @@
 
 ## Notes
 
-16 of 16. Forty-one requirements, fourteen success criteria, five user stories, nine edge cases.
+16 of 16, unchanged by the clarification session. **Fifty requirements, eighteen success criteria**,
+five user stories, twelve edge cases — up from 41 and 14, because storing what a learner answered
+turned out to be wanted and brought its own rules with it.
 
-**Three decisions need the maintainer's agreement or refusal before planning.** Each is recorded in
-Assumptions with what was rejected, and each would change the size of the work if answered the other
-way.
+**Five questions were asked and answered on 2026-12-30.** Three of them reversed or sharpened what the
+specification had decided on its own:
 
-1. **Nothing is stored, and the roadmap entry is corrected (FR-030).** The roadmap says a checkpoint
-   contributes to progress. Storing an answer means a new key by name, a migration and merge rules for
-   something with no sensible merge, and it would keep the one thing FR-019 forbids the course to
-   reason about. The cost is real: a learner who reloads loses their answers. **This deliberately
-   contradicts a committed artefact.** If the maintainer wants answers remembered, this becomes a
-   substantially larger specification.
-2. **Twelve new pictures and $0.12 (FR-035 to FR-038).** The figure matches what
-   `imagery/budgets.json` and the roadmap's table already declare, so nothing moves — but it was
-   arrived at by checking the content, not by accepting the number. Every existing photograph shows the
-   correct state and none shows a fault, so a comparison needs a matched pair made for it. Reusing a
-   step photograph as the right half would cost $0.06 and compare two different framings.
-3. **A checkpoint is required of every lesson (FR-001).** This breaks the build until all six exist,
-   exactly as spec 006's cover and spec 009's picture did, and it means every future lesson needs one
-   before it can ship.
+1. **Answers are stored after all.** The specification had decided to store nothing and to correct the
+   roadmap; the maintainer chose to keep the roadmap's promise. FR-030 to FR-031a now describe a
+   record of its own, holding per lesson only the identifiers of the questions answered correctly.
+   **A wrong answer is kept nowhere**, which is both the shape that merges by union — spec 007's
+   read-merge-write rule, so two tabs cannot lose each other's work — and the only shape incapable of
+   describing how somebody failed.
+2. **It is a record of its own, not a version 3 of spec 007's.** So spec 007's record keeps its key,
+   its shape and its content, there is nothing to migrate because there is no earlier shape, and the
+   clearing of all progress must take this record with it. The literal key name is deliberately not in
+   the specification: spec 007 kept its own out too.
+3. **The maintainer names the fault each comparison shows, before any prompt is written.** FR-036a and
+   the shortlist beside it. Spec 009 established that a picture of the wrong thing passes every
+   automated check there is, so the subject is settled by a person in advance.
 
-**Two things that look contradictory and are not.** FR-030 edits `docs/ROADMAP.md`; FR-038 leaves its
-budget table and `imagery/budgets.json` alone. The edit is to the entry's prose about progress, not to
-its numbers.
+The other two confirmed what was written: a checkpoint is required of every lesson, and each holds one
+to three questions chosen per lesson by what that lesson needs — now FR-003a, so that the number is an
+authoring decision and not one somebody makes silently during implementation.
+
+**One decision was made rather than asked**, and the maintainer may still reject it at plan review:
+FR-034, that the answer and the reasons are reachable before answering as well as after. It follows
+spec 008, which withholds nothing from a learner who has not measured. Hiding them until an answer is
+chosen would be theatre, since the reasons are in the page the browser was sent either way.
 
 **What no gate will establish**, carried into the plan's honest table: whether a question is a fair
 check of its step, whether a comparison's pictures show the fault they claim and are a matched pair
