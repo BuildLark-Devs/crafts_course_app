@@ -29,8 +29,20 @@ export type AssetKind = 'photograph' | 'line-art';
  */
 export type AssetFormat = 'webp' | 'svg';
 
-/** Whether this asset was paid for. Decides whether a ledger entry is required. */
-export type AssetOrigin = 'generated' | 'fixture';
+/**
+ * Where an asset came from, and therefore what the ledger must say about it.
+ *
+ * - `generated` — produced by the imagery tool and paid for. **Requires** a ledger entry.
+ * - `drawn` — made by hand, cost nothing, and ships to learners. Must **not** have a ledger entry.
+ * - `fixture` — exists only for tests. Must **not** have a ledger entry.
+ *
+ * Spec 008 added the middle one. Before it, origin was inferred from the ledger — paid for meant
+ * generated, unpaid meant fixture — and that inference had no information with which to tell a
+ * shipped drawing from a test placeholder. Calling a printable template a fixture would have made
+ * one word mean two things, and a gate that checks "fixtures have no ledger entry" would then be
+ * checking nothing about the templates a learner actually prints.
+ */
+export type AssetOrigin = 'generated' | 'drawn' | 'fixture';
 
 export interface AssetEntry {
   /** What content refers to. Unique across every kind, because content names an id and not a path. */
@@ -48,10 +60,12 @@ export interface AssetEntry {
   /** What the check compares against the file on disk. */
   readonly bytes: number;
   /**
-   * `generated` requires a ledger entry; `fixture` must not have one.
+   * Declared by whoever added the asset, never inferred.
    *
    * This is what lets FR-018 and FR-022 both hold. Spec 004's placeholder was never generated, has
    * no ledger entry, and is exempt **by declaration** rather than by a name hardcoded into a script.
+   * Spec 008 made that comment true: the declaration lives in `imagery/origins.json`, which the
+   * generator reads, and the ledger is then checked *against* it rather than consulted *for* it.
    */
   readonly origin: AssetOrigin;
 }

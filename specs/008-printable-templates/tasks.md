@@ -17,11 +17,11 @@ is **`drawn`**; `figures` every half present and non-blank.
 
 **Goal**: a drawing can have an honest origin. Nothing after this works without it.
 
-- [ ] T001 Record the baselines by running `npm run check` and `npm run check:built` on a clean tree and noting both durations in `specs/008-printable-templates/plan.md` if they differ from 14,117 ms and 7,318 ms
-- [ ] T002 Add `'drawn'` to `AssetOrigin` in `src/core/content/asset.ts`, so it reads `'generated' | 'drawn' | 'fixture'`, and rewrite the comment to state what each means: `generated` is produced by the imagery tool and requires a ledger entry; `drawn` is made by hand, costs nothing, ships to learners and must NOT have a ledger entry; `fixture` exists only for tests
-- [ ] T003 Stop inferring origin in `tools/imagery/manifest.ts`: replace the line that derives it from the ledger — "an asset the ledger paid for is `generated`, and one it did not is a `fixture`" — with a declaration the generator reads, and check the ledger against that declaration rather than consulting it for one. Say in the comment that the inference could not tell a shipped drawing from a test placeholder
-- [ ] T004 Declare the existing fifty-four entries in `src/content/assets.ts` as the `generated` they already are, and regenerate with `npm run imagery:check -- --write` so the committed file and the generator agree field by field
-- [ ] T005 Run `npm run check` and confirm `imagery:check` passes with origin declared rather than inferred, reporting the module and dependency counts `depcruise` printed
+- [X] T001 Record the baselines by running `npm run check` and `npm run check:built` on a clean tree and noting both durations in `specs/008-printable-templates/plan.md` if they differ from 14,117 ms and 7,318 ms
+- [X] T002 Add `'drawn'` to `AssetOrigin` in `src/core/content/asset.ts`, so it reads `'generated' | 'drawn' | 'fixture'`, and rewrite the comment to state what each means: `generated` is produced by the imagery tool and requires a ledger entry; `drawn` is made by hand, costs nothing, ships to learners and must NOT have a ledger entry; `fixture` exists only for tests
+- [X] T003 Stop inferring origin in `tools/imagery/manifest.ts`: replace the line that derives it from the ledger — "an asset the ledger paid for is `generated`, and one it did not is a `fixture`" — with a declaration the generator reads, and check the ledger against that declaration rather than consulting it for one. Say in the comment that the inference could not tell a shipped drawing from a test placeholder
+- [X] T004 Declare the existing fifty-four entries in `src/content/assets.ts` as the `generated` they already are, and regenerate with `npm run imagery:check -- --write` so the committed file and the generator agree field by field
+- [X] T005 Run `npm run check` and confirm `imagery:check` passes with origin declared rather than inferred, reporting the module and dependency counts `depcruise` printed
 
 **Checkpoint**: both gates green, fifty-four entries unchanged in meaning, one word added to a union.
 
@@ -49,10 +49,10 @@ it is, and the file on disk measures what the declaration says.
 
 ### The four drawings
 
-- [ ] T014 [P] [US1] Draw the outline for `fondant-disc` as `public/template/fondant-disc.svg`: `width="<n>mm" height="<m>mm" viewBox="0 0 <n> <m>"` so one user unit is one millimetre, a closed line to cut along, the 100 × 100 square, the text `100 mm` and no other word, black and `none` only
-- [ ] T015 [P] [US1] Draw the outline for `porcelain-disc` as `public/template/porcelain-disc.svg`, same contract as T014
-- [ ] T016 [P] [US1] Draw the outline for `fondant-cut-flower` as `public/template/fondant-cut-flower.svg`, same contract as T014. This is the one a blade actually follows, so the line must be a single closed path rather than overlapping strokes
-- [ ] T017 [US1] Draw the **size guide** for `fondant-shape-set` as `public/template/fondant-shape-set.svg`: five silhouettes — a ball, a teardrop, a log, a disc and a cone — to hold a rolled piece against, each far enough apart in size to be told apart, plus the square and the label. **Not a line to cut around**: these shapes are rolled between the palms
+- [ ] T014 [P] [US1] Draw the outline for `fondant-disc` as `public/assets/line-art/fondant-disc.svg`: `width="<n>mm" height="<m>mm" viewBox="0 0 <n> <m>"` so one user unit is one millimetre, a closed line to cut along, the 100 × 100 square, the text `100 mm` and no other word, black and `none` only
+- [ ] T015 [P] [US1] Draw the outline for `porcelain-disc` as `public/assets/line-art/porcelain-disc.svg`, same contract as T014
+- [ ] T016 [P] [US1] Draw the outline for `fondant-cut-flower` as `public/assets/line-art/fondant-cut-flower.svg`, same contract as T014. This is the one a blade actually follows, so the line must be a single closed path rather than overlapping strokes
+- [ ] T017 [US1] Draw the **size guide** for `fondant-shape-set` as `public/assets/line-art/fondant-shape-set.svg`: five silhouettes — a ball, a teardrop, a log, a disc and a cone — to hold a rolled piece against, each far enough apart in size to be told apart, plus the square and the label. **Not a line to cut around**: these shapes are rolled between the palms
 - [ ] T018 [US1] Declare the four assets in `src/content/assets.ts` with `kind: 'line-art'`, `format: 'svg'` and `origin: 'drawn'`, by running `npm run imagery:check -- --write`, and confirm none of the four acquires a ledger entry
 
 ### The declarations and the file contract

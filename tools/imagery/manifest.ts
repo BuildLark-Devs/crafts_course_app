@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import type { AssetEntry, AssetFormat } from '../../src/core/index';
 import { assetFiles, FORMAT_FOR } from './assets.ts';
 import { REPOSITORY, type Workspace } from './workspace.ts';
-import { readLedger } from './ledger.ts';
+import { readOrigins, originFor } from './origins.ts';
 import { svgDimensions } from './optimise.ts';
 
 /**
@@ -12,9 +12,10 @@ import { svgDimensions } from './optimise.ts';
  * than maintained beside it. `imagery:check` regenerates it and compares, which is how a stale
  * declaration fails a gate instead of quietly describing a file that changed.
  *
- * `origin` comes from the ledger: an asset the ledger paid for is `generated`, and one it did not is
- * a `fixture`. That is the only inference here, and it is the right way round — the ledger is the
- * record of what money bought.
+ * `origin` is **read from `imagery/origins.json`**, not derived. It used to come from the ledger —
+ * paid for meant `generated`, unpaid meant `fixture` — and spec 008 removed that, because the
+ * inference had no information with which to tell a drawing that ships from a placeholder that
+ * exists only for a test. Both cost nothing. An asset nobody declared is refused by name.
  */
 
 const HEADER = `import type { AssetManifest } from '../core/index';
@@ -35,7 +36,7 @@ export const ASSETS = [
 export async function buildManifest(
   workspace: Workspace = REPOSITORY,
 ): Promise<readonly AssetEntry[]> {
-  const paid = new Set(readLedger(workspace.ledgerPath).map((entry) => entry.assetId));
+  const origins = readOrigins(workspace.originsPath);
   const entries: AssetEntry[] = [];
 
   for (const file of [...assetFiles(workspace)].sort((a, b) => a.id.localeCompare(b.id))) {
@@ -66,7 +67,7 @@ export async function buildManifest(
       width,
       height,
       bytes: file.bytes,
-      origin: paid.has(file.id) ? 'generated' : 'fixture',
+      origin: originFor(file.id, origins, workspace),
     });
   }
 

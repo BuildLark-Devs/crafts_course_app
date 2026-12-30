@@ -16,6 +16,8 @@ export interface Workspace {
   readonly ledgerPath: string;
   readonly manifestPath: string;
   readonly budgetsPath: string;
+  /** Where each asset's origin is declared, since spec 008 stopped inferring it. */
+  readonly originsPath: string;
 }
 
 export const REPOSITORY: Workspace = {
@@ -24,6 +26,7 @@ export const REPOSITORY: Workspace = {
   ledgerPath: 'imagery/ledger.jsonl',
   manifestPath: 'src/content/assets.ts',
   budgetsPath: 'imagery/budgets.json',
+  originsPath: 'imagery/origins.json',
 };
 
 /** A workspace rooted at a temporary directory, for a test that must not touch the repository. */
@@ -34,5 +37,6 @@ export function workspaceAt(root: string): Workspace {
     ledgerPath: `${root}/ledger.jsonl`,
     manifestPath: `${root}/assets.ts`,
     budgetsPath: `${root}/budgets.json`,
+    originsPath: `${root}/origins.json`,
   };
 }
