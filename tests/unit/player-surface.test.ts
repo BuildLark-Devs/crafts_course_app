@@ -28,6 +28,12 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // store nobody can consent to, and the confirmation it shows is a second deliberate action
       // rather than a dialog, because a dialog is harder to leave than the thing it guards.
       'ClearProgress',
+      // Spec 009. The one component the design library needs, and the only one it adds. The list is
+      // sorted, so this sits here and not beside spec 008's entry: the order is alphabetical and not
+      // chronological. Updating this list is the point of the test — loosening it to a length or a
+      // subset would destroy the only thing it does, which is to make adding a component a decision
+      // somebody writes down rather than one that happens quietly.
+      'DesignLibrary',
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',

@@ -1,5 +1,6 @@
 import type { AuthoredLesson } from '../../src/content/index';
 import type {
+  Decoration,
   Material,
   OutlineTemplate,
   SizeGuideTemplate,
@@ -141,4 +142,40 @@ export const templateWithoutKind: Template = {
   widthMm: 100,
   heightMm: 100,
   asset: 'fondant-disc-outline',
+};
+
+/**
+ * A decoration must have a picture of itself.
+ *
+ * Contract C4's refusal 3, spec 009. The design library shows what a learner could make, and an
+ * entry with no picture and no alternative text is not an entry. Required rather than optional
+ * because an optional field would let the library's checks pass by examining nothing — the failure
+ * specs 005 and 008 both recorded.
+ */
+// @ts-expect-error a decoration cannot omit its picture
+export const decorationWithoutImage: Decoration = {
+  id: 'pictureless',
+  name: { en: 'Pictureless', es: 'Sin foto' },
+  craft: 'fondant',
+  materials: ['fondant-paste'],
+  occasions: ['birthday'],
+  edible: true,
+};
+
+/**
+ * A picture cannot exist without words describing it.
+ *
+ * Unconditional, unlike a precaution, which is required only when a hazard is declared. `StepImage`
+ * was given this shape by spec 004 so that an image without alternative text is unrepresentable
+ * rather than merely discouraged, and a decoration reusing it inherits the obligation.
+ */
+export const decorationWithoutAlt: Decoration = {
+  id: 'wordless',
+  name: { en: 'Wordless', es: 'Sin palabras' },
+  craft: 'fondant',
+  materials: ['fondant-paste'],
+  occasions: ['birthday'],
+  edible: true,
+  // @ts-expect-error a picture cannot omit its alternative text
+  image: { asset: 'fondant-disc-design' },
 };

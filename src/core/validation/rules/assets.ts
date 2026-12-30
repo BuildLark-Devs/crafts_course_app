@@ -51,6 +51,24 @@ const assetsExist: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     check(lesson.cover.asset, `${path}.cover`, order);
   }
 
+  /*
+   * Decorations, since spec 009 gave each one a picture.
+   *
+   * **This is the second time this gap has been found in this one rule, for the same reason.**
+   * The comment above records that covers were added because a rule checking only steps would
+   * let a broken cover through. One specification later a decoration gained a picture and this
+   * rule did not grow with it: the build accepted a decoration whose image named an asset
+   * nothing declared, and every gate was green. Found by breaking it on purpose, not by reading.
+   *
+   * The lesson is not about covers or decorations. It is that this rule enumerates reference
+   * sites, so **every new asset reference anywhere in the model is a new loop here**, and
+   * nothing in the type system will ever say so.
+   */
+  for (const decoration of bundle.catalogue.decorations) {
+    order += 1;
+    check(decoration.image.asset, cataloguePath('decoration', decoration.id), order);
+  }
+
   for (const { step, stepPath, order } of walkSteps(bundle)) {
     if (step.image !== undefined) check(step.image.asset, stepPath, order);
   }

@@ -28,9 +28,26 @@ import {
 const OUT = 'out';
 const CATALOGUES = { en: EN_MESSAGES, es: ES_MESSAGES } as const;
 
-/** What a learner reads. Scripts carry serialised props and framework identifiers, not prose. */
+/**
+ * What a learner reads.
+ *
+ * Scripts carry serialised props and framework identifiers, not prose. The document title carries
+ * the application's own name, which is deliberately the same in both languages: it is not interface
+ * text that was forgotten in translation, and it cannot be, because there is nothing to translate it
+ * from. Spec 009 found this the hard way — adding an English label whose whole value is the word
+ * "Craft" made this test report the title "Crafts Course App" as English leaking into the Spanish
+ * page. The right answer is not to reword the label until the substring stops matching, which would
+ * let the application's name dictate the interface's vocabulary; it is to stop scanning a string
+ * that is the same in both languages by design.
+ *
+ * This is the third class of false positive recorded here, after serialised prop names. Each was
+ * found by the test firing on something real and harmless, and each narrowing is written down rather
+ * than silently applied, because every one of them is also a place this test now cannot look.
+ */
 function withoutScripts(html: string): string {
-  return html.replace(/<script[\s\S]*?<\/script>/g, '');
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<title>[\s\S]*?<\/title>/g, '');
 }
 
 function pageFor(locale: LocaleCode): string {

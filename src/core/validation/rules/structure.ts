@@ -177,6 +177,23 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     }
   }
 
+  /*
+   * The alternative text of a decoration's picture, added by spec 009.
+   *
+   * The type system refuses an `alt` that is missing; this is the half a type cannot see, an
+   * `alt` that is present and says nothing. The same gap as the asset rule's above, found the
+   * same way: by blanking a half and watching the build accept it.
+   */
+  for (const decoration of bundle.catalogue.decorations) {
+    catalogueOrder += 1;
+    check(
+      `${cataloguePath('decoration', decoration.id)}.image`,
+      `decoration "${decoration.id}"`,
+      [['picture alternative text', decoration.image.alt]],
+      catalogueOrder,
+    );
+  }
+
   for (const context of walkSteps(bundle)) {
     const fields: [string, LocalisedText][] = [['instruction', context.step.instruction]];
     // An image's describing text is text a learner depends on, so it is checked like any other.
@@ -185,6 +202,7 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     if (context.step.image !== undefined) {
       fields.push(['image alternative text', context.step.image.alt]);
     }
+
     check(
       context.stepPath,
       `step ${context.step.position} of lesson "${context.lesson.id}"`,

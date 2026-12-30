@@ -19,6 +19,13 @@ export const DECORATIONS = [
     materials: ['fondant-paste'],
     occasions: ['birthday'],
     edible: true,
+    image: {
+      asset: 'fondant-disc-design',
+      alt: {
+        en: 'A smooth, evenly thick disc of white fondant, its edge rounded and unbroken.',
+        es: 'Un disco liso de fondant blanco, de grosor parejo, con el canto redondeado y entero.',
+      },
+    },
   },
   {
     id: 'porcelain-disc',
@@ -27,6 +34,13 @@ export const DECORATIONS = [
     materials: ['cold-porcelain-paste'],
     occasions: ['birthday'],
     edible: false,
+    image: {
+      asset: 'porcelain-disc-design',
+      alt: {
+        en: 'A disc of white cold porcelain, denser and cooler in tone than sugar paste, with a faintly satin surface. Not edible.',
+        es: 'Un disco de porcelanicrón blanco, más denso y de tono más frío que la pasta de azúcar, con la superficie algo satinada. No comestible.',
+      },
+    },
   },
   {
     id: 'fondant-colour-strip',
@@ -35,6 +49,13 @@ export const DECORATIONS = [
     materials: ['fondant-paste'],
     occasions: ['birthday'],
     edible: true,
+    image: {
+      asset: 'fondant-colour-strip-design',
+      alt: {
+        en: 'A strip of fondant graded along its length from pale to deep in one colour, the change even and free of streaks.',
+        es: 'Una tira de fondant degradada a lo largo de claro a intenso en un solo color, con el cambio parejo y sin vetas.',
+      },
+    },
   },
 
   {
@@ -44,6 +65,13 @@ export const DECORATIONS = [
     materials: ['fondant-paste'],
     occasions: ['wedding'],
     edible: true,
+    image: {
+      asset: 'fondant-cut-flower-design',
+      alt: {
+        en: 'A five-petal fondant flower cut cleanly, each petal edge sharp and the centre slightly cupped.',
+        es: 'Una flor de cinco pétalos recortada en fondant, con los bordes limpios y el centro algo ahuecado.',
+      },
+    },
   },
 
   {
@@ -53,6 +81,13 @@ export const DECORATIONS = [
     materials: ['fondant-paste'],
     occasions: ['birthday'],
     edible: true,
+    image: {
+      asset: 'fondant-shape-set-design',
+      alt: {
+        en: 'The five basic fondant shapes in a row: a ball, a teardrop, a log, a disc and a cone.',
+        es: 'Las cinco formas básicas en fondant, en fila: bola, lágrima, churro, disco y cono.',
+      },
+    },
   },
 
   {
@@ -62,5 +97,12 @@ export const DECORATIONS = [
     materials: ['fondant-paste'],
     occasions: ['birthday'],
     edible: true,
+    image: {
+      asset: 'fondant-figure-design',
+      alt: {
+        en: 'A small standing fondant figure, simple and rounded, with no painted detail or facial features.',
+        es: 'Una figurita de fondant de pie, sencilla y redondeada, sin detalle pintado ni rasgos de cara.',
+      },
+    },
   },
 ] as const satisfies readonly AuthoredDecoration[];

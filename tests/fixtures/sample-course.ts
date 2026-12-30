@@ -65,6 +65,13 @@ export const catalogue: Catalogue = {
       materials: ['fondant-paste', 'cornstarch'],
       occasions: ['birthday', 'wedding'],
       edible: true,
+      image: {
+        asset: 'placeholder-step',
+        alt: {
+          en: 'A fondant rose with layered petals.',
+          es: 'Una rosa de fondant con petalos superpuestos.',
+        },
+      },
     },
     {
       id: 'porcelain-figure',
@@ -73,6 +80,13 @@ export const catalogue: Catalogue = {
       materials: ['cold-porcelain-paste', 'craft-glue'],
       occasions: ['birthday'],
       edible: false,
+      image: {
+        asset: 'placeholder-step',
+        alt: {
+          en: 'A small cold porcelain figure. Not edible.',
+          es: 'Una figurita de porcelanicron. No comestible.',
+        },
+      },
     },
   ],
 };

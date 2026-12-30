@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
 import { ClearProgress, ProgressSummary } from '../../../ui/index';
-import { lessonAddress } from '../../addresses';
+import { designsAddress, lessonAddress } from '../../addresses';
 import { content } from '../../content';
 
 /**
@@ -43,6 +43,15 @@ export default async function LocalisedHomePage({
     <main>
       <h1>{localise(course.title, locale)}</h1>
       <p>{localise(course.description, locale)}</p>
+      {/*
+        The way into the library. FR-008b: a catalogue nothing links to cannot be browsed, which is
+        the same lesson spec 004 recorded as "a player nothing links to is a player a learner never
+        finds". It sits above the lessons because browsing what you could make comes before picking
+        where to start.
+      */}
+      <p>
+        <a href={designsAddress(locale)}>{messages.t('designs.title')}</a>
+      </p>
       <h2>{messages.t('course.lessonsHeading')}</h2>
       {/* How big the course is, which is worth knowing before committing to it. One whole
           sentence from one key, pluralised by the locale's own rules (spec 003). */}

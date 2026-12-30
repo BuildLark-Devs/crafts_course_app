@@ -26,6 +26,21 @@ export const ES_MESSAGES = {
   'progress.lessonsDone.other': '{done} de {total} lecciones terminadas',
   'progress.finishLesson': 'He terminado esta lección',
   'progress.lessonFinished': 'Terminada',
+  // The design library, spec 009. 'safety.chokingHazard' is reused, never re-worded.
+  'designs.title': 'Diseños que puedes hacer',
+  'designs.intro':
+    'Todos los diseños que enseña este curso, con la lección que los enseña.',
+  'designs.filterCraft': 'Técnica',
+  'designs.filterDifficulty': 'Dificultad',
+  'designs.filterAny': 'Cualquiera',
+  'designs.noMatches':
+    'Ningún diseño coincide con {craft} y {difficulty}. Quita los filtros para verlos todos.',
+  'designs.clearFilters': 'Quitar los filtros',
+  'designs.made': 'Ya lo has hecho',
+  'designs.openLesson': 'Aprende a hacerlo',
+  'designs.openTemplate': 'Plantilla para imprimir',
+  'designs.madeOf': 'Hecho de {materials}',
+  'designs.forOccasion': 'Diseños para {occasion}',
   'step.previous': 'Paso anterior',
   'step.produces': 'Has hecho {name}.',
   'step.producesHeading': 'Lo que has hecho',
