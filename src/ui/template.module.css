@@ -28,3 +28,29 @@
   background: #fff;
   border: 1px solid #d8d2cc;
 }
+
+/*
+ * What the course says about scale. Omitted from the printed sheet by `data-print="omit"`: a
+ * learner holding the paper has already read it, and the words would crowd the drawing they are
+ * about to measure.
+ */
+.scale {
+  margin-block-start: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.scale p {
+  margin-block: 0.35rem;
+}
+
+/*
+ * The print control. 44 by 44 pixels minimum, like every other control in this course: a learner's
+ * hands are covered in fondant and a 30-pixel target is a target they will miss.
+ */
+.print {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}

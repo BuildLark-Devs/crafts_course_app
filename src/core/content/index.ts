@@ -26,3 +26,4 @@ export type {
   Template,
   TemplateFigure,
 } from './template';
+export { SQUARE_INCHES, SQUARE_MM } from './template';

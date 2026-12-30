@@ -79,6 +79,7 @@ paper. Research D10 carries the full table; these are the rows that matter most.
 | That five silhouettes are tellable apart on a draft mono print | jsdom does no printing | The maintainer, quickstart §8 |
 | That the Spanish carries the same care as the English | It is prose | The maintainer |
 | That a learner will not cut around a size guide anyway | The sentence can be made unwritable; the hand cannot | Nobody. Recorded |
+| That a sentence was not assembled from two translated strings | **Confirmed by running it.** `scripts/check-no-hardcoded-text.mjs` was given `{labels.beforePrinting} {labels.doNotMeasureOnSheet}` in one paragraph and printed "No hardcoded user-facing text", exit 0. Spec 003's plan recorded that it cannot see this half; spec 007 confirmed it; this is the third confirmation | The maintainer, reading the JSX |
 
 ## Artifacts
 

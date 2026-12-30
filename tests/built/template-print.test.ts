@@ -1,0 +1,122 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * What the shipped stylesheet says about paper.
+ *
+ * Asserted on the built CSS rather than on the source, for the same reason the precaution order is
+ * asserted on built pages: the source could be right while what a browser receives was wrong. Next
+ * minifies and reorders, so this reads the bytes that actually go out.
+ *
+ * **What it cannot establish.** Nothing here measures a printed sheet. A browser's "fit to page", a
+ * driver's own scaling and a printer's unprintable margin are all outside any gate, which is exactly
+ * why every template carries a 100 mm square and why the course tells a learner to measure it
+ * instead of telling them the sheet is to scale. This test checks that the stylesheet does not
+ * *forfeit* true scale; it cannot check that true scale arrived.
+ *
+ * Needs `npm run build`. It fails rather than skips when the output is missing, because a check that
+ * quietly examines nothing looks exactly like a real pass (spec 005).
+ */
+
+const STATIC_ROOT = join('out', '_next', 'static');
+
+/**
+ * Every stylesheet the build emitted, joined.
+ *
+ * Found by walking rather than by naming a directory. Next puts them under `static/chunks` in this
+ * version and has put them under `static/css` in others, and a test that hardcoded either would one
+ * day scan nothing and pass — which is how a green gate comes to look exactly like a real one. If
+ * the walk finds no stylesheet at all, that is a failure and it says so.
+ */
+function builtCss(): string {
+  expect(
+    existsSync(STATIC_ROOT),
+    `${STATIC_ROOT} does not exist: run "npm run build" first.`,
+  ).toBe(true);
+  const found: string[] = [];
+  const walk = (directory: string): void => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith('.css')) found.push(readFileSync(path, 'utf8'));
+    }
+  };
+  walk(STATIC_ROOT);
+  expect(found.length, `no stylesheet was found under ${STATIC_ROOT}`).toBeGreaterThan(0);
+  return found.join('\n');
+}
+
+describe('the print stylesheet', () => {
+  const css = builtCss();
+
+  it('declares a page rule at all', () => {
+    expect(css).toContain('@page');
+  });
+
+  it('lets the paper be whatever is loaded', () => {
+    // `size: auto`, and never a named paper size. Naming A4 makes the browser scale a Letter sheet
+    // to fit it, which is precisely the failure this feature exists to prevent.
+    expect(css).toMatch(/@page\s*\{[^}]*size:\s*auto/);
+  });
+
+  it('names no paper size anywhere', () => {
+    // Checked over the whole stylesheet rather than inside the @page block: a `size: Letter` in any
+    // other rule would do the same damage, and there is no legitimate reason for one to exist.
+    expect(css).not.toMatch(/size:\s*(?:a4|letter|legal|a3|a5|tabloid)\b/i);
+  });
+
+  it('sets the margin the usable area was calculated from', () => {
+    // 12.7 mm is where 184 x 254 comes from. A different margin here would silently make
+    // R-TEMPLATE-TOO-LARGE's limits wrong, and nothing else would notice.
+    expect(css).toMatch(/@page\s*\{[^}]*margin:\s*12\.7mm/);
+  });
+});
+
+describe('a template on paper', () => {
+  const css = builtCss();
+
+  it('releases the drawing from the screen width cap', () => {
+    // On screen the drawing is capped at `max-width: 100%` so it cannot overflow a phone. On paper
+    // the container is the paper, and a drawing bounded by a proportion of anything is a drawing of
+    // unknown size.
+    expect(css).toMatch(/\.print-sheet img\{[^}]*max-width:none/);
+  });
+
+  it('puts one template on each sheet', () => {
+    expect(css).toMatch(/\.print-sheet\{[^}]*break-after:page/);
+  });
+});
+
+describe('every built page', () => {
+  it('states its size in millimetres and never as a percentage', () => {
+    // The inline style the component writes. A percentage reaching a page would mean the drawing had
+    // become the size of its box, which is the one thing a template must never be.
+    const pages: string[] = [];
+    const walk = (directory: string): void => {
+      for (const entry of readdirSync(directory, { withFileTypes: true })) {
+        const path = join(directory, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith('.html')) pages.push(path);
+      }
+    };
+    expect(existsSync('out'), 'out/ does not exist: run "npm run build" first.').toBe(
+      true,
+    );
+    walk('out');
+    expect(pages.length, 'no pages were built').toBeGreaterThan(0);
+
+    const offenders: string[] = [];
+    for (const page of pages) {
+      const html = readFileSync(page, 'utf8');
+      // Only inside a printable sheet: the rest of the course uses proportions freely and should.
+      for (const sheet of html.matchAll(
+        /class="[^"]*print-sheet[^"]*"[\s\S]{0,2000}?<\/section>/g,
+      )) {
+        if (/<img[^>]*style="[^"]*width:\s*\d+(?:\.\d+)?%/.test(sheet[0]))
+          offenders.push(page);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});

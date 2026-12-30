@@ -116,7 +116,14 @@ describe('an empty list is absent, not empty', () => {
       heightMm: 90,
       src: '/assets/line-art/petal-outlines-a4.svg',
       alt: 'Contorno de pétalo',
-      messages: createMessages('es', ES_MESSAGES),
+      labels: {
+        print: ES_MESSAGES['template.print'],
+        beforePrinting: ES_MESSAGES['template.beforePrinting'],
+        checkSquare:
+          'Mide el cuadrado de la hoja: debe medir 100 mm, que son 3.94 pulgadas.',
+        doNotMeasureOnSheet: ES_MESSAGES['template.doNotMeasureOnSheet'],
+        ifWrong: ES_MESSAGES['template.ifWrong'],
+      },
       ...overrides,
     };
   }

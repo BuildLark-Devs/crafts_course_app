@@ -1,5 +1,5 @@
 import type { LocaleCode, Messages, Template } from '../core/index';
-import { localise } from '../core/index';
+import { localise, SQUARE_INCHES, SQUARE_MM } from '../core/index';
 import type { TemplateSheetProps } from '../ui/index';
 import { content } from './content';
 
@@ -58,6 +58,17 @@ export function sheetFor(
     src: assetPath(template.asset),
     // The drawing's own title says what it shows; the name is what a learner is looking for.
     alt: name,
-    messages,
+    labels: {
+      print: messages.t('template.print'),
+      beforePrinting: messages.t('template.beforePrinting'),
+      // Resolved as one sentence with two parameters. Assembling it from the number, the unit and
+      // the words would not divide the same way in Spanish.
+      checkSquare: messages.t('template.checkSquare', {
+        millimetres: SQUARE_MM,
+        inches: SQUARE_INCHES,
+      }),
+      doNotMeasureOnSheet: messages.t('template.doNotMeasureOnSheet'),
+      ifWrong: messages.t('template.ifWrong'),
+    },
   };
 }

@@ -27,6 +27,22 @@ import type { EntityId } from './ids';
  */
 export type TemplateFigure = LocalisedText;
 
+/**
+ * The measuring square every template carries, in both units a reader might own a ruler for.
+ *
+ * Part of the contract rather than a presentation detail, which is why it lives here: every template
+ * file draws a 100 x 100 rectangle, the millimetre coordinate system makes that 100 mm, and
+ * `tests/unit/template-files.test.ts` asserts it on the bytes. A sheet without it would be a sheet
+ * with no way to find out whether it printed at the size it claims.
+ *
+ * The inch value is given to two places, which is as precise as any domestic ruler. The sheet itself
+ * carries only `100 mm`: one file serves both locales, a word on it would be a translation that
+ * cannot happen, and the decimal separator differs — 3.94 against 3,94 — so the inches belong in the
+ * page text, where each language writes them its own way.
+ */
+export const SQUARE_MM = 100;
+export const SQUARE_INCHES = '3.94';
+
 interface TemplateBase {
   readonly id: EntityId;
   readonly name: LocalisedText;

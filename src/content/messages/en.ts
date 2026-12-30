@@ -45,6 +45,17 @@ export const EN_MESSAGES = {
   'lesson.templates': 'Templates',
   'template.outlineUse': 'Cut along the line.',
   'template.sizeGuideUse': 'Hold each piece against its outline until it matches.',
+  'template.print': 'Print this template',
+  'template.beforePrinting': 'Printers usually resize what they print.',
+  // One sentence with two parameters, never assembled from "100", "mm", "which is", "3.94" and
+  // "inches": those five pieces do not divide the same way in Spanish. No pluralisation, because
+  // the number is fixed at one hundred.
+  'template.checkSquare':
+    'Measure the square on the sheet: it should be {millimetres} mm, which is {inches} inches.',
+  'template.doNotMeasureOnSheet':
+    'Measure against a ruler, never against anything printed on the sheet.',
+  'template.ifWrong':
+    'If it does not measure right, set your printer to print at actual size and print it again.',
   'lesson.substitutes': 'Or instead:',
   'lesson.time': 'About {minutes} minutes',
   'lesson.start': 'Start the first step',

@@ -38,6 +38,15 @@ export const ES_MESSAGES = {
   'lesson.templates': 'Plantillas',
   'template.outlineUse': 'Corta siguiendo la línea.',
   'template.sizeGuideUse': 'Apoya cada pieza sobre su contorno hasta que coincida.',
+  'template.print': 'Imprime esta plantilla',
+  'template.beforePrinting':
+    'Las impresoras suelen cambiar el tamaño de lo que imprimen.',
+  'template.checkSquare':
+    'Mide el cuadrado de la hoja: debe medir {millimetres} mm, que son {inches} pulgadas.',
+  'template.doNotMeasureOnSheet':
+    'Mídelo con una regla, nunca contra nada que esté impreso en la misma hoja.',
+  'template.ifWrong':
+    'Si no mide bien, pon la impresora en tamaño real y vuelve a imprimirla.',
   'lesson.substitutes': 'O en su lugar:',
   'lesson.time': 'Unos {minutes} minutos',
   'lesson.start': 'Empezar por el primer paso',

@@ -42,5 +42,5 @@ export type { StepViewProps } from './StepView';
 export { StepView } from './StepView';
 export type { StepVisitProps, StorageNoticeProps } from './StepVisit';
 export { StepVisit, StorageNotice } from './StepVisit';
-export type { TemplateSheetProps } from './TemplateSheet';
+export type { TemplateSheetLabels, TemplateSheetProps } from './TemplateSheet';
 export { TemplateSheet } from './TemplateSheet';
