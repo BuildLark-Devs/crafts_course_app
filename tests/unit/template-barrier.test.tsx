@@ -26,6 +26,7 @@ function sheet(overrides: Partial<TemplateSheetProps> = {}): TemplateSheetProps 
     alt: 'Contorno de la flor recortada',
     labels: {
       print: ES_MESSAGES['template.print'],
+      download: ES_MESSAGES['template.download'],
       beforePrinting: ES_MESSAGES['template.beforePrinting'],
       checkSquare:
         'Mide el cuadrado de la hoja: debe medir 100 mm, que son 3.94 pulgadas.',
@@ -96,5 +97,41 @@ describe('a sheet for something inedible', () => {
     // The absence must not take anything else with it.
     render(<TemplateSheet {...sheet()} />);
     expect(screen.getByText(ES_MESSAGES['template.outlineUse'])).toBeInTheDocument();
+  });
+});
+
+/**
+ * One artifact, two routes.
+ *
+ * FR-035 asks that printing from the page and taking the file away yield the same drawing with the
+ * same measuring reference. That is true here because there *is* one drawing: the page embeds the
+ * file the link points at. This asserts that rather than two paths being kept in step, which is a
+ * thing somebody would eventually have to remember.
+ *
+ * It is also why the square had to be drawn into the file (research D3). Composed around the drawing
+ * at print time, it would have been absent from exactly the copy a learner carries to a copy shop.
+ */
+describe('getting the file', () => {
+  it('offers both printing and the file itself', () => {
+    render(<TemplateSheet {...sheet()} />);
+    expect(
+      screen.getByRole('button', { name: ES_MESSAGES['template.print'] }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: ES_MESSAGES['template.download'] }),
+    ).toBeInTheDocument();
+  });
+
+  it('points the link at the very file the page shows', () => {
+    const { container } = render(<TemplateSheet {...sheet()} />);
+    const drawing = container.querySelector('img');
+    const link = container.querySelector('a[download]');
+    expect(drawing?.getAttribute('src')).toBeTruthy();
+    expect(link?.getAttribute('href')).toBe(drawing?.getAttribute('src'));
+  });
+
+  it('asks the browser to download rather than to navigate', () => {
+    const { container } = render(<TemplateSheet {...sheet()} />);
+    expect(container.querySelector('a[download]')).not.toBeNull();
   });
 });

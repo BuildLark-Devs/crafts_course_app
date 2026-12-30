@@ -47,6 +47,7 @@ export const ES_MESSAGES = {
     'Mídelo con una regla, nunca contra nada que esté impreso en la misma hoja.',
   'template.ifWrong':
     'Si no mide bien, pon la impresora en tamaño real y vuelve a imprimirla.',
+  'template.download': 'Descarga el fichero',
   'lesson.substitutes': 'O en su lugar:',
   'lesson.time': 'Unos {minutes} minutos',
   'lesson.start': 'Empezar por el primer paso',

@@ -42,6 +42,7 @@ export const MESSAGE_KEYS = [
   'template.checkSquare',
   'template.doNotMeasureOnSheet',
   'template.ifWrong',
+  'template.download',
   'lesson.substitutes',
   'lesson.time',
   'lesson.start',

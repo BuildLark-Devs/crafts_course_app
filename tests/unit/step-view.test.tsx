@@ -39,6 +39,7 @@ function renderStep(step: Step): HTMLElement {
         alt: 'Contorno de la flor recortada',
         labels: {
           print: 'Imprime esta plantilla',
+          download: 'Descarga el fichero',
           beforePrinting: 'Las impresoras suelen cambiar el tamaño de lo que imprimen.',
           checkSquare:
             'Mide el cuadrado de la hoja: debe medir 100 mm, que son 3.94 pulgadas.',

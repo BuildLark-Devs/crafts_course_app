@@ -69,3 +69,20 @@
 .barrier p {
   margin-block: 0.25rem;
 }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-block-start: 0.5rem;
+}
+
+/* Same 44-pixel floor as every other control: a learner's hands are covered in fondant. */
+.download {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+}

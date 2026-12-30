@@ -79,6 +79,7 @@ export function sheetFor(
     alt: name,
     labels: {
       print: messages.t('template.print'),
+      download: messages.t('template.download'),
       beforePrinting: messages.t('template.beforePrinting'),
       // Resolved as one sentence with two parameters. Assembling it from the number, the unit and
       // the words would not divide the same way in Spanish.

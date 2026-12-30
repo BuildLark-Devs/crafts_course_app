@@ -56,6 +56,7 @@ export const EN_MESSAGES = {
     'Measure against a ruler, never against anything printed on the sheet.',
   'template.ifWrong':
     'If it does not measure right, set your printer to print at actual size and print it again.',
+  'template.download': 'Get the file',
   'lesson.substitutes': 'Or instead:',
   'lesson.time': 'About {minutes} minutes',
   'lesson.start': 'Start the first step',

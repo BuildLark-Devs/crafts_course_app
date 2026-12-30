@@ -145,10 +145,10 @@ spec 004 fixed, so it is the most delicate in the spec.
 
 **Goal**: one artifact, two routes.
 
-- [ ] T061 [US4] Add `template.download` ("Get the file") to `src/core/i18n/keys.ts` and both catalogues
-- [ ] T062 [US4] Add the download link to `src/ui/TemplateSheet.tsx`, pointing at **the same file path the page prints**, so FR-035 is true because there is one drawing rather than two kept in step
-- [ ] T063 [US4] Add a test to `tests/unit/template-files.test.ts` or a sibling asserting that the printed route and the download link resolve to **one path** per template, by comparing the two values the page produces
-- [ ] T064 [US4] Point the download link at a different path on purpose, confirm the test fails, restore, record what it printed
+- [X] T061 [US4] Add `template.download` ("Get the file") to `src/core/i18n/keys.ts` and both catalogues
+- [X] T062 [US4] Add the download link to `src/ui/TemplateSheet.tsx`, pointing at **the same file path the page prints**, so FR-035 is true because there is one drawing rather than two kept in step
+- [X] T063 [US4] Add a test to `tests/unit/template-files.test.ts` or a sibling asserting that the printed route and the download link resolve to **one path** per template, by comparing the two values the page produces
+- [X] T064 [US4] Point the download link at a different path on purpose, confirm the test fails, restore, record what it printed
 
 **Checkpoint**: both gates green. The file a learner downloads carries the square, because the square
 is in the file.

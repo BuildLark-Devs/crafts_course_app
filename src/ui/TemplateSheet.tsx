@@ -52,6 +52,7 @@ export interface TemplateBarrier {
 
 export interface TemplateSheetLabels {
   readonly print: string;
+  readonly download: string;
   readonly beforePrinting: string;
   /** Already carries the square's size in both units: one sentence, never assembled here. */
   readonly checkSquare: string;
@@ -129,15 +130,26 @@ export function TemplateSheet({
         <p>{labels.checkSquare}</p>
         <p>{labels.doNotMeasureOnSheet}</p>
         <p>{labels.ifWrong}</p>
-        <button
-          type="button"
-          className={styles.print}
-          onClick={() => {
-            window.print();
-          }}
-        >
-          {labels.print}
-        </button>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.print}
+            onClick={() => {
+              window.print();
+            }}
+          >
+            {labels.print}
+          </button>
+          {/*
+            Pointing at `src`: the very file the page above prints. FR-035 is true because there is
+            one drawing, not because two are kept in step — which is also why the square had to be
+            drawn into the file rather than composed around it at print time. A learner who takes
+            this to a copy shop takes the measuring square with it.
+          */}
+          <a className={styles.download} download href={src}>
+            {labels.download}
+          </a>
+        </div>
       </div>
     </section>
   );

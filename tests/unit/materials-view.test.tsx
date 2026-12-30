@@ -118,6 +118,7 @@ describe('an empty list is absent, not empty', () => {
       alt: 'Contorno de pétalo',
       labels: {
         print: ES_MESSAGES['template.print'],
+        download: ES_MESSAGES['template.download'],
         beforePrinting: ES_MESSAGES['template.beforePrinting'],
         checkSquare:
           'Mide el cuadrado de la hoja: debe medir 100 mm, que son 3.94 pulgadas.',
