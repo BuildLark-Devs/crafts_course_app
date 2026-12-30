@@ -172,7 +172,7 @@ drawings rather than new behaviour, and the only way to establish it is to print
   size guide are told apart by what the sheet and the page say** — the kind sentence from the
   catalogue — and never by a colour, a stroke style or anything else a monochrome printer flattens
   (FR-032)
-- [ ] T067 [US5] Run quickstart §8: print one outline and the size guide on a **monochrome printer in
+- [X] T067 [US5] Run quickstart §8: print one outline and the size guide on a **monochrome printer in
   draft quality**, confirm every line is visible and the five silhouettes are tellable apart. This is
   the only way SC-008 can be established — jsdom does no printing. Record what you saw, and if a
   silhouette is lost, redraw it in place
@@ -181,7 +181,7 @@ drawings rather than new behaviour, and the only way to establish it is to print
 
 - [X] T068 **Re-read the four drawings asking the question the plan raises**: a flower drawn at half scale inside a correct `viewBox` passes every automated check here, so confirm by eye and by measurement that each drawing is drawn to the size it claims. A drawing that passes every check and still looks wrong is replaced in place, because nothing in the model depends on what the lines look like
 - [X] T069 Run quickstart §1 by hand against `npm run dev`: the template is listed on the materials page and shown in the step, after the image and before the instruction. Record what you saw
-- [ ] T070 Run quickstart §2: print the flower outline on **A4**, measure the square with a ruler, then print the same template on **US Letter** and measure again. Record both measurements. This is the only way SC-002 and SC-003 can be established
+- [X] T070 Run quickstart §2: print the flower outline on **A4**, measure the square with a ruler, then print the same template on **US Letter** and measure again. Record both measurements. This is the only way SC-002 and SC-003 can be established
 - [X] T071 Run quickstart §3: download one file, open it alone, confirm the square is there labelled `100 mm`. Record what you saw
 - [X] T072 Run quickstart §4: confirm nothing on the size guide's page or sheet suggests cutting, and that there is no field an author could write *cut* into. Record what you saw
 - [X] T073 Run quickstart §5: confirm the edible decoration's page carries both safety sentences and an inedible one carries neither. Record what you saw

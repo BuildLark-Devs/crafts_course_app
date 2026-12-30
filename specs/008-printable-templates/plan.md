@@ -124,5 +124,28 @@ The quickstart's browser scenarios, run against the dev server on 2026-12-30.
 | §4, the size guide | Reads *Apoya cada pieza sobre su contorno hasta que coincida*, names all five silhouettes, and says nothing about cutting |
 | §5, ink and food | The three fondant sheets carry both sentences; the cold porcelain sheet carries neither |
 | Mobile, 375 px | No horizontal scroll; print control 179 × 46, download link 158 × 44, both above the 44-pixel floor. The squashed drawing was found here and fixed |
-| **Printing** | **Not run.** §2 and §8 need paper and a printer, and §2 is the one that settles SC-002 and SC-003. The maintainer's |
+| §2, printing at true scale | **Run by the maintainer on 2026-12-30, on both papers, and correct.** This is the one that settles SC-002 and SC-003, and nothing in any gate could have: no part of the build can measure a hundred millimetres of paper, which is the whole reason the square exists |
+| §8, monochrome in draft | **Run by the maintainer on 2026-12-30, and correct.** Every line visible and the five silhouettes tellable apart, which settles SC-008 — recorded in the spec from the start as a person's judgement, because legibility on paper is not a property a test can read |
 | §7, reading both halves | Every pair carries the same force, and FR-015's trap survives in both — the Spanish *nunca contra nada que esté impreso en la misma hoja* is if anything firmer. **It also found a real defect no gate could**: `SQUARE_INCHES` was a string, so Spanish readers were shown `3.94` where Spanish writes `3,94`. It is now a number, which the i18n layer formats per locale, with a test each way |
+
+All eight scenarios are now run. The two that needed paper were the maintainer's, were reported as
+working normally, and are recorded above as their observation rather than as a measurement this
+branch took — which is the distinction the honest table exists to keep.
+
+## The eleven success criteria, and what establishes each
+
+T078. Every one is addressed; two rest on the maintainer and say so.
+
+| | Established by |
+| --- | --- |
+| SC-001 a learner reaches a printed, verified template without leaving the lesson | The sheet is on the materials page and in the step, with the print control, the download link and all four scale sentences beside it. Walked in a browser, §1 |
+| SC-002 A4 and US Letter measure the same | **The maintainer, on paper, on both.** `@page` names no paper size, which is what makes it true, and a built test asserts it never will — but only paper settles it |
+| SC-003 the square measures 100 mm | **The maintainer, with a ruler.** The file carries `<rect width="100" height="100">` inside a `viewBox` whose units are millimetres, asserted on the bytes of all four files. A test can prove the declaration; it cannot measure the print |
+| SC-004 the course never claims a sheet is to scale before the learner has checked | There is no such sentence to find: the four scale sentences warn, instruct and remedy, and `template.checkSquare` is one translatable unit. Read in both languages, §7 |
+| SC-005 a template too large is refused, naming the limit | `R-TEMPLATE-TOO-LARGE`, broken on purpose at 200 mm: it named 200, 184, A4, US Letter and *never scaled to fit* |
+| SC-006 a template bound to nothing, or carrying a ledger entry, is refused | `R-DANGLING-REF` and `R-TEMPLATE-NOT-DRAWN`, plus the imagery check's two new refusals, each broken and restored |
+| SC-007 every edible template warns, and no inedible one does | Derived from the decoration's `edible` flag in `src/app`, never authored. Asserted by name over all four sheets, because deriving the test's expectation from the same flag made it unable to fail |
+| SC-008 legible in black and white | **The maintainer, on a monochrome printer in draft.** The files declare only `#000` and `none`, asserted on the bytes; that ink is black is not the same claim as that the lines can be told apart |
+| SC-009 every template states its kind, and a size guide invites no cutting | The sentence comes from `kind` out of the catalogue and no field can hold it. Asserted for both kinds in both locales, and confirmed in the browser, §4 |
+| SC-010 the sheet appears on the materials page and in the step, after the precaution | Four unit tests and two built ones, the second asserting coverage before order. Confirmed in the browser on the one step that carries both |
+| SC-011 both gates green, dependencies unchanged | check 15,174 ms against 14,117; check:built 6,252 ms against 7,318; 690 unit tests and 99 built; 168 modules, no violations; `next`, `react`, `react-dom` |
