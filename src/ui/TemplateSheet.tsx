@@ -35,6 +35,19 @@ export interface TemplateSheetProps {
   readonly alt: string;
   /** Every remaining string, resolved. No catalogue and no locale: see the note above. */
   readonly labels: TemplateSheetLabels;
+  /**
+   * What to say about ink and food, or nothing at all.
+   *
+   * Derived in src/app from the decoration's declared edibility, never authored on the template, so
+   * a new edible decoration cannot acquire a sheet without the warning. Absent means the decoration
+   * is not edible and there is no food to keep off the ink — not that somebody forgot.
+   */
+  readonly barrier: TemplateBarrier | undefined;
+}
+
+export interface TemplateBarrier {
+  readonly inkNotFood: string;
+  readonly useBarrier: string;
 }
 
 export interface TemplateSheetLabels {
@@ -56,6 +69,7 @@ export function TemplateSheet({
   src,
   alt,
   labels,
+  barrier,
 }: TemplateSheetProps): ReactElement {
   return (
     <section className={`${styles.sheet} print-sheet`} aria-labelledby={`template-${id}`}>
@@ -68,6 +82,21 @@ export function TemplateSheet({
             <li key={figure}>{figure}</li>
           ))}
         </ul>
+      ) : null}
+
+      {/*
+        Before the drawing, not after it. A learner reads downwards and then puts paste on the
+        sheet; a warning about doing that, placed below the thing they are about to do it to, is a
+        warning that arrives late. Same reasoning as the precaution before the instruction.
+
+        Two sentences, two elements. The second names what a barrier is rather than leaving a
+        learner to deduce one (FR-030).
+      */}
+      {barrier !== undefined ? (
+        <div className={styles.barrier}>
+          <p>{barrier.inkNotFood}</p>
+          <p>{barrier.useBarrier}</p>
+        </div>
       ) : null}
 
       {/*

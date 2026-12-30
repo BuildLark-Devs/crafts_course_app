@@ -63,6 +63,8 @@ export const MESSAGE_KEYS = [
   'safety.edible',
   'safety.notEdible',
   'safety.chokingHazard',
+  'safety.inkNotFood',
+  'safety.useBarrier',
   'safety.keepFromFood',
   'safety.precautionHeading',
   'hazard.heat',

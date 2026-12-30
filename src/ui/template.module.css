@@ -54,3 +54,18 @@
   font: inherit;
   cursor: pointer;
 }
+
+/*
+ * Ink and food. Printed on the sheet as well as shown on screen — unlike the scale text, which a
+ * learner has already read by the time they hold the paper, this one is about what they are about
+ * to do with the paper in their hand.
+ */
+.barrier {
+  margin-block: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #000;
+}
+
+.barrier p {
+  margin-block: 0.25rem;
+}

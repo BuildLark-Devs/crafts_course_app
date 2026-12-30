@@ -71,6 +71,9 @@ export const ES_MESSAGES = {
     'Comestible: esta decoración está hecha con alimentos y se puede comer.',
   'safety.notEdible': 'No comestible: esto no se debe comer.',
   'safety.chokingHazard': 'Las piezas pequeñas y secas pueden provocar atragantamiento.',
+  'safety.inkNotFood': 'La tinta impresa no es comida.',
+  'safety.useBarrier':
+    'Pon papel de horno o una funda de plástico sobre la hoja antes de poner masa encima.',
   'safety.keepFromFood':
     'Mantén esta pieza lejos de los alimentos y fuera del alcance de los niños pequeños.',
   'safety.precautionHeading': 'Lee esto antes de empezar el paso',

@@ -47,6 +47,11 @@ function renderStep(step: Step): HTMLElement {
           ifWrong:
             'Si no mide bien, pon la impresora en tamaño real y vuelve a imprimirla.',
         },
+        barrier: {
+          inkNotFood: 'La tinta impresa no es comida.',
+          useBarrier:
+            'Pon papel de horno o una funda de plástico sobre la hoja antes de poner masa encima.',
+        },
       })}
       resolveImage={(asset) => ({
         entry: {

@@ -26,6 +26,25 @@ function templateById(id: string): Template {
   return found;
 }
 
+/**
+ * Whether anything edible will be laid on this sheet.
+ *
+ * Read from the decoration the template is for, never written into the template, so a new edible
+ * decoration cannot acquire a sheet without the warning. Spec 006 made the same move with the
+ * choking warning, which is derived from `edible: false` rather than authored: a warning an author
+ * has to remember is a warning somebody will one day forget.
+ */
+function decorationIsEdible(decorationId: string): boolean {
+  const found = content.catalogue.decorations.find(
+    (decoration) => decoration.id === decorationId,
+  );
+  if (found === undefined) {
+    // Unreachable: R-DANGLING-REF fails the build first.
+    throw new Error(`unreachable: no decoration "${decorationId}"`);
+  }
+  return found.edible;
+}
+
 function assetPath(assetId: string): string {
   const entry = content.assets.find((asset) => asset.id === assetId);
   if (entry === undefined) {
@@ -70,5 +89,13 @@ export function sheetFor(
       doNotMeasureOnSheet: messages.t('template.doNotMeasureOnSheet'),
       ifWrong: messages.t('template.ifWrong'),
     },
+    // Both sentences or neither, derived. An inedible decoration's sheet says nothing about
+    // contact, because there is no food to keep off the ink.
+    barrier: decorationIsEdible(template.decoration)
+      ? {
+          inkNotFood: messages.t('safety.inkNotFood'),
+          useBarrier: messages.t('safety.useBarrier'),
+        }
+      : undefined,
   };
 }

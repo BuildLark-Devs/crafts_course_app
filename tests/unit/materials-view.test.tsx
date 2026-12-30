@@ -124,6 +124,7 @@ describe('an empty list is absent, not empty', () => {
         doNotMeasureOnSheet: ES_MESSAGES['template.doNotMeasureOnSheet'],
         ifWrong: ES_MESSAGES['template.ifWrong'],
       },
+      barrier: undefined,
       ...overrides,
     };
   }
