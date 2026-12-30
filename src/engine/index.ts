@@ -12,6 +12,8 @@
  */
 export type { StepBlock } from './blocks';
 export { stepBlocks } from './blocks';
+export type { DesignEntry } from './designs';
+export { designEntries } from './designs';
 export type { LessonOutline } from './outline';
 export { findLesson, lessonOutlines } from './outline';
 export type {
