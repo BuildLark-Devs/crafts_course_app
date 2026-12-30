@@ -132,7 +132,8 @@ download route.
 **Scope** A catalogue of decorations independent of the course order, filters by occasion,
 craft and difficulty, and links from each design to its lesson and its templates.
 **Depends on** 002, 005, 008.
-**Imagery** one image per catalogued decoration, ~45 images · ~$0.45
+**Imagery** one image per design the course teaches, 6 images · $0.06. Thirty-nine were moved
+to spec 013: they were counted twice. See that entry
 **Status** planned.
 
 ### 010 · Practice checkpoints
@@ -172,6 +173,29 @@ tuning, and offline availability of visited lessons and their templates.
 
 ---
 
+---
+
+## Phase 6 — Growth
+
+### 013 · Design catalogue growth
+
+**Goal** The library holds enough designs that browsing it is worth a learner's time.
+**Scope** New decorations, each with the lesson that teaches it and the picture that shows it.
+How many, and which occasions they serve, is that specification's to decide.
+**Depends on** 006, 009.
+**Imagery** one image per new decoration, ~39 images · ~$0.39
+**Status** planned.
+
+**Why this entry exists.** Spec 009 was budgeted at forty-five images on the assumption that the
+catalogue held forty-five designs. It holds six, each taught by exactly one lesson, so the library
+specification needed six pictures and not forty-five. The other thirty-nine were not wrong about the
+ambition — they were **counted twice**: the picture of a decoration that does not exist yet belongs
+to whichever specification authors that decoration and the lesson teaching it, not to the library
+that lists it afterwards. Moving them here keeps the roadmap's total at 140 images and $1.40
+unchanged, which is the plainest possible statement that nothing was abandoned.
+
+---
+
 ## Imagery budget for the whole roadmap
 
 <!-- BUDGET TABLE: checked against imagery/budgets.json. Do not reformat. -->
@@ -185,10 +209,11 @@ tuning, and offline availability of visited lessons and their templates.
 | 006 · First real unit | 68 | $0.68 |
 | 007 · Learner progress | 0 | $0.00 |
 | 008 · Printable templates | 0 | $0.00 |
-| 009 · Design library | 45 | $0.45 |
+| 009 · Design library | 6 | $0.06 |
 | 010 · Practice checkpoints | 12 | $0.12 |
 | 011 · Final project | 5 | $0.05 |
 | 012 · Hardening | 0 | $0.00 |
+| 013 · Design catalogue growth | 39 | $0.39 |
 | **Total** | **140** | **$1.40** |
 <!-- END BUDGET TABLE -->
 

@@ -60,15 +60,15 @@ No story. Nothing imports it yet, which is safe: an unused *function* is not an 
 
 No story. **This phase ends by stopping.**
 
-- [ ] T020 Correct `imagery/budgets.json`: `009` becomes 6 images and $0.06, and a new `013` key declares 39 images and $0.39
-- [ ] T021 Correct the budget table in `docs/ROADMAP.md` between its two markers: the `009` row becomes 6 and $0.06, and a new `013` row says 39 and $0.39. The script matches rows on a **three-digit specification number**, so the row must carry one
-- [ ] T022 Add `### 013 · Design catalogue growth` to the body of `docs/ROADMAP.md`, in the style of the existing entries, and correct the **Total** line by hand. Say in the entry that the pictures of decorations that do not exist belong to whichever specification authors them
-- [ ] T023 State the arithmetic in `docs/ROADMAP.md` or its commit: 140 images and $1.40 today; 009 drops by 39 to 6; 013 adds exactly those 39 back; **the total does not change.** That is the clearest statement that the forty-five was counting twice rather than being wrong about the ambition
-- [ ] T024 Break it on purpose: make `imagery/budgets.json` and the roadmap table disagree on 009, run `npm run check`, confirm `scripts/check-imagery-budgets.mjs` names the specification number and which file disagrees, restore, and record what it printed
-- [ ] T025 [P] Break it the other way: remove the `013` row from the roadmap table while leaving the key in `budgets.json`, confirm the script says spec 013 is in `budgets.json` and not in the roadmap's table, restore, and record what it printed
-- [ ] T026 Confirm by inspection that the script's row pattern does **not** match the `**Total**` row, so a stale total is invisible to it. This is a row in the plan's honest table, not a gap to fix: record that it was verified rather than assumed
-- [ ] T027 Write `specs/009-design-library/prompts.md` with **six prompts**, one per decoration, following spec 006's precedent. Each must ask for the finished piece **alone, on a plain background, at a consistent distance**, per FR-002a, and must ask for no cake, no hand and no group, per FR-002b
-- [ ] T028 Run `npm run check` and `npm run check:built`, then **STOP. Put the six prompts and the $0.06 in front of the maintainer and END THE TURN.** Do not generate, do not write a run, do not open phase 4. If the maintainer declines or asks for different prompts, revise and stop again
+- [X] T020 Correct `imagery/budgets.json`: `009` becomes 6 images and $0.06, and a new `013` key declares 39 images and $0.39
+- [X] T021 Correct the budget table in `docs/ROADMAP.md` between its two markers: the `009` row becomes 6 and $0.06, and a new `013` row says 39 and $0.39. The script matches rows on a **three-digit specification number**, so the row must carry one
+- [X] T022 Add `### 013 · Design catalogue growth` to the body of `docs/ROADMAP.md`, in the style of the existing entries, and correct the **Total** line by hand. Say in the entry that the pictures of decorations that do not exist belong to whichever specification authors them
+- [X] T023 State the arithmetic in `docs/ROADMAP.md` or its commit: 140 images and $1.40 today; 009 drops by 39 to 6; 013 adds exactly those 39 back; **the total does not change.** That is the clearest statement that the forty-five was counting twice rather than being wrong about the ambition
+- [X] T024 Break it on purpose: make `imagery/budgets.json` and the roadmap table disagree on 009, run `npm run check`, confirm `scripts/check-imagery-budgets.mjs` names the specification number and which file disagrees, restore, and record what it printed
+- [X] T025 [P] Break it the other way: remove the `013` row from the roadmap table while leaving the key in `budgets.json`, confirm the script says spec 013 is in `budgets.json` and not in the roadmap's table, restore, and record what it printed
+- [X] T026 Confirm by inspection that the script's row pattern does **not** match the `**Total**` row, so a stale total is invisible to it. This is a row in the plan's honest table, not a gap to fix: record that it was verified rather than assumed
+- [X] T027 Write `specs/009-design-library/prompts.md` with **six prompts**, one per decoration, following spec 006's precedent. Each must ask for the finished piece **alone, on a plain background, at a consistent distance**, per FR-002a, and must ask for no cake, no hand and no group, per FR-002b
+- [X] T028 Run `npm run check` and `npm run check:built`, then **STOP. Put the six prompts and the $0.06 in front of the maintainer and END THE TURN.** Do not generate, do not write a run, do not open phase 4. If the maintainer declines or asks for different prompts, revise and stop again
 
 ---
 
