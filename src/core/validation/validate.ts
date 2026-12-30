@@ -1,5 +1,6 @@
 import type { Diagnostic } from './diagnostic';
 import { assetRules } from './rules/assets';
+import { checkpointRules } from './rules/checkpoints';
 import { edibilityRules } from './rules/edibility';
 import { hazardRules } from './rules/hazards';
 import { numberRules } from './rules/numbers';
@@ -25,6 +26,7 @@ const RULES: readonly Rule[] = [
   ...hazardRules,
   ...usageRules,
   ...assetRules,
+  ...checkpointRules,
 ];
 
 /**

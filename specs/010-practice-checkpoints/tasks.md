@@ -57,22 +57,22 @@ arrives with it, because until then no checkpoint has one and the rule would fai
 
 **Goal**: everything a type cannot refuse is refused by name.
 
-- [ ] T017 Create `src/core/validation/rules/checkpoints.ts` with `R-ANSWER-NOT-AN-OPTION` at `severity: 'error'`, naming the lesson, the question and the answer
-- [ ] T018 Add `R-DUPLICATE-OPTION` to `src/core/validation/rules/checkpoints.ts`, naming the question and the identifier, with the comment saying why `R-DUP-ID` is not it: that rule enforces identifiers unique within a kind across the whole content, and an option's is unique only within its question
-- [ ] T019 Add `R-DUPLICATE-QUESTION` to `src/core/validation/rules/checkpoints.ts`, naming the lesson and the identifier
-- [ ] T020 Add `R-QUESTION-STEP-UNKNOWN` to `src/core/validation/rules/checkpoints.ts`, naming the lesson, the question and the position
-- [ ] T021 Add `R-CHECKPOINT-TOO-LONG` to `src/core/validation/rules/checkpoints.ts`, naming the lesson and the number found. Three is the only testable form of the roadmap's word *short*
-- [ ] T022 Register the five rules in `src/core/validation/rules/index.ts`
-- [ ] T023 Add a loop for comparison option pictures to `assetsExist` in `src/core/validation/rules/assets.ts`, with a comment recording that **this is the third time this rule has been found short for the same reason**: spec 006 added lesson covers, spec 009 added decoration pictures and the build passed with an unknown asset until it did, and the rule enumerates reference sites so every new asset reference is a new loop here
-- [ ] T024 Add loops to `nonEmptyText` in `src/core/validation/rules/structure.ts` for the four new text sites — a question's `prompt`, an option's `label`, an option's `reason` and a comparison picture's `alt` — with the same third-occurrence comment
-- [ ] T025 Write `tests/unit/checkpoint-rules.test.ts`: each of the five rules fires by name on a broken fixture, **and does not fire on a sound one**, so no rule can pass by reporting everything
-- [ ] T026 Break refusal 7 against the real content: point a question's `answer` at an identifier none of its options has, run `npm run check`, confirm `R-ANSWER-NOT-AN-OPTION` names the lesson, the question and the answer, restore, record what it printed
-- [ ] T027 Break refusal 8a: give two options of one question the same `id`, confirm `R-DUPLICATE-OPTION` fires by name, restore, record
-- [ ] T028 Break refusal 8b: give two questions of one checkpoint the same `id`, confirm `R-DUPLICATE-QUESTION` fires by name, restore, record
-- [ ] T029 Break refusal 9: point a question's `step` at position 99, confirm `R-QUESTION-STEP-UNKNOWN` names the lesson, the question and the position, restore, record
-- [ ] T030 Break refusal 10: give one checkpoint four questions, confirm `R-CHECKPOINT-TOO-LONG` names the lesson and the number, restore, record
-- [ ] T031 Record in `src/core/validation/rules/checkpoints.ts` why `R-CHECKPOINT-NO-COMPARISON` is **not** in this phase: until phase 6 no checkpoint has a comparison, so the rule would fail every build — spec 007's lesson that a check which cannot resolve anything yet cannot join lint before the thing it checks exists
-- [ ] T032 Run `npm run check` and `npm run check:built`. Both green
+- [X] T017 Create `src/core/validation/rules/checkpoints.ts` with `R-ANSWER-NOT-AN-OPTION` at `severity: 'error'`, naming the lesson, the question and the answer
+- [X] T018 Add `R-DUPLICATE-OPTION` to `src/core/validation/rules/checkpoints.ts`, naming the question and the identifier, with the comment saying why `R-DUP-ID` is not it: that rule enforces identifiers unique within a kind across the whole content, and an option's is unique only within its question
+- [X] T019 Add `R-DUPLICATE-QUESTION` to `src/core/validation/rules/checkpoints.ts`, naming the lesson and the identifier
+- [X] T020 Add `R-QUESTION-STEP-UNKNOWN` to `src/core/validation/rules/checkpoints.ts`, naming the lesson, the question and the position
+- [X] T021 Add `R-CHECKPOINT-TOO-LONG` to `src/core/validation/rules/checkpoints.ts`, naming the lesson and the number found. Three is the only testable form of the roadmap's word *short*
+- [X] T022 Register the five rules in `src/core/validation/rules/index.ts`
+- [X] T023 Add a loop for comparison option pictures to `assetsExist` in `src/core/validation/rules/assets.ts`, with a comment recording that **this is the third time this rule has been found short for the same reason**: spec 006 added lesson covers, spec 009 added decoration pictures and the build passed with an unknown asset until it did, and the rule enumerates reference sites so every new asset reference is a new loop here
+- [X] T024 Add loops to `nonEmptyText` in `src/core/validation/rules/structure.ts` for the four new text sites — a question's `prompt`, an option's `label`, an option's `reason` and a comparison picture's `alt` — with the same third-occurrence comment
+- [X] T025 Write `tests/unit/checkpoint-rules.test.ts`: each of the five rules fires by name on a broken fixture, **and does not fire on a sound one**, so no rule can pass by reporting everything
+- [X] T026 Break refusal 7 against the real content: point a question's `answer` at an identifier none of its options has, run `npm run check`, confirm `R-ANSWER-NOT-AN-OPTION` names the lesson, the question and the answer, restore, record what it printed
+- [X] T027 Break refusal 8a: give two options of one question the same `id`, confirm `R-DUPLICATE-OPTION` fires by name, restore, record
+- [X] T028 Break refusal 8b: give two questions of one checkpoint the same `id`, confirm `R-DUPLICATE-QUESTION` fires by name, restore, record
+- [X] T029 Break refusal 9: point a question's `step` at position 99, confirm `R-QUESTION-STEP-UNKNOWN` names the lesson, the question and the position, restore, record
+- [X] T030 Break refusal 10: give one checkpoint four questions, confirm `R-CHECKPOINT-TOO-LONG` names the lesson and the number, restore, record
+- [X] T031 Record in `src/core/validation/rules/checkpoints.ts` why `R-CHECKPOINT-NO-COMPARISON` is **not** in this phase: until phase 6 no checkpoint has a comparison, so the rule would fail every build — spec 007's lesson that a check which cannot resolve anything yet cannot join lint before the thing it checks exists
+- [X] T032 Run `npm run check` and `npm run check:built`. Both green
 
 ---
 

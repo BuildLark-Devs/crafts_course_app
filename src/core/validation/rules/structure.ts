@@ -211,6 +211,61 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     );
   }
 
+  /*
+   * A checkpoint's four new text sites, added by spec 010: a question's prompt, an option's label,
+   * an option's reason, and a comparison picture's alternative text.
+   *
+   * **This is the third time this rule has been found short, and for the same reason every time.**
+   * Spec 006 added lesson covers, spec 009 added a decoration's alternative text — and the build
+   * accepted a blank Spanish half until it did. The pattern is the one the asset rule records: this
+   * rule enumerates text sites, so every new `LocalisedText` in the model is a new entry here, and
+   * the type system refuses only the missing half, never the blank one. Four at once this time,
+   * because an option carries two.
+   *
+   * Three of the four are exercised the moment this is written, because prompts, labels and reasons
+   * exist. **The fourth, a comparison picture's alternative text, examines nothing until the
+   * pictures arrive**, and is proven in the phase that adds them, not here.
+   */
+  for (const context of walkLessons(bundle)) {
+    for (const question of context.lesson.checkpoint.questions) {
+      const where = path(`${context.path}.checkpoint`, segment('question', question.id));
+      check(
+        where,
+        `question "${question.id}" of lesson "${context.lesson.id}"`,
+        [['prompt', question.prompt]],
+        context.order,
+      );
+      // Written as two loops rather than one with a conditional, so that `option` is narrowed to
+      // `ComparisonOption` where the picture is read and nothing has to be looked up by identifier.
+      if (question.kind === 'comparison') {
+        for (const option of question.options) {
+          check(
+            path(where, segment('option', option.id)),
+            `option "${option.id}" of question "${question.id}"`,
+            [
+              ['label', option.label],
+              ['reason', option.reason],
+              ['picture alternative text', option.image.alt],
+            ],
+            context.order,
+          );
+        }
+      } else {
+        for (const option of question.options) {
+          check(
+            path(where, segment('option', option.id)),
+            `option "${option.id}" of question "${question.id}"`,
+            [
+              ['label', option.label],
+              ['reason', option.reason],
+            ],
+            context.order,
+          );
+        }
+      }
+    }
+  }
+
   return found;
 };
 
