@@ -52,6 +52,15 @@
   margin: 0;
   font-weight: 600;
 }
+.linksLabel {
+  margin: 0;
+  font-weight: 600;
+}
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .lesson,
 .template {
   min-height: var(--touch-min);

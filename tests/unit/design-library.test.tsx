@@ -67,19 +67,37 @@ describe('every entry states all six facts', () => {
     }
   });
 
-  it('offers a way to the lesson that teaches each', () => {
+  it('offers a way to every lesson that teaches each, not only the first', () => {
     renderLibrary();
-    const links = screen.getAllByText(messages.t('designs.openLesson'));
-    expect(links.length).toBe(cards.length);
+    // One label per entry, and one link per producing lesson under it. FR-007: a design two
+    // lessons teach keeps both reachable. All six have one today, so the count below is the
+    // assertion that would change the day a second appears rather than quietly hiding it.
+    expect(screen.getAllByText(messages.t('designs.openLesson')).length).toBe(
+      cards.length,
+    );
+    for (const card of cards) {
+      expect(card.lessons.length).toBeGreaterThan(0);
+      for (const lesson of card.lessons) {
+        const link = screen.getByText(lesson.name).closest('a');
+        expect(link?.getAttribute('href')).toBe(lesson.href);
+      }
+    }
   });
 
   it('offers a printable sheet only where one exists', () => {
     renderLibrary();
-    const withSheet = cards.filter((card) => card.templateHref !== undefined);
-    // Both kinds must exist or this assertion proves nothing: four designs have a sheet and two
-    // deliberately have none. A dead control on the two is the failure this guards.
-    expect(withSheet.length).toBeGreaterThan(0);
-    expect(withSheet.length).toBeLessThan(cards.length);
+    const withSheet = cards.filter((card) => card.templates.length > 0);
+    const withoutSheet = cards.filter((card) => card.templates.length === 0);
+    // Both groups must be non-empty or this assertion proves nothing: four designs have a sheet
+    // and two — the colour strip and the figure — deliberately have none. A dead control on those
+    // two is the failure this guards, and it is why whether the control appears is derived from
+    // whether a sheet exists rather than authored (FR-020).
+    expect(withSheet.length).toBe(4);
+    expect(withoutSheet.length).toBe(2);
+    expect(withoutSheet.map((card) => card.id)).toEqual([
+      'fondant-colour-strip',
+      'fondant-figure',
+    ]);
     expect(screen.getAllByText(messages.t('designs.openTemplate')).length).toBe(
       withSheet.length,
     );

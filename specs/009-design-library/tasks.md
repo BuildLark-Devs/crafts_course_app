@@ -152,12 +152,12 @@ it has one — and nothing offers a sheet that does not exist.
 **Independent test**: follow every design's lesson link and confirm it produces that design; follow
 every sheet link and confirm it lands on the sheet; confirm the colour strip and the figure offer none.
 
-- [ ] T070 [US4] Render the lesson link in `src/ui/DesignLibrary.tsx` from the entry's `lessonIds`, with every producing lesson reachable and none hidden (FR-007)
-- [ ] T071 [US4] Add an identifier to `TemplateSheet`'s root element in `src/ui/TemplateSheet.tsx`. **The only thing this feature changes outside its own files**, because a template has no address of its own: spec 008 renders a sheet on the producing lesson's materials page, so the library links there with a fragment
-- [ ] T072 [US4] Render the sheet link **only where `templateIds` is non-empty** (FR-020). Whether the control appears is derived from whether a sheet exists, never authored, so it cannot point at nothing
-- [ ] T073 [P] [US4] Test that the four designs with a sheet offer one and the two without — the colour strip and the figure — offer none. Assert both groups are non-empty first, or the test examines an empty set
-- [ ] T074 [P] [US4] Test that the sheet link's fragment matches the identifier `TemplateSheet` renders, so the two cannot drift apart
-- [ ] T075 [US4] Run `npm run check` and `npm run check:built`. Both green
+- [X] T070 [US4] Render the lesson link in `src/ui/DesignLibrary.tsx` from the entry's `lessonIds`, with every producing lesson reachable and none hidden (FR-007)
+- [X] T071 [US4] Add an identifier to `TemplateSheet`'s root element in `src/ui/TemplateSheet.tsx`. **The only thing this feature changes outside its own files**, because a template has no address of its own: spec 008 renders a sheet on the producing lesson's materials page, so the library links there with a fragment
+- [X] T072 [US4] Render the sheet link **only where `templateIds` is non-empty** (FR-020). Whether the control appears is derived from whether a sheet exists, never authored, so it cannot point at nothing
+- [X] T073 [P] [US4] Test that the four designs with a sheet offer one and the two without — the colour strip and the figure — offer none. Assert both groups are non-empty first, or the test examines an empty set
+- [X] T074 [P] [US4] Test that the sheet link's fragment matches the identifier `TemplateSheet` renders, so the two cannot drift apart
+- [X] T075 [US4] Run `npm run check` and `npm run check:built`. Both green
 
 ---
 

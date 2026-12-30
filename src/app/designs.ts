@@ -2,8 +2,8 @@ import { catalogue, course } from '../content/index';
 import type { LocaleCode, Messages } from '../core/index';
 import { localise } from '../core/index';
 import type { DesignEntry } from '../engine/index';
-import { designEntries } from '../engine/index';
-import type { DesignCard } from '../ui/index';
+import { designEntries, findLesson } from '../engine/index';
+import type { DesignCard, DesignLink } from '../ui/index';
 import { lessonAddress } from './addresses';
 import { assetHref, resolveAsset } from './assets';
 
@@ -67,7 +67,43 @@ export function cardsFor(
       // fails the build before that. Stated rather than assumed.
       throw new Error(`design "${decoration.id}" reached the library with no lesson`);
     }
-    const template = entry.templateIds[0];
+
+    // Every producing lesson, named by its own title (FR-007). The engine decided which they are
+    // and in what order; this only turns each identifier into an address and a name.
+    const lessons: readonly DesignLink[] = entry.lessonIds.map((lessonId) => {
+      const lesson = findLesson(course, lessonId);
+      if (lesson === undefined) {
+        throw new Error(
+          `design "${decoration.id}" names a lesson "${lessonId}" that is not in the course`,
+        );
+      }
+      return {
+        id: lessonId,
+        href: lessonAddress(locale, lessonId),
+        name: localise(lesson.title, locale),
+      };
+    });
+
+    /*
+     * A sheet has no address of its own: spec 008 renders it on the materials page of the lesson
+     * that teaches it, so a link is that page plus the template's identifier as a fragment. The
+     * identifier is the same string `TemplateSheet` puts on its root element, which is why the two
+     * cannot drift apart — there is no second convention to keep in step.
+     *
+     * The page linked to is the lesson that *declares* the template, which spec 008's
+     * `R-TEMPLATE-NOT-FOR-LESSON` ties to the decoration the lesson produces.
+     */
+    const templates: readonly DesignLink[] = entry.templateIds.map((templateId) => {
+      const lessonId =
+        entry.lessonIds.find((candidate) =>
+          findLesson(course, candidate)?.templates.includes(templateId),
+        ) ?? firstLesson;
+      return {
+        id: templateId,
+        href: `${lessonAddress(locale, lessonId)}#${templateId}`,
+        name: nameOf(catalogue.templates, templateId, locale),
+      };
+    });
 
     return {
       id: decoration.id,
@@ -96,13 +132,10 @@ export function cardsFor(
           .map((material) => nameOf(catalogue.materials, material, locale))
           .join(', '),
       }),
-      lessonHref: lessonAddress(locale, firstLesson),
-      lessonLabel: messages.t('designs.openLesson'),
-      templateHref:
-        template === undefined
-          ? undefined
-          : `${lessonAddress(locale, firstLesson)}#${template}`,
-      templateLabel: messages.t('designs.openTemplate'),
+      lessons,
+      lessonsLabel: messages.t('designs.openLesson'),
+      templates,
+      templatesLabel: messages.t('designs.openTemplate'),
       // Phase 8 derives this in the browser: the store is client-side and this runs at build time.
       made: false,
       madeLabel: messages.t('designs.made'),

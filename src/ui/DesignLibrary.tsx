@@ -13,6 +13,13 @@ import styles from './designs.module.css';
  * identifier the filter compares, because comparing the labels would make filtering depend on the
  * language the page is in.
  */
+/** Somewhere an entry leads: a lesson, or a printable sheet. Named by the thing itself. */
+export interface DesignLink {
+  readonly id: string;
+  readonly href: string;
+  readonly name: string;
+}
+
 export interface DesignCard {
   readonly id: string;
   readonly name: string;
@@ -28,11 +35,19 @@ export interface DesignCard {
   /** Present only when the decoration is inedible: spec 006's wording, reused and never re-worded. */
   readonly chokingWarning: string | undefined;
   readonly materialsLabel: string;
-  readonly lessonHref: string;
-  readonly lessonLabel: string;
-  /** Absent for the two designs that deliberately have no printable sheet. */
-  readonly templateHref: string | undefined;
-  readonly templateLabel: string;
+  /**
+   * Every lesson that produces the design, never only the first.
+   *
+   * FR-007: a design two lessons teach appears once and both lessons stay reachable from it. One
+   * link would make the entry a lie about where the design is taught, and nothing in the model says
+   * a decoration has one producing lesson — all six do today, which is precisely why a list is the
+   * shape to build now rather than the day a second one appears.
+   */
+  readonly lessons: readonly DesignLink[];
+  readonly lessonsLabel: string;
+  /** Empty for the two designs that deliberately have no printable sheet. */
+  readonly templates: readonly DesignLink[];
+  readonly templatesLabel: string;
   readonly made: boolean;
   readonly madeLabel: string;
 }
@@ -170,14 +185,36 @@ export function DesignLibrary({
               )}
               <p className={styles.craft}>{design.craftLabel}</p>
               <p className={styles.difficulty}>{design.difficultyLabel}</p>
-              <a className={styles.lesson} href={design.lessonHref}>
-                {design.lessonLabel}
-              </a>
+              {/*
+                A link per producing lesson, named by the lesson rather than by a label repeated
+                once per link. Two links reading "learn to make it" would leave a learner to guess
+                which lesson is which; the label above them says what the list is for, and each
+                link says where it goes.
+              */}
+              <p className={styles.linksLabel}>{design.lessonsLabel}</p>
+              <ul className={styles.links}>
+                {design.lessons.map((lesson) => (
+                  <li key={lesson.id}>
+                    <a className={styles.lesson} href={lesson.href}>
+                      {lesson.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               {/* Only where a sheet exists. Two designs have none, and a dead control would lie. */}
-              {design.templateHref === undefined ? null : (
-                <a className={styles.template} href={design.templateHref}>
-                  {design.templateLabel}
-                </a>
+              {design.templates.length === 0 ? null : (
+                <>
+                  <p className={styles.linksLabel}>{design.templatesLabel}</p>
+                  <ul className={styles.links}>
+                    {design.templates.map((template) => (
+                      <li key={template.id}>
+                        <a className={styles.template} href={template.href}>
+                          {template.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
             </li>
           ))}

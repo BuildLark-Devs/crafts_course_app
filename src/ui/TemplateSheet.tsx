@@ -73,7 +73,22 @@ export function TemplateSheet({
   barrier,
 }: TemplateSheetProps): ReactElement {
   return (
-    <section className={`${styles.sheet} print-sheet`} aria-labelledby={`template-${id}`}>
+    /*
+      **The identifier is the template's own, and that is the one thing this feature changes outside
+      its own files.** A template has no address: spec 008 renders a sheet on the materials page of
+      the lesson that teaches it, so the design library can only reach one as a fragment of that
+      page. Naming the root with the template identifier itself means the library builds the fragment
+      from the same string the content declares, rather than from a convention the two files would
+      have to agree on and could drift apart over.
+
+      The heading keeps `template-${id}` for `aria-labelledby`: two elements cannot share one
+      identifier, and the accessible name was here first.
+    */
+    <section
+      id={id}
+      className={`${styles.sheet} print-sheet`}
+      aria-labelledby={`template-${id}`}
+    >
       <h3 id={`template-${id}`}>{name}</h3>
       <p>{use}</p>
 
