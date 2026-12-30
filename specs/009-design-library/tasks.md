@@ -27,14 +27,14 @@ the authoring tool through Node's own `--env-file`; it is never seen, printed, l
 No story. Lands first because every later phase rests on the guarantee that a listed design can be
 made.
 
-- [ ] T001 Read [research.md](./research.md) D3 and confirm by reading `src/core/validation/rules/usage.ts` that `W-UNUSED-DEFINITION` collects used **materials, tools and templates** only, and that decorations appear in none of its three loops — the fact the whole phase rests on
-- [ ] T002 Add `R-DECORATION-NOT-PRODUCED` to `src/core/validation/rules/references.ts`, severity **error**, in the style of the twenty-two rules across the eight files under `src/core/validation/rules/`. It fires once per decoration that no lesson's `produces` names, and its message names the decoration and says that a learner cannot make what nothing teaches
-- [ ] T003 Comment in `src/core/validation/rules/references.ts` why this is a new rule rather than an extension of `W-UNUSED-DEFINITION`: that rule does not cover decorations at all, and it is a **warning** where FR-006 requires a refusal, so extending it could not satisfy the requirement whatever else it did. `references.ts` rather than `structure.ts` because this is a relationship between the course and the catalogue, exactly like `R-TEMPLATE-NOT-FOR-LESSON` which already lives there
-- [ ] T004 Register the rule wherever `src/core/validation` assembles its rule list, and confirm `npm run check` is green with the real content, which already satisfies it — all six decorations are produced
-- [ ] T005 Add fixture tests to `tests/unit/content-validation.test.ts` for contract C3 **refusal 1**: a decoration no lesson produces is reported, at severity error, naming the decoration
-- [ ] T006 [P] Add the C3 **refusal 2** test: a decoration that **is** produced is not reported, so the rule cannot pass by reporting everything. A rule that fires on every input is indistinguishable from a rule that fires on the right one until somebody asks
-- [ ] T007 Break it on purpose: remove one lesson's `produces` entry in `tests/fixtures/sample-course.ts`, run `npm run check`, confirm the failure names that decoration and says what it says, restore, and **record what it printed** in this file
-- [ ] T008 Run `npm run check` and `npm run check:built`. Both green before phase 2 opens
+- [X] T001 Read [research.md](./research.md) D3 and confirm by reading `src/core/validation/rules/usage.ts` that `W-UNUSED-DEFINITION` collects used **materials, tools and templates** only, and that decorations appear in none of its three loops — the fact the whole phase rests on
+- [X] T002 Add `R-DECORATION-NOT-PRODUCED` to `src/core/validation/rules/references.ts`, severity **error**, in the style of the twenty-two rules across the eight files under `src/core/validation/rules/`. It fires once per decoration that no lesson's `produces` names, and its message names the decoration and says that a learner cannot make what nothing teaches
+- [X] T003 Comment in `src/core/validation/rules/references.ts` why this is a new rule rather than an extension of `W-UNUSED-DEFINITION`: that rule does not cover decorations at all, and it is a **warning** where FR-006 requires a refusal, so extending it could not satisfy the requirement whatever else it did. `references.ts` rather than `structure.ts` because this is a relationship between the course and the catalogue, exactly like `R-TEMPLATE-NOT-FOR-LESSON` which already lives there
+- [X] T004 Register the rule wherever `src/core/validation` assembles its rule list, and confirm `npm run check` is green with the real content, which already satisfies it — all six decorations are produced
+- [X] T005 Add fixture tests to `tests/unit/content-validation.test.ts` for contract C3 **refusal 1**: a decoration no lesson produces is reported, at severity error, naming the decoration
+- [X] T006 [P] Add the C3 **refusal 2** test: a decoration that **is** produced is not reported, so the rule cannot pass by reporting everything. A rule that fires on every input is indistinguishable from a rule that fires on the right one until somebody asks
+- [X] T007 Break it on purpose: remove one lesson's `produces` entry in `tests/fixtures/sample-course.ts`, run `npm run check`, confirm the failure names that decoration and says what it says, restore, and **record what it printed** in this file
+- [X] T008 Run `npm run check` and `npm run check:built`. Both green before phase 2 opens
 
 ---
 

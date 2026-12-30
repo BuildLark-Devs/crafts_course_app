@@ -178,8 +178,49 @@ const templatesMatchTheirLesson: Rule = (
   return found;
 };
 
+/**
+ * A decoration no lesson produces.
+ *
+ * **A new rule rather than an extension of `W-UNUSED-DEFINITION`, for two separate reasons.** That
+ * rule does not cover decorations at all: it walks the lessons collecting used materials, tools and
+ * templates, and reports catalogue entries nothing requires for those three kinds only. Its one loop
+ * over decorations reads their materials and reports nothing. So a decoration nothing produces was
+ * invisible to every rule in this directory. And it is a *warning*, where FR-006 requires the build
+ * to refuse — so extending it could not have satisfied the requirement whatever else it did.
+ *
+ * It lives here rather than in `structure.ts` because this is a relationship between the course and
+ * the catalogue, exactly like `R-TEMPLATE-NOT-FOR-LESSON` above it. A structure rule reads one
+ * entity; this one needs the course walked.
+ *
+ * The name matches the field it reads, `produces`, so that somebody grepping for the failure finds
+ * the declaration that causes it.
+ */
+const decorationsAreProduced: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
+  const produced = new Set<string>();
+  for (const { lesson } of walkLessons(bundle)) {
+    for (const decoration of lesson.produces) produced.add(decoration);
+  }
+
+  const found: Diagnostic[] = [];
+  let order = CATALOGUE_ORDER_BASE;
+  for (const decoration of bundle.catalogue.decorations) {
+    if (produced.has(decoration.id)) continue;
+    order += 1;
+    found.push({
+      rule: 'R-DECORATION-NOT-PRODUCED',
+      path: cataloguePath('decoration', decoration.id),
+      message: `decoration "${decoration.id}" is defined and no lesson produces it. A learner cannot make what nothing teaches, so it must not reach the design library.`,
+      severity: 'error',
+      order,
+    });
+  }
+
+  return found;
+};
+
 export const referenceRules: readonly Rule[] = [
   uniqueIds,
   resolvableReferences,
   templatesMatchTheirLesson,
+  decorationsAreProduced,
 ];

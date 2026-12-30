@@ -280,6 +280,27 @@ describe('template rules', () => {
     expectNoErrors(bundle);
   });
 
+  /*
+   * R-DECORATION-NOT-PRODUCED, spec 009's FR-006.
+   *
+   * The library promises a learner can make what it shows, and this rule is what makes that promise
+   * enforced rather than trusted. Before it, a decoration nothing produces was invisible to every
+   * rule here: `W-UNUSED-DEFINITION` reports unused materials, tools and templates, and decorations
+   * appear in none of its three reporting loops.
+   */
+  it('R-DECORATION-NOT-PRODUCED names a decoration no lesson produces', () => {
+    const bundle = mutate((draft) => {
+      // Stop the only lesson that makes it from making it.
+      lessonAt(draft, 0).produces = [];
+    });
+    expectRule(bundle, 'R-DECORATION-NOT-PRODUCED', ['fondant-rose']);
+  });
+
+  it('accepts a decoration some lesson produces', () => {
+    // The positive half. Without it the rule could report every decoration in the catalogue and this
+    // suite would still be green, which is the shape of a rule that looks like it works.
+    expectNoErrors(mutate(() => {}));
+  });
   it('R-DANGLING-REF fires for a step naming a template nothing declares', () => {
     const bundle = mutate((draft) => {
       at(lessonAt(draft, 0).steps, 0, 'a step').template = 'no-such-sheet';
