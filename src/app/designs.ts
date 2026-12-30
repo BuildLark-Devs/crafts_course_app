@@ -136,8 +136,20 @@ export function cardsFor(
       lessonsLabel: messages.t('designs.openLesson'),
       templates,
       templatesLabel: messages.t('designs.openTemplate'),
-      // Phase 8 derives this in the browser: the store is client-side and this runs at build time.
-      made: false,
+      /*
+       * **No `made` flag, and research D8 is corrected rather than implemented.**
+       *
+       * D8 said this layer would read the record with spec 007's reader and pass a set of made
+       * identifiers in. It cannot: the site is fully pre-rendered with no server at runtime, so
+       * this function runs at build time, before any learner exists, where there is no storage to
+       * read. Done that way the flag is `false` for every design, for every learner, forever —
+       * which was built and confirmed rather than argued: the mark appeared nowhere in the markup
+       * of `out/en/designs.html`, only six times inside its script payload as a label nothing used.
+       *
+       * What this layer does own is the mapping. Each card already carries every producing lesson's
+       * identifier for FR-007, so the component has what it needs to reduce FR-021a in the browser,
+       * and nothing here has to know what a learner has done.
+       */
       madeLabel: messages.t('designs.made'),
     };
   });

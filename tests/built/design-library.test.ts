@@ -83,6 +83,16 @@ describe('a learner with no scripts gets the whole library and no dead control',
     expect(visible).not.toContain(CATALOGUES[locale]['designs.clearFilters']);
   });
 
+  it.each(LOCALE_CODES)('%s claims nothing about what the learner has made', (locale) => {
+    /*
+     * The built page is made before any learner exists, so a mark in its markup could only be a
+     * guess. This is also the evidence for the deviation from research D8 recorded in the plan:
+     * deriving the mark in `src/app` put the label six times into the script payload and never once
+     * into the markup, because there is no storage to read at build time.
+     */
+    expect(markup(designsPage(locale))).not.toContain(CATALOGUES[locale]['designs.made']);
+  });
+
   it.each(LOCALE_CODES)('%s ships every design, unnarrowed', (locale) => {
     // The coverage guard before the property: a page with no designs would satisfy "no dead control"
     // perfectly and would also be useless. Six is what the catalogue declares.

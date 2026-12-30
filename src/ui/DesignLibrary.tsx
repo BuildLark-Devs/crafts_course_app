@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
 import styles from './designs.module.css';
+import { readRecord, subscribeToProgress } from './lesson-progress';
 
 /**
  * One design, with every string already resolved.
@@ -48,7 +49,6 @@ export interface DesignCard {
   /** Empty for the two designs that deliberately have no printable sheet. */
   readonly templates: readonly DesignLink[];
   readonly templatesLabel: string;
-  readonly made: boolean;
   readonly madeLabel: string;
 }
 
@@ -96,6 +96,42 @@ export function DesignLibrary({
   useEffect(() => {
     setReady(true);
   }, []);
+
+  /*
+   * **What the learner has made, read here and derived nowhere else.**
+   *
+   * Research D8 put this derivation in `src/app`, and it cannot live there: that layer runs at
+   * build time, before any learner exists, so the flag would be `false` for everyone forever. The
+   * deviation and the evidence are recorded in the plan. The mapping from a design to the lessons
+   * that teach it does come from `src/app` — it is already on the card for FR-007 — so this only
+   * reduces it.
+   *
+   * FR-021a: **any** producing lesson finished means made, which is the same `some` over the same
+   * identifiers that FR-005's easiest difficulty reduces in the engine.
+   *
+   * **It reads and never writes.** Spec 007 owns the key, the shape version, the merging and the
+   * clearing; this adds no storage code. `subscribeToProgress` is spec 007's own listener, so
+   * finishing a lesson in another tab removes nothing and updates this one.
+   */
+  const [made, setMade] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    const look = (): void => {
+      const record = readRecord();
+      setMade(
+        new Set(
+          designs
+            .filter((design) =>
+              design.lessons.some(
+                (lesson) => record?.lessons[lesson.id]?.finished === true,
+              ),
+            )
+            .map((design) => design.id),
+        ),
+      );
+    };
+    look();
+    return subscribeToProgress(look);
+  }, [designs]);
 
   const shown = designs.filter(
     (design) =>
@@ -176,7 +212,9 @@ export function DesignLibrary({
                 width={design.imageWidth}
               />
               <h3 className={styles.name}>{design.name}</h3>
-              {design.made ? <p className={styles.made}>{design.madeLabel}</p> : null}
+              {made.has(design.id) ? (
+                <p className={styles.made}>{design.madeLabel}</p>
+              ) : null}
               {/* The material and whether it is edible: principle VI, on every entry. */}
               <p className={styles.materials}>{design.materialsLabel}</p>
               <p className={styles.edibility}>{design.edibilityLabel}</p>

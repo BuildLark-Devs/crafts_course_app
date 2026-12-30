@@ -168,13 +168,13 @@ every sheet link and confirm it lands on the sheet; confirm the colour strip and
 **Independent test**: finish a lesson, confirm its design is marked and no other is; clear progress
 and confirm every mark is gone.
 
-- [ ] T076 [US5] **Before editing anything**, run `tests/unit/progress-store.test.ts` and confirm it passes. It scans the stored bytes for anything resembling a date, an epoch or a field named for a clock
-- [ ] T077 [US5] Derive the made set in `src/app/designs.ts` from spec 007's existing reader, mapping finished lessons to designs through the entries' `lessonIds`. **Build no storage code**: spec 007 already provides the reader, the shape version and the clearing
-- [ ] T078 [US5] Implement FR-021a — any producing lesson finished means made — as the same reduction as FR-005's easiest difficulty, over the same `lessonIds`
-- [ ] T079 [US5] Render the mark in `src/ui/DesignLibrary.tsx` from the plain set, using `designs.made`
-- [ ] T080 [P] [US5] Test that a finished lesson marks its design and no other, that clearing removes every mark, and that a learner with no stored record sees a working library claiming nothing
-- [ ] T081 [US5] Run `tests/unit/progress-store.test.ts` again and confirm it **passes untouched**. `git diff --stat` on that file must be empty. If it fails, something wrote to the record and the fix is the derivation, **never the test**
-- [ ] T082 [US5] Run `npm run check` and `npm run check:built`. Both green
+- [X] T076 [US5] **Before editing anything**, run `tests/unit/progress-store.test.ts` and confirm it passes. It scans the stored bytes for anything resembling a date, an epoch or a field named for a clock
+- [X] T077 [US5] Derive the made set in `src/app/designs.ts` from spec 007's existing reader, mapping finished lessons to designs through the entries' `lessonIds`. **Build no storage code**: spec 007 already provides the reader, the shape version and the clearing
+- [X] T078 [US5] Implement FR-021a — any producing lesson finished means made — as the same reduction as FR-005's easiest difficulty, over the same `lessonIds`
+- [X] T079 [US5] Render the mark in `src/ui/DesignLibrary.tsx` from the plain set, using `designs.made`
+- [X] T080 [P] [US5] Test that a finished lesson marks its design and no other, that clearing removes every mark, and that a learner with no stored record sees a working library claiming nothing
+- [X] T081 [US5] Run `tests/unit/progress-store.test.ts` again and confirm it **passes untouched**. `git diff --stat` on that file must be empty. If it fails, something wrote to the record and the fix is the derivation, **never the test**
+- [X] T082 [US5] Run `npm run check` and `npm run check:built`. Both green
 
 ---
 
