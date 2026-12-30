@@ -35,13 +35,17 @@ export type TemplateFigure = LocalisedText;
  * `tests/unit/template-files.test.ts` asserts it on the bytes. A sheet without it would be a sheet
  * with no way to find out whether it printed at the size it claims.
  *
- * The inch value is given to two places, which is as precise as any domestic ruler. The sheet itself
- * carries only `100 mm`: one file serves both locales, a word on it would be a translation that
- * cannot happen, and the decimal separator differs — 3.94 against 3,94 — so the inches belong in the
- * page text, where each language writes them its own way.
+ * The inch value is given to two places, which is as precise as any domestic ruler. **A number and
+ * not a string**, so that the i18n layer formats it with `Intl.NumberFormat` for the reader's locale:
+ * English gets 3.94 and Spanish 3,94. Passing it as a string shipped an English decimal point to
+ * Spanish readers, which reading both halves side by side is what found.
+ *
+ * The sheet itself carries only `100 mm`. One file serves both locales, so a word on it would be a
+ * translation that cannot happen, and this is exactly why the inches live in the page text instead:
+ * there, each language writes them its own way.
  */
 export const SQUARE_MM = 100;
-export const SQUARE_INCHES = '3.94';
+export const SQUARE_INCHES = 3.94;
 
 interface TemplateBase {
   readonly id: EntityId;

@@ -83,8 +83,14 @@ describe.each(TEMPLATES.map((template) => [template.id, template] as const))(
     });
 
     it('draws in black and nothing else', () => {
-      // Home printers are often monochrome and ink is expensive. Anything else would make a
-      // distinction that a black-and-white print cannot show (FR-031, FR-032).
+      /*
+       * FR-031 and FR-032. Home printers are often monochrome and ink is expensive, so a template
+       * drawn in colour would make a distinction a black-and-white print cannot show.
+       *
+       * This is the half of user story 5 a gate can hold: that no colour is *declared*. Whether a
+       * person can tell five silhouettes apart on a draft mono print is quickstart §8, because
+       * jsdom does no printing.
+       */
       const colours = [...svg.matchAll(/(?:fill|stroke)\s*=\s*"([^"]+)"/g)].map(
         (match) => match[1],
       );

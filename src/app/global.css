@@ -82,16 +82,24 @@ html {
   /*
    * Only the sheet. Everything else on the page is navigation and explanation a learner has already
    * read; printing it would waste the paper the template needs.
+   *
+   * **One rule, and it took a real browser to get right.** The first version hid every direct child
+   * of `body` that was not `.print-root` — a class that did not exist anywhere, so it hid `main`,
+   * and the sheet lives inside `main`. Printing would have produced a blank page. Adding the class
+   * would not have fixed it either: the sheet sits two levels down, so hiding `main`'s other
+   * children would still have hidden the wrapper holding it.
+   *
+   * So the rule asks the question that actually matters at any depth: hide anything that is neither
+   * a sheet, nor inside one, nor an ancestor of one. `:has()` is what makes "ancestor of one"
+   * expressible in CSS, and it was confirmed in a browser rather than assumed.
    */
-  body > *:not(.print-root),
-  .print-root > *:not(.print-sheet),
+  body *:not(:has(.print-sheet)):not(.print-sheet):not(.print-sheet *),
   [data-print="omit"] {
     display: none !important;
   }
 
   body,
-  main,
-  .print-root {
+  main {
     margin: 0;
     padding: 0;
     max-width: none;

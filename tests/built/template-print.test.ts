@@ -163,6 +163,26 @@ describe('a printable sheet in a built step page', () => {
     expect(pages.length, 'no built page carries a printable sheet').toBeGreaterThan(0);
   });
 
+  it('finds pages carrying BOTH a precaution and a sheet', () => {
+    /*
+     * The one that could silently examine nothing.
+     *
+     * Exactly one step in the course has both: the one that cuts a disc with a craft knife,
+     * which is a blade hazard and also the step its outline is for. That is two built pages,
+     * one per locale. If content ever changes so that no step has both, the assertion below
+     * would pass over an empty list and look exactly like a real pass — spec 005's lesson,
+     * and the reason `out/ NOT SCANNED` exists.
+     *
+     * So the coverage is asserted before the property is. If this fails, the next test
+     * proves nothing, and somebody must look at why no step offers a sheet beside a warning.
+     */
+    const both = pages.filter(({ html }) => html.includes('precaution'));
+    expect(
+      both.length,
+      'no built page carries a precaution and a sheet, so the next assertion examines nothing',
+    ).toBeGreaterThan(0);
+  });
+
   it('never places a sheet before a precaution on the same page', () => {
     const offenders: string[] = [];
     for (const { path, html } of pages) {
@@ -184,6 +204,60 @@ describe('a printable sheet in a built step page', () => {
       if (instruction < 0) continue;
       const sheet = html.indexOf('print-sheet');
       if (sheet > instruction) offenders.push(path);
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
+/**
+ * That printing does not hide the thing being printed.
+ *
+ * **This test exists because a real browser found a blank page.** The first print rule hid every
+ * direct child of `body` that was not `.print-root` — a class nothing ever carried — so it hid
+ * `main`, and every sheet lives inside `main`. Every other gate was green: the stylesheet declared
+ * `@page`, named no paper size, set the right margin, and released the drawing's width. None of
+ * them asked whether the sheet would still be on the page.
+ *
+ * jsdom does no layout and no print media, so this cannot check a rendered page. What it can check
+ * is that the rule is not written in a way that contradicts itself: whatever is hidden must be
+ * expressed so that a sheet, its contents and its ancestors survive.
+ */
+describe('the print rule does not hide the sheet', () => {
+  const css = builtCss();
+
+  it('never hides an element merely for being a child of the body', () => {
+    // The shape of the bug: `body > *:not(X)` where X is a class no ancestor carries. Any rule that
+    // hides direct children of body by structure will hide `main` and everything in it.
+    expect(css).not.toMatch(/body>\*:not\([^)]*\)\{[^}]*display:none/);
+  });
+
+  it('exempts a sheet, its contents and its ancestors from being hidden', () => {
+    // `:has(.print-sheet)` is how "is an ancestor of a sheet" becomes expressible. Without it, no
+    // selector that hides by descent can spare the wrapper the sheet sits in.
+    const hidesInPrint = css.includes('display:none');
+    expect(hidesInPrint, 'the print rule hides nothing at all').toBe(true);
+    expect(css).toContain(':has(.print-sheet)');
+    expect(css).toContain(':not(.print-sheet)');
+  });
+
+  it('keeps a sheet out of no-print territory on every built page', () => {
+    // The other half, on the pages themselves: a sheet must never sit inside something marked
+    // `data-print="omit"`, which is how the scale text is kept off the paper.
+    const pages: string[] = [];
+    const walk = (directory: string): void => {
+      for (const entry of readdirSync(directory, { withFileTypes: true })) {
+        const path = join(directory, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith('.html')) pages.push(path);
+      }
+    };
+    walk('out');
+    const offenders: string[] = [];
+    for (const page of pages) {
+      const html = readFileSync(page, 'utf8');
+      for (const omitted of html.matchAll(/data-print="omit"[\s\S]{0,4000}?<\/div>/g)) {
+        if (omitted[0].includes('print-sheet')) offenders.push(page);
+      }
     }
     expect(offenders).toEqual([]);
   });

@@ -467,7 +467,7 @@ export const ASSETS = [
     format: 'svg',
     width: 124,
     height: 136,
-    bytes: 1125,
+    bytes: 1136,
     origin: 'drawn',
   },
   {

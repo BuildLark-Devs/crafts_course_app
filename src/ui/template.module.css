@@ -17,14 +17,26 @@
 }
 
 /*
- * The drawing is sized in millimetres by an inline style, so this rule only keeps it from
- * overflowing a narrow screen. `max-width` rather than `width`: overriding the declared size with a
- * proportion is exactly the mistake this feature exists to prevent, and it must not happen on
- * screen either, where a learner judges whether the sheet looks right before printing it.
+ * The drawing is sized in millimetres by an inline style, which the print stylesheet needs and which
+ * must survive into the printed page.
+ *
+ * **The `!important` is load-bearing and was found in a real browser at 375 pixels.** An inline
+ * style beats a stylesheet, so `height: auto` here lost to the inline `height: 136mm` while
+ * `max-width: 100%` still capped the width — and the drawing rendered 343 by 514 instead of keeping
+ * its 0.912 ratio. A learner judging the sheet on screen would have been looking at a squashed
+ * shape. Scoped to `screen` so the millimetres are untouched on paper, which is where they matter.
+ *
+ * `max-width` rather than `width`: overriding the declared size with a proportion is the mistake
+ * this whole feature exists to prevent, and it must not happen on screen either.
  */
+@media screen {
+  .drawing {
+    max-width: 100%;
+    height: auto !important;
+  }
+}
+
 .drawing {
-  max-width: 100%;
-  height: auto;
   background: #fff;
   border: 1px solid #d8d2cc;
 }

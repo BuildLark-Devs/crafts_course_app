@@ -90,3 +90,39 @@ paper. Research D10 carries the full table; these are the rows that matter most.
 | [data-model.md](data-model.md) | the template union, the new origin, the file contract, the layers |
 | [contracts/template-sheet.md](contracts/template-sheet.md) | C1 to C7, including the nine refusals |
 | [quickstart.md](quickstart.md) | eight scenarios, and what only paper can show |
+
+## Deviations from this plan, and what caused each
+
+Recorded in the style of specs 005 to 007. Seven, and four of them were found by breaking something
+or by opening a real browser rather than by reasoning.
+
+| # | The plan said | What happened |
+| --- | --- | --- |
+| 1 | `templates` becomes a required field of `ContentBundle` | **It already was**, through `Catalogue.templates`, declared by spec 002 with an empty list whose derived `DeclaredTemplateId` was therefore `never`. So this spec extended spec 002's `Template` rather than inventing a parallel one, and the type gained `kind`, `decoration`, `widthMm`, `heightMm` and `figures` while keeping `id`, `name` and `asset` |
+| 2 | Drawings live at `public/template/` | `assetFiles` scans only `public/assets/<kind>/`, so a template anywhere else would be invisible to the manifest meant to declare it. Corrected in tasks.md before implementation |
+| 3 | `TemplateSheet` takes `Messages` | It had to become a client component, because printing is something only a browser can start, and `Messages` holds functions that cannot cross that boundary — the rule spec 004 settled. Every string now arrives resolved as a `labels` object |
+| 4 | `SQUARE_MM` and `SQUARE_INCHES` live in `src/ui` | **The surface test caught it**: exporting them took the shared surface from twelve names to fourteen. They are not components but facts about the template contract, so they moved to `src/core/content/template.ts` beside the contract they describe |
+| 5 | `tests/built/precaution-order.test.ts` is this phase's safety check and fails when the block moves above the precaution | **It passes.** It asserts precaution-before-instruction, a relation moving the template does not disturb, and it never could have failed. Six unit tests caught the break; no built test did. FR-024's built half was written in `tests/built/template-print.test.ts`, and the existing test stayed untouched |
+| 6 | The print rule hides everything that is not the sheet | **It hid the sheet too.** `body > *:not(.print-root)` named a class nothing carried, so it hid `main`, and every sheet lives inside `main`. Printing would have produced a blank page with every gate green. Found by opening the page in a browser and asking what `.print-root` matched. The rule now uses `:has()` to spare ancestors, and a built test reproduces the failure |
+| 7 | The drawing is capped at `max-width: 100%` on screen | At 375 pixels it rendered 343 by 514 instead of keeping its 0.912 ratio: an inline style beats a stylesheet, so the inline `height: 136mm` survived while the width was capped. `height: auto !important`, scoped to `screen`. Also found in the browser |
+
+Two further things the walk through the content exposed rather than the plan predicting them. No
+*step* named a template, so the engine's new block kind was unreachable and the built check would
+have had nothing to examine; three steps now name their sheet. And the cold porcelain lesson has no
+step that uses one, because it makes the paste and ends with wrapping it — so its sheet is listed on
+the materials page and shown in no step, which is recorded in the content rather than fixed.
+
+## What was verified by hand, and what it showed
+
+The quickstart's browser scenarios, run against the dev server on 2026-12-30.
+
+| | Result |
+| --- | --- |
+| §1, materials page and step | The flower outline is listed on the materials page with its kind sentence, both safety sentences, all four scale sentences, the print control and the download link. In the step it sits between the image and the instruction |
+| True scale on screen | 468.656 px for 124 mm, which is 3.78 px/mm — exactly 96 dpi. The drawing renders at the millimetres it declares |
+| §3, the downloaded file | Carries the 100 × 100 square, the label `100 mm`, `width="124mm" height="136mm" viewBox="0 0 124 136"`, and only `#000` and `none` |
+| §4, the size guide | Reads *Apoya cada pieza sobre su contorno hasta que coincida*, names all five silhouettes, and says nothing about cutting |
+| §5, ink and food | The three fondant sheets carry both sentences; the cold porcelain sheet carries neither |
+| Mobile, 375 px | No horizontal scroll; print control 179 × 46, download link 158 × 44, both above the 44-pixel floor. The squashed drawing was found here and fixed |
+| **Printing** | **Not run.** §2 and §8 need paper and a printer, and §2 is the one that settles SC-002 and SC-003. The maintainer's |
+| §7, reading both halves | Every pair carries the same force, and FR-015's trap survives in both — the Spanish *nunca contra nada que esté impreso en la misma hoja* is if anything firmer. **It also found a real defect no gate could**: `SQUARE_INCHES` was a string, so Spanish readers were shown `3.94` where Spanish writes `3,94`. It is now a number, which the i18n layer formats per locale, with a test each way |

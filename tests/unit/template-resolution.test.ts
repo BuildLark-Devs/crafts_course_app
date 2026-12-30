@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { content } from '../../src/app/content';
 import { sheetFor } from '../../src/app/template-sheet';
+import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import { createMessages } from '../../src/core/index';
 
@@ -128,5 +129,86 @@ describe('the four sheets, by name', () => {
       ES_MESSAGES['template.sizeGuideUse'],
     );
     expect(sheetOf('fondant-disc-template').use).toBe(ES_MESSAGES['template.outlineUse']);
+  });
+});
+
+/**
+ * User story 5, the half that is not about ink.
+ *
+ * FR-032: no distinction a template makes may depend on colour alone. The file test asserts that
+ * nothing but black and `none` is declared, which settles it for the drawing. This settles it for the
+ * *kind*: an outline and a size guide must be told apart by what the sheet and the page say, never
+ * by a colour, a stroke style or anything else a monochrome printer flattens.
+ */
+describe('telling an outline from a size guide', () => {
+  it('is done with words, which survive a black-and-white printer', () => {
+    const outline = sheetFor('fondant-disc-template', 'es', messages);
+    const guide = sheetFor('fondant-shape-set-template', 'es', messages);
+    expect(outline.use).not.toBe(guide.use);
+    // Both are sentences from the catalogue. Neither is a colour, an icon or a border.
+    expect(outline.use.length).toBeGreaterThan(0);
+    expect(guide.use.length).toBeGreaterThan(0);
+  });
+
+  it('is also visible in the figure list, which an outline does not have', () => {
+    // A second, independent signal, and also words: a size guide names its silhouettes.
+    expect(sheetFor('fondant-shape-set-template', 'es', messages).figures).not.toEqual(
+      [],
+    );
+    expect(sheetFor('fondant-disc-template', 'es', messages).figures).toEqual([]);
+  });
+
+  it('never depends on the drawing alone', () => {
+    // The two outlines are near-identical circles and the guide is five shapes, so a learner who
+    // could only see the drawing might guess right — but they are never asked to. Every sheet says
+    // in words what it is for.
+    for (const id of [
+      'fondant-disc-template',
+      'porcelain-disc-template',
+      'fondant-cut-flower-template',
+      'fondant-shape-set-template',
+    ]) {
+      expect(sheetFor(id, 'es', messages).use).toMatch(/\S/);
+    }
+  });
+});
+
+/**
+ * The inches, written the way each language writes them.
+ *
+ * Found by reading both halves side by side rather than by a gate: `SQUARE_INCHES` was a string, so
+ * Spanish readers were shown an English decimal point. The i18n layer already formats numbers with
+ * `Intl.NumberFormat` for the locale, so the fix was to pass a number — which is why the layer
+ * formats numbers at all.
+ */
+describe('the measuring square in words', () => {
+  it('writes the inches with the separator the locale uses', () => {
+    const spanish = sheetFor('fondant-disc-template', 'es', messages).labels.checkSquare;
+    expect(spanish).toContain('3,94');
+    expect(spanish).not.toContain('3.94');
+  });
+
+  it('writes them the English way in English', () => {
+    const english = sheetFor(
+      'fondant-disc-template',
+      'en',
+      createMessages('en', EN_MESSAGES),
+    ).labels.checkSquare;
+    expect(english).toContain('3.94');
+    expect(english).not.toContain('3,94');
+  });
+
+  it('states one hundred millimetres in both, which is the number on the sheet', () => {
+    for (const [locale, catalogue] of [
+      ['es', ES_MESSAGES],
+      ['en', EN_MESSAGES],
+    ] as const) {
+      const said = sheetFor(
+        'fondant-disc-template',
+        locale,
+        createMessages(locale, catalogue),
+      ).labels.checkSquare;
+      expect(said).toContain('100');
+    }
   });
 });

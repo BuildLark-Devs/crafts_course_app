@@ -207,3 +207,60 @@ Added by spec 007. The facts that are easy to get wrong:
 - **`scripts/check-no-exfiltration.mjs` scans `src/`, not `out/`,** for network primitives. Next.js's
   own runtime contains `fetch`, so a scan of the built output would have to pass something it cannot
   distinguish from an exfiltration. It is an argument from absence over this project's own code.
+
+## Printable templates
+
+Added by spec 008. The facts that are easy to get wrong:
+
+- **One user unit is one millimetre, and everything else follows.** A template declares `widthMm`;
+  its file declares `width="<n>mm"`, `height="<m>mm"` and `viewBox="0 0 <n> <m>"`. From that single
+  line the drawing is provably its declared size at natural scale, the measuring square is literally
+  `100` wide, and a declaration that disagrees with its drawing is a string comparison away from
+  being caught. Break any of the three and `tests/unit/template-files.test.ts` names the declaration,
+  all three file values and which disagreed — in one assertion, because "mismatch" would leave an
+  author guessing which of three numbers to change.
+- **`svgDimensions` discards units and must not be widened.** It reads the `viewBox` first, which is
+  unitless, and otherwise matches `width="(\d+)`, dropping any suffix: `width="120mm"` reads as
+  `120`. That is correct for its job — pixel dimensions so a step image cannot move the instruction
+  as it loads — and useless here. Widening it would change what `width` means for fifty-four
+  photographs to serve four drawings.
+- **The size check is a test, not a script, and that is not laziness.** It needs `src/content` and
+  the filesystem at once. A script under `scripts/` cannot import content, because Node's type
+  stripping resolves specifiers literally; a tool under `tools/` may import `src/core` only, by rule
+  R8. A test may do both.
+- **The square is drawn into every file and its label is locale-neutral.** Composed at print time it
+  would be missing from the copy a learner downloads, which FR-035 forbids. It reads `100 mm` and no
+  word: one file serves both locales, and the decimal separator differs — 3.94 against 3,94 — so the
+  inches live in the page text where each language writes them its own way.
+- **No field holds the verb.** What a learner does with a sheet comes from `kind` out of the message
+  catalogue, resolved in `src/app/template-sheet.ts`. There is nowhere an author could write *cut
+  around this* on a size guide, which matters because the five basic shapes are rolled between the
+  palms. The kind is a closed union in `core` even though spec 002 forbade one for crafts: a new
+  craft needs no new code, a new kind needs the interface to do something it does not do.
+- **Origin is declared in `imagery/origins.json`, never inferred.** The old inference — paid for
+  means generated, unpaid means fixture — could not tell a shipped drawing from a test placeholder.
+  `imagery:generate` writes its own declaration before rebuilding the manifest, because the manifest
+  refuses an asset nobody declared.
+- **The template block goes after the image and before the instruction**, which is after the
+  precaution. `tests/built/precaution-order.test.ts` must pass untouched — but **it does not fail
+  when the block moves above the precaution**, and cannot: it asserts precaution-before-instruction,
+  which moving a template does not disturb. That half lives in
+  `tests/built/template-print.test.ts`, which also asserts that a page carrying *both* exists before
+  asserting anything about their order. Exactly one step in the course has both — the one that cuts
+  a disc with a craft knife — so without that guard the assertion would one day examine nothing.
+- **184 × 254 mm** is A4's width and US Letter's height, less a 12.7 mm margin, rounded down. The
+  margin in `global.css` and the limits in `numbers.ts` are one decision in two places: change the
+  margin alone and `R-TEMPLATE-TOO-LARGE` becomes quietly wrong. A built test asserts the pairing.
+- **`@page` names no paper size, ever.** `size: A4` makes a browser scale a Letter sheet to fit it,
+  which is the failure this whole spec exists to prevent.
+- **Printing hides everything that is not the sheet, and getting that right needed a browser.** The
+  first rule hid every direct child of `body` that was not `.print-root`, a class nothing carried, so
+  it hid `main` and printing would have produced a blank page. Every other gate was green. The rule
+  now asks the question that holds at any depth — hide what is neither a sheet, nor inside one, nor
+  an ancestor of one — using `:has()`.
+- **The screen stylesheet needs `height: auto !important`.** An inline style beats a stylesheet, so
+  the inline millimetre height survived while `max-width: 100%` capped the width, and at 375 pixels
+  the drawing rendered squashed. Scoped to `screen`, so paper keeps its millimetres.
+- **`specs/002-content-model/data-model.md` is a live registry, not a historical record.**
+  `tests/unit/optional-fields-documented.test.ts` reads it and requires a row for every
+  `readonly x?:` in `src/core/content`. A new optional field there means a new row in that file.
