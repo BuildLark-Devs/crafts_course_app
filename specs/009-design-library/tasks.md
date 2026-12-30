@@ -131,16 +131,16 @@ and never reaches a dead end.
 confirm wedding with cold porcelain says nothing matches and clears; **disable JavaScript and confirm
 the whole library lists with no control at all.**
 
-- [ ] T060 [US3] Compute the offered values in `src/app/designs.ts` from the entries — only crafts and difficulties some visible design actually has (FR-014) — and pass them in as plain values
-- [ ] T061 [US3] Add the controls to `src/ui/DesignLibrary.tsx`, **rendered only after mount**. Research D6: in a statically exported application a `'use client'` component is still rendered to HTML at build time, so controls written the ordinary way would sit in the built bytes and be dead without scripts. State lives in the component — not the address (FR-013), not storage (out of scope, and FR-022 forbids writing)
-- [ ] T062 [US3] Implement FR-015's empty result: it says plainly that nothing matches and offers to clear the filters, and clearing works
-- [ ] T063 [P] [US3] Test that `advanced` is not offered. **This is the live half of FR-014** — it is in the union and no lesson is advanced — and the only half the real content exercises
-- [ ] T064 [P] [US3] Test the empty result over wedding and cold porcelain, which matches nothing today because the one wedding design is fondant. A real path a learner can walk into, not a hypothetical
-- [ ] T065 [US3] Add the **no-scripts assertion** to `tests/built/design-library.test.ts`: the static HTML contains **no filter control**. This is the load-bearing half of FR-017
-- [ ] T066 [US3] Prove it load-bearing: render the controls the ordinary way so they reach the built HTML, run `npm run check:built`, confirm T065 fails, put the after-mount rendering back, and record what it printed. **A control in the built bytes is a control a learner without scripts can click**
-- [ ] T067 [P] [US3] Break one of the twelve messages: blank its `es` half, confirm the catalogue test fails naming that key per locale, restore, record what it printed
-- [ ] T068 [US3] Assemble `designs.noMatches` from two translated fragments joined in JSX, run `npm run check`, and record the result. **`scripts/check-no-hardcoded-text.mjs` does NOT catch this** — specs 003, 007 and 008 each confirmed it by running it. Record that it passed, restore the single unit, and put the row in the plan's honest table. **Do not claim the script catches it**
-- [ ] T069 [US3] Run `npm run check` and `npm run check:built`. Both green
+- [X] T060 [US3] Compute the offered values in `src/app/designs.ts` from the entries — only crafts and difficulties some visible design actually has (FR-014) — and pass them in as plain values
+- [X] T061 [US3] Add the controls to `src/ui/DesignLibrary.tsx`, **rendered only after mount**. Research D6: in a statically exported application a `'use client'` component is still rendered to HTML at build time, so controls written the ordinary way would sit in the built bytes and be dead without scripts. State lives in the component — not the address (FR-013), not storage (out of scope, and FR-022 forbids writing)
+- [X] T062 [US3] Implement FR-015's empty result: it says plainly that nothing matches and offers to clear the filters, and clearing works
+- [X] T063 [P] [US3] Test that `advanced` is not offered. **This is the live half of FR-014** — it is in the union and no lesson is advanced — and the only half the real content exercises
+- [X] T064 [P] [US3] Test the empty result over wedding and cold porcelain, which matches nothing today because the one wedding design is fondant. A real path a learner can walk into, not a hypothetical
+- [X] T065 [US3] Add the **no-scripts assertion** to `tests/built/design-library.test.ts`: the static HTML contains **no filter control**. This is the load-bearing half of FR-017
+- [X] T066 [US3] Prove it load-bearing: render the controls the ordinary way so they reach the built HTML, run `npm run check:built`, confirm T065 fails, put the after-mount rendering back, and record what it printed. **A control in the built bytes is a control a learner without scripts can click**
+- [X] T067 [P] [US3] Break one of the twelve messages: blank its `es` half, confirm the catalogue test fails naming that key per locale, restore, record what it printed
+- [X] T068 [US3] Assemble `designs.noMatches` from two translated fragments joined in JSX, run `npm run check`, and record the result. **`scripts/check-no-hardcoded-text.mjs` does NOT catch this** — specs 003, 007 and 008 each confirmed it by running it. Record that it passed, restore the single unit, and put the row in the plan's honest table. **Do not claim the script catches it**
+- [X] T069 [US3] Run `npm run check` and `npm run check:built`. Both green
 
 ---
 
