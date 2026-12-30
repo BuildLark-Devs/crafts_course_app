@@ -29,6 +29,27 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
+## Re-validation after clarification, 2026-12-30
+
+Five questions were asked and answered. **16/16 → 16/16**: no item changed state, but two were
+passing for weaker reasons before and are now passing properly.
+
+- **Requirements are testable and unambiguous** was passing with a noted reservation: FR-021 was a
+  MAY, which is a requirement nobody can test. Clarification settled it as a MUST, user story 5 moved
+  from P3 to P2, and no normative MAY remains anywhere in the specification.
+- **No implementation details leak into specification** held, but clarification found something
+  worse than a leak: **FR-009 was in breach of the constitution.** Principle VI requires every
+  decoration to be labelled with the material it is made of, and FR-009 listed the craft instead.
+  The model distinguishes them — fondant is a craft, fondant paste and gel colour are materials — so
+  the requirement would have been unmet while appearing met. FR-009 now names materials and FR-009a
+  forbids the substitution.
+
+Two gaps were found that never reached a question, because each had one defensible answer and the
+five slots went to decisions with real alternatives. Both are recorded in Assumptions and marked as
+decided rather than asked, so the maintainer can overrule either without reading code: **the library
+is reached from the localised home page**, and **designs are listed in course order**. Had neither
+been written down, both would have been settled silently during implementation.
+
 ## Notes
 
 Two items failed on the first pass and were fixed rather than argued away.
