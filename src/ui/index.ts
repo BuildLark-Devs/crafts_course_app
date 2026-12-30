@@ -6,6 +6,13 @@ export { DesignLibrary } from './DesignLibrary';
  * May import engine and core, never content; see data-model.md, rule R4.
  */
 
+export {
+  answeredCorrectly,
+  clearCheckpointAnswers,
+  readAnswers,
+  recordCorrect,
+  subscribeToAnswers,
+} from './checkpoint-answers';
 export type { ClearProgressProps, ClearScope } from './ClearProgress';
 export { ClearProgress } from './ClearProgress';
 export type { KeepAwakeToggleProps } from './KeepAwakeToggle';

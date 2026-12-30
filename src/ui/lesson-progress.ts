@@ -1,4 +1,5 @@
 import type { LessonProgress, ProgressRecord } from '../engine/index';
+import { clearCheckpointAnswers } from './checkpoint-answers';
 
 /**
  * What a learner's device remembers, kept on that device and sent nowhere.
@@ -374,10 +375,18 @@ export function clearLesson(lessonId: string): void {
  *
  * `crafts-course.locale` is deliberately not touched (FR-022). A language choice is not progress, and
  * somebody clearing their place does not expect to be asked again which language they read.
+ *
+ * **Spec 010's checkpoint answers go too**, which is the one line this file gained from that
+ * feature. The guarantee has to belong to the function named *clear all progress* rather than to
+ * whichever component happens to call it, or any other caller clears half of it. Note that the
+ * version-key test below cannot prove this line is here: it knows nothing about that key and passes
+ * either way — confirmed by removing the line and watching it stay green while
+ * `tests/unit/checkpoint-answers.test.ts` failed.
  */
 export function clearAllProgress(): void {
   const store = storage();
   if (store === undefined) return;
+  clearCheckpointAnswers();
   try {
     store.removeItem(KEY);
     for (const key of legacyKeys(store)) store.removeItem(key);
