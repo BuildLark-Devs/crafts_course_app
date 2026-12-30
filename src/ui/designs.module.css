@@ -1,0 +1,63 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-block-end: 1.5rem;
+}
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.control select {
+  min-height: var(--touch-min);
+  min-width: 10rem;
+}
+.clear {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding-inline: 1rem;
+}
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  list-style: none;
+  padding: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.picture {
+  width: 100%;
+  height: auto;
+}
+.name {
+  margin: 0;
+}
+.made {
+  margin: 0;
+  font-weight: 600;
+}
+.materials,
+.edibility,
+.craft,
+.difficulty {
+  margin: 0;
+}
+.warning {
+  margin: 0;
+  font-weight: 600;
+}
+.lesson,
+.template {
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+}
+.empty {
+  margin-block: 2rem;
+}

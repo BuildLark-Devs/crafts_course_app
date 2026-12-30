@@ -30,3 +30,17 @@ export function stepAddress(
   correct for one committed placeholder and wrong for photography. Resolution now goes through the
   manifest in src/app/assets.ts, which is where it belongs: nothing assumes an extension (FR-014).
 */
+
+/**
+ * The design library, and one occasion within it.
+ *
+ * Spec 009. The occasion segment is `occasion/` rather than a bare identifier so that a future
+ * narrowing with an address of its own cannot collide with an occasion named the same thing.
+ */
+export function designsAddress(locale: LocaleCode): string {
+  return `/${locale}/designs`;
+}
+
+export function occasionAddress(locale: LocaleCode, occasionId: string): string {
+  return `/${locale}/designs/occasion/${occasionId}`;
+}

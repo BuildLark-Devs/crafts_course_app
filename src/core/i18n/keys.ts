@@ -71,6 +71,21 @@ export const MESSAGE_KEYS = [
   'hazard.heat',
   'hazard.blade',
   'hazard.wire',
+  // The design library, spec 009. 'safety.chokingHazard' is NOT here because it already is:
+  // FR-010b forbids a second wording of a caution the course already gives, so the library
+  // reuses the key rather than adding designs.notEdibleWarning beside it.
+  'designs.title',
+  'designs.intro',
+  'designs.filterCraft',
+  'designs.filterDifficulty',
+  'designs.filterAny',
+  'designs.noMatches',
+  'designs.clearFilters',
+  'designs.made',
+  'designs.openLesson',
+  'designs.openTemplate',
+  'designs.madeOf',
+  'designs.forOccasion',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

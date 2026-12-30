@@ -1,3 +1,5 @@
+export type { DesignCard, DesignLibraryProps } from './DesignLibrary';
+export { DesignLibrary } from './DesignLibrary';
 /**
  * UI: presentational components.
  *
