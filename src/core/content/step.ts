@@ -44,6 +44,15 @@ interface StepBase {
   readonly durationMinutes?: number;
   /** Absent means there is nothing to add. A tip is never a substitute for a precaution. */
   readonly tip?: LocalisedText;
+  /**
+   * A printable sheet this step uses. Absent means the step needs none.
+   *
+   * Optional, and most steps leave it empty, exactly as most leave `image`, `precaution` and `tip`.
+   * A step knows what it is asking the learner to do, and *use this sheet* is part of that; it still
+   * knows nothing about decorations. `R-TEMPLATE-NOT-FOR-LESSON` refuses a step naming a template
+   * whose decoration its lesson does not produce, which the type system cannot see.
+   */
+  readonly template?: string;
 }
 
 /** A step that involves no heat, no blade and no wire. Declaring the empty list asserts that. */

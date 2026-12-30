@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content } from '../../src/app/content';
-import { type LocaleCode, LOCALE_CODES, localise } from '../../src/core/index';
+import { LOCALE_CODES, type LocaleCode, localise } from '../../src/core/index';
 
 /**
  * The decisive check for constitution principle VI.

@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import type { Difficulty, Messages } from '../core/index';
 import { edibilityKey } from '../core/index';
 import styles from './player.module.css';
+import { TemplateSheet, type TemplateSheetProps } from './TemplateSheet';
 
 /**
  * Everything a learner needs before their hands are busy.
@@ -28,7 +29,14 @@ export interface MaterialsViewProps {
   readonly estimatedMinutes: number;
   readonly materials: readonly MaterialRow[];
   readonly tools: readonly string[];
-  readonly templates: readonly string[];
+  /**
+   * The printable sheets this lesson offers, ready to render.
+   *
+   * Sheets rather than names. Printing is something a learner does while gathering their tools, so
+   * this is where the template belongs; a name alone would tell them one exists and nothing about
+   * how to get it or what to do with it.
+   */
+  readonly templates: readonly TemplateSheetProps[];
   /**
    * True when this lesson produces anything that must not be eaten.
    *
@@ -129,11 +137,9 @@ export function MaterialsView({
       {templates.length > 0 ? (
         <>
           <h2>{messages.t('lesson.templates')}</h2>
-          <ul className={styles.list}>
-            {templates.map((template) => (
-              <li key={template}>{template}</li>
-            ))}
-          </ul>
+          {templates.map((template) => (
+            <TemplateSheet key={template.id} {...template} />
+          ))}
         </>
       ) : null}
     </div>

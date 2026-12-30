@@ -4,6 +4,7 @@ import { assets, catalogue, course } from '../fixtures/sample-course';
 import {
   at,
   decorationAt,
+  expectNoErrors,
   expectRule,
   firstUnit,
   lessonAt,
@@ -202,5 +203,87 @@ describe('a dangling reference is caught whatever it points at', () => {
       'decoration',
       'sugar-lily',
     ]);
+  });
+});
+
+/**
+ * Spec 008's four rules.
+ *
+ * Each breaks the fixture's one template, or the step that offers it, in exactly one way. The
+ * numbers quoted are data-model.md's constraint table: `widthMm` and `heightMm` are integers greater
+ * than zero, `widthMm` at most 184, `heightMm` at most 254, and the asset's origin is `drawn`.
+ */
+describe('template rules', () => {
+  it('R-NONPOSITIVE-SIZE names the template and the field', () => {
+    const bundle = mutate((draft) => {
+      at(draft.catalogue.templates, 0, 'a template').widthMm = 0;
+    });
+    expectRule(bundle, 'R-NONPOSITIVE-SIZE', ['petal-template', 'widthMm', '0']);
+  });
+
+  it('R-NONPOSITIVE-SIZE refuses a fraction of a millimetre as well as a zero', () => {
+    // A whole number, because a template declares how much paper the drawing occupies and 90.5 mm
+    // is far more likely to be an arithmetic slip than an intention.
+    const bundle = mutate((draft) => {
+      at(draft.catalogue.templates, 0, 'a template').heightMm = 90.5;
+    });
+    expectRule(bundle, 'R-NONPOSITIVE-SIZE', ['petal-template', 'heightMm', '90.5']);
+  });
+
+  it('R-TEMPLATE-TOO-LARGE names the value, the limit and why it is the limit', () => {
+    const bundle = mutate((draft) => {
+      at(draft.catalogue.templates, 0, 'a template').widthMm = 200;
+    });
+    expectRule(bundle, 'R-TEMPLATE-TOO-LARGE', [
+      'petal-template',
+      '200',
+      '184',
+      'A4',
+      'US Letter',
+      'never scaled to fit',
+    ]);
+  });
+
+  it('R-TEMPLATE-TOO-LARGE checks the height against 254 as well', () => {
+    const bundle = mutate((draft) => {
+      at(draft.catalogue.templates, 0, 'a template').heightMm = 300;
+    });
+    expectRule(bundle, 'R-TEMPLATE-TOO-LARGE', ['petal-template', '300', '254']);
+  });
+
+  it('R-TEMPLATE-NOT-DRAWN names the template, the asset and the origin found', () => {
+    const bundle = mutate((draft) => {
+      at(draft.assets, 1, 'the template asset').origin = 'generated';
+    });
+    expectRule(bundle, 'R-TEMPLATE-NOT-DRAWN', [
+      'petal-template',
+      'petal-outlines-a4',
+      'generated',
+      'drawn',
+    ]);
+  });
+
+  it('R-TEMPLATE-NOT-FOR-LESSON names the template, its decoration and what the lesson makes', () => {
+    const bundle = mutate((draft) => {
+      // The template is for fondant-rose; this lesson produces something else.
+      at(lessonAt(draft, 1).steps, 0, 'a step').template = 'petal-template';
+    });
+    expectRule(bundle, 'R-TEMPLATE-NOT-FOR-LESSON', ['petal-template', 'fondant-rose']);
+  });
+
+  it('accepts a step offering a template for what its own lesson produces', () => {
+    const bundle = mutate((draft) => {
+      at(lessonAt(draft, 0).steps, 0, 'a step').template = 'petal-template';
+    });
+    // The positive half. Without it the rule could refuse every step that names a template and this
+    // suite would still be green.
+    expectNoErrors(bundle);
+  });
+
+  it('R-DANGLING-REF fires for a step naming a template nothing declares', () => {
+    const bundle = mutate((draft) => {
+      at(lessonAt(draft, 0).steps, 0, 'a step').template = 'no-such-sheet';
+    });
+    expectRule(bundle, 'R-DANGLING-REF', ['no-such-sheet', 'template']);
   });
 });

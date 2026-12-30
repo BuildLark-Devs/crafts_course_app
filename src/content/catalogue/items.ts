@@ -1,4 +1,4 @@
-import type { Craft, Material, Occasion, Template, Tool } from '../../core/index';
+import type { Craft, Material, Occasion, Tool } from '../../core/index';
 
 /**
  * What exists, declared once.
@@ -66,8 +66,6 @@ export const TOOLS = [
   { id: 'saucepan', name: { en: 'Saucepan', es: 'Cazo' } },
 ] as const satisfies readonly Tool[];
 
-export const TEMPLATES = [] as const satisfies readonly Template[];
-
 /**
  * The craft identifiers that actually exist, derived rather than written out.
  *
@@ -84,6 +82,3 @@ export type DeclaredMaterialId = (typeof MATERIALS)[number]['id'];
 
 /** The tool identifiers that actually exist. */
 export type DeclaredToolId = (typeof TOOLS)[number]['id'];
-
-/** The template identifiers that actually exist. */
-export type DeclaredTemplateId = (typeof TEMPLATES)[number]['id'];

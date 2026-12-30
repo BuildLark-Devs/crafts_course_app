@@ -43,6 +43,8 @@ export const EN_MESSAGES = {
   'lesson.materials': 'What you need',
   'lesson.tools': 'Tools',
   'lesson.templates': 'Templates',
+  'template.outlineUse': 'Cut along the line.',
+  'template.sizeGuideUse': 'Hold each piece against its outline until it matches.',
   'lesson.substitutes': 'Or instead:',
   'lesson.time': 'About {minutes} minutes',
   'lesson.start': 'Start the first step',

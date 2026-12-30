@@ -4,10 +4,10 @@ import { catalogueFor } from '../../../../../content/messages/index';
 import {
   createMessages,
   isLocaleCode,
-  localise,
+  type Lesson,
   LOCALE_CODES,
   type LocaleCode,
-  type Lesson,
+  localise,
 } from '../../../../../core/index';
 import { findLesson, lessonOutlines } from '../../../../../engine/index';
 import {
@@ -19,6 +19,7 @@ import {
 } from '../../../../../ui/index';
 import { stepAddress } from '../../../../addresses';
 import { content } from '../../../../content';
+import { sheetFor } from '../../../../template-sheet';
 
 /**
  * What a lesson needs, before its first step.
@@ -71,7 +72,7 @@ export default async function LessonPage({
   const messages = createMessages(locale, texts);
   const { catalogue } = content;
 
-  const nameOf = (id: string, kind: 'materials' | 'tools' | 'templates'): string => {
+  const nameOf = (id: string, kind: 'materials' | 'tools'): string => {
     const found = catalogue[kind].find((entry) => entry.id === id);
     if (found === undefined) {
       // Unreachable: R-UNKNOWN-REFERENCE fails the build before this page is generated.
@@ -121,7 +122,7 @@ export default async function LessonPage({
             content.catalogue.decorations.find((item) => item.id === id)?.edible ===
             false,
         )}
-        templates={lesson.templates.map((id) => nameOf(id, 'templates'))}
+        templates={lesson.templates.map((id) => sheetFor(id, locale, messages))}
         tools={lesson.tools.map((id) => nameOf(id, 'tools'))}
       />
       {/*

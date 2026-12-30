@@ -1,0 +1,30 @@
+/*
+ * A printable sheet.
+ *
+ * Screen presentation only. Everything about paper lives in src/app/global.css, because `@page` is a
+ * global at-rule and a module would make it look scoped when it is not.
+ */
+
+.sheet {
+  margin-block: 1.5rem;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-left: 1.25rem;
+}
+
+/*
+ * The drawing is sized in millimetres by an inline style, so this rule only keeps it from
+ * overflowing a narrow screen. `max-width` rather than `width`: overriding the declared size with a
+ * proportion is exactly the mistake this feature exists to prevent, and it must not happen on
+ * screen either, where a learner judges whether the sheet looks right before printing it.
+ */
+.drawing {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #d8d2cc;
+}

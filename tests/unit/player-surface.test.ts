@@ -48,6 +48,12 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // component renders nothing at all by contract — the comment above depends on it — and
       // because what it reports is about the browser rather than about the step.
       'StorageNotice',
+      // Spec 008. One sheet in two places — the materials page, where a learner gathers what they
+      // need, and the step that uses it, so somebody already working need not go back. Two
+      // components would be two places for the same sheet to be described differently, and the
+      // sentence saying what to do with it is resolved from the template's kind in src/app, so
+      // nothing here and nothing in the content can tell a learner to cut around a size guide.
+      'TemplateSheet',
     ]);
   });
 

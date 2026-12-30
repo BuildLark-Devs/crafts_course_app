@@ -1,8 +1,8 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { AssetManifest } from '../../src/core/index';
 import { ASSETS } from '../../src/content/assets';
+import type { AssetManifest } from '../../src/core/index';
 
 /*
   Widened to the manifest's own type on purpose. ASSETS is `as const`, so today every entry is

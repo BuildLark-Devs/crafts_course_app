@@ -58,4 +58,37 @@ const assetsExist: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
   return found;
 };
 
-export const assetRules: readonly Rule[] = [assetsExist];
+/**
+ * A template's drawing was drawn, not generated.
+ *
+ * The sheets a learner prints are line art somebody made by hand. An asset declared `generated` has
+ * a ledger entry and cost money, and a template pointing at one would mean either that a generation
+ * API produced a sheet claiming to be to scale — which nothing about a generated image can promise —
+ * or that the origin declaration is wrong. Both are worth refusing by name.
+ *
+ * This is the rule the third origin exists for. While origin was inferred from the ledger there was
+ * no value a drawing could honestly carry, so there was nothing for this rule to check.
+ */
+const templatesAreDrawn: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
+  const found: Diagnostic[] = [];
+  const originOf = new Map(bundle.assets.map((entry) => [entry.id, entry.origin]));
+
+  let order = CATALOGUE_ORDER_BASE;
+  for (const template of bundle.catalogue.templates) {
+    order += 1;
+    const origin = originOf.get(template.asset);
+    // An asset the manifest does not declare at all is R-UNKNOWN-ASSET's business, reported above.
+    if (origin === undefined || origin === 'drawn') continue;
+    found.push({
+      rule: 'R-TEMPLATE-NOT-DRAWN',
+      path: cataloguePath('template', template.id),
+      message: `template "${template.id}" names the asset "${template.asset}", whose declared origin is "${origin}". A printable template must be drawn by hand: its origin is "drawn".`,
+      severity: 'error',
+      order,
+    });
+  }
+
+  return found;
+};
+
+export const assetRules: readonly Rule[] = [assetsExist, templatesAreDrawn];

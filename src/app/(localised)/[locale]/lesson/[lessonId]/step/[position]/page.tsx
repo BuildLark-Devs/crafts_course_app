@@ -5,8 +5,8 @@ import {
   createMessages,
   edibilityKey,
   isLocaleCode,
-  localise,
   LOCALE_CODES,
+  localise,
 } from '../../../../../../../core/index';
 import {
   findLesson,
@@ -16,9 +16,9 @@ import {
 } from '../../../../../../../engine/index';
 import {
   KeepAwakeToggle,
+  StepAdvance,
   StepNavigation,
   StepView,
-  StepAdvance,
   StepVisit,
   StorageNotice,
 } from '../../../../../../../ui/index';

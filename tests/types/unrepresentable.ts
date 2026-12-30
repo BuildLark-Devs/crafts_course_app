@@ -1,5 +1,11 @@
 import type { AuthoredLesson } from '../../src/content/index';
-import type { Material, Step } from '../../src/core/index';
+import type {
+  Material,
+  OutlineTemplate,
+  SizeGuideTemplate,
+  Step,
+  Template,
+} from '../../src/core/index';
 
 /**
  * Three things the model must make impossible to write, not merely wrong to write.
@@ -82,3 +88,57 @@ export const materialWithoutEdibility: Material = {
  */
 // @ts-expect-error "fondnat" is not a declared craft
 export const undeclaredCraft: AuthoredLesson['craft'] = 'fondnat';
+
+/**
+ * A size guide with nothing on it is a blank sheet.
+ *
+ * Non-empty by its type rather than by a rule, on the same terms as a hazardous step's precaution:
+ * the obligation is unconditional for this kind, so the type can carry it and a validator need not.
+ */
+export const sizeGuideWithNoFigures: SizeGuideTemplate = {
+  id: 'empty-guide',
+  kind: 'size-guide',
+  name: { en: 'Empty guide', es: 'Guía vacía' },
+  decoration: 'fondant-shape-set',
+  widthMm: 100,
+  heightMm: 100,
+  asset: 'fondant-shape-set-guide',
+  // On the property, for the reason the image directive above gives: an empty tuple is reported
+  // where the value is, not at the declaration.
+  // @ts-expect-error a size guide cannot declare an empty list of figures
+  figures: [],
+};
+
+/**
+ * An outline has no figures, and saying so is not an oversight.
+ *
+ * There is one shape and the line around it is the whole point. A field here would invite an author
+ * to list parts that the sheet does not draw.
+ */
+export const outlineWithFigures: OutlineTemplate = {
+  id: 'outline-with-parts',
+  kind: 'outline',
+  name: { en: 'Outline', es: 'Contorno' },
+  decoration: 'fondant-disc',
+  widthMm: 100,
+  heightMm: 100,
+  asset: 'fondant-disc-outline',
+  // @ts-expect-error an outline has no figures
+  figures: [{ en: 'Petal', es: 'Pétalo' }],
+};
+
+/**
+ * A template must say which kind it is.
+ *
+ * The sentence telling a learner what to do with the sheet is resolved from this and from nothing
+ * else, so a template without it is a sheet nothing knows how to present (FR-002).
+ */
+// @ts-expect-error a template cannot omit its kind
+export const templateWithoutKind: Template = {
+  id: 'kindless',
+  name: { en: 'Kindless', es: 'Sin clase' },
+  decoration: 'fondant-disc',
+  widthMm: 100,
+  heightMm: 100,
+  asset: 'fondant-disc-outline',
+};

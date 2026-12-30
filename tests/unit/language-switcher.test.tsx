@@ -1,8 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { pathInOtherLocale } from '../../src/app/(localised)/[locale]/switcher';
-import { LanguageSwitcher } from '../../src/ui/index';
-import { readStoredLocale, resolveEntryLocale } from '../../src/ui/index';
+import {
+  LanguageSwitcher,
+  readStoredLocale,
+  resolveEntryLocale,
+} from '../../src/ui/index';
 
 /**
  * Switching keeps your place, the choice survives, and the address always wins.

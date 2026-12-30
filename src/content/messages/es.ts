@@ -36,6 +36,8 @@ export const ES_MESSAGES = {
   'lesson.materials': 'Lo que necesitas',
   'lesson.tools': 'Herramientas',
   'lesson.templates': 'Plantillas',
+  'template.outlineUse': 'Corta siguiendo la línea.',
+  'template.sizeGuideUse': 'Apoya cada pieza sobre su contorno hasta que coincida.',
   'lesson.substitutes': 'O en su lugar:',
   'lesson.time': 'Unos {minutes} minutos',
   'lesson.start': 'Empezar por el primer paso',

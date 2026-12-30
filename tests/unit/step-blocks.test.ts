@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { stepBlocks } from '../../src/engine/index';
 import type { Step } from '../../src/core/index';
+import { stepBlocks } from '../../src/engine/index';
 
 /**
  * The order a learner reads a step in.

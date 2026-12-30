@@ -35,6 +35,8 @@ export const MESSAGE_KEYS = [
   'lesson.materials',
   'lesson.tools',
   'lesson.templates',
+  'template.outlineUse',
+  'template.sizeGuideUse',
   'lesson.substitutes',
   'lesson.time',
   'lesson.start',

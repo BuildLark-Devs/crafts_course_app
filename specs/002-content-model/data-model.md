@@ -85,6 +85,7 @@ Used, not consumed. Carries no edibility: nobody eats a rolling pin.
 | `image` | optional | Absent means the step is understandable from its text alone |
 | `durationMinutes` | optional | Absent means the step is not separately timed; the lesson's total still applies |
 | `tip` | optional | Absent means there is nothing to add. A tip is never a substitute for a precaution |
+| `template` | optional | Absent means the step needs no printed sheet. Added by spec 008 |
 
 `hazards` and `precaution` form a discriminated union in the type: a step with hazards and no
 precaution does not typecheck (research D2).

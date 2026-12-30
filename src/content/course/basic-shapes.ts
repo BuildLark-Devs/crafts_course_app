@@ -22,7 +22,7 @@ export const basicShapes: AuthoredLesson = {
     { material: 'fondant-paste', quantity: { amount: 150, unit: 'g' }, substitutes: [] },
   ],
   tools: ['smoother', 'ball-tool'],
-  templates: [],
+  templates: ['fondant-shape-set-template'],
   steps: [
     {
       position: 1,

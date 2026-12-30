@@ -17,8 +17,8 @@ export { findLesson, lessonOutlines } from './outline';
 export type {
   LessonProgress,
   LessonShape,
-  LessonsSummary,
   LessonSummary,
+  LessonsSummary,
   OpeningView,
   ProgressRecord,
   StepPositionInfo,

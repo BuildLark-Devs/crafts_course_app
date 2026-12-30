@@ -23,7 +23,7 @@ export const cuttingCleanly: AuthoredLesson = {
     { material: 'cornstarch', quantity: { amount: 10, unit: 'g' }, substitutes: [] },
   ],
   tools: ['rolling-pin', 'flower-cutter', 'craft-knife', 'veining-tool', 'small-brush'],
-  templates: [],
+  templates: ['fondant-cut-flower-template'],
   steps: [
     {
       position: 1,

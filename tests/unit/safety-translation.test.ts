@@ -4,10 +4,10 @@ import { ES_MESSAGES } from '../../src/content/messages/es';
 import {
   createMessages,
   edibilityKey,
-  hazardKey,
   type Hazard,
-  type LocaleCode,
+  hazardKey,
   LOCALE_CODES,
+  type LocaleCode,
   localise,
 } from '../../src/core/index';
 import { sampleBundle } from '../fixtures/sample-course';

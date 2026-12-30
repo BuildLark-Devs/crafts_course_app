@@ -36,7 +36,7 @@ export const fondantConditioning: AuthoredLesson = {
     { material: 'cornstarch', quantity: { amount: 15, unit: 'g' }, substitutes: [] },
   ],
   tools: ['rolling-pin', 'craft-knife', 'smoother'],
-  templates: [],
+  templates: ['fondant-disc-template'],
   steps: [
     {
       position: 1,
