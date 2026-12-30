@@ -152,6 +152,21 @@ One thing is worth naming rather than leaving for review to find.
 | `DesignLibrary` holds the grid, the controls, the empty state and the warning | It does more than any single component in `src/ui` does today | Splitting the controls out would put FR-014's rule and FR-015's empty state in two places — the markup and the stylesheet — and one would eventually disagree. Lifting state into src/app is impossible: it is a server component (research D6) |
 | The address keeps an `occasion` segment that spec 004 would have removed | One extra segment per occasion address | Spec 004 removed a segment naming a thing that can change. This one names the identifier's *kind*, which cannot, and without it a future page per design would collide with an occasion in the same slot — unfixable without breaking the addresses this feature creates (research D5) |
 
+## What the gates cost, measured
+
+Both baselines were taken on this branch before the first commit: **check 17,590 ms** with 690 unit
+tests, **check:built 6,952 ms** with 99 built tests. Measured again at the end of phase 9:
+
+| Gate | Baseline | Now | Tests then | Tests now |
+| --- | --- | --- | --- | --- |
+| `npm run check` | 17,590 ms | **16,355 ms** | 690 | **758** |
+| `npm run check:built` | 6,952 ms | **6,516 ms** | 99 | **117** |
+
+Both are faster with 68 more unit tests and 18 more built tests than they started with, which is
+machine variance rather than an optimisation — the point of the measurement is that neither grew.
+`dependencies` is still exactly `next`, `react` and `react-dom`; the `overrides` block from PR #11 is
+byte-for-byte what it was, and `package.json` has not been touched on this branch at all.
+
 ## Deviations found during implementation
 
 What implementation contradicted, with the evidence rather than the argument. Each row changed the

@@ -264,3 +264,60 @@ Added by spec 008. The facts that are easy to get wrong:
 - **`specs/002-content-model/data-model.md` is a live registry, not a historical record.**
   `tests/unit/optional-fields-documented.test.ts` reads it and requires a row for every
   `readonly x?:` in `src/core/content`. A new optional field there means a new row in that file.
+
+## The design library
+
+Added by spec 009. The facts that are easy to get wrong:
+
+- **`W-UNUSED-DEFINITION` has never covered decorations, and still does not.** Its three reporting
+  loops walk materials, tools and templates; a decoration no lesson produces is invisible to it, and
+  it is a *warning* besides, where FR-006 requires a refusal. That is why
+  `R-DECORATION-NOT-PRODUCED` is a new error rule in `references.ts` rather than an extension of it.
+  Occasions are in the same position and are still uncovered: FR-014 keeps an unreferenced occasion
+  out of the interface, and the catalogue half is recorded in the honest table, not checked.
+- **`designEntries` takes a course and a catalogue, never a `ContentBundle`.** The bundle is declared
+  in `src/core/validation/types.ts` and carries an asset manifest this function has no use for;
+  taking it would make the engine depend on the validator's vocabulary for nothing. The engine
+  imports it nowhere, and that is worth keeping.
+- **The engine omits a decoration nothing produces silently**, which is why
+  `tests/unit/design-entries.test.ts` asserts the *count* against the catalogue before asserting
+  anything else. Remove the rule from the list and that one assertion fails while the other ten pass.
+  The same guard spec 008 added before asserting an order.
+- **The filter controls render only after mount, and a built test asserts their absence.** Filtering
+  is client-side work over data already on the page, so without scripts the state can never change,
+  and a control a learner can click that does nothing is worse than no control. `<select>` in the
+  built bytes *is* such a control. Rendering them the ordinary way makes
+  `tests/built/design-library.test.ts` fail, which is how we know the assertion is load-bearing.
+- **FR-014 narrows each list on its own and never the pairs.** A learner can therefore still choose a
+  combination no single design answers — cold porcelain and beginner, today — and that is exactly
+  what the empty result is for. Narrowing the pairs too would leave FR-015 describing nothing. One
+  consequence: cold porcelain cannot be asked for on the wedding page at all.
+- **The made mark is read in the browser, and research D8 said otherwise.** D8 put the derivation in
+  `src/app`; that layer runs at build time, before any learner exists, so the flag would be `false`
+  for everyone forever — confirmed by building it that way and finding the label only inside the
+  script payload. `src/app` owns the mapping from a design to the lessons that teach it; the
+  component owns the reading. Nothing here writes: spec 007 owns the key, the merging and the
+  clearing, and `tests/unit/progress-store.test.ts` must keep passing untouched.
+- **A template has no address, so the library links to a fragment.** `TemplateSheet`'s root carries
+  `id={id}` — the template's own identifier out of the content — and the library builds
+  `/{locale}/lesson/{lesson}#{template}` from the same declaration. The heading keeps
+  `template-${id}` for `aria-labelledby`, because two elements cannot share one identifier. This is
+  the one thing spec 009 changed outside its own files.
+- **The address keeps an `occasion/` segment, and that does not contradict spec 004.** Spec 004
+  removed a segment naming a thing that can *change* — the unit a lesson sits in. This one names the
+  identifier's *kind*, which cannot, and without it a future page per design would collide with an
+  occasion of the same name in the same slot.
+- **`generateStaticParams` enumerates the occasions some design declares**, not the catalogue's
+  occasions. An occasion nothing references gets no page. That cannot be tested against the real
+  content — every declared occasion is referenced today, so such a test would examine nothing — so
+  `tests/unit/design-occasions.test.ts` uses a fixture and says why in the test.
+- **The budget arithmetic leaves the total alone.** Spec 009 went from 45 images and $0.45 to **6 and
+  $0.06**, and the other 39 and $0.39 moved to a new roadmap entry, **013 · Design catalogue
+  growth** — they were counted twice, once here and once as content that does not exist. The total
+  stays **140 images and $1.40**. `imagery/budgets.json` and the table in `docs/ROADMAP.md` move
+  together or `check-imagery-budgets.mjs` names the specification and the file that lacks it. It
+  matches three-digit rows only, so the `**Total**` row is invisible to it and is kept by hand.
+- **`decoration.image` is required and reuses `StepImage`.** A third type of the same shape would be
+  a third place for the same obligation. Required rather than optional because an optional picture
+  would let a check pass by examining nothing — and it needs no row in
+  `specs/002-content-model/data-model.md`, which registers optional fields only.
