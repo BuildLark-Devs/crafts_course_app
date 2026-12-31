@@ -321,3 +321,62 @@ Added by spec 009. The facts that are easy to get wrong:
   a third place for the same obligation. Required rather than optional because an optional picture
   would let a check pass by examining nothing — and it needs no row in
   `specs/002-content-model/data-model.md`, which registers optional fields only.
+
+## Practice checkpoints
+
+Added by spec 010. The facts that are easy to get wrong:
+
+- **The answer is named by the option's identifier, so two classes of mistake have no shape.** A
+  question declares `answer: EntityId`; there is no correctness flag to set on none or on all, which
+  removes *no correct answer* and *every answer correct* at once and leaves exactly one rule,
+  `R-ANSWER-NOT-AN-OPTION`, for a name that matches nothing. Four more states are unrepresentable the
+  same way: no question, fewer than two options, a comparison with other than two, and a comparison
+  option with no picture. Do not add a flag.
+- **The record is a set of identifiers under its own key, deliberately outside
+  `crafts-course.progress.`** That prefix is swept by spec 007's `legacyKeys` and read by
+  `migrateLegacy` as spec 004 lesson records, so a checkpoint record there would be read as a
+  lesson's position or swept away depending only on its suffix. `crafts-course.checkpoints.v1` holds
+  the questions answered **correctly** and nothing else: no chosen option, no attempts, no score, no
+  clock. A wrong answer has nowhere to go, which is what makes FR-019 a property of the data.
+- **`checkpoint-answers.ts` keeps its own copy of `storage()`, and the direction is forced.** FR-030d
+  puts the guarantee inside `clearAllProgress`, so `lesson-progress.ts` imports this module's
+  clearer; importing back would be a cycle the dependency gate refuses. A parity test pins the two
+  copies to the same answer and says in its own body that it cannot make a future fix reach both.
+- **`tests/unit/progress-store.test.ts` cannot prove the reset clears this record.** Its
+  `never touches a key belonging to another version` calls `clearAllProgress` and knows nothing
+  about the new key, so it passes whether the line is there or not — confirmed by removing the line
+  and watching it stay green. `tests/unit/checkpoint-answers.test.ts` is the test that fails.
+- **`R-CHECKPOINT-NO-COMPARISON` arrived two phases after the other four, and the gap was the
+  point.** Until the twelve pictures existed no checkpoint had a comparison, so the rule would have
+  failed every build in between. Spec 007's lesson: a check unable to resolve anything yet cannot
+  join lint before the thing it checks.
+- **The chooser renders only after mount, and the built assertion is scoped to the checkpoint's own
+  region.** A page-wide *no `<button>`* would be hostage to whatever the layout adds next — a lesson
+  page already carries a keep-awake button and a finish control — and would be loosened by whoever
+  hit it. The region is matched by the CSS-module class **suffix**, because Next.js hashes the name:
+  the built page carries `Koo-BG_checkpoint`. Proven load-bearing by rendering the chooser the
+  ordinary way and watching the failure name `<button`.
+- **`StorageNotice` is silent on a checkpoint page and always will be.** It reads
+  `progressWriteFailed()`, a module variable set only by spec 007's own writes, and every page here
+  is a whole load. Nothing on a checkpoint calls those, so the flag starts false. `CheckpointView`
+  therefore reads `canStore()` and renders `storage.cannotSave` itself — the same sentence, passed
+  in as a plain value, never re-worded. **The quickstart found this; every gate was green.**
+- **The answered mark is read in the browser, never in `src/app`.** Spec 009 proved by building it
+  that a derivation there runs before any learner exists. The page hands the component a lesson
+  identifier; the component reads the record.
+- **The address carries no unit segment and no question position**, and `generateStaticParams`
+  enumerates **every** lesson with no filtering, because the field is required. That is the second
+  dividend of required over optional: spec 009's occasion route needed `occasionsWithDesigns()` to
+  keep an unreferenced occasion from getting a page, and there is no analogue here.
+- **Spec 004's page-count formula changed and stayed a formula.**
+  `2 × (1 + 2 × lessons + steps)`, because every lesson now has a checkpoint page. A literal count
+  would have been "corrected" by whoever next hit it, with nothing saying which pages the extra
+  twelve were.
+- **Every candidate fault overlapped a text question already written, and the maintainer was told
+  before choosing.** The shortlist and the twelve questions came from the same source — what each
+  lesson's steps and tips warn about — so in `basic-shapes` and `simple-figure` a learner meets the
+  same fault twice, once in words and once in a picture. Recorded in `faults.md`, not discovered
+  later.
+- **No question names a hazardous step, so FR-022 has nothing to bite on yet.** Three lessons declare
+  a hazard; none of the eighteen questions names one. The test is written as a count that fails the
+  day one does, with the vacuity stated rather than dressed up as coverage.

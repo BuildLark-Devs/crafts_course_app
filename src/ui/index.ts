@@ -17,6 +17,7 @@ export type { ClearProgressProps, ClearScope } from './ClearProgress';
 export { ClearProgress } from './ClearProgress';
 export {
   answeredCorrectly,
+  canStore,
   clearCheckpointAnswers,
   readAnswers,
   recordCorrect,

@@ -43,6 +43,7 @@ function view(questions: readonly CheckpointQuestionCard[] = QUESTIONS) {
     <CheckpointView
       alreadyRightLabel="You chose this one before, on this device."
       answerIsTemplate="The one it would choose: {label}"
+      cannotSaveLabel="This browser cannot save your place, so you will start each lesson from the beginning."
       correctLabel="That is the one this course would choose."
       incorrectLabel="This course would choose a different one."
       lessonId="fondant-conditioning"
@@ -124,6 +125,71 @@ describe('what a choice says', () => {
     expect(screen.getAllByRole('status')).toHaveLength(1);
     expect(status).not.toMatch(/\d/);
     expect(status).toContain('That is the one this course would choose.');
+  });
+});
+
+describe('a browser that cannot store anything (FR-021a)', () => {
+  /*
+   * **This case exists because the quickstart found FR-021a unsatisfied and nothing else did.**
+   *
+   * The checkpoint page renders spec 007's `StorageNotice`, which shows its sentence only when
+   * `progressWriteFailed()` returns true — a module flag set by spec 007's own writes. Nothing on a
+   * checkpoint page sets it, and every page here is a whole load, so the flag started false and the
+   * sentence could never appear. Every gate was green; the page looked right and said nothing.
+   *
+   * Written as a test rather than left to the walkthrough, so the next person to touch this cannot
+   * put it back.
+   */
+  function withBlockedStorage<T>(body: () => T): T {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new Error('storage is blocked');
+      },
+    });
+    try {
+      return body();
+    } finally {
+      if (descriptor !== undefined)
+        Object.defineProperty(globalThis, 'localStorage', descriptor);
+    }
+  }
+
+  it('says so, in the sentence the course already has', () => {
+    withBlockedStorage(() => {
+      view();
+      expect(
+        screen.getByText(
+          'This browser cannot save your place, so you will start each lesson from the beginning.',
+        ),
+      ).toBeTruthy();
+    });
+  });
+
+  it('still lets the learner answer and read every reason', () => {
+    withBlockedStorage(() => {
+      const { container } = view();
+      fireEvent.click(screen.getByRole('button', { name: 'It looks shiny.' }));
+      const status = screen
+        .getAllByRole('status')
+        .map((s) => s.textContent)
+        .join(' ');
+      expect(status).toContain('This course would choose a different one.');
+      expect(status).toContain('The one it would choose: The dent stays put.');
+      expect(container.querySelector('details')?.textContent).toContain(
+        'A time is not a test.',
+      );
+    });
+  });
+
+  it('says nothing to a browser that works', () => {
+    view();
+    expect(
+      screen.queryByText(
+        'This browser cannot save your place, so you will start each lesson from the beginning.',
+      ),
+    ).toBeNull();
   });
 });
 

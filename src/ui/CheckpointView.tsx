@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import styles from './checkpoint.module.css';
 import {
   answeredCorrectly,
+  canStore,
   recordCorrect,
   subscribeToAnswers,
 } from './checkpoint-answers';
@@ -47,6 +48,15 @@ export interface CheckpointViewProps {
   /** Already carries {label}: the answer and the sentence introducing it are one unit. */
   readonly answerIsTemplate: string;
   readonly alreadyRightLabel: string;
+  /**
+   * The sentence the course already has for a browser that cannot save.
+   *
+   * `storage.cannotSave`, reused word for word and never re-worded (FR-021a, and spec 009's
+   * FR-010b before it). It is passed in rather than read here because `src/ui` cannot reach a
+   * catalogue, and it is this component's job rather than `StorageNotice`'s because that component
+   * reads spec 007's write flag, which nothing on a checkpoint page ever sets.
+   */
+  readonly cannotSaveLabel: string;
 }
 
 export function CheckpointView({
@@ -57,6 +67,7 @@ export function CheckpointView({
   incorrectLabel,
   answerIsTemplate,
   alreadyRightLabel,
+  cannotSaveLabel,
 }: CheckpointViewProps): ReactElement {
   /*
    * **The chooser renders only after mount, and that is the whole of FR-033.**
@@ -81,6 +92,21 @@ export function CheckpointView({
   const [chosen, setChosen] = useState<Readonly<Record<string, string>>>({});
 
   /*
+   * **Whether this device can keep anything, which the quickstart found nothing was saying.**
+   *
+   * The page renders spec 007's `StorageNotice` too, and it is still right to: a learner who came
+   * from a step page where a write failed should meet the same sentence. But that component reads a
+   * module flag that only spec 007's own writes set, and nothing on this page sets it, so on its own
+   * it would stay silent here forever. This is the half that speaks on a checkpoint.
+   *
+   * Set after mount for the usual reason: a built page knows nothing about any learner's browser.
+   */
+  const [cannotSave, setCannotSave] = useState(false);
+  useEffect(() => {
+    setCannotSave(!canStore());
+  }, []);
+
+  /*
    * **What this device remembers, read here and derived nowhere else.**
    *
    * Not in `src/app`: that layer runs at build time, before any learner exists, so the mark would
@@ -101,11 +127,16 @@ export function CheckpointView({
 
   const choose = (questionId: string, option: CheckpointOptionCard): void => {
     setChosen((current) => ({ ...current, [questionId]: option.id }));
-    if (option.isAnswer) recordCorrect(lessonId, questionId);
+    if (option.isAnswer && !recordCorrect(lessonId, questionId)) setCannotSave(true);
   };
 
   return (
     <div className={styles.checkpoint}>
+      {cannotSave ? (
+        <p className={styles.cannotSave} role="status">
+          {cannotSaveLabel}
+        </p>
+      ) : null}
       {questions.map((question) => {
         const chosenId = chosen[question.id];
         const chosenOption = question.options.find((option) => option.id === chosenId);

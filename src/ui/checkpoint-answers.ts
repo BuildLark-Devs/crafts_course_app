@@ -40,6 +40,32 @@ function storage(): Storage | undefined {
   }
 }
 
+/**
+ * Whether this device can store anything at all.
+ *
+ * **This exists because the quickstart found that FR-021a was unsatisfied.** The checkpoint page
+ * renders spec 007's `StorageNotice`, which shows its sentence only when `progressWriteFailed()`
+ * returns true — and that flag is a module variable in `lesson-progress.ts`, set only by its own
+ * `write()`. Nothing on a checkpoint page calls it, every page here is a whole load, so the flag
+ * starts false and the sentence could never appear. The page looked right and said nothing.
+ *
+ * Importing spec 007's flag is not available: `clearAllProgress` imports this module, so importing
+ * back would be a cycle. So the component reads this instead and renders the same sentence, passed
+ * in as a plain value — reused word for word, never re-worded (FR-021a).
+ */
+export function canStore(): boolean {
+  const store = storage();
+  if (store === undefined) return false;
+  try {
+    // A read is enough: a browser that blocks storage throws here, and a quota that is full does
+    // not — which is right, because a full quota is a failed *write* and is reported by the write.
+    store.getItem(KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /* -------------------------------------------------------------------------- *
  * Reading
  * -------------------------------------------------------------------------- */
@@ -109,18 +135,20 @@ export function answeredCorrectly(lessonId: string): ReadonlySet<string> {
  * **Called only for an answer that was correct.** A wrong answer reaches this module not at all,
  * which is why no shape here could describe one.
  */
-export function recordCorrect(lessonId: string, questionId: string): void {
+export function recordCorrect(lessonId: string, questionId: string): boolean {
   const store = storage();
-  if (store === undefined) return;
+  if (store === undefined) return false;
 
   const merged = mergeAnswers(readAnswers() ?? { lessons: {} }, {
     lessons: { [lessonId]: [questionId] },
   });
   try {
     store.setItem(KEY, JSON.stringify(merged));
+    return true;
   } catch {
-    // A learner who cannot store can still answer. Spec 007 already tells them storage is blocked,
-    // in words this feature reuses rather than writes again (FR-021a).
+    // A learner who cannot store can still answer. The return value is how the component knows to
+    // say so, in the sentence the course already has (FR-021a).
+    return false;
   }
 }
 

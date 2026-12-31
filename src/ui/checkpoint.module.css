@@ -54,6 +54,10 @@
 .feedback p {
   margin: 0 0 0.5rem;
 }
+.cannotSave {
+  margin: 0;
+  font-size: 0.9rem;
+}
 .remembered {
   margin: 0;
   font-size: 0.9rem;

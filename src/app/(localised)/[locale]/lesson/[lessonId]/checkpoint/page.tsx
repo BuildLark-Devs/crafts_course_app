@@ -87,6 +87,7 @@ export default async function CheckpointPage({
       <CheckpointView
         alreadyRightLabel={messages.t('checkpoint.alreadyRight')}
         answerIsTemplate={catalogueFor(locale)['checkpoint.answerIs']}
+        cannotSaveLabel={messages.t('storage.cannotSave')}
         correctLabel={messages.t('checkpoint.correct')}
         incorrectLabel={messages.t('checkpoint.incorrect')}
         lessonId={lesson.id}
