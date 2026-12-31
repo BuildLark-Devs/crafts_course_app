@@ -192,4 +192,155 @@ export const coldPorcelainMaking: AuthoredLesson = {
     },
   ],
   produces: ['porcelain-disc'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'when-it-is-cooked',
+        step: 4,
+        prompt: {
+          en: 'How do you know the paste has cooked long enough?',
+          es: '¿Cómo sabes que la pasta ya se coció bastante?',
+        },
+        answer: 'pulls-away',
+        options: [
+          {
+            id: 'pulls-away',
+            label: {
+              en: 'The mass pulls away from the sides of the pan and follows the spoon as one piece.',
+              es: 'La masa se despega de las paredes de la olla y sigue a la cuchara en una sola pieza.',
+            },
+            reason: {
+              en: 'It is something you can see happen. Hobs and pans differ far more than any recipe admits, so the pan is what tells you and not the clock.',
+              es: 'Es algo que se ve ocurrir. Las hornillas y las ollas varían mucho más de lo que admite cualquier receta, así que quien avisa es la olla y no el reloj.',
+            },
+          },
+          {
+            id: 'by-the-clock',
+            label: {
+              en: 'The recipe says how many minutes it takes.',
+              es: 'La receta dice cuántos minutos lleva.',
+            },
+            reason: {
+              en: 'No recipe can know your hob. A minute too long on a strong heat is what breaks the glue down.',
+              es: 'Ninguna receta conoce tu hornilla. Un minuto de más a fuego fuerte es lo que descompone la cola.',
+            },
+          },
+          {
+            id: 'turns-white',
+            label: {
+              en: 'It turns a brighter white.',
+              es: 'Se pone de un blanco más vivo.',
+            },
+            reason: {
+              en: 'The colour barely changes. What changes is how it holds together.',
+              es: 'El color apenas cambia. Lo que cambia es cómo se sostiene.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'still-sticky',
+        step: 6,
+        prompt: {
+          en: 'It still sticks to your hands however long you knead it. What now?',
+          es: 'Se sigue pegando a las manos por mucho que amases. ¿Y ahora?',
+        },
+        answer: 'more-cornstarch',
+        options: [
+          {
+            id: 'more-cornstarch',
+            label: {
+              en: 'Knead a little more cornstarch in.',
+              es: 'Amasa un poco más de maicena dentro.',
+            },
+            reason: {
+              en: 'Sticking that will not knead out means there was too much glue for the cornstarch, and that is a balance you can still correct.',
+              es: 'Que se pegue y no deje de pegarse significa que había demasiada cola para la maicena, y ese equilibrio todavía se corrige.',
+            },
+          },
+          {
+            id: 'start-again',
+            label: {
+              en: 'Throw it out and start again.',
+              es: 'Tírala y empieza de nuevo.',
+            },
+            reason: {
+              en: 'Nothing is wrong with it that a little cornstarch will not fix, and a batch costs a morning.',
+              es: 'No le pasa nada que un poco de maicena no arregle, y una tanda cuesta una mañana.',
+            },
+          },
+          {
+            id: 'more-glue',
+            label: {
+              en: 'Work in a little more glue.',
+              es: 'Añade un poco más de cola.',
+            },
+            reason: {
+              en: 'More glue is more of what is already in excess.',
+              es: 'Más cola es más de lo que ya sobra.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-is-kneaded',
+        step: 6,
+        prompt: {
+          en: 'Which of these has been kneaded enough?',
+          es: '¿Cuál de estas ya se amasó lo suficiente?',
+        },
+        answer: 'clean',
+        options: [
+          {
+            id: 'sticky',
+            label: {
+              en: 'The one leaving strings on the hand.',
+              es: 'La que deja hilos en la mano.',
+            },
+            reason: {
+              en: 'While it still sticks it is not finished, and strings that will not knead out mean there was too much glue for the cornstarch.',
+              es: 'Mientras se siga pegando no está terminada, y unos hilos que no se van amasando significan que había demasiada cola para la maicena.',
+            },
+            image: {
+              asset: 'checkpoint-porcelain-sticky',
+              alt: {
+                en: 'A hand lifting from white cold porcelain paste with fine strings of it clinging to the palm and fingers.',
+                es: 'Una mano que se levanta de una masa de porcelanicrón blanco con hilos finos pegados a la palma y los dedos.',
+              },
+            },
+          },
+          {
+            id: 'clean',
+            label: {
+              en: 'The one coming away clean.',
+              es: 'La que se despega limpia.',
+            },
+            reason: {
+              en: 'An even surface that stops sticking to your hands is what finished looks like here.',
+              es: 'Una superficie pareja que deja de pegarse a las manos es el aspecto de lo terminado aquí.',
+            },
+            image: {
+              asset: 'checkpoint-porcelain-ready',
+              alt: {
+                en: 'A hand lifting from white cold porcelain paste and coming away clean, the surface even and matte.',
+                es: 'Una mano que se levanta de una masa de porcelanicrón blanco y sale limpia, con la superficie pareja y mate.',
+              },
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

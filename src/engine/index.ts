@@ -12,6 +12,8 @@
  */
 export type { StepBlock } from './blocks';
 export { stepBlocks } from './blocks';
+export type { CheckpointAnswers, OptionView, QuestionView } from './checkpoints';
+export { checkpointQuestions, mergeAnswers } from './checkpoints';
 export type { DesignEntry } from './designs';
 export { designEntries } from './designs';
 export type { LessonOutline } from './outline';

@@ -185,4 +185,155 @@ export const fondantConditioning: AuthoredLesson = {
     },
   ],
   produces: ['fondant-disc'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'ready-to-roll',
+        step: 3,
+        prompt: {
+          en: 'How do you know the paste is ready to roll out?',
+          es: '¿Cómo sabes que la pasta está lista para estirar?',
+        },
+        answer: 'dent-stays',
+        options: [
+          {
+            id: 'dent-stays',
+            label: {
+              en: 'Press a thumb in: the dent stays put and its edges do not tear.',
+              es: 'Hundes el pulgar: la marca se queda y los bordes no se rompen.',
+            },
+            reason: {
+              en: 'It is a test you can feel, and it answers both questions at once — paste that tears needs more kneading, paste that clings needs a few minutes uncovered.',
+              es: 'Es una prueba que se nota con la mano, y responde a las dos cosas a la vez: si se rompe, le falta amasado; si se pega, le faltan unos minutos destapada.',
+            },
+          },
+          {
+            id: 'looks-shiny',
+            label: {
+              en: 'The outside has turned smooth and shiny.',
+              es: 'Por fuera queda lisa y brillante.',
+            },
+            reason: {
+              en: 'The surface smooths over long before the inside gives way, which is why the thumb goes in rather than along.',
+              es: 'La superficie se alisa mucho antes de que el interior ceda, y por eso el pulgar entra en vez de pasar por encima.',
+            },
+          },
+          {
+            id: 'ten-minutes',
+            label: {
+              en: 'You have kneaded it for ten minutes.',
+              es: 'Llevas diez minutos amasándola.',
+            },
+            reason: {
+              en: 'A time is not a test. The same ten minutes do different things to cold paste and to warm paste.',
+              es: 'Un tiempo no es una prueba. Esos mismos diez minutos no hacen lo mismo con una pasta fría que con una templada.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'how-much-cornstarch',
+        step: 1,
+        prompt: {
+          en: 'How much cornstarch belongs on the work surface?',
+          es: '¿Cuánta maicena va en la mesa de trabajo?',
+        },
+        answer: 'enough-not-white',
+        options: [
+          {
+            id: 'enough-not-white',
+            label: {
+              en: 'Enough to stop the paste sticking, not enough to see a white layer.',
+              es: 'La justa para que la pasta no se pegue, no tanta como para ver una capa blanca.',
+            },
+            reason: {
+              en: 'You can always add more, and that is the point: too much cannot be taken back out.',
+              es: 'Siempre puedes añadir más, y de eso se trata: lo que sobra ya no se saca.',
+            },
+          },
+          {
+            id: 'white-layer',
+            label: {
+              en: 'Enough to coat the surface white.',
+              es: 'La suficiente para dejar la mesa blanca.',
+            },
+            reason: {
+              en: 'That much dries the paste and makes it crack later, when the cracking is no longer fixable by kneading.',
+              es: 'Esa cantidad reseca la pasta y la agrieta más tarde, cuando amasar ya no lo arregla.',
+            },
+          },
+          {
+            id: 'none',
+            label: {
+              en: 'None: a clean surface is better.',
+              es: 'Ninguna: mejor la mesa limpia.',
+            },
+            reason: {
+              en: 'With none the paste sticks to the board and tears when you lift it.',
+              es: 'Sin nada, la pasta se pega a la tabla y se rompe al levantarla.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-is-ready',
+        step: 3,
+        prompt: {
+          en: 'Which of these is ready to roll out?',
+          es: '¿Cuál de estas está lista para estirar?',
+        },
+        answer: 'ready',
+        options: [
+          {
+            id: 'dry',
+            label: {
+              en: 'The one cracked open along the fold.',
+              es: 'La que se abrió en grietas por el doblez.',
+            },
+            reason: {
+              en: 'Cracks at the fold mean it is still too dry — and that chalky surface is the cornstarch that dried it.',
+              es: 'Las grietas en el doblez significan que todavía está demasiado seca, y esa superficie como de tiza es la maicena que la resecó.',
+            },
+            image: {
+              asset: 'checkpoint-fondant-dry',
+              alt: {
+                en: 'A ball of white fondant folded once, the fold split open into dry cracks, the surface chalky with cornstarch.',
+                es: 'Una bola de fondant blanco doblada una vez, con el doblez abierto en grietas secas y la superficie como de tiza por la maicena.',
+              },
+            },
+          },
+          {
+            id: 'ready',
+            label: {
+              en: 'The one with a thumb dent holding its shape.',
+              es: 'La que conserva la marca del pulgar.',
+            },
+            reason: {
+              en: 'The fold is unbroken and the dent stays put: that is the test the step gives, and it needs no ruler.',
+              es: 'El doblez no se rompe y la marca se queda: esa es la prueba que da el paso, y no hace falta regla.',
+            },
+            image: {
+              asset: 'checkpoint-fondant-ready',
+              alt: {
+                en: 'A ball of white fondant folded once, the fold smooth and unbroken, a clean thumb dent holding its shape.',
+                es: 'Una bola de fondant blanco doblada una vez, con el doblez liso y entero, y una marca de pulgar limpia que se mantiene.',
+              },
+            },
+          },
+        ],
+      },
+    ],
+  },
 };

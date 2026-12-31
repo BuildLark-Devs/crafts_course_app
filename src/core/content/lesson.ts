@@ -1,4 +1,5 @@
 import type { LocalisedText } from '../i18n/text';
+import type { Checkpoint } from './checkpoint';
 import type { CraftId, EntityId } from './ids';
 import type { Step, StepImage } from './step';
 import type { Difficulty, UnitOfMeasure } from './taxonomies';
@@ -58,4 +59,22 @@ export interface Lesson {
   readonly steps: readonly Step[];
   /** At least one decoration. */
   readonly produces: readonly EntityId[];
+
+  /**
+   * The short check a learner can work through before spending materials on a mistake.
+   *
+   * Required, so that *every lesson can be checked* is a fact rather than a hope, and so that a
+   * future lesson cannot ship without one. This is the fourth time a specification has found a
+   * field it needed absent from this model — spec 006 found no cover, spec 008 found no size, spec
+   * 009 found no picture — and the fourth time the answer has been a required field rather than an
+   * optional one.
+   *
+   * Required also removes a filter: the checkpoint route enumerates every lesson rather than the
+   * lessons that have one, unlike spec 009's occasion route, which had to enumerate only the
+   * occasions some design declares.
+   *
+   * **No field this feature adds is optional**, so `specs/002-content-model/data-model.md` needs no
+   * new row and `tests/unit/optional-fields-documented.test.ts` has nothing new to find.
+   */
+  readonly checkpoint: Checkpoint;
 }

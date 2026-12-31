@@ -1,13 +1,28 @@
 export type { DesignCard, DesignLibraryProps, DesignLink } from './DesignLibrary';
 export { DesignLibrary } from './DesignLibrary';
+
 /**
  * UI: presentational components.
  *
  * May import engine and core, never content; see data-model.md, rule R4.
  */
 
+export type {
+  CheckpointOptionCard,
+  CheckpointQuestionCard,
+  CheckpointViewProps,
+} from './CheckpointView';
+export { CheckpointView } from './CheckpointView';
 export type { ClearProgressProps, ClearScope } from './ClearProgress';
 export { ClearProgress } from './ClearProgress';
+export {
+  answeredCorrectly,
+  canStore,
+  clearCheckpointAnswers,
+  readAnswers,
+  recordCorrect,
+  subscribeToAnswers,
+} from './checkpoint-answers';
 export type { KeepAwakeToggleProps } from './KeepAwakeToggle';
 export { KeepAwakeToggle } from './KeepAwakeToggle';
 export type { LanguageSwitcherProps } from './LanguageSwitcher';

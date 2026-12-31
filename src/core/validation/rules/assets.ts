@@ -73,6 +73,35 @@ const assetsExist: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     if (step.image !== undefined) check(step.image.asset, stepPath, order);
   }
 
+  /*
+   * A comparison question's two pictures, since spec 010 gave a checkpoint one.
+   *
+   * **This is the third time, and the comment above predicted it exactly.** It says the lesson is
+   * not about covers or decorations but that this rule enumerates reference sites, so every new
+   * asset reference anywhere in the model is a new loop here and nothing in the type system will
+   * ever say so. Spec 010 added one and wrote this loop in the same phase rather than finding out
+   * later; the third occurrence is recorded here instead of being fixed quietly, because three is
+   * the point at which "we keep forgetting" stops being an anecdote.
+   *
+   * **Until the pictures exist, this loop examines nothing**, which is the state three earlier
+   * checks passed in. It is written here rather than with them because the rule must be ready for
+   * the content and not the other way round, but it proves nothing yet: the task that points a
+   * comparison picture at an asset nothing declares, and watches this fire, is in the phase that
+   * generates them. Said plainly here so that a green gate in between is not mistaken for evidence.
+   */
+  for (const { lesson, path, order } of walkLessons(bundle)) {
+    for (const question of lesson.checkpoint.questions) {
+      if (question.kind !== 'comparison') continue;
+      for (const option of question.options) {
+        check(
+          option.image.asset,
+          `${path}.checkpoint › question "${question.id}" › option "${option.id}"`,
+          order,
+        );
+      }
+    }
+  }
+
   return found;
 };
 

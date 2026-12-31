@@ -183,6 +183,86 @@ export const course: Course = {
             },
           ],
           produces: ['fondant-rose'],
+          // One text question and one comparison, which is the smallest valid checkpoint once
+          // R-CHECKPOINT-NO-COMPARISON exists. The two halves point at two manifest entries rather
+          // than one used twice, so a test can break one half and leave the other resolving.
+          checkpoint: {
+            questions: [
+              {
+                kind: 'text',
+                id: 'thin-enough',
+                step: 2,
+                prompt: {
+                  en: 'How thin is thin enough?',
+                  es: '¿Cuánto es lo bastante delgado?',
+                },
+                answer: 'see-hand',
+                options: [
+                  {
+                    id: 'see-hand',
+                    label: {
+                      en: 'Thin enough to see your hand through it.',
+                      es: 'Tan delgada que puedas ver tu mano a través.',
+                    },
+                    reason: {
+                      en: 'That is the test the step gives, and it needs no ruler.',
+                      es: 'Es la prueba que da el paso, y no hace falta regla.',
+                    },
+                  },
+                  {
+                    id: 'two-fingers',
+                    label: {
+                      en: 'About two fingers thick.',
+                      es: 'Como dos dedos de grosor.',
+                    },
+                    reason: {
+                      en: 'A petal that thick will not bend into a curl.',
+                      es: 'Un pétalo así de grueso no se curva.',
+                    },
+                  },
+                ],
+              },
+              {
+                kind: 'comparison',
+                id: 'which-one-rose',
+                step: 2,
+                prompt: { en: 'Which one is right?', es: '¿Cuál está bien?' },
+                answer: 'right',
+                options: [
+                  {
+                    id: 'right',
+                    label: { en: 'The first one.', es: 'La primera.' },
+                    reason: {
+                      en: 'Because the step says so.',
+                      es: 'Porque lo dice el paso.',
+                    },
+                    image: {
+                      asset: 'placeholder-step',
+                      alt: {
+                        en: 'Fixture comparison, correct half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad correcta. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                  {
+                    id: 'wrong',
+                    label: { en: 'The other one.', es: 'La otra.' },
+                    reason: {
+                      en: 'Because the step says otherwise.',
+                      es: 'Porque el paso dice lo contrario.',
+                    },
+                    image: {
+                      asset: 'placeholder-comparison',
+                      alt: {
+                        en: 'Fixture comparison, wrong half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad equivocada. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                ],
+              },
+            ],
+          },
         },
         {
           id: 'porcelain-figure-lesson',
@@ -238,6 +318,83 @@ export const course: Course = {
             },
           ],
           produces: ['porcelain-figure'],
+          checkpoint: {
+            questions: [
+              {
+                kind: 'text',
+                id: 'where-to-dry',
+                step: 2,
+                prompt: {
+                  en: 'Where does the figure dry?',
+                  es: '¿Dónde se seca la figura?',
+                },
+                answer: 'away-from-food',
+                options: [
+                  {
+                    id: 'away-from-food',
+                    label: {
+                      en: 'Away from food and out of reach of children.',
+                      es: 'Lejos de los alimentos y fuera del alcance de los niños.',
+                    },
+                    reason: {
+                      en: 'Cold porcelain is not edible, and a drying figure looks like a sweet.',
+                      es: 'El porcelanicrón no se come, y una figura secándose parece un dulce.',
+                    },
+                  },
+                  {
+                    id: 'on-the-table',
+                    label: {
+                      en: 'On the kitchen table, beside the cake.',
+                      es: 'En la mesa de la cocina, junto a la torta.',
+                    },
+                    reason: {
+                      en: 'Beside something edible is exactly where it must not be.',
+                      es: 'Junto a algo comestible es justo donde no debe estar.',
+                    },
+                  },
+                ],
+              },
+              {
+                kind: 'comparison',
+                id: 'which-one-figure',
+                step: 2,
+                prompt: { en: 'Which one is right?', es: '¿Cuál está bien?' },
+                answer: 'right',
+                options: [
+                  {
+                    id: 'right',
+                    label: { en: 'The first one.', es: 'La primera.' },
+                    reason: {
+                      en: 'Because the step says so.',
+                      es: 'Porque lo dice el paso.',
+                    },
+                    image: {
+                      asset: 'placeholder-step',
+                      alt: {
+                        en: 'Fixture comparison, correct half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad correcta. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                  {
+                    id: 'wrong',
+                    label: { en: 'The other one.', es: 'La otra.' },
+                    reason: {
+                      en: 'Because the step says otherwise.',
+                      es: 'Porque el paso dice lo contrario.',
+                    },
+                    image: {
+                      asset: 'placeholder-comparison',
+                      alt: {
+                        en: 'Fixture comparison, wrong half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad equivocada. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -272,6 +429,21 @@ export const assets: AssetManifest = [
     height: 842,
     bytes: 1024,
     origin: 'drawn',
+  },
+  {
+    // The second half of a fixture comparison. Last rather than first, because
+    // tests/unit/content-validation.test.ts addresses manifest entries by index — `at(draft.assets,
+    // 1, 'the template asset')` is petal-outlines-a4 — and inserting at the front renumbered them
+    // silently. Two entries rather than one used twice, so a test can point one half at an
+    // undeclared asset and leave the other half resolving.
+    id: 'placeholder-comparison',
+    file: 'assets/line-art/placeholder-step.svg',
+    kind: 'line-art',
+    format: 'svg',
+    width: 160,
+    height: 120,
+    bytes: 886,
+    origin: 'fixture',
   },
 ];
 

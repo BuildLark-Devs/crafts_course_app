@@ -24,6 +24,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
     // components each failed it on the way in, and each had to be looked at. None of them renders
     // a step's text, and StepVisit renders nothing at all.
     expect(components.sort()).toEqual([
+      // Spec 010. The whole checkpoint, in one component: a learner meets one kind of thing — a
+      // question with options — and what distinguishes a comparison from a text question is a fact
+      // about the data, so one component per kind would be two places for one arrangement. It sits
+      // first because the list is sorted alphabetically and not chronologically.
+      'CheckpointView',
       // Spec 007. How a learner forgets what this device remembers. A store nobody can empty is a
       // store nobody can consent to, and the confirmation it shows is a second deliberate action
       // rather than a dialog, because a dialog is harder to leave than the thing it guards.

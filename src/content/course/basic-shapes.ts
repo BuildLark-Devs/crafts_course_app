@@ -159,4 +159,155 @@ export const basicShapes: AuthoredLesson = {
     },
   ],
   produces: ['fondant-shape-set'],
+  /**
+   * The short check for this lesson.
+   *
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
+   */
+  checkpoint: {
+    questions: [
+      {
+        kind: 'text',
+        id: 'why-no-crease',
+        step: 2,
+        prompt: {
+          en: 'Why does a crease left in the ball matter?',
+          es: '¿Por qué importa una arruga que quede en la bola?',
+        },
+        answer: 'crack-later',
+        options: [
+          {
+            id: 'crack-later',
+            label: {
+              en: 'It is a crack later, and every other shape inherits it.',
+              es: 'Es una grieta más tarde, y todas las demás formas la heredan.',
+            },
+            reason: {
+              en: 'All five shapes start from the ball, so whatever the ball had, they have.',
+              es: 'Las cinco formas salen de la bola, así que lo que tenía la bola lo tienen ellas.',
+            },
+          },
+          {
+            id: 'only-looks',
+            label: {
+              en: 'It only affects how the ball looks now.',
+              es: 'Solo afecta a cómo se ve la bola ahora.',
+            },
+            reason: {
+              en: 'It affects what happens to the piece days later, which is when it is least fixable.',
+              es: 'Afecta a lo que le pasa a la pieza días después, que es cuando menos arreglo tiene.',
+            },
+          },
+          {
+            id: 'dries-faster',
+            label: {
+              en: 'It makes the ball dry faster.',
+              es: 'Hace que la bola se seque más rápido.',
+            },
+            reason: {
+              en: 'Drying is not what a crease changes. Where the paste splits is.',
+              es: 'Lo que una arruga cambia no es el secado, sino por dónde se parte la pasta.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'text',
+        id: 'uneven-log',
+        step: 4,
+        prompt: {
+          en: 'A log comes out fat in the middle and thin at the ends. What went wrong?',
+          es: 'Un cilindro sale gordo en el centro y fino en las puntas. ¿Qué pasó?',
+        },
+        answer: 'hand-still',
+        options: [
+          {
+            id: 'hand-still',
+            label: {
+              en: 'The hand stayed in one place instead of moving along it.',
+              es: 'La mano se quedó en un sitio en vez de desplazarse a lo largo.',
+            },
+            reason: {
+              en: 'Rolling with the hand still is exactly what thins the ends and leaves the middle.',
+              es: 'Rodar con la mano quieta es justo lo que adelgaza las puntas y deja el centro.',
+            },
+          },
+          {
+            id: 'too-much-paste',
+            label: {
+              en: 'There was too much paste for one log.',
+              es: 'Había demasiada pasta para un solo cilindro.',
+            },
+            reason: {
+              en: 'The amount changes how long the log is, not where it is fat.',
+              es: 'La cantidad cambia lo largo que sale, no dónde queda gordo.',
+            },
+          },
+          {
+            id: 'surface-too-dry',
+            label: {
+              en: 'The surface was too dry.',
+              es: 'La mesa estaba demasiado seca.',
+            },
+            reason: {
+              en: 'A dry surface makes a log stick or tear, not swell in the middle.',
+              es: 'Una mesa seca hace que el cilindro se pegue o se rompa, no que engorde en el centro.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-ball',
+        step: 2,
+        prompt: {
+          en: 'Which of these balls is ready to become another shape?',
+          es: '¿Cuál de estas bolas está lista para convertirse en otra forma?',
+        },
+        answer: 'smooth',
+        options: [
+          {
+            id: 'creased',
+            label: {
+              en: 'The one with a crease across it.',
+              es: 'La que tiene una arruga atravesada.',
+            },
+            reason: {
+              en: 'That crease is a crack later, and every shape made from this ball would inherit it.',
+              es: 'Esa arruga es una grieta más tarde, y todas las formas hechas con esta bola la heredarían.',
+            },
+            image: {
+              asset: 'checkpoint-ball-creased',
+              alt: {
+                en: 'A ball of white fondant on a work surface with a single deep crease running across it.',
+                es: 'Una bola de fondant blanco sobre la mesa, con una sola arruga profunda que la atraviesa.',
+              },
+            },
+          },
+          {
+            id: 'smooth',
+            label: {
+              en: 'The one with no crease anywhere.',
+              es: 'La que no tiene ninguna arruga.',
+            },
+            reason: {
+              en: 'Rolled in circles between the palms until nothing shows: this is what the other four shapes start from.',
+              es: 'Rodada en círculos entre las palmas hasta que no se ve nada: de aquí salen las otras cuatro formas.',
+            },
+            image: {
+              asset: 'checkpoint-ball-smooth',
+              alt: {
+                en: 'A ball of white fondant on a work surface, the surface smooth all over with no crease.',
+                es: 'Una bola de fondant blanco sobre la mesa, con la superficie lisa por completo y sin arrugas.',
+              },
+            },
+          },
+        ],
+      },
+    ],
+  },
 };
