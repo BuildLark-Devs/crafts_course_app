@@ -146,8 +146,8 @@ question, reload, disable scripts and reload again, and walk the course without 
 **Goal**: the maintainer settles what the twelve pictures show and whether $0.12 is spent, before
 anything exists that could spend it.
 
-- [ ] T080 Put the shortlist of candidate faults from [spec.md](./spec.md) in front of the maintainer, one row per lesson, drawn from what each lesson's own steps and tips already warn about, and ask which fault each comparison shows
-- [ ] T081 Quote the cost in the same message: **twelve pictures at $0.01 each, $0.12**, that `imagery/budgets.json` and the roadmap's table already declare exactly that so **no budget file is edited**, and that the cost does not depend on which fault is chosen — it is twelve pictures whatever they show
+- [X] T080 Put the shortlist of candidate faults from [spec.md](./spec.md) in front of the maintainer, one row per lesson, drawn from what each lesson's own steps and tips already warn about, and ask which fault each comparison shows
+- [X] T081 Quote the cost in the same message: **twelve pictures at $0.01 each, $0.12**, that `imagery/budgets.json` and the roadmap's table already declare exactly that so **no budget file is edited**, and that the cost does not depend on which fault is chosen — it is twelve pictures whatever they show
 - [ ] T082 **END THE TURN HERE.** Write no prompt, prepare no run, generate nothing. Phase 6 does not open until the maintainer has answered
 
 ---
