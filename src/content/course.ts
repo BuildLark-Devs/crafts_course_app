@@ -60,13 +60,11 @@ export const course: AuthoredCourse = {
       en: 'Make a set of three pieces for one celebration of your choosing: a cut flower, the five basic shapes in a colour you mixed yourself, and a standing figure. Work at your own pace over as many sittings as you like. Nothing here is timed and nothing is marked.',
       es: 'Haz un juego de tres piezas para la celebración que elijas: una flor recortada, las cinco formas básicas en un color que hayas mezclado tú y una figura de pie. Trabaja a tu ritmo y en tantas sesiones como quieras. Aquí nada se cronometra y nada se califica.',
     },
-    // PLACEHOLDER. Replaced in phase 6 by the generated picture of the finished set. Declared with
-    // an existing asset so the content compiles before anything is generated or spent.
     image: {
-      asset: 'simple-figure-8',
+      asset: 'celebration-set',
       alt: {
-        en: 'Placeholder: the finished figure from the last lesson, standing on its base.',
-        es: 'Provisional: la figura terminada de la última lección, de pie sobre su base.',
+        en: 'The three finished pieces resting together: a veined cut flower, the five basic shapes in a row, and a standing figure, all in one soft colour on a plain surface.',
+        es: 'Las tres piezas terminadas juntas: una flor recortada con nervaduras, las cinco formas básicas en fila y una figura de pie, todas en un mismo color suave sobre una superficie lisa.',
       },
     },
     produces: ['fondant-cut-flower', 'fondant-shape-set', 'fondant-figure'],
@@ -115,9 +113,15 @@ export const course: AuthoredCourse = {
         },
       },
     ],
-    // PLACEHOLDER pictures, all five replaced in phase 6. The stage each one shows is chosen by the
-    // maintainer in phase 5 before any prompt is written (FR-002b): a picture of the wrong stage
-    // passes every automated check there is, which is what spec 010 learned about its comparisons.
+    /*
+     * The four stages, chosen by the maintainer on 2026-12-31 before any prompt was written
+     * (FR-002b): A, G, J and F out of the eleven candidates in stages.md, which names the step each
+     * one comes from. A picture of the wrong stage passes every automated check there is — the
+     * build sees a file, an origin and two alt texts — so the frame is the maintainer's eye, and
+     * that is a row in the plan's honest table rather than a test that pretends otherwise.
+     *
+     * They are in the order a learner meets them, not the order the lessons sit in.
+     */
     examples: [
       {
         id: 'coloured-paste',
@@ -126,10 +130,10 @@ export const course: AuthoredCourse = {
           es: 'La pasta ya coloreada y lista, antes de hacer ninguna forma.',
         },
         image: {
-          asset: 'colour-basics-cover',
+          asset: 'coloured-paste',
           alt: {
-            en: 'Placeholder: evenly coloured fondant.',
-            es: 'Provisional: fondant coloreado de manera pareja.',
+            en: 'A ball of coloured fondant cut in half, both halves cut-face up, the colour even right through with no streak left in it.',
+            es: 'Una bola de fondant coloreado cortada por la mitad, las dos mitades con la cara del corte hacia arriba, el color parejo de lado a lado y sin una sola veta.',
           },
         },
       },
@@ -140,10 +144,10 @@ export const course: AuthoredCourse = {
           es: 'La flor recortada y levantada, con los bordes aún limpios.',
         },
         image: {
-          asset: 'cutting-cleanly-cover',
+          asset: 'cut-flower',
           alt: {
-            en: 'Placeholder: a cut fondant flower.',
-            es: 'Provisional: una flor recortada en fondant.',
+            en: 'A single flat fondant flower resting alone, its petal edges unbroken and fine veins pressed from the centre outward across each petal.',
+            es: 'Una flor plana de fondant reposando sola, con los bordes de los pétalos sin romper y nervaduras finas marcadas desde el centro hacia afuera en cada pétalo.',
           },
         },
       },
@@ -154,10 +158,10 @@ export const course: AuthoredCourse = {
           es: 'Las cinco formas hechas y dispuestas juntas.',
         },
         image: {
-          asset: 'basic-shapes-cover',
+          asset: 'shape-set',
           alt: {
-            en: 'Placeholder: five fondant shapes in a row.',
-            es: 'Provisional: cinco formas de fondant en fila.',
+            en: 'Five fondant shapes side by side in a row: a round ball, a teardrop drawn to a point, an even log, a flat disc and a cone standing on its base.',
+            es: 'Cinco formas de fondant una al lado de otra: una bola redonda, una lágrima terminada en punta, un cilindro parejo, un disco plano y un cono de pie sobre su base.',
           },
         },
       },
@@ -168,10 +172,10 @@ export const course: AuthoredCourse = {
           es: 'La figura montada y de pie, antes de componer el juego.',
         },
         image: {
-          asset: 'simple-figure-cover',
+          asset: 'figure-assembled',
           alt: {
-            en: 'Placeholder: a simple standing fondant figure.',
-            es: 'Provisional: una figura sencilla de fondant, de pie.',
+            en: 'A small fondant figure standing square: a cone body, a round head, two tapered arms at the shoulders and two short legs. The face is still blank, with no eyes opened in it.',
+            es: 'Una figurita de fondant de pie y aplomada: cuerpo de cono, cabeza redonda, dos brazos afinados en los hombros y dos piernas cortas. La cara sigue en blanco, sin ojos abiertos todavía.',
           },
         },
       },

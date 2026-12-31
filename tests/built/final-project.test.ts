@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ASSETS } from '../../src/content/assets';
 import { course } from '../../src/content/index';
 import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
@@ -148,6 +149,31 @@ describe('what the built bytes must NOT contain (FR-028)', () => {
       expect(region, `${key} must not be rendered unprompted`).not.toContain(
         CATALOGUES[locale][key],
       );
+    }
+  });
+});
+
+describe('the five pictures are served from where the manifest says', () => {
+  it.each(LOCALE_CODES)('%s serves all five from their declared paths', (locale) => {
+    const page = markup(projectPage(locale));
+    const pictures = [PROJECT.image, ...PROJECT.examples.map((example) => example.image)];
+
+    // The count first, as everywhere else in this spec: a loop over a list that lost an entry
+    // passes while examining less than it claims.
+    expect(pictures).toHaveLength(5);
+
+    for (const picture of pictures) {
+      const entry = ASSETS.find((asset) => asset.id === picture.asset);
+      expect(entry, `${picture.asset} must be in the manifest`).toBeDefined();
+      const served = `/${entry?.file}`;
+
+      expect(page, `${picture.asset} must be served from ${served}`).toContain(served);
+      expect(
+        existsSync(join(OUT, entry?.file ?? '')),
+        `${served} must exist in out/`,
+      ).toBe(true);
+      // And its own alternative text, in this locale, beside it.
+      expect(page).toContain(localise(picture.alt, locale));
     }
   });
 });

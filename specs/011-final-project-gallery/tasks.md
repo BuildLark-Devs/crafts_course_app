@@ -198,17 +198,17 @@ there, caption one, and remove the other.
 
 **Do not begin until T084 has been answered.**
 
-- [ ] T086 [US1] Record the maintainer's choice in `specs/011-final-project-gallery/stages.md`, with the date and the authorisation, before any prompt is written
-- [ ] T087 [US1] Write `specs/011-final-project-gallery/prompts.md` — five prompts, one for the finished project and one per chosen stage, written **from** `stages.md`
-- [ ] T088 [US1] Generate the five pictures. **`imagery:generate` has NO `--yes` flag and its confirmation reads stdin**, so the run is made as `echo y | npm run imagery:generate -- …` with the maintainer's answer in chat as the authority for that yes. **Spec 009 ran it six times in a non-terminal where it read EOF, printed that it had declined, and exited 0** — so six runs looked successful while nothing had been generated and nothing spent. The credential is read by the tool through Node's own `--env-file` and is **never seen, printed, logged or committed**; `.env` is never read. **If the cost comes out different from the quote, say so plainly rather than continuing**
-- [ ] T089 [US1] If any picture is not good enough: **say so and stop** before touching `src/content/assets.ts` rather than shipping it. The ledger keeps what was paid — `imagery:check` reports a ledger entry whose image is gone rather than failing, which is spec 005's FR-023 and deliberate — and a replacement is a **new quote and a new yes**
-- [ ] T090 [US1] Add the five entries to `imagery/origins.json` as `generated`. **Origin is declared, never inferred**
-- [ ] T091 [US1] Regenerate `src/content/assets.ts` with `npm run imagery:check -- --write`, taking the manifest from 76 to 81 assets, and commit the generated file
-- [ ] T092 [US1] Replace the placeholder assets in `src/content/course.ts` with the five real ones, and write each `alt` in both languages
-- [ ] T093 [US1] Write `tests/unit/final-project-pictures.test.ts` with the **count guard FIRST**: assert that **five** pictures exist and that **four** of them belong to worked examples, **before** asserting anything else about them. Then assert manifest entry, declared origin and kind, `alt` in both languages, and that no asset is used twice
-- [ ] T094 [US1] In `tests/built/final-project.test.ts`, assert that all five pictures are **served** from the paths the manifest states, in both locales
-- [ ] T095 [US1] Confirm `imagery/budgets.json` and `docs/ROADMAP.md` have an **empty diff**. The budget already declares 011 as 5 images and $0.05 and the total of 140 and $1.40 already includes it, so **nothing moves**. `scripts/check-imagery-budgets.mjs` matches three-digit rows only, so the total row is invisible to it and is kept by hand — nothing here relies on the script to prove the total
-- [ ] T096 Run `npm run check` and `npm run check:built`, confirm both exit 0. Commit phase 6
+- [X] T086 [US1] Record the maintainer's choice in `specs/011-final-project-gallery/stages.md`, with the date and the authorisation, before any prompt is written
+- [X] T087 [US1] Write `specs/011-final-project-gallery/prompts.md` — five prompts, one for the finished project and one per chosen stage, written **from** `stages.md`
+- [X] T088 [US1] Generate the five pictures. **`imagery:generate` has NO `--yes` flag and its confirmation reads stdin**, so the run is made as `echo y | npm run imagery:generate -- …` with the maintainer's answer in chat as the authority for that yes. **Spec 009 ran it six times in a non-terminal where it read EOF, printed that it had declined, and exited 0** — so six runs looked successful while nothing had been generated and nothing spent. The credential is read by the tool through Node's own `--env-file` and is **never seen, printed, logged or committed**; `.env` is never read. **If the cost comes out different from the quote, say so plainly rather than continuing**
+- [X] T089 [US1] If any picture is not good enough: **say so and stop** before touching `src/content/assets.ts` rather than shipping it. The ledger keeps what was paid — `imagery:check` reports a ledger entry whose image is gone rather than failing, which is spec 005's FR-023 and deliberate — and a replacement is a **new quote and a new yes**
+- [X] T090 [US1] Add the five entries to `imagery/origins.json` as `generated`. **Origin is declared, never inferred**
+- [X] T091 [US1] Regenerate `src/content/assets.ts` with `npm run imagery:check -- --write`, taking the manifest from 76 to 81 assets, and commit the generated file
+- [X] T092 [US1] Replace the placeholder assets in `src/content/course.ts` with the five real ones, and write each `alt` in both languages
+- [X] T093 [US1] Write `tests/unit/final-project-pictures.test.ts` with the **count guard FIRST**: assert that **five** pictures exist and that **four** of them belong to worked examples, **before** asserting anything else about them. Then assert manifest entry, declared origin and kind, `alt` in both languages, and that no asset is used twice
+- [X] T094 [US1] In `tests/built/final-project.test.ts`, assert that all five pictures are **served** from the paths the manifest states, in both locales
+- [X] T095 [US1] Confirm `imagery/budgets.json` and `docs/ROADMAP.md` have an **empty diff**. The budget already declares 011 as 5 images and $0.05 and the total of 140 and $1.40 already includes it, so **nothing moves**. `scripts/check-imagery-budgets.mjs` matches three-digit rows only, so the total row is invisible to it and is kept by hand — nothing here relies on the script to prove the total
+- [X] T096 Run `npm run check` and `npm run check:built`, confirm both exit 0. Commit phase 6
 
 ---
 

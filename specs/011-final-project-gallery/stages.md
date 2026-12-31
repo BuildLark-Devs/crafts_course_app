@@ -63,4 +63,27 @@ moment of the run and spends only on an explicit yes.
 
 ## 5. The choice
 
-> _Recorded in phase 6, after the answer, with its date and the authorisation. Empty until then._
+**Chosen by the maintainer on 2026-12-31**, in chat, in these words: *"Sí, genera las cinco con A, G,
+J y F"* — yes, generate the five with A, G, J and F. That is the authorisation for the five pictures
+and the $0.05, and the authority for the `y` the generator's confirmation reads.
+
+Recorded here **before `prompts.md` was written**, which is what FR-002b requires.
+
+| Example | Stage | Out of | Identifier |
+| --- | --- | --- | --- |
+| 1 | **A** — paste kneaded until no streak shows, cut in half to prove it | `colour-basics` 4 | `coloured-paste` |
+| 2 | **G** — all five basic shapes side by side | `basic-shapes` 8 | `shape-set` |
+| 3 | **J** — legs and arms attached, the figure standing | `simple-figure` 6 | `figure-assembled` |
+| 4 | **F** — the flower left to firm up where nothing touches it | `cutting-cleanly` 7 | `cut-flower` |
+
+The order is the order a learner meets them, which is the order phase 1 already declared the four
+worked examples in. No identifier changes, so nothing in `src/content/course.ts` moves but the asset
+each one names.
+
+**One thing the answer did not settle, and the assumption made in its place.** §3 also asked whether
+the project's own picture shows the set arranged for a celebration or simply the three pieces
+together. The answer named the four stages and not this, so the plainer reading is taken: **the three
+pieces together, on a neutral surface, with no occasion staged around them**. The reasons are that the
+course does not know which celebration a learner chose — the brief says *the celebration you choose* —
+and that spec 009 settled the neutral background for the design catalogue's pictures for the same
+reason. If that is wrong it is one picture and $0.01, and a replacement is a new quote and a new yes.
