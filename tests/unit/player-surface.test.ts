@@ -82,6 +82,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // and because the finished state it shows is not knowable when the page is built.
       'StepAdvance',
       'StepNavigation',
+      // Spec 014. Position and total, read from NO record, which is a deviation from the plan.
+      // Marking the completed steps would need a client component on the thinnest-budget page in
+      // the course -- 744 KB against 780, on 304 of 403 pages -- to re-say what the position
+      // already says. It is also the only version with no moment at which it is wrong.
+      'StepProgress',
       'StepView',
       'StepVisit',
       // Spec 007, and a fourth component where the plan named three. It tells a learner, once, that

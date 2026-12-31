@@ -139,13 +139,13 @@ that state needs no record.
 
 The only phase where a precaution could move, and the task says so.
 
-- [ ] T038 [US1] Write `StepProgress` in `src/ui/StepProgress.tsx`: one segment per step, the done ones, the current one and the remaining ones distinguished by more than colour.
-- [ ] T039 [US1] Restyle the step screen without changing the order of its blocks. **The engine owns the order** — hazards, then the precaution, then the image, then the instruction, then the tip — and `src/ui` exports no component that renders an instruction alone.
-- [ ] T040 [US1] Confirm `SiteNavigation` is absent from every step page (FR-008). 304 of 403 pages depend on this and it is the guarantee the whole of FR-008 rests on.
-- [ ] T041 [US1] Confirm `tests/built/precaution-order.test.ts` passes **untouched**, at byte offsets in every built step page in both locales.
-- [ ] T042 [US1] Update `tests/unit/player-surface.test.ts` for `StepProgress`.
-- [ ] T043 [US1] Measure the worst step page against its 780 KB budget. It was 744 KB with about **36 KB of headroom** and the whole 656-to-744 KB spread was the photograph. Report the figure.
-- [ ] T044 [US1] Run both gates, then commit phase 5 as one commit.
+- [X] T038 [US1] Write `StepProgress` in `src/ui/StepProgress.tsx`: one segment per step, the done ones, the current one and the remaining ones distinguished by more than colour.
+- [X] T039 [US1] Restyle the step screen without changing the order of its blocks. **The engine owns the order** — hazards, then the precaution, then the image, then the instruction, then the tip — and `src/ui` exports no component that renders an instruction alone.
+- [X] T040 [US1] Confirm `SiteNavigation` is absent from every step page (FR-008). 304 of 403 pages depend on this and it is the guarantee the whole of FR-008 rests on.
+- [X] T041 [US1] Confirm `tests/built/precaution-order.test.ts` passes **untouched**, at byte offsets in every built step page in both locales.
+- [X] T042 [US1] Update `tests/unit/player-surface.test.ts` for `StepProgress`.
+- [X] T043 [US1] Measure the worst step page against its 780 KB budget. It was 744 KB with about **36 KB of headroom** and the whole 656-to-744 KB spread was the photograph. Report the figure.
+- [X] T044 [US1] Run both gates, then commit phase 5 as one commit.
 
 ---
 

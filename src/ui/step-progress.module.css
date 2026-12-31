@@ -1,0 +1,37 @@
+/*
+ * Where you are in this lesson. Spec 014. No motion anywhere in this file.
+ *
+ * Three states and THREE HEIGHTS, not three colours: FR-023 forbids a state signalled by colour
+ * alone, and this bar carries no text at all, so height is the whole of its non-colour signal.
+ */
+
+.track {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+
+.behind,
+.here,
+.ahead {
+  flex: 1;
+  border-radius: 2px;
+}
+
+.behind {
+  height: 4px;
+  background: var(--clay-soft);
+}
+
+.here {
+  height: 8px;
+  background: var(--clay);
+}
+
+.ahead {
+  height: 4px;
+  background: var(--rule);
+}
