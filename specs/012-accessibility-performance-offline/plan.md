@@ -327,6 +327,22 @@ And the per-step cost, across **all 96 step pages** rather than the one the spec
 
 The whole spread is the photograph, which runs 32 KB to 118 KB.
 
+## The gates at the end (T101)
+
+| Gate | Baseline | Now | Moved |
+| --- | --- | --- | --- |
+| `npm run check` | 18,747 ms · 940 tests · 214 modules / 798 deps | **19,826 ms · 943 tests · 223 modules / 828 deps** | +1,079 ms, +3 tests, +9 modules, +30 dependencies |
+| `npm run check:built` | 7,119 ms · 176 tests | **7,474 ms · 196 tests** | +355 ms, +20 tests |
+
+The three new unit tests are the key parity. The twenty new built tests are the focus indicator, the
+skip link and its pairing, heading order, lazy loading, and offline. **Both gates got slower while
+doing more, which is what should happen; the millisecond figures are machine noise either way.**
+
+Files that had to come through untouched, confirmed against `main`: `imagery/budgets.json` and
+`docs/ROADMAP.md` have empty diffs, and `package.json`'s `dependencies`, `devDependencies` and
+`overrides` are identical — only `scripts.lint` and `scripts.postbuild` differ, to wire in the three
+new checks.
+
 ## Phases
 
 Each leaves both gates green. **The two holes close before offline exists**, because offline is the
@@ -373,6 +389,8 @@ measuring rather than by reasoning.
 | **`unoptimized: true` is right** | Nothing | That a static export cannot optimise at request time. It is an argument from how the platform works, not a measurement | Stated, and closed with spec 001's row |
 | **The skip link's target exists on every page** | That every built page carrying the link carries the target, named per page | **That focus actually moves there.** jsdom does not move focus on a fragment navigation | A person, in §2 of the quickstart |
 | **The two new sentences read well in Spanish** | That both halves exist and neither is blank | Whether a Spanish reader finds them natural | A person reading them |
+| **A check counts code, not prose** | Nothing. **Every counting check now strips comments, and that was learned three times in this spec** — a key in a comment, the words transition and animation in a comment, and the worker's own header saying it counts `fetch(` | Whoever writes the next counting check |
+| **The after-mount assertion matches something** | That a rendered `_skipLink` class appears on 100+ pages, which is its counterpart | **That the hashing convention has not changed under it.** Without the counterpart the assertion would match nothing and pass | The counterpart, and a person when it fails |
 | **Lazy loading helps rather than harms** | That the attribute is on two page kinds and not on a step | Whether a learner on a slow connection is better off. The gate cannot fetch | A person, throttled |
 
 ## Complexity Tracking
@@ -384,7 +402,10 @@ measuring rather than by reasoning.
 | **The first code shipped from outside `src/`** | A service worker cannot live in `src/`; a static export copies `public/` verbatim | Keeping it in `src/` is not possible. The answer is to examine `public/`, which FR-020 requires regardless |
 | **`CLAUDE.md` corrected against the constitution, not extended** | Its "no request-time code" is looser than the constitution's "no server-side execution", and offline is permitted | Amending the constitution to allow what it already allows |
 | **The image debt from spec 001 is discharged by explanation** | A static export cannot optimise at request time; `tools/imagery` already encodes WebP at quality 82, median 52 KB | Building a second pipeline to do what the first already does, or leaving a row open that nothing will ever close |
-| **A parity test is deleted rather than carried forward** | With one copy of the accessor there is nothing to pin | Keeping a test whose own body says it cannot do its job |
+| **The per-step budget is 780 KB, not 700** | The check found it on its first run: 700 came from ONE step at 680 KB, while the maximum across 96 is 744 and fourteen exceed 700 | Shrinking the photographs is a content change dressed as performance (D14). **A figure corrected before it landed, not a budget raised to pass a build** |
+| **`TemplateSheet`'s heading was wrong and the plan said it was right** | The built test named six pages going h1 then h3 — the three template-carrying steps in both locales. The plan asserted it sat beneath an h2; it does not | Leaving it, which would have left the course skipping a level on seven pages while the spec claimed one |
+| **`locale-choice.ts` was a fourth copy of the accessor** | It inlined the same `try` twice rather than naming a function, which is why the three *named* copies were the ones counted | Leaving the duplication this spec came to remove |
+| **A parity test is RE-POINTED, not deleted** | It was never a file: it is a `describe` block inside `gallery-store.test.ts`, found by grepping. It keeps its value as refusal 18 and loses its limitation | Deleting a block that still checks something real, to satisfy a task written before anyone looked |
 | **The skip link and its target live in different files** | The layouts render neither `<main>` nor an `id`; eight pages render `<main>` with no `id` | Moving `<main>` into the two layouts refactors all eight pages, and every built test that asserts page structure, to avoid eight attributes. The pairing is checked instead |
 | **The per-step budget was 700 KB and is 780 KB** | The check found it on its first run. 700 came from 680 KB measured on ONE step; walking all 96 gives min 656, median 680, **max 744**, with fourteen over 700. The whole spread is the photograph, 32 KB to 118 KB | Shrinking the photographs is a content change dressed as performance (D14). Keeping 700 would have failed fourteen pages that ought to ship, which is the budget the header warns gets raised without thought. **This is a figure corrected before it ever landed, not a budget raised to pass a build** |
 | **`package.json` is not byte-identical to `main`** | Three new gate scripts must be wired into `npm run lint`, which is defined there. **`dependencies`, `devDependencies` and `overrides` are identical to `main`**, and the script names are the same set; one line of `scripts.lint` differs | Leaving the checks unwired, which makes them decorations. The constraint's intent is *no new dependency*, and that holds exactly |

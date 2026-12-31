@@ -392,26 +392,26 @@ spec already knows about and would have to be run again.
 
 ### Documentation and the two records that close
 
-- [ ] T095 Rewrite the `images: { unoptimized: true }` comment in `next.config.ts` **from debt to
+- [X] T095 Rewrite the `images: { unoptimized: true }` comment in `next.config.ts` **from debt to
   reason**: a static export has no server, so request-time optimisation cannot run and the setting is
   the only correct one, not a shortcut; optimisation happens at **authoring** time and already does —
   `tools/imagery/optimise.ts` encodes WebP at **quality 82**, and the 77 photographs run **24 KB to
   118 KB with a median of 52 KB**. **The setting stays.**
-- [ ] T096 Close spec 001's Complexity Tracking row for that debt with the same reasoning. The
+- [X] T096 Close spec 001's Complexity Tracking row for that debt with the same reasoning. The
   roadmap's "image pipeline tuning" is **already true**; the honest answer is that there is nothing to
   tune, not that it was done here.
-- [ ] T097 Correct the "no request-time code" line in `CLAUDE.md` against the constitution's **"no
+- [X] T097 Correct the "no request-time code" line in `CLAUDE.md` against the constitution's **"no
   server-side execution"**. Note in the commit that this is the **first time this project has
   corrected `CLAUDE.md` against the constitution rather than extended it**, which the constitution's
   own governance clause requires.
-- [ ] T098 Add an **"Accessibility, performance and offline"** section to `CLAUDE.md` in the style of
+- [X] T098 Add an **"Accessibility, performance and offline"** section to `CLAUDE.md` in the style of
   the existing ones.
-- [ ] T099 Record every deviation in `plan.md` and close the honest table, including any row found
+- [X] T099 Record every deviation in `plan.md` and close the honest table, including any row found
   during implementation. **Spec 009 found two of its nine by running a check rather than by reasoning;
   spec 010's and spec 011's quickstarts each found a real defect every gate had passed.**
-- [ ] T100 Confirm `imagery/budgets.json` and `docs/ROADMAP.md` have an **empty diff**, and that
+- [X] T100 Confirm `imagery/budgets.json` and `docs/ROADMAP.md` have an **empty diff**, and that
   `package.json` is byte-identical to `main`.
-- [ ] T101 Measure both gates against the baselines — 18,747 ms / 940 unit tests / 214 modules / 798
+- [X] T101 Measure both gates against the baselines — 18,747 ms / 940 unit tests / 214 modules / 798
   dependencies, and 7,119 ms / 176 built tests — and say what moved. A gate that got faster while
   doing more is machine noise, recorded as such.
 

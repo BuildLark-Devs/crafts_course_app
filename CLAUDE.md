@@ -166,7 +166,13 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
 - **Biome is scoped to `src`, `tests`, `scripts` and root config.** It is kept away from
   documentation and from Spec Kit's own files, whose YAML frontmatter it corrupted.
 - **The site is fully pre-rendered.** There is no server at runtime, so there is nowhere to hide a
-  secret and no request-time code.
+  secret and nothing executes server-side. **Corrected by spec 012**: this line read "and no
+  request-time code", which is looser than the rule it paraphrases. The constitution requires that
+  the published application need "no **server-side** execution to serve a lesson". Since spec 012
+  one thing runs outside a page — `public/sw.js`, on the learner's own device, serving bytes that
+  were pre-rendered at build time. Both halves of the constitutional rule still hold. This is the
+  first time this project has corrected `CLAUDE.md` against the constitution rather than extended
+  it, which the constitution's own governance clause requires.
 
 ## Where things are
 
@@ -464,3 +470,79 @@ Added by spec 011. The facts that are easy to get wrong:
   eleven candidates for four places, each naming the step it comes from; the maintainer chose A, G, J
   and F on 2026-12-31, and `prompts.md` was written from that. A picture of the wrong stage passes
   every automated check there is.
+
+## Accessibility, performance and offline
+
+Added by spec 012. The facts that are easy to get wrong:
+
+- **Three times in one spec, prose was counted as code.** A storage key mentioned only in a comment
+  passed the key-parity test; the words *transition* and *animation* in a stylesheet comment counted
+  as motion; and the worker's own header, which explains that `fetch(` is counted, made the file
+  violate itself. Every check that counts occurrences in this project now strips comments first. A
+  check that cannot tell prose from code either fires on nothing or fires on everything.
+- **`public/` is examined by `check-public-shipped.mjs`, and before spec 012 by nothing at all.**
+  Not the exfiltration check, whose `SOURCE_DIR` is `src`; not dependency-cruiser; not Biome. That
+  made the network prohibition a property of *where a file sits* rather than of what it does. Assets
+  are identified **positively** from the manifest, never by extension — an allow-list passes a
+  `.webp` nothing declares, which is what spec 009's build did.
+- **`fetch(` is pinned to `public/sw.js` by file AND by count.** Spec 011 invented that shape for
+  `download` in `TemplateSheet.tsx`; the count exists because a second occurrence in the pinned file
+  passes the file check alone. It caught the real worker on its first run.
+- **The exfiltration check knew ONE storage key of four until spec 012**, and the one it did not
+  know held the photographs. Its header had claimed otherwise since spec 011: the `src/` half was
+  true, the built-output half never learned. `src/ui/storage-keys.ts` is now the one declaration and
+  `tests/unit/storage-keys-known.test.ts` fails with **the key that is missing**, never a count.
+- **The parity test could not be deleted, because it was never a file.** It is a `describe` block
+  inside `gallery-store.test.ts`. It stayed, as contract C7's refusal 18, and lost its limitation:
+  `storage()` has one copy now, in `src/ui/storage.ts`, which imports nothing — a leaf is not in the
+  cycle between `clearAllProgress` and the two clearers. `globalThis.localStorage` appears in
+  exactly one file in `src/`.
+- **The performance problem is the framework, not the course, and FR-013a was narrowed on the
+  record.** Every page references 598–606 KB of JavaScript; the spread across the whole application
+  is **8 KB**; the only chunk holding a storage key is 39 KB. The constitution names Next.js as the
+  stack, so the available reduction is a fraction of 8 KB. **No reduction was attempted**, because
+  the only way to make that number fall would be to change what is measured.
+- **The per-step budget was set from a sample and the check caught it on its first run.** 700 KB
+  came from one page measuring 680 KB. Across all 96 steps: min 656, median 680, **max 744**, with
+  fourteen over 700 — the whole spread being the photograph, 32 KB to 118 KB. It is 780 KB now. That
+  is a figure corrected before it landed, **not a budget raised to pass a build**, and the script's
+  header says so in those words.
+- **The focus check refuses removal, not `outline: none`.** A blanket refusal is the check that gets
+  loosened by the first person with a legitimate reason, and a check loosened once protects nothing.
+  Refusal 13 asserts that `outline: none` **with** a replacement is accepted — that half is what
+  proves it is not blunt. Its first version passed a control with no indicator at all, because
+  `outline\s*:\s*(?!none|0)` backtracks `\s*` to zero and puts the lookahead in front of a space.
+- **`TemplateSheet`'s `h3` was NOT correct, and the plan said it was.** The built test named six
+  pages going h1 then h3: the three steps that carry a template, in both locales. A step with no
+  template has only an h1. The course skipped a level on **seven** pages, not one. Its `id` is
+  untouched — spec 009 needs `template-${id}`, and the level is part of neither that nor the
+  fragment the design library links to.
+- **A skip link pointing at nothing focuses nothing.** The link is rendered by two layouts; the
+  target is `id="main-content"` on the `<main>` of **eight** pages, and the layouts render no
+  `<main>`. Two decisions in two places — spec 008's margin-and-limits shape — and the unpaired
+  failure is worse than a mismatch, because a learner presses a key, is told nothing, and is worse
+  off than with no link. `out/404.html` and `out/_not-found.html` are excluded **by name**: they are
+  the framework's own pages, outside both layouts.
+- **Offline is network-first, and that is a safety decision rather than a preference.** Three
+  lessons declare hazards and the precaution precedes the instruction by design, checked at four
+  points including byte offsets. A corrected precaution reaching an online learner late would defeat
+  all four, so that state is **unrepresentable**, not merely unlikely. It costs a faster first
+  paint, always. **No ceiling and no eviction**: the course is finite at 6.63 MB, unlike spec 011's
+  gallery.
+- **No gate in this project runs the service worker.** jsdom has no Cache Storage and no network, so
+  it never executes in any check — unlike spec 011's reduction, where a gate could at least
+  establish routing. What is checked: it ships, it is network-first, it writes nothing unsuccessful,
+  it holds no key and no foreign host, and `clearAllProgress` does not name the cache.
+- **The after-mount assertion is scoped by CSS-module class SUFFIX, and its first version named all
+  131 pages.** `serviceWorker.register` is in the script payload of every page, which is how the
+  component runs at all; the payload is not markup. It now looks for a rendered `_offlineNotice`
+  class, and carries a **counterpart** asserting that `_skipLink` *does* appear on 100+ pages — so a
+  change in the hashing convention cannot make it match nothing and prove nothing.
+- **`images: { unoptimized: true }` is not debt and spec 001's row is closed.** A static export has
+  no server, so request-time optimisation cannot run; `tools/imagery/optimise.ts` already encodes
+  WebP at quality 82, and the 77 photographs run 24–118 KB, median 52 KB. The roadmap's "image
+  pipeline tuning" was already true. There was nothing to tune.
+- **Reduced motion is a guard, not a fix.** `transition`, `animation`, `@keyframes` and
+  `scroll-behavior` are at zero once comments are stripped, so a `prefers-reduced-motion` block
+  would honour a preference there is no occasion to honour — the unverifiable claim principle V
+  forbids. The check names that media query as the obligation arriving with the first animation.
