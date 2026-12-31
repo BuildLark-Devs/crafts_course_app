@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DECORATIONS } from '../../src/content/catalogue/decorations';
+import { course } from '../../src/content/course';
 import { MATERIALS } from '../../src/content/catalogue/items';
 
 /**
@@ -75,8 +76,17 @@ describe('every decoration', () => {
     expect(fondant?.edible).toBe(true);
     expect(porcelain?.edible).toBe(false);
 
-    // And no decoration is declared that no lesson produces, because that is drift.
-    expect(DECORATIONS).toHaveLength(6);
+    // And no decoration is declared that no lesson produces, because that is drift. This was
+    // `toHaveLength(6)`, which stood in for that sentence while the catalogue was small. Spec 013
+    // took it to forty-five in five commits, so it now says what it meant and FAILS WITH THE
+    // DECORATION'S NAME rather than with a number nobody can act on.
+    const produced = new Set(
+      course.units.flatMap((unit) => unit.lessons).flatMap((lesson) => lesson.produces),
+    );
+    expect(DECORATIONS.length).toBeGreaterThanOrEqual(6);
+    expect(
+      DECORATIONS.filter((each) => !produced.has(each.id)).map((each) => each.id),
+    ).toEqual([]);
   });
 });
 

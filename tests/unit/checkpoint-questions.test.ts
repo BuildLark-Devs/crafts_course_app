@@ -24,7 +24,9 @@ function lesson() {
 describe('the count guard', () => {
   it('returns one view per declared question, for every lesson in the course', () => {
     const lessons = course.units.flatMap((unit) => unit.lessons);
-    expect(lessons.length).toBe(6);
+    // A floor, not a count: spec 013 took this from six to nineteen, and the assertion below is
+    // per lesson, so what this guards is that the loop has something to walk.
+    expect(lessons.length).toBeGreaterThanOrEqual(6);
     for (const each of lessons) {
       expect(checkpointQuestions(each)).toHaveLength(each.checkpoint.questions.length);
     }

@@ -80,6 +80,8 @@ export const TOOLS = [
   { id: 'toothpick', name: { en: 'Toothpick', es: 'Palillo' } },
   { id: 'flower-cutter', name: { en: 'Flower cutter', es: 'Cortador de flor' } },
   { id: 'saucepan', name: { en: 'Saucepan', es: 'Cazo' } },
+  { id: 'foam-pad', name: { en: 'Foam pad', es: 'Almohadilla de gomaespuma' } },
+  { id: 'leaf-cutter', name: { en: 'Leaf cutter', es: 'Cortador de hoja' } },
 ] as const satisfies readonly Tool[];
 
 /**

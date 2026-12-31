@@ -3,13 +3,19 @@ import { basicShapes } from './course/basic-shapes';
 import { coldPorcelainMaking } from './course/cold-porcelain-making';
 import { colourBasics } from './course/colour-basics';
 import { cuttingCleanly } from './course/cutting-cleanly';
+import { fivePetalBlossoms } from './course/five-petal-blossoms';
 import { fondantConditioning } from './course/fondant-conditioning';
+import { leavesAndTendrils } from './course/leaves-and-tendrils';
+import { rolledRose } from './course/rolled-rose';
 import { simpleFigure } from './course/simple-figure';
 
 /**
  * The course.
  *
- * The opening unit: six lessons, forty-eight steps, in two languages.
+ * The opening unit: six lessons, forty-eight steps, in two languages. Spec 013 adds units beside
+ * it rather than lessons inside it, because "The two pastes" describes conditioning fondant and
+ * cooking cold porcelain and cannot honestly hold a lesson on holly or graduation caps. A unit's
+ * difficulty is its EASIEST lesson, which is the same answer `designEntries` gives for a design.
  *
  * The placeholder that spec 002 planted and specs 003 to 005 built on is gone, and it left in the
  * order research D9 set out — content first, then the asset, then the manifest. Both other orders
@@ -48,6 +54,16 @@ export const course: AuthoredCourse = {
         basicShapes,
         simpleFigure,
       ],
+    },
+    {
+      id: 'flowers-and-leaves',
+      title: { en: 'Flowers and leaves', es: 'Flores y hojas' },
+      summary: {
+        en: 'A rose and the bud it passes through, blossoms at two sizes, and leaves with veins that hold.',
+        es: 'Una rosa y el capullo por el que pasa, flores de dos tamaños y hojas con nervaduras que aguantan.',
+      },
+      difficulty: 'beginner',
+      lessons: [rolledRose, fivePetalBlossoms, leavesAndTendrils],
     },
   ],
   finalProject: {

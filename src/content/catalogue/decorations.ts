@@ -105,4 +105,139 @@ export const DECORATIONS = [
       },
     },
   },
+  {
+    id: 'fondant-rolled-rose',
+    name: { en: 'Rolled rose', es: 'Rosa enrollada' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['wedding', 'birthday'],
+    edible: true,
+    image: {
+      asset: 'fondant-rolled-rose-design',
+      alt: {
+        en: 'A fondant rose standing on its trimmed base, its centre closed tight and its outer petals easing open.',
+        es: 'Una rosa de fondant de pie sobre su base recortada, con el centro bien cerrado y los pétalos exteriores abriéndose poco a poco.',
+      },
+    },
+  },
+  {
+    id: 'fondant-rosebud',
+    name: { en: 'Rosebud', es: 'Capullo de rosa' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['wedding', 'baby-shower'],
+    edible: true,
+    image: {
+      asset: 'fondant-rosebud-design',
+      alt: {
+        en: 'A closed fondant rosebud, tight to its centre, with only the top edge of the outer turn parted.',
+        es: 'Un capullo de rosa de fondant cerrado, apretado contra el centro, con solo el borde superior de la última vuelta entreabierto.',
+      },
+    },
+  },
+  {
+    id: 'fondant-rose-leaf',
+    name: { en: 'Rose leaf', es: 'Hoja de rosa' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'gel-colour'],
+    occasions: ['wedding', 'christmas'],
+    edible: true,
+    image: {
+      asset: 'fondant-rose-leaf-design',
+      alt: {
+        en: 'A single fondant rose leaf, veined from the centre outward, its tip curled upward.',
+        es: 'Una hoja de rosa de fondant, con nervaduras marcadas desde el centro hacia fuera y la punta curvada hacia arriba.',
+      },
+    },
+  },
+  {
+    id: 'fondant-five-petal-blossom',
+    name: { en: 'Five-petal blossom', es: 'Flor de cinco pétalos' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['wedding', 'christening', 'baby-shower'],
+    edible: true,
+    image: {
+      asset: 'fondant-five-petal-blossom-design',
+      alt: {
+        en: 'An open fondant blossom with five petals, the petals cupped upward and a shallow dip pressed into its centre.',
+        es: 'Una flor de fondant abierta de cinco pétalos, con los pétalos ahuecados hacia arriba y un hundido suave en el centro.',
+      },
+    },
+  },
+  {
+    id: 'fondant-filler-blossom',
+    name: { en: 'Filler blossom', es: 'Flor pequeña de relleno' },
+    craft: 'fondant',
+    materials: ['fondant-paste'],
+    occasions: ['wedding', 'christening'],
+    edible: true,
+    image: {
+      asset: 'fondant-filler-blossom-design',
+      alt: {
+        en: 'A very small fondant blossom lying almost flat, its petal rims thinned to a fine edge.',
+        es: 'Una flor de fondant muy pequeña, casi plana, con los bordes de los pétalos afinados hasta quedar finos.',
+      },
+    },
+  },
+  {
+    id: 'fondant-blossom-cluster',
+    name: { en: 'Blossom cluster', es: 'Ramillete de flores' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['wedding', 'christening'],
+    edible: true,
+    image: {
+      asset: 'fondant-blossom-cluster-design',
+      alt: {
+        en: 'A close cluster of fondant blossoms of two sizes, the small ones filling the gaps between the large ones, all facing upward.',
+        es: 'Un ramillete apretado de flores de fondant de dos tamaños, con las pequeñas rellenando los huecos entre las grandes y todas mirando hacia arriba.',
+      },
+    },
+  },
+  {
+    id: 'fondant-pointed-leaf',
+    name: { en: 'Pointed leaf', es: 'Hoja apuntada' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'gel-colour'],
+    occasions: ['wedding', 'christmas'],
+    edible: true,
+    image: {
+      asset: 'fondant-pointed-leaf-design',
+      alt: {
+        en: 'A pointed fondant leaf with a central vein and side veins pressed into it, its two edges meeting cleanly at the tip.',
+        es: 'Una hoja de fondant apuntada con un nervio central y nervios laterales marcados, y los dos bordes uniéndose limpiamente en la punta.',
+      },
+    },
+  },
+  {
+    id: 'fondant-veined-leaf',
+    name: { en: 'Veined round leaf', es: 'Hoja redonda con nervaduras' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'gel-colour'],
+    occasions: ['wedding', 'christmas'],
+    edible: true,
+    image: {
+      asset: 'fondant-veined-leaf-design',
+      alt: {
+        en: 'A round fondant leaf, wider than it is long, its veins fanning from the base and its edge gently waved.',
+        es: 'Una hoja de fondant redonda, más ancha que larga, con las nervaduras abriéndose desde la base y el borde suavemente ondulado.',
+      },
+    },
+  },
+  {
+    id: 'fondant-tendril',
+    name: { en: 'Curled tendril', es: 'Zarcillo rizado' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'gel-colour'],
+    occasions: ['wedding', 'birthday'],
+    edible: true,
+    image: {
+      asset: 'fondant-tendril-design',
+      alt: {
+        en: 'A thin fondant tendril wound into an open spiral, holding its curl without sagging.',
+        es: 'Un zarcillo fino de fondant enrollado en espiral abierta, que mantiene el rizo sin caerse.',
+      },
+    },
+  },
 ] as const satisfies readonly AuthoredDecoration[];

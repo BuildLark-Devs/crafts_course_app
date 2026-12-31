@@ -130,22 +130,22 @@ rises from one design to a set.
 **Independent test**: open `/en/designs` and `/es/designs` and find nine new designs, each linking to
 one of three new lessons whose steps make it.
 
-- [ ] T022 [US1] Generate unit 2's **42** pictures with `npm run imagery:generate`, in the order
+- [X] T022 [US1] Generate unit 2's **42** pictures with `npm run imagery:generate`, in the order
   `prompts.md` lists them. Record the cost actually quoted and actually spent, and every discard, in
   the phase's commit message.
-- [ ] T023 [US1] Declare each new asset's origin in `imagery/origins.json` and regenerate the manifest
+- [X] T023 [US1] Declare each new asset's origin in `imagery/origins.json` and regenerate the manifest
   with `npm run imagery:check -- --write`. The manifest **refuses an asset nobody declared**, which is
   spec 008's rule and the reason placeholders are impossible here.
-- [ ] T024 [US1] **Refusal 4 (C2)** — name a picture in one new step that the manifest does not
+- [X] T024 [US1] **Refusal 4 (C2)** — name a picture in one new step that the manifest does not
   declare. The build must fail with `R-UNKNOWN-ASSET`. **This is the refusal that explains the phase
   order**: it is the failure that would greet every commit if content landed before its pictures.
   Report the message, restore, re-run.
-- [ ] T025 [US1] **Refusal 5 (C2)** — delete one generated picture from `public/assets` without
+- [X] T025 [US1] **Refusal 5 (C2)** — delete one generated picture from `public/assets` without
   regenerating the manifest. `imagery:check` must **report** it as declared where there is no file and
   must **not fail**, because FR-023 of spec 005 made a missing image cheap on purpose: deleting a
   picture that turned out wrong must stay cheap, and what was paid for was paid for. Report both the
   message and the exit code, restore.
-- [ ] T026 [US1] Add unit 2's nine decorations to `src/content/catalogue/decorations.ts`, verbatim
+- [X] T026 [US1] Add unit 2's nine decorations to `src/content/catalogue/decorations.ts`, verbatim
   from data-model.md §3: `fondant-rolled-rose` (Rolled rose / Rosa enrollada, L1 step 6, edible, W B),
   `fondant-rosebud` (Rosebud / Capullo de rosa, L1 step 4, edible, W S), `fondant-rose-leaf` (Rose leaf
   / Hoja de rosa, L1 step 8, edible, W X), `fondant-five-petal-blossom` (Five-petal blossom / Flor de
@@ -156,31 +156,31 @@ one of three new lessons whose steps make it.
   W X), `fondant-tendril` (Curled tendril / Zarcillo rizado, L3 step 8, edible, W B). Every one
   declares its craft, at least one material, at least one occasion, its edibility and a picture with
   alternative text in both halves.
-- [ ] T026a [US1] Add `foam-pad` (Foam pad / Almohadilla de gomaespuma) and `leaf-cutter` (Leaf
+- [X] T026a [US1] Add `foam-pad` (Foam pad / Almohadilla de gomaespuma) and `leaf-cutter` (Leaf
   cutter / Cortador de hoja) to `src/content/catalogue/items.ts`, verbatim from data-model.md §1,
   **in this commit and not earlier** — deviation 5. L1, L2 and L3 use the pad and L3 uses the cutter,
   so the declaration and its first use land together and
   `tests/integration/real-content.test.ts` stays green.
-- [ ] T027 [P] [US3] Write `src/content/course/rolled-rose.ts`: fondant, **intermediate**, 35 minutes,
+- [X] T027 [P] [US3] Write `src/content/course/rolled-rose.ts`: fondant, **intermediate**, 35 minutes,
   no hazard, tools rolling-pin, foam-pad, palette-knife, smoother; eight steps; produces the three
   pieces named above; a checkpoint of three questions, of which exactly one is the comparison **a rose
   rolled too loose, so the centre gapes** (data-model.md §5, which records that it overlaps neither of
   that lesson's text questions). The Spanish is authored as Spanish, not translated.
-- [ ] T028 [P] [US3] Write `src/content/course/five-petal-blossoms.ts`: fondant, **beginner**, 25
+- [X] T028 [P] [US3] Write `src/content/course/five-petal-blossoms.ts`: fondant, **beginner**, 25
   minutes, no hazard, tools rolling-pin, flower-cutter, foam-pad, ball-tool; eight steps; its three
   pieces; comparison **petals left thick at the rim, so they look stamped**.
-- [ ] T029 [P] [US3] Write `src/content/course/leaves-and-tendrils.ts`: fondant, **beginner**, 25
+- [X] T029 [P] [US3] Write `src/content/course/leaves-and-tendrils.ts`: fondant, **beginner**, 25
   minutes, no hazard, tools rolling-pin, leaf-cutter, veining-tool, foam-pad; eight steps; its three
   pieces; comparison **a leaf veined after it dried, so the lines crack**.
-- [ ] T030 [US1] Add unit 2 to `src/content/course.ts`: `flowers-and-leaves`, "Flowers and leaves" /
+- [X] T030 [US1] Add unit 2 to `src/content/course.ts`: `flowers-and-leaves`, "Flowers and leaves" /
   "Flores y hojas", **beginner** — a unit's difficulty is stated by the author and the convention here
   is **its easiest lesson**, matching how `designEntries` answers the same question for a design, so
   that a learner reading *beginner* knows there is a way in (research D3). Its summary carries both
   halves.
-- [ ] T031 [US1] Run `npm run check`; exit 0.
-- [ ] T032 [US1] Run `npm run check:built`; exit 0. Record the page count, which should be
+- [X] T031 [US1] Run `npm run check`; exit 0.
+- [X] T032 [US1] Run `npm run check:built`; exit 0. Record the page count, which should be
   `2 × (1 + 2 × 9 + 72) = 182` localised pages at this point.
-- [ ] T033 [US1] Commit phase 4 as one commit, naming the pictures generated, the cost, and any
+- [X] T033 [US1] Commit phase 4 as one commit, naming the pictures generated, the cost, and any
   discard.
 
 ---

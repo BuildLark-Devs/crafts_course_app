@@ -29,13 +29,18 @@ const pictures = comparisons.flatMap(({ lesson, question }) =>
 );
 
 describe('the coverage guard', () => {
-  it('finds six comparisons and twelve pictures to examine at all', () => {
+  it('finds a comparison and two pictures per lesson to examine at all', () => {
     // Before any property is asserted over either list. A suite that walked an empty list would
     // look exactly like one that passed — which is the state three checks in this repository were
     // in for whole specifications.
-    expect(LESSONS).toHaveLength(6);
-    expect(comparisons).toHaveLength(6);
-    expect(pictures).toHaveLength(12);
+    //
+    // **The three figures were 6, 6 and 12 and are now derived.** Spec 013 took the course from six
+    // lessons to nineteen in five commits, and a literal would have been bumped five times — each
+    // bump indistinguishable from one that hid a lesson whose comparison had gone missing. The
+    // floor is what the literal was really for; the two relations are what it was asserting.
+    expect(LESSONS.length).toBeGreaterThanOrEqual(6);
+    expect(comparisons).toHaveLength(LESSONS.length);
+    expect(pictures).toHaveLength(2 * LESSONS.length);
   });
 
   it('gives every lesson exactly one comparison', () => {

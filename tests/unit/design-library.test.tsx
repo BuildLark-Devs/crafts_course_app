@@ -78,8 +78,13 @@ describe('every entry states all six facts', () => {
     for (const card of cards) {
       expect(card.lessons.length).toBeGreaterThan(0);
       for (const lesson of card.lessons) {
-        const link = screen.getByText(lesson.name).closest('a');
-        expect(link?.getAttribute('href')).toBe(lesson.href);
+        // `getByText` until spec 013, which made a lesson teach three pieces: its name now appears
+        // under three cards and the query found multiple elements. The guard is unchanged — the
+        // name links to that lesson's address — and it no longer depends on one design per lesson.
+        const hrefs = screen
+          .getAllByText(lesson.name)
+          .map((node) => node.closest('a')?.getAttribute('href'));
+        expect(hrefs, `"${lesson.name}" under "${card.id}"`).toContain(lesson.href);
       }
     }
   });
@@ -88,15 +93,22 @@ describe('every entry states all six facts', () => {
     renderLibrary();
     const withSheet = cards.filter((card) => card.templates.length > 0);
     const withoutSheet = cards.filter((card) => card.templates.length === 0);
-    // Both groups must be non-empty or this assertion proves nothing: four designs have a sheet
-    // and two — the colour strip and the figure — deliberately have none. A dead control on those
-    // two is the failure this guards, and it is why whether the control appears is derived from
-    // whether a sheet exists rather than authored (FR-020).
-    expect(withSheet.length).toBe(4);
-    expect(withoutSheet.length).toBe(2);
-    expect(withoutSheet.map((card) => card.id)).toEqual([
-      'fondant-colour-strip',
-      'fondant-figure',
+    // Both groups must be non-empty or this assertion proves nothing. A dead control on a design
+    // with no sheet is the failure this guards, and it is why whether the control appears is
+    // derived from whether a sheet exists rather than authored (FR-020).
+    //
+    // **The list changed direction in spec 013.** It named the two designs WITHOUT a sheet, which
+    // was the short list at six designs and is the long one at forty-five. The designs WITH a
+    // sheet are the authored fact and stay few, so a design gaining or losing one fails here BY
+    // NAME. The sum is what keeps the two groups together still every design.
+    expect(withSheet.length).toBeGreaterThan(0);
+    expect(withoutSheet.length).toBeGreaterThan(0);
+    expect(withSheet.length + withoutSheet.length).toBe(cards.length);
+    expect(withSheet.map((card) => card.id).sort()).toEqual([
+      'fondant-cut-flower',
+      'fondant-disc',
+      'fondant-shape-set',
+      'porcelain-disc',
     ]);
     expect(screen.getAllByText(messages.t('designs.openTemplate')).length).toBe(
       withSheet.length,
