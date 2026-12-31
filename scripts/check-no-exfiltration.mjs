@@ -10,7 +10,10 @@
  * WHAT THIS ESTABLISHES: this project's own code contains no means of sending anything anywhere, and
  * no installed package exists whose purpose is to. For spec 011 specifically, it establishes that
  * nothing here creates an object URL, builds a `FormData`, renders a form or an `action`, accepts a
- * drop, or offers a downloading anchor other than spec 008's printable template.
+ * drop, or offers a downloading anchor other than spec 008's printable template. Since spec 012 the
+ * built-output scan looks for EVERY key the course writes rather than only the progress record —
+ * before that it knew one of four, and the one it did not know held the photographs, while this
+ * header already said otherwise. The claim was made true rather than removed.
  *
  * WHAT IT DOES NOT, stated here rather than left for somebody to assume:
  *
@@ -84,8 +87,26 @@ const EXFILTRATION_PRIMITIVES = [
 const DOWNLOAD_ANCHOR = /<a\s[^>]*\bdownload\b|\bdownload\b\s*(?:=\s*\{?true|\/>|>)/;
 const DOWNLOAD_PIN = { file: 'src/ui/TemplateSheet.tsx', count: 1 };
 
-/** The key spec 007 stores progress under, per research D1. */
-const PROGRESS_KEY = 'crafts-course.progress.v2';
+/**
+ * Every key this course writes to a learner's device.
+ *
+ * Until spec 012 this was ONE key, `crafts-course.progress.v2`, while four existed — and the one it
+ * did not know, `crafts-course.gallery.v1`, holds the learner's photographs. The header above has
+ * claimed since spec 011 that this check covers them. Its `src/` half did. This half never learned.
+ *
+ * The list is duplicated from `src/ui/storage-keys.ts` because Node's type stripping resolves ESM
+ * specifiers literally, so a script cannot import a module whose own imports are extensionless.
+ * `tests/unit/storage-keys-known.test.ts` fails with the name of any key missing from here, which is
+ * what stops the two drifting — as they drifted twice before, once for the checkpoint record and
+ * once for the photographs.
+ */
+const STORAGE_KEYS = [
+  'crafts-course.progress.v2',
+  'crafts-course.progress.told',
+  'crafts-course.checkpoints.v1',
+  'crafts-course.gallery.v1',
+  'crafts-course.locale',
+];
 
 const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.css'];
 
@@ -180,7 +201,9 @@ if (!existsSync(OUTPUT_DIR)) {
   );
 } else {
   const built = filesUnder(OUTPUT_DIR, ['.html', '.js', '.css', '.txt', '.json']);
-  scanned.push(`${OUTPUT_DIR}/: ${built.length} files`);
+  scanned.push(
+    `${OUTPUT_DIR}/: ${built.length} files, for all ${STORAGE_KEYS.length} storage keys`,
+  );
   if (built.length === 0) {
     failures.push(
       `${OUTPUT_DIR}/ NOT SCANNED: the directory exists but holds no file to examine.`,
@@ -188,20 +211,19 @@ if (!existsSync(OUTPUT_DIR)) {
   }
   for (const file of built) {
     const contents = readFileSync(file, 'utf8');
-    let at = contents.indexOf(PROGRESS_KEY);
-    while (at !== -1) {
-      const around = contents.slice(
-        Math.max(0, at - 120),
-        at + PROGRESS_KEY.length + 120,
-      );
-      if (/https?:\/\//.test(around)) {
-        failures.push(
-          `${file} mentions the progress key within 120 characters of an absolute URL. ` +
-            'That is what sending it would look like.',
-        );
-        break;
+    for (const key of STORAGE_KEYS) {
+      let at = contents.indexOf(key);
+      while (at !== -1) {
+        const around = contents.slice(Math.max(0, at - 120), at + key.length + 120);
+        if (/https?:\/\//.test(around)) {
+          failures.push(
+            `${file} mentions "${key}" within 120 characters of an absolute URL. ` +
+              'That is what sending it would look like.',
+          );
+          break;
+        }
+        at = contents.indexOf(key, at + 1);
       }
-      at = contents.indexOf(PROGRESS_KEY, at + 1);
     }
   }
 }

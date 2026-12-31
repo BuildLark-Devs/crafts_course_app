@@ -88,74 +88,79 @@ code this project has ever shipped from `public/`, the directory nothing examine
 
 ### The check that never learned about the photographs
 
-- [ ] T013 Grow `scripts/check-no-exfiltration.mjs` so its built-output scan names **every** key in
+- [X] T013 Grow `scripts/check-no-exfiltration.mjs` so its built-output scan names **every** key in
   `src/ui/storage-keys.ts`, not only `crafts-course.progress.v2`.
-- [ ] T014 Update that script's header to say what it now establishes and what it still does not.
+- [X] T014 Update that script's header to say what it now establishes and what it still does not.
   **It currently claims to cover the photographs and the built half never learned about them** — spec
   011 wrote that claim; this task makes it true rather than removing it.
-- [ ] T015 Create `tests/unit/storage-keys-known.test.ts`, which imports `storage-keys.ts`, reads
+- [X] T015 Create `tests/unit/storage-keys-known.test.ts`, which imports `storage-keys.ts`, reads
   `scripts/check-no-exfiltration.mjs`, and asserts it names each key. **It must fail with the key that
   is missing, never with a count** — a count leaves the reader to work out which of five it is.
-- [ ] T016 Record in that test's own body **why it is a test and not a script**: Node's type stripping
+- [X] T016 Record in that test's own body **why it is a test and not a script**: Node's type stripping
   resolves ESM specifiers literally, so a script under `scripts/` cannot import `src/`, whose imports
   are extensionless. Spec 008's template-size check is the precedent and says the same in its body.
-- [ ] T017 **Refusal 1 — this is the defect as it exists today, not a hypothetical.** Remove
+- [X] T015a **The first version of this test did not fail refusal 1, and the negative check found
+  it.** It asked whether each key appeared anywhere in the script, and the gallery key still appeared
+  in the header comment explaining why the list exists — so a key present only in **prose** passed.
+  The test now reads the script's own `STORAGE_KEYS` declaration. **This is what negative checks are
+  for, and it is recorded rather than quietly fixed.**
+- [X] T017 **Refusal 1 — this is the defect as it exists today, not a hypothetical.** Remove
   `crafts-course.gallery.v1` from the check's list. The parity test must fail **naming that key**.
   Record in the task that the built half knew one key of four before this phase, that the one it did
   not know holds the photographs, and that spec 011 updated the check's own header to say it covered
   them. Restore; report.
-- [ ] T018 **Refusal 2** — add a sixth key to `storage-keys.ts` and not to the check. The parity test
+- [X] T018 **Refusal 2** — add a sixth key to `storage-keys.ts` and not to the check. The parity test
   must fail naming the new key. Restore; report.
 
 ### The directory nothing examined
 
-- [ ] T019 Create `scripts/check-public-shipped.mjs`. It examines `public/`, which no gate has ever
+- [X] T019 Create `scripts/check-public-shipped.mjs`. It examines `public/`, which no gate has ever
   examined: `check-no-exfiltration.mjs` has `SOURCE_DIR = 'src'` and `OUTPUT_DIR = 'out'`,
   dependency-cruiser does not cover it, and Biome is scoped to `src`, `tests`, `scripts` and root
   config.
-- [ ] T020 It refuses executable or markup content — `.js`, `.mjs`, `.cjs`, `.ts`, `.html`, `.htm`,
+- [X] T020 It refuses executable or markup content — `.js`, `.mjs`, `.cjs`, `.ts`, `.html`, `.htm`,
   `.json` — anywhere under `public/`, with one pinned exception.
-- [ ] T021 It identifies assets **positively, from the content's asset manifest**, never by extension.
+- [X] T021 It identifies assets **positively, from the content's asset manifest**, never by extension.
   Record why in the script: an extension allow-list says "`.webp` is fine", which is true and useless
   — it passes a `.webp` nothing declares, and **spec 009's build accepted exactly that** until the
   asset loop was grown.
-- [ ] T022 It permits `public/sw.js` **by name and by count**. Record that this is spec 011's
+- [X] T022 It permits `public/sw.js` **by name and by count**. Record that this is spec 011's
   invention re-used: `download` was already a shipped feature in `TemplateSheet.tsx`, so a blanket
   refusal would have failed the build on an intended feature on its first run, and the count exists
   because a second occurrence in the pinned file passes the file check alone. **Spec 011 found that by
   running a grep, not by reasoning about it.**
-- [ ] T023 Add it to `npm run check`, before `check-no-secrets.mjs`.
-- [ ] T024 **Refusal 3** — place a `.js` file in `public/` other than `sw.js`. The check must name the
+- [X] T023 Add it to `npm run check`, before `check-no-secrets.mjs`.
+- [X] T024 **Refusal 3** — place a `.js` file in `public/` other than `sw.js`. The check must name the
   file. Restore; report.
-- [ ] T025 **Refusal 4** — place a `.webp` in `public/assets/photograph/` that the manifest does not
+- [X] T025 **Refusal 4** — place a `.webp` in `public/assets/photograph/` that the manifest does not
   declare. The check must name it. **An extension allow-list would pass this**, which is why T021
   identifies assets positively. Restore; report.
-- [ ] T026 **Refusal 5 — the one that proves the pin is load-bearing.** Add a second `fetch(` to
+- [X] T026 **Refusal 5 — the one that proves the pin is load-bearing.** Add a second `fetch(` to
   `public/sw.js` once phase 6 has created it; until then, to a stub. The **file check passes**; the
   **count check must fail**. Restore; report both halves.
-- [ ] T027 **Refusal 6 — a vacuity guard.** Run the check with `public/` absent. It must print that it
+- [X] T027 **Refusal 6 — a vacuity guard.** Run the check with `public/` absent. It must print that it
   scanned nothing and **fail**, never pass. Record that this is spec 005's `out/ NOT SCANNED` and that
   **spec 009 found `engine-craft-free` passing vacuously for three specs**. Restore; report.
 
 ### The six that must not change
 
-- [ ] T028 [P] `tests/unit/progress-store.test.ts` passes untouched, `git diff --stat` empty. Spec
+- [X] T028 [P] `tests/unit/progress-store.test.ts` passes untouched, `git diff --stat` empty. Spec
   007's record — its key, its shape, its absence of a clock — is out of scope. A failure means
   something wrote to it.
-- [ ] T029 [P] `tests/unit/checkpoint-answers.test.ts` passes untouched, empty diff. Spec 010's record
+- [X] T029 [P] `tests/unit/checkpoint-answers.test.ts` passes untouched, empty diff. Spec 010's record
   is not this spec's business.
-- [ ] T030 [P] `tests/unit/optional-fields-documented.test.ts` passes untouched, empty diff. **This
+- [X] T030 [P] `tests/unit/optional-fields-documented.test.ts` passes untouched, empty diff. **This
   spec adds no field to `src/core/content`** — the fifth consecutive spec for which that is true,
   after 006, 009, 010 and 011.
-- [ ] T031 [P] `tests/built/built-pages.test.ts` passes **unchanged**, including its
+- [X] T031 [P] `tests/built/built-pages.test.ts` passes **unchanged**, including its
   `2 × (1 + 2 × lessons + steps)` assertion. That formula is the guard that **no existing address
   moved**, and this spec adds no address.
-- [ ] T032 [P] `tests/unit/template-files.test.ts` passes untouched, empty diff. Spec 008's
+- [X] T032 [P] `tests/unit/template-files.test.ts` passes untouched, empty diff. Spec 008's
   millimetres; lazy loading does not touch a template and `svgDimensions` is **not** widened.
-- [ ] T033 [P] `tests/built/precaution-order.test.ts` passes untouched, empty diff. Nothing here
+- [X] T033 [P] `tests/built/precaution-order.test.ts` passes untouched, empty diff. Nothing here
   reorders a block.
-- [ ] T034 Run `npm run check` and `npm run check:built`. Both green.
-- [ ] T035 Commit phase 2, with the ordering reason in the message.
+- [X] T034 Run `npm run check` and `npm run check:built`. Both green.
+- [X] T035 Commit phase 2, with the ordering reason in the message.
 
 ---
 
