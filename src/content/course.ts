@@ -9,6 +9,9 @@ import { fivePetalBlossoms } from './course/five-petal-blossoms';
 import { fondantConditioning } from './course/fondant-conditioning';
 import { graduationSet } from './course/graduation-set';
 import { leavesAndTendrils } from './course/leaves-and-tendrils';
+import { porcelainBabyBooties } from './course/porcelain-baby-booties';
+import { porcelainChristeningPieces } from './course/porcelain-christening-pieces';
+import { porcelainNameTiles } from './course/porcelain-name-tiles';
 import { rolledRose } from './course/rolled-rose';
 import { simpleFigure } from './course/simple-figure';
 
@@ -80,6 +83,19 @@ export const course: AuthoredCourse = {
       },
       difficulty: 'beginner',
       lessons: [cutLettersAndNumbers, graduationSet, bowsAndBands],
+    },
+    {
+      id: 'keepsakes-in-cold-porcelain',
+      title: {
+        en: 'Keepsakes in cold porcelain',
+        es: 'Recuerdos en porcelanicrón',
+      },
+      summary: {
+        en: 'Tiles with square edges, booties that stand, and christening pieces with no joint to crack. Nothing here is edible.',
+        es: 'Placas con los cantos en ángulo, patucos que se tienen de pie y piezas de bautizo sin empalmes que se agrieten. Aquí nada se come.',
+      },
+      difficulty: 'beginner',
+      lessons: [porcelainNameTiles, porcelainBabyBooties, porcelainChristeningPieces],
     },
   ],
   finalProject: {

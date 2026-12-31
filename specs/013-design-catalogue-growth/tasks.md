@@ -251,9 +251,9 @@ christening and baby shower above their floors.
 
 **Independent test**: filter by cold porcelain and find ten designs where there was one.
 
-- [ ] T049 [US1] Generate unit 4's **42** pictures; record cost and discards.
-- [ ] T050 [US1] Declare origins and regenerate the manifest.
-- [ ] T051 [US1] Add unit 4's nine decorations verbatim from data-model.md §3: `porcelain-plain-tile`
+- [X] T049 [US1] Generate unit 4's **42** pictures; record cost and discards.
+- [X] T050 [US1] Declare origins and regenerate the manifest.
+- [X] T051 [US1] Add unit 4's nine decorations verbatim from data-model.md §3: `porcelain-plain-tile`
   (Plain keepsake tile / Placa lisa de recuerdo, L7 step 4, C S G), `porcelain-initial-tile` (Initial
   tile / Placa con inicial, L7 step 6, C S G), `porcelain-bordered-tile` (Bordered tile / Placa con
   borde, L7 step 8, C W G), `porcelain-baby-bootie` (Baby bootie / Patuco, L8 step 5, S C),
@@ -261,22 +261,22 @@ christening and baby shower above their floors.
   (Pacifier / Chupete, L8 step 8, S), `porcelain-cross` (Small cross / Cruz pequeña, L9 step 4, C),
   `porcelain-dove` (Dove / Paloma, L9 step 6, C W), `porcelain-open-book` (Open book / Libro abierto,
   L9 step 8, C G) — **every one `edible: false`**, because cold porcelain is not food.
-- [ ] T052 [P] [US3] Write `src/content/course/porcelain-name-tiles.ts`: cold-porcelain,
+- [X] T052 [P] [US3] Write `src/content/course/porcelain-name-tiles.ts`: cold-porcelain,
   **beginner**, 30 minutes, **hazard `blade`**, tools rolling-pin, craft-knife, smoother,
   veining-tool; eight steps; its three pieces; comparison **a tile cut on one pass, so the edge
   drags**.
-- [ ] T053 [P] [US3] Write `src/content/course/porcelain-baby-booties.ts`: cold-porcelain,
+- [X] T053 [P] [US3] Write `src/content/course/porcelain-baby-booties.ts`: cold-porcelain,
   **intermediate**, 45 minutes, no hazard, tools ball-tool, palette-knife, small-brush, toothpick;
   eight steps; its three pieces; comparison **a bootie joined before the sole set, so it slumps**.
-- [ ] T054 [P] [US3] Write `src/content/course/porcelain-christening-pieces.ts`: cold-porcelain,
+- [X] T054 [P] [US3] Write `src/content/course/porcelain-christening-pieces.ts`: cold-porcelain,
   **intermediate**, 40 minutes, no hazard, tools rolling-pin, palette-knife, veining-tool,
   small-brush; eight steps; its three pieces; comparison **a cross joined end to end, so the arms
   crack apart**.
-- [ ] T055 [US1] Add unit 4 to `src/content/course.ts`: `keepsakes-in-cold-porcelain`, "Keepsakes in
+- [X] T055 [US1] Add unit 4 to `src/content/course.ts`: `keepsakes-in-cold-porcelain`, "Keepsakes in
   cold porcelain" / "Recuerdos en porcelanicrón", **beginner**.
-- [ ] T056 [US1] Run `npm run check`; exit 0.
-- [ ] T057 [US1] Run `npm run check:built`; exit 0.
-- [ ] T058 [US1] Commit phase 6 as one commit.
+- [X] T056 [US1] Run `npm run check`; exit 0.
+- [X] T057 [US1] Run `npm run check:built`; exit 0.
+- [X] T058 [US1] Commit phase 6 as one commit.
 
 ---
 

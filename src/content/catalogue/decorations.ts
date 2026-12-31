@@ -375,4 +375,139 @@ export const DECORATIONS = [
       },
     },
   },
+  {
+    id: 'porcelain-plain-tile',
+    name: { en: 'Plain keepsake tile', es: 'Placa lisa de recuerdo' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening', 'baby-shower', 'graduation'],
+    edible: false,
+    image: {
+      asset: 'porcelain-plain-tile-design',
+      alt: {
+        en: 'A plain cold-porcelain tile with square edges, both faces smooth and unmarked.',
+        es: 'Una placa lisa de porcelanicrón con los cantos en ángulo y las dos caras lisas y sin marcas.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-initial-tile',
+    name: { en: 'Initial tile', es: 'Placa con inicial' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening', 'baby-shower', 'graduation'],
+    edible: false,
+    image: {
+      asset: 'porcelain-initial-tile-design',
+      alt: {
+        en: 'A cold-porcelain tile with a single initial pressed cleanly into its face, the impression even in depth.',
+        es: 'Una placa de porcelanicrón con una inicial marcada limpiamente en la cara, con la huella de profundidad pareja.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-bordered-tile',
+    name: { en: 'Bordered tile', es: 'Placa con borde' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening', 'wedding', 'graduation'],
+    edible: false,
+    image: {
+      asset: 'porcelain-bordered-tile-design',
+      alt: {
+        en: 'A cold-porcelain tile with a shallow groove running parallel to all four of its edges.',
+        es: 'Una placa de porcelanicrón con un surco suave que recorre paralelo sus cuatro cantos.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-baby-bootie',
+    name: { en: 'Baby bootie', es: 'Patuco' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['baby-shower', 'christening'],
+    edible: false,
+    image: {
+      asset: 'porcelain-baby-bootie-design',
+      alt: {
+        en: 'A cold-porcelain bootie standing on its flat sole, its opening round and its toe gently turned up.',
+        es: 'Un patuco de porcelanicrón de pie sobre su suela plana, con la abertura redonda y la puntera algo levantada.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-baby-bonnet',
+    name: { en: 'Baby bonnet', es: 'Gorrito de bebé' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['baby-shower', 'christening'],
+    edible: false,
+    image: {
+      asset: 'porcelain-baby-bonnet-design',
+      alt: {
+        en: 'A cold-porcelain bonnet holding its dome, with a narrow band joined around its rim.',
+        es: 'Un gorrito de porcelanicrón que mantiene su cúpula, con una cinta estrecha unida alrededor del borde.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-pacifier',
+    name: { en: 'Pacifier', es: 'Chupete' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['baby-shower'],
+    edible: false,
+    image: {
+      asset: 'porcelain-pacifier-design',
+      alt: {
+        en: 'A cold-porcelain pacifier: a small round shield with a short teat on one face and a ring on the other.',
+        es: 'Un chupete de porcelanicrón: un escudo redondo pequeño con una tetina corta en una cara y una anilla en la otra.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-cross',
+    name: { en: 'Small cross', es: 'Cruz pequeña' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening'],
+    edible: false,
+    image: {
+      asset: 'porcelain-cross-design',
+      alt: {
+        en: 'A small cold-porcelain cross worked from a single piece, its arms meeting with a smooth joint.',
+        es: 'Una cruz pequeña de porcelanicrón trabajada de una sola pieza, con los brazos uniéndose en un empalme liso.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-dove',
+    name: { en: 'Dove', es: 'Paloma' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening', 'wedding'],
+    edible: false,
+    image: {
+      asset: 'porcelain-dove-design',
+      alt: {
+        en: 'A cold-porcelain dove with one wing lifted clear of its side and its tail drawn to a point.',
+        es: 'Una paloma de porcelanicrón con un ala separada del costado y la cola terminada en punta.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-open-book',
+    name: { en: 'Open book', es: 'Libro abierto' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening', 'graduation'],
+    edible: false,
+    image: {
+      asset: 'porcelain-open-book-design',
+      alt: {
+        en: 'A cold-porcelain open book, its two halves lifted from the score so the pages fan slightly apart.',
+        es: 'Un libro abierto de porcelanicrón, con las dos mitades levantadas desde la marca para que las páginas se abran un poco.',
+      },
+    },
+  },
 ] as const satisfies readonly AuthoredDecoration[];
