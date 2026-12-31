@@ -28,13 +28,13 @@ Tokens and surfaces only. No new component, no new route, no new string. A token
 every page and nothing else; landing it with a component would make a regression in either
 attributable to both.
 
-- [ ] T001 Read `src/app/(localised)/[locale]/layout.tsx` and confirm in the task's own report that it renders `<html>`, `<body>` and `SkipLink` around `{children}`, so that a navigation placed there would appear on every page beneath it including the 304 step pages. **This is a verification of research D1, not an investigation**: the decision is settled and the task exists so that nobody builds it the other way and discovers it.
-- [ ] T002 Add the tokens to `src/app/global.css`: `--clay`, `--clay-soft`, `--sage`, `--sage-soft`, `--card`, `--radius`, `--radius-small`. Leave `--ink`, `--paper`, `--quiet`, `--rule`, `--measure` and the warning trio exactly as they are, and keep `--touch-min: 44px` the single declaration of that figure.
-- [ ] T003 Add the type scale and the card surface to `src/app/global.css`, replacing default link styling with the project's own. Headings go h1 then h2 with no skipped level, which spec 012 fixed on seven pages and which must stay fixed.
-- [ ] T004 [P] Give every interactive element a visible focus indicator. `scripts/check-focus-indicator.mjs` refuses **removal** of an indicator and accepts `outline: none` **with** a replacement, so a restyled control carries a replacement or keeps the outline.
-- [ ] T005 [P] Confirm `transition`, `animation`, `@keyframes` and `scroll-behavior` are still at **zero** across `src/` once comments are stripped. Research D7 declines motion deliberately; this task proves the decision held through a styling phase, which is where it is most likely to be broken by accident.
-- [ ] T006 Run `npm run check` and `npm run check:built`. Both green, 401 pages still.
-- [ ] T007 Commit phase 1 as one commit.
+- [X] T001 Read `src/app/(localised)/[locale]/layout.tsx` and confirm in the task's own report that it renders `<html>`, `<body>` and `SkipLink` around `{children}`, so that a navigation placed there would appear on every page beneath it including the 304 step pages. **This is a verification of research D1, not an investigation**: the decision is settled and the task exists so that nobody builds it the other way and discovers it.
+- [X] T002 Add the tokens to `src/app/global.css`: `--clay`, `--clay-soft`, `--sage`, `--sage-soft`, `--card`, `--radius`, `--radius-small`. Leave `--ink`, `--paper`, `--quiet`, `--rule`, `--measure` and the warning trio exactly as they are, and keep `--touch-min: 44px` the single declaration of that figure.
+- [X] T003 Add the type scale and the card surface to `src/app/global.css`, replacing default link styling with the project's own. Headings go h1 then h2 with no skipped level, which spec 012 fixed on seven pages and which must stay fixed.
+- [X] T004 [P] Give every interactive element a visible focus indicator. `scripts/check-focus-indicator.mjs` refuses **removal** of an indicator and accepts `outline: none` **with** a replacement, so a restyled control carries a replacement or keeps the outline.
+- [X] T005 [P] Confirm `transition`, `animation`, `@keyframes` and `scroll-behavior` are still at **zero** across `src/` once comments are stripped. Research D7 declines motion deliberately; this task proves the decision held through a styling phase, which is where it is most likely to be broken by accident.
+- [X] T006 Run `npm run check` and `npm run check:built`. Both green, 401 pages still.
+- [X] T007 Commit phase 1 as one commit.
 
 ---
 
