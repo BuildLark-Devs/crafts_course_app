@@ -113,9 +113,38 @@ Bautizo, Navidad, Baby shower, Graduación.
 **Rationale**: each is needed by a named lesson and none is decorative.
 `W-UNUSED-DEFINITION` walks materials, tools and templates and would warn about any that no lesson
 references — it does **not** walk occasions, which is why FR-011's floor needed a test rather than a
-warning. Warnings never stop anything (`assertContentValid` throws on errors only), so declaring the
-vocabulary in phase 1 before the lessons that use it arrive in phases 4 to 8 is safe, and that was
-confirmed by reading `src/core/validation/guard.ts` rather than assumed.
+warning.
+
+### D4a · Corrected by running the check: only the occasions may land early
+
+**This decision originally read that all nine declarations could land in phase 1**, because
+`assertContentValid` throws only when a diagnostic is an error and its own comment says warnings
+"never stop anything (contract C5)". That reading of `src/core/validation/guard.ts` was correct and
+**the conclusion drawn from it was wrong**, which T001 to T004 discovered by running the gate rather
+than by reasoning about it.
+
+`tests/integration/real-content.test.ts` carries a second assertion — *has no warnings either, so the
+catalogue has not drifted from the course* — and it fails on a warning. So a warning stops nothing at
+**build** time and stops everything at **gate** time, and the gate is what nobody can skip. The run
+printed five, one per undeclared-but-unused definition:
+
+```text
+AssertionError: content: W-UNUSED-DEFINITION  (×5)
+Tests  1 failed | 942 passed (943)
+```
+
+**The correction**: phase 1 declares **the four occasions only**, and each material and tool lands in
+the phase whose lessons use it — `foam-pad` and `leaf-cutter` in phase 4, `scissors` in phase 5,
+`floral-wire` and `acrylic-paint` in phase 8. Confirmed green at six occasions and no new materials
+or tools.
+
+**And the asymmetry this specification already relied on is now proven rather than argued.** Six
+occasions, four of them referenced by nothing, produce **zero** warnings; two materials and three
+tools produce five. `W-UNUSED-DEFINITION` has never walked occasions, which is exactly why FR-011's
+floor needed `tests/unit/catalogue-coverage.test.ts` and could never have been a warning.
+
+`tests/integration/real-content.test.ts` therefore joins the must-not-change table as its **twelfth**
+entry.
 
 **The wire has a consequence that is the point rather than a nuisance**: `floral-wire` is inedible,
 so the three decorations of the wired lesson are `edible: false` **even though they are fondant**.

@@ -172,7 +172,7 @@ The order is forced by `R-UNKNOWN-ASSET`, not chosen for narrative.
 
 | Phase | What | Pictures | Gates |
 | ---: | --- | ---: | --- |
-| 1 | Vocabulary: four occasions, two materials, three tools | 0 | green; `W-UNUSED-DEFINITION` warns about the materials and tools until phase 4, and **a warning stops nothing** |
+| 1 | Vocabulary: **the four occasions only** — see deviation 5 | 0 | green |
 | 2 | The content design frozen: `data-model.md` and all 182 prompts in `prompts.md` | 0 | green; no code changes |
 | 3 | **THE MONEY STOP** — 182 pictures, $1.82 shipped, ~215 generations, ~$2.15, quoted and waiting for an explicit yes | 0 | — |
 | 4 | Unit 2, Flowers and leaves: generate 42 pictures, then the three lessons and nine decorations | 42 | green at the commit |
@@ -199,6 +199,7 @@ only on an explicit confirmation, and that control is not touched here.
 | 2 | The spec's FR-013c leaves templates to need | **One new printable sheet**, for the cut letters | A letter cut freehand is a letter that looks freehand; this is the clearest genuine case in the thirteen. The mortarboard, which is a square a learner measures, and everything else are left without one, because a sheet invented to round a number is a drawing a learner has no use for. This makes `tests/unit/template-files.test.ts` gain a case rather than pass untouched, and that is stated in the must-not-change table below instead of hidden. |
 | 3 | Spec 012's `plan.md`, `CLAUDE.md` and `public/sw.js` say the course is finite at 6.63 MB | The figure is **re-measured and rewritten in all three places** | FR-018. A justification that rests on a measured figure does not survive the figure changing. The decision it supports — unbounded, no ceiling, no eviction — is unchanged, and FR-018a records that both alternatives were refused and why. |
 | 4 | Spec 009 budgeted six pictures for the library and a seventh was later judged possibly needed (T089, `docs/PENDING-REVIEW.md`) | **Absorbed here**, as one of the 182 if the maintainer wants it, and struck from the register either way | FR-025. Carrying a single unresolved picture across two more specifications costs more attention than settling it. |
+| 5 | This plan's own phase 1, and research D4, said all nine new declarations could land before the lessons that use them, because warnings never stop a build | **Only the four occasions land in phase 1.** Each material and tool lands in the phase whose lessons use it: `foam-pad` and `leaf-cutter` in phase 4, `scissors` in phase 5, `floral-wire` and `acrylic-paint` in phase 8 | **Found by running the gate, not by reasoning.** `tests/integration/real-content.test.ts` asserts the real content has no errors **and no warnings**, and it failed with five. A warning stops nothing at build time and stops everything at gate time, and the gate is what nobody can skip. Research D4a records what it printed. It also proves the asymmetry this specification already relied on: four unreferenced occasions produce **zero** warnings, two materials and three tools produce **five** |
 
 ## What the gates will not catch
 
@@ -247,9 +248,10 @@ change it.
 | `tests/unit/design-entries.test.ts` | Its guard — entries equal decorations — must hold at 45 as it held at 6. **If it fails, `R-DECORATION-NOT-PRODUCED` stopped firing** |
 | `tests/unit/design-occasions.test.ts` | It uses a fixture, because spec 009 found that every declared occasion was referenced and a test against the real content would have examined nothing. That is still true after this specification, so the fixture stays |
 | `tests/unit/player-surface.test.ts` | No component is added. Its list of twenty stays twenty |
+| `tests/integration/real-content.test.ts` | **The twelfth, added by deviation 5.** It asserts the real content has no errors *and no warnings*, so every material and tool must be referenced by a lesson in the same commit that declares it. It is the gate that caught the original phase 1 |
 
 **One exception, declared**: `tests/unit/template-files.test.ts` gains a case for the new letter
-sheet. It is the only test in this table whose diff is not empty, and deviation 2 says why.
+sheet. It is the only test among these **twelve** whose diff is not empty, and deviation 2 says why.
 
 ## Complexity Tracking
 

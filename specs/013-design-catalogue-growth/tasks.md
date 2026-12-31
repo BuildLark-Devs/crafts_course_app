@@ -25,36 +25,44 @@ shipped drawing from a test placeholder, which is why `imagery/origins.json` exi
 Four occasions, two materials, three tools — declared before the lessons that use them, which is safe
 because **a warning stops nothing**.
 
-- [ ] T001 Add the four new occasions to `src/content/catalogue/items.ts`, verbatim from
+- [X] T001 Add the four new occasions to `src/content/catalogue/items.ts`, verbatim from
   data-model.md §1: `christening` (Christening / Bautizo), `christmas` (Christmas / Navidad),
   `baby-shower` (Baby shower / Baby shower), `graduation` (Graduation / Graduación), keeping
   `birthday` and `wedding` untouched and the array in that order. **`Baby shower` is identical in
   both halves and is still stated twice**, exactly as `Fondant` is: inferring a translation from a
   match would make a forgotten field look finished (spec 003, FR-005). `DeclaredOccasionId` derives
   from the array and must not be written out by hand.
-- [ ] T002 [P] Add the two new materials to `src/content/catalogue/items.ts`, verbatim from
-  data-model.md §1: `floral-wire` (Floral wire / Alambre de floristería, **`edible: false`**) and
-  `acrylic-paint` (Acrylic paint / Pintura acrílica, **`edible: false`**). Write a comment beside
-  `floral-wire` saying that it is why three **fondant** decorations are inedible: edibility is
-  declared on the material and restated by the decoration, and `R-EDIBLE-FROM-INEDIBLE` fails the
-  build if a wired piece claims otherwise. A careless author will reach for `true` because the paste
-  is fondant; the comment exists for that author.
-- [ ] T003 [P] Add the three new tools to `src/content/catalogue/items.ts`, verbatim from
-  data-model.md §1: `foam-pad` (Foam pad / Almohadilla de gomaespuma, used by L1, L2, L3, L12),
-  `scissors` (Scissors / Tijeras, used by L5, L10), `leaf-cutter` (Leaf cutter / Cortador de hoja,
-  used by L3, L12).
-- [ ] T004 Confirm by reading `src/core/validation/guard.ts` that declaring this vocabulary before
-  any lesson uses it is safe: `assertContentValid` throws **only** when a diagnostic is an error, and
-  its own comment says warnings "never stop anything (contract C5)". Run `npm run check` and record
-  what `W-UNUSED-DEFINITION` prints about the two materials and three tools — the warning is expected
-  between now and phases 4 to 8 and is the evidence that the loop works.
-- [ ] T005 **Refusal 3 (C2)** — name an occasion in a decoration that `OCCASIONS` does not declare.
+- [X] T002 **DEFERRED by deviation 5** — the two new materials do **not** land here. `floral-wire`
+  and `acrylic-paint` are declared in phase 8, in the same commit as the lessons that use them.
+  Attempted here first and the gate went red: `tests/integration/real-content.test.ts` asserts the
+  real content has no errors **and no warnings**, and five `W-UNUSED-DEFINITION` warnings failed it.
+  The verbatim declarations, the edibility and the comment about the wire move to T070a.
+- [X] T003 **DEFERRED by deviation 5** — the three new tools do **not** land here either.
+  `foam-pad` and `leaf-cutter` are declared in phase 4, `scissors` in phase 5, each in the commit
+  that first uses it. Same finding as T002.
+- [X] T004 **The finding behind deviation 5, and it must be reported as a finding and not as a
+  precaution taken.** Reading `src/core/validation/guard.ts` establishes that `assertContentValid`
+  throws **only** on an error and that warnings "never stop anything (contract C5)" — which is true,
+  and from which the plan drew the wrong conclusion. Running `npm run check` with all nine
+  declarations in place printed:
+
+  ```text
+  AssertionError: content: W-UNUSED-DEFINITION  (×5)
+  Tests  1 failed | 942 passed (943)
+  ```
+
+  A warning stops nothing at **build** time and stops everything at **gate** time, and the gate is
+  what nobody can skip. Record both halves, and record that the same run **proves the asymmetry this
+  specification relies on**: six occasions, four of them referenced by nothing, produce **zero**
+  warnings, because `W-UNUSED-DEFINITION` has never walked occasions. That is why FR-011's floor
+  could never have been a warning and had to be `tests/unit/catalogue-coverage.test.ts`.
+- [X] T005 **Refusal 3 (C2)** — name an occasion in a decoration that `OCCASIONS` does not declare.
   Confirm this is a **compile error inside `src/content`**, not a diagnostic, because
   `AuthoredDecoration` narrows `occasions` to the declared union (research D1 of spec 002). Report the
   exact `tsc` message, restore, and re-run the type check.
-- [ ] T006 Run `npm run check`, confirm exit 0, and record the unit-test count and duration against
+- [X] T006 Run `npm run check`, confirm exit 0, and record the unit-test count and duration against
   the baseline of 943 tests and 19,826 ms.
-- [ ] T007 Commit phase 1 as one commit, saying in the message that the vocabulary lands before the
+- [X] T007 Commit phase 1 as one commit, saying in the message that the vocabulary lands before the
   lessons that use it and that the resulting `W-UNUSED-DEFINITION` warnings are expected and harmless
   because warnings never stop anything.
 
@@ -148,6 +156,11 @@ one of three new lessons whose steps make it.
   W X), `fondant-tendril` (Curled tendril / Zarcillo rizado, L3 step 8, edible, W B). Every one
   declares its craft, at least one material, at least one occasion, its edibility and a picture with
   alternative text in both halves.
+- [ ] T026a [US1] Add `foam-pad` (Foam pad / Almohadilla de gomaespuma) and `leaf-cutter` (Leaf
+  cutter / Cortador de hoja) to `src/content/catalogue/items.ts`, verbatim from data-model.md §1,
+  **in this commit and not earlier** — deviation 5. L1, L2 and L3 use the pad and L3 uses the cutter,
+  so the declaration and its first use land together and
+  `tests/integration/real-content.test.ts` stays green.
 - [ ] T027 [P] [US3] Write `src/content/course/rolled-rose.ts`: fondant, **intermediate**, 35 minutes,
   no hazard, tools rolling-pin, foam-pad, palette-knife, smoother; eight steps; produces the three
   pieces named above; a checkpoint of three questions, of which exactly one is the comparison **a rose
@@ -190,6 +203,8 @@ and cut an initial to size.
   (Tassel / Borla, L5 step 8, G), `fondant-flat-bow` (Flat bow / Lazo plano, L6 step 4, B S G),
   `fondant-looped-bow` (Looped bow / Lazo de lazadas, L6 step 6, W S), `fondant-ribbon-band` (Ribbon
   band / Cinta de borde, L6 step 8, W B G) — all edible, all fondant.
+- [ ] T036a [US1] Add `scissors` (Scissors / Tijeras) to `src/content/catalogue/items.ts`, in this
+  commit and not earlier — deviation 5. L5 uses it here and L10 uses it again in phase 7.
 - [ ] T037 [P] [US3] Write `src/content/course/cut-letters-and-numbers.ts`: fondant, **beginner**, 30
   minutes, **hazard `blade`** on the cutting steps, each carrying its `precaution` **in both
   languages**, tools rolling-pin, craft-knife, palette-knife, smoother; eight steps; its three pieces;
@@ -311,6 +326,14 @@ difficulty filter returned nothing.
   **The first three are fondant and are inedible because of the wire, not because of the paste** —
   write that in a comment, because it is the single most likely place in this specification for
   somebody to "fix" a value that is already right.
+- [ ] T070a [US1] Add the two materials to `src/content/catalogue/items.ts`, verbatim from
+  data-model.md §1 and **in this commit** — deviation 5: `floral-wire` (Floral wire / Alambre de
+  floristería, **`edible: false`**) and `acrylic-paint` (Acrylic paint / Pintura acrílica,
+  **`edible: false`**). Write the comment beside `floral-wire` saying that it is why three
+  **fondant** decorations are inedible — edibility is declared on the material and restated by the
+  decoration, `R-EDIBLE-FROM-INEDIBLE` fails the build if a wired piece claims otherwise, and a
+  careless author will reach for `true` because the paste is fondant. The comment exists for that
+  author.
 - [ ] T071 [US3] Write `src/content/course/wired-flower-spray.ts`: fondant, **advanced**, 60 minutes,
   **hazard `wire`** with its `precaution` in both languages, materials including `floral-wire`, tools
   foam-pad, leaf-cutter, ball-tool, small-brush; eight steps; its three pieces. It earns `advanced`
@@ -426,6 +449,9 @@ difficulty filter returned nothing.
   content would have examined nothing — **and that is still true after this specification**, which is
   worth stating rather than rediscovering.
 - [ ] T103 [P] Confirm `tests/unit/player-surface.test.ts` has an empty diff at twenty components.
+- [ ] T103a [P] Confirm `tests/integration/real-content.test.ts` has an empty diff and is green —
+  **the twelfth protected test, added by deviation 5**. It asserts the real content has no errors
+  *and no warnings*, which is what forced every material and tool into the commit that first uses it.
 - [ ] T104 Re-measure the stored course and rewrite the figure everywhere it appears. Run
   `npm run build`, then `du -sh out` and `du -sh public/assets`, and `grep -rn "6.63"` across the
   repository — **the grep is what establishes the list**, because a figure quoted somewhere nobody

@@ -18,9 +18,25 @@ export const CRAFTS = [
   { id: 'cold-porcelain', name: { en: 'Cold porcelain', es: 'Porcelanicrón' } },
 ] as const satisfies readonly Craft[];
 
+/**
+ * The occasions a decoration may suit.
+ *
+ * `Baby shower` is identical in both halves and is still stated twice, on exactly the terms
+ * `Fondant` is: inferring a translation from a match would make a forgotten field look finished
+ * (spec 003, FR-005).
+ *
+ * **Nothing in the validator examines occasions.** `W-UNUSED-DEFINITION`'s three reporting loops
+ * walk materials, tools and templates, so an occasion no design references is invisible to it and
+ * simply never gets a page. Spec 013's `tests/unit/catalogue-coverage.test.ts` is the only thing in
+ * this project that looks, and it requires at least five designs per occasion.
+ */
 export const OCCASIONS = [
   { id: 'birthday', name: { en: 'Birthday', es: 'Cumpleaños' } },
   { id: 'wedding', name: { en: 'Wedding', es: 'Boda' } },
+  { id: 'christening', name: { en: 'Christening', es: 'Bautizo' } },
+  { id: 'christmas', name: { en: 'Christmas', es: 'Navidad' } },
+  { id: 'baby-shower', name: { en: 'Baby shower', es: 'Baby shower' } },
+  { id: 'graduation', name: { en: 'Graduation', es: 'Graduación' } },
 ] as const satisfies readonly Occasion[];
 
 /**
