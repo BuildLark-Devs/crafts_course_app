@@ -13,37 +13,43 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous
+- [x] No [NEEDS CLARIFICATION] markers remain
+- [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
 - [x] Edge cases are identified
-- [ ] Scope is clearly bounded
+- [x] Scope is clearly bounded
 - [x] Dependencies and assumptions identified
 
 ## Feature Readiness
 
-- [ ] All functional requirements have clear acceptance criteria
+- [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
 ## Notes
 
-**12 of 16 items pass.** The four that do not all trace to the same three open decisions, and none
-of them is an oversight to be written around:
+**16 of 16 items pass**, after the clarification session of 2026-12-31 settled the three markers the
+first draft carried. Each of the four unchecked items traced to one of them, and all four closed
+together:
 
-- **FR-001** cannot state a count until the budget is reconciled. The declared 39 pictures buys
-  **three** decorations at the standard the six existing lessons set, not thirty-nine. This is the
-  same class of finding as spec 009's — which is why this roadmap entry exists at all — and it costs
-  money, so it is the maintainer's to settle.
-- **FR-012** cannot name the occasions until the count is known: three designs and thirty-nine
-  designs call for different answers.
-- **FR-018** cannot say what happens to the unbounded stored copy of the course until the growth is
-  known. Spec 012's reasoning rests on a measured 6.63 MB, and a justification that rests on a
-  figure does not survive the figure changing.
+- **FR-001** now states a figure: thirty-nine decorations in thirteen lessons, **182 pictures and
+  $1.82**, with the likely spend stated separately at about 215 generations and $2.15 against this
+  project's recorded eighteen per cent discard rate.
+- **FR-012** names the six occasions, and **FR-011** gives each a floor of five designs, so *amply
+  served* is a number a reader can count rather than an adjective.
+- **FR-018** keeps the stored copy unbounded and requires the 6.63 MB figure spec 012 relied on to be
+  re-measured and rewritten, with **FR-018a** recording that a ceiling and an eviction policy were
+  both refused and why.
 
-Scope is bounded in every other direction — what a decoration is, what a lesson must carry, what
-must not move, what is out of scope — and the three open items are the subject of Questions 1 to 3,
-to be settled by `/speckit-clarify`.
+Two requirements were added beyond the markers, from the same session: **FR-013a**, because no
+design is advanced today and a learner who filters by it is shown nothing, and **FR-013b**, because
+cold porcelain has one design of six and that makes half the craft filter useless.
+
+What remains unverifiable is unverifiable by nature and is stated as such in the eleven-row honest
+table, not worked around: no gate can see whether a lesson's steps teach the piece it claims,
+what is in a picture, whether the two halves of a text mean the same thing, or whether keeping the
+stored copy unbounded is still the right call — the last of these because nothing in this project
+runs the service worker.

@@ -86,15 +86,40 @@ The difference between that and lengthening a `produces` list is not presentatio
 the steps teach the piece. A reader can check it by reading the steps; FR-005 requires that they
 can.
 
+**This is the route this specification takes.** Thirteen new lessons, three pieces each,
+thirty-nine new decorations, **182 pictures and $1.82** — recorded as clarification 1 below and
+stated as a figure in FR-001.
+
+## Clarifications
+
+### Session 2026-12-31
+
+- Q: The declared budget of 39 pictures assumes one picture per decoration, but at this course's own
+  standard a decoration with its lesson costs twelve. How many decorations does this specification
+  add, and at what real cost? → A: Thirty-nine, across thirteen lessons that each teach three related
+  pieces: 182 pictures and $1.82. The library goes from six designs to forty-five and the roadmap's
+  total goes from 140 and $1.40 to 283 and $2.83.
+- Q: Two occasions are declared, birthday and wedding, and five of the six designs are birthday.
+  Which occasions should the new designs serve? → A: Four more — christening, Christmas, baby shower
+  and graduation, six in all — and every one of them is to be amply served rather than left short.
+- Q: The library filters by difficulty, but no design is advanced, so a learner who filters by it
+  sees nothing. Should the new designs cover all three difficulties? → A: Yes, every declared
+  difficulty is served by at least one design.
+- Q: Spec 012 stores every visited lesson with no ceiling and no eviction, on the stated ground that
+  the course is finite at 6.63 MB, and that figure changes here. What happens to that decision? →
+  A: Re-measure the whole course after the content lands and restate the reasoning against the new
+  figure, keeping the stored copy unbounded. A ceiling would break the promise mid-course and an
+  eviction policy would silently discard a lesson a learner had saved.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A learner browses a library worth browsing (Priority: P1)
 
 A learner who has not decided what to make opens the design library. Today it shows six designs,
 five of them for a birthday, and a learner can take them all in without scrolling — which makes
-browsing a formality rather than a choice. After this specification the library holds enough
-distinct pieces that choosing between them is a real decision, and each one still says what it is
-made of, whether it can be eaten, and which lesson teaches it.
+browsing a formality rather than a choice. After this specification it holds **forty-five**, across
+six occasions, both crafts and all three difficulties, and each one still says what it is made of,
+whether it can be eaten, and which lesson teaches it.
 
 **Why this priority**: it is the entry's whole goal. Every other story here depends on there being
 more designs than there are now.
@@ -127,15 +152,14 @@ find. It ranks below the library itself because a larger library improves browsi
 learner who never touches a filter.
 
 **Independent Test**: filter by each declared occasion in turn and confirm that each returns at
-least two designs, and that each occasion with at least one design has its own page in both
-languages.
+least five designs, and that each of the six occasions has its own page in both languages.
 
 **Acceptance Scenarios**:
 
 1. **Given** the published library, **When** a learner filters by any declared occasion, **Then**
    they see every design that declares it, and no design that does not.
-2. **Given** a declared occasion that some design serves, **When** a learner opens its address in
-   either language, **Then** that page exists and lists those designs.
+2. **Given** any of the six declared occasions, **When** a learner opens its address in either
+   language, **Then** that page exists and lists at least five designs.
 3. **Given** a combination of filters no single design answers, **When** a learner selects it,
    **Then** the library says plainly that nothing matches, rather than showing an empty page.
 
@@ -162,6 +186,9 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
    it offers between one and three questions, exactly one of which compares two pictures.
 3. **Given** a lesson new to this specification, **When** a learner marks a step done and returns
    later, **Then** their progress is remembered on the same terms as every existing lesson.
+4. **Given** the published library, **When** a learner filters by any single craft or any single
+   difficulty, **Then** they see designs rather than the empty result — advanced included, which
+   today shows nothing.
 
 ---
 
@@ -181,8 +208,13 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
   being richer, and no gate can tell the difference. FR-006 states the obligation; the honest table
   records that nothing checks it.
 - **A learner on a phone with little storage who has browsed the whole library.** The stored copy of
-  the course grows with the catalogue. Spec 012 chose to keep everything a learner visits, on the
-  stated ground that the course is finite at 6.63 MB, and that figure changes here.
+  the course grows with the catalogue, from a measured 6.63 MB to an estimated 16 MB. It stays
+  unbounded by decision (FR-018), so what happens when a browser refuses to store more is the
+  browser's answer and not the course's. Nothing here can observe it: no gate in this project runs
+  the service worker.
+- **An occasion that ends up with four designs.** It reaches its page, the filter answers, and
+  nothing reports that the answer is thin. FR-011's floor of five is prose and a count somebody
+  takes, which is why it is written as a number rather than as *enough*.
 - **A step photograph far larger than the ones that exist.** Spec 012's per-step limit is 780 KB and
   the whole of the current spread is the photograph. A picture much heavier than the existing
   maximum of 118 KB would fail the build.
@@ -195,16 +227,18 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
 
 ### How much this specification adds
 
-- **FR-001**: This specification MUST state, before implementation begins, how many decorations it
-  adds, how many pictures that costs, and what it will spend — and the figure stated MUST be the
-  figure the course's own standard implies rather than the figure the roadmap inherited.
-  [NEEDS CLARIFICATION: the declared 39 images buys three decorations at the course's own standard,
-  not thirty-nine. Which of the reconciliations in Question 1 does the maintainer choose?]
-- **FR-002**: The count of decorations added MUST be stated as a number, not as a range or an
-  aspiration, and every picture the implementation generates MUST be attributable to one of them.
-- **FR-003**: The budget MUST state the pictures that ship and the likely spend separately,
-  allowing for discarded candidates at no less than the rate this project has actually recorded:
-  ninety-one ledger entries for seventy-seven shipped photographs.
+- **FR-001**: This specification adds **thirty-nine decorations in thirteen new lessons, three
+  pieces to a lesson**, at **182 pictures that ship** — 13 × 11 inside the lessons plus 39 catalogue
+  pictures — for **$1.82**. The declared 39 and $0.39 was a count of pictures mistaken for a count
+  of decorations; this figure is what the course's own standard costs, and it replaces the inherited
+  one.
+- **FR-002**: Every one of the 182 pictures MUST be attributable to a named decoration or to a named
+  step, cover or comparison of a named lesson, before any of them is generated. A picture nothing
+  accounts for is not generated.
+- **FR-003**: The budget MUST state what ships and what is likely spent separately. Shipping 182
+  pictures at this project's recorded discard rate — ninety-one ledger entries for seventy-seven
+  shipped photographs, about eighteen per cent — means generating roughly **215 pictures for about
+  $2.15**. The maintainer approves the spend, not the manifest.
 
 ### What a new decoration is
 
@@ -238,22 +272,45 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
 
 ### Which occasions
 
-- **FR-011**: Every occasion declared after this specification MUST be served by at least one
-  design. An occasion nothing references reaches no page and is reported by nothing, so leaving one
-  behind is invisible rather than merely untidy.
-- **FR-012**: Each occasion this specification declares MUST carry its name in both languages, and
-  the designs that serve it MUST be a set a learner planning that celebration would recognise as
-  belonging together. [NEEDS CLARIFICATION: two occasions exist, birthday and wedding, and five of
-  the six existing designs are birthday. Which occasions should the new designs serve — see
-  Question 2?]
+- **FR-011**: Every occasion declared after this specification MUST be served by **at least five
+  designs**. One would satisfy the model and leave the filter answering almost nothing, which is the
+  state birthday and wedding are in today. An occasion nothing references reaches no page and is
+  reported by nothing, so leaving one behind is invisible rather than merely untidy.
+- **FR-012**: This specification declares **four new occasions — christening, Christmas, baby
+  shower and graduation — for six in all** with birthday and wedding. Each MUST carry its name in
+  both languages, and the designs that serve it MUST be a set a learner planning that celebration
+  would recognise as belonging together.
+- **FR-012a**: A decoration MAY declare more than one occasion, and that is what makes six occasions
+  affordable at forty-five designs: a cut flower suits a wedding and a christening without being
+  authored twice. A design MUST NOT be given an occasion it does not suit merely to reach FR-011's
+  floor of five.
 - **FR-013**: Adding an occasion MUST NOT require any change to the engine, the interface or the
   shared vocabulary. If it does, the content model has been violated and the work stops.
+
+### Which crafts and which difficulties
+
+- **FR-013a**: Every declared difficulty MUST be served by at least one design. No design is
+  advanced today — four of the six lessons are beginner and two intermediate — so a learner who
+  filters by advanced is shown the empty result. This specification closes that, and a course with
+  a demanding end is a better course than one whose hardest piece is a figure made of four parts.
+- **FR-013b**: Both crafts MUST be amply served: **no craft may end with fewer than ten designs**.
+  Cold porcelain has exactly one design in the whole library today, which makes one of the craft
+  filter's two values nearly useless. A decoration declares exactly one craft, so this is a split of
+  the forty-five, not an overlap.
+- **FR-013c**: A new decoration MUST declare a printable sheet only where its lesson genuinely works
+  to a printed shape. There is no quota of templates: four exist, two of the six existing
+  decorations have none, and a sheet invented to round a number would be a drawing a learner has no
+  use for. Any sheet that is added is governed by spec 008 unchanged — one user unit is one
+  millimetre, the measuring square is drawn into the file, and the declaration must match the
+  drawing.
 
 ### What this does to what is already built
 
 - **FR-014**: The published page count MUST continue to satisfy the relationship the built tests
   already assert, with no edit to that assertion: it is derived from the content, so growth moves
-  the number and not the formula.
+  the number and not the formula. Nineteen lessons and 152 steps make it **382** localised pages,
+  and **401** published pages once the library, the six occasion pages, the project, the entry
+  address and the framework's own two are counted — against 122 and 133 today.
 - **FR-015**: Every existing lesson, step, decoration, template, checkpoint question and final
   project MUST come through unchanged, except where a lesson legitimately gains a produced
   decoration under FR-004.
@@ -263,14 +320,21 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
   it, and each new step page MUST stay inside the per-step limit already enforced. A photograph
   heavier than the existing maximum is the only way a new step breaches it.
 - **FR-018**: The size of the course a learner can store for offline use MUST be re-measured after
-  the content lands, and the measured figure MUST be recorded. Spec 012 chose to store everything a
-  learner visits, with no ceiling and no eviction, on the explicit ground that the course is finite
-  at 6.63 MB. That ground MUST be restated against the new figure or replaced.
-  [NEEDS CLARIFICATION: once the course is substantially larger, does the unbounded stored copy
-  stand, gain a ceiling, or gain an eviction policy — see Question 3?]
+  the content lands, and the measured figure MUST be recorded in place of the 6.63 MB that spec 012
+  wrote down. The stored copy **stays unbounded, with no ceiling and no eviction**, and spec 012's
+  reasoning MUST be restated against the new figure rather than left resting on a figure that is no
+  longer true. The estimate to be checked is roughly 16 MB.
+- **FR-018a**: A ceiling and an eviction policy are both refused, on the record. A ceiling would
+  stop storing a lesson part-way through a course and give the learner no way to know which lesson;
+  an eviction policy would discard a lesson the learner had deliberately visited, in silence. Both
+  turn a promise into a lottery, and neither can be observed by any gate in this project, because
+  nothing here runs the service worker.
 - **FR-019**: Both gates MUST pass, and the time each takes MUST be measured and recorded against
   the figures spec 012 left: 19,826 ms for the full check over 133 pages and 7,474 ms for the built
-  check.
+  check. Roughly three times the pages is expected to cost roughly three times the built check, and
+  that is a figure to report rather than a budget to meet — but a gate that becomes too slow to run
+  is a gate that stops being run, so if either passes a point where that is a real risk, the
+  specification says so instead of absorbing it quietly.
 
 ### What the library itself does at this size
 
@@ -321,12 +385,14 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
 
 ### Measurable Outcomes
 
-- **SC-001**: The design library offers more designs after this specification than before, and the
-  number is the one FR-001 declared — not more and not fewer.
+- **SC-001**: The design library offers **forty-five** designs, being the six that existed and the
+  thirty-nine this specification adds — not more and not fewer.
 - **SC-002**: Every design in the library links to a lesson, and following that link reaches a
   lesson whose steps teach that piece.
-- **SC-003**: Every declared occasion is served by at least one design, and every occasion served by
-  a design has its own page in both languages.
+- **SC-003**: All six declared occasions are served by at least five designs each, and each has its
+  own page in both languages.
+- **SC-003a**: Every declared difficulty is served by at least one design, and no craft is served by
+  fewer than ten.
 - **SC-004**: A learner can filter the library by craft, occasion or difficulty and reach a result —
   a list or a plain statement that nothing matches — without the interface ever presenting an empty
   page with no explanation.
@@ -345,8 +411,8 @@ in order, any precaution before its instruction, the checkpoint, the finish cont
   is recorded against the amount quoted, discarded candidates included.
 - **SC-012**: The roadmap's imagery total, the budget file and this specification's own figure agree
   with one another after the change.
-- **SC-013**: The stored size of the whole course is re-measured and recorded, and the offline
-  decision it supports is either restated against the new figure or replaced.
+- **SC-013**: The stored size of the whole course is re-measured, recorded, and written in place of
+  the 6.63 MB spec 012 relied on, with the unbounded decision restated against the new figure.
 
 ## What the build can establish, and what it cannot
 
@@ -365,6 +431,8 @@ unverifiable.
 | The occasions suit the designs | That every declared occasion is referenced, if a check is added for it | Whether a learner planning that celebration would agree |
 | A photograph is a good photograph | Its format, dimensions, weight and that it is deferred where it should be | Whether it is in focus, well lit, or consistent with the other seventy-seven |
 | The course still fits on a learner's phone | The measured size of what ships | How much room a given learner has, and what their browser will do when it runs out |
+| Keeping the stored copy unbounded is still the right call | Nothing. No gate in this project runs the service worker: the test environment has no Cache Storage and no network | Whether a learner with a full phone is worse off than they would be under a ceiling — this is quickstart work on a real device, as it was in spec 012 |
+| Each occasion is amply served | That every occasion is referenced and by how many designs, if a count is added | Whether five designs read as a choice to somebody planning that celebration |
 
 Three of these — whether the steps teach the piece, what is in each picture, and whether the two
 halves agree — are the whole of this specification's risk, and all three are read by a person or not
@@ -396,6 +464,21 @@ at all.
   the existing seventy-seven occupy.
 - **Spec 009's filter behaviour stands unchanged**, including that each list narrows on its own and
   a learner may select a combination nothing answers.
+- **A decoration declares exactly one craft, so FR-013b's floor of ten is a split of the forty-five
+  rather than an overlap**, and it is derived from the maintainer's instruction that every filter
+  value be amply served rather than from a separate decision. Rejected: leaving cold porcelain at its
+  single design, which would make one of the craft filter's two values answer almost nothing while
+  the specification's whole purpose is that the filters answer.
+- **Each new lesson has eight steps, matching the six that exist.** The model requires only one, and
+  eight is a pattern nobody ever decided — it is what spec 006 happened to author six times. It is
+  kept because a lesson teaching three related pieces needs roughly that many, and because the
+  per-lesson picture count this specification's budget rests on is eleven, which assumes eight.
+  Rejected: shorter lessons for smaller pieces, which would make the budget a range instead of a
+  figure.
+- **Three pieces to a lesson is the ratio, not a maximum.** Thirteen lessons × three is how
+  thirty-nine was reached. A lesson that honestly works four pieces or two is acceptable as long as
+  the total is thirty-nine and the steps teach each piece; what is not acceptable is a count reached
+  by listing rather than teaching.
 - **The pictures are generated by the same authoring pipeline, at the same cost per image, with the
   same prompt discipline**, and the maintainer approves the spend before any of it happens.
 - **Discarded candidates are expected and budgeted.** Eighteen per cent of what this project has
