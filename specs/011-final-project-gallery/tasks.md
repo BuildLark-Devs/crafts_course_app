@@ -186,9 +186,9 @@ there, caption one, and remove the other.
 
 **Goal**: nothing is spent until the maintainer has chosen what the pictures show.
 
-- [ ] T083 Write `specs/011-final-project-gallery/stages.md` as a **shortlist**, one row per candidate stage, drawn from what the six lessons actually teach — **not a decision**. FR-002b requires the choice to be recorded **before any prompt exists**, by the maintainer, against what the lessons teach. Spec 006's, 009's and 010's `faults.md` are the precedent
+- [X] T083 Write `specs/011-final-project-gallery/stages.md` as a **shortlist**, one row per candidate stage, drawn from what the six lessons actually teach — **not a decision**. FR-002b requires the choice to be recorded **before any prompt exists**, by the maintainer, against what the lessons teach. Spec 006's, 009's and 010's `faults.md` are the precedent
 - [ ] T084 **THE MONEY STOPS HERE.** Using `specs/011-final-project-gallery/stages.md`, put in front of the maintainer: which stage each of the **four** worked examples should show, and the cost of **five** pictures at **$0.05** — the finished project and the four stages. Then **END THE TURN**. Do not write `prompts.md`, do not prepare a run, do not open phase 6 until the maintainer has answered. Spec 010 established that this is a hard stop and not a formality
-- [ ] T085 Run `npm run check` and confirm exit 0. Commit phase 5
+- [X] T085 Run `npm run check` and confirm exit 0. Commit phase 5
 
 ---
 
