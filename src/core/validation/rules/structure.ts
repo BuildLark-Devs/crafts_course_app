@@ -266,6 +266,50 @@ const emptyText: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     }
   }
 
+  /*
+   * Spec 011: the final project's own words.
+   *
+   * **The FOURTH time this loop has been found short**, exactly as the asset loop has — lesson
+   * covers in spec 006, decoration names in 009, checkpoint prompts and labels in 010, and these
+   * now. In spec 009 the build accepted a decoration with a blank Spanish alternative text until
+   * the loop was grown. The count lives here because this is where somebody adding a
+   * `LocalisedText` will read it.
+   *
+   * Five sites: the project's title, its brief, its picture's alternative text, each checklist
+   * item's contribution, and each worked example's stage and alternative text.
+   */
+  const project = bundle.course.finalProject;
+  const projectPath = path(coursePath(bundle), segment('finalProject', project.id));
+  check(
+    projectPath,
+    `final project "${project.id}"`,
+    [
+      ['title', project.title],
+      ['brief', project.brief],
+      ['picture alternative text', project.image.alt],
+    ],
+    CATALOGUE_ORDER_BASE,
+  );
+  for (const item of project.checklist) {
+    check(
+      path(projectPath, segment('checklist', item.lesson)),
+      `checklist item for lesson "${item.lesson}" of final project "${project.id}"`,
+      [['contribution', item.contribution]],
+      CATALOGUE_ORDER_BASE,
+    );
+  }
+  for (const example of project.examples) {
+    check(
+      path(projectPath, segment('example', example.id)),
+      `worked example "${example.id}" of final project "${project.id}"`,
+      [
+        ['stage', example.stage],
+        ['picture alternative text', example.image.alt],
+      ],
+      CATALOGUE_ORDER_BASE,
+    );
+  }
+
   return found;
 };
 

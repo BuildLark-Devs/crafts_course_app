@@ -112,6 +112,27 @@ const resolvableReferences: Rule = (bundle: ContentBundle): readonly Diagnostic[
     }
   }
 
+  /*
+   * Spec 011: the final project's checklist and what it produces.
+   *
+   * **No new rule was needed, which was a surprise.** `kindsOf` above already registers `lesson`
+   * and `decoration` as kinds, so growing this loop covers both halves of FR-004 — a checklist item
+   * naming a lesson the course does not have, and a produced decoration the catalogue does not
+   * declare. A separate `R-CHECKLIST-LESSON-UNKNOWN` would have been a second rule saying what this
+   * one already says.
+   */
+  {
+    const project = bundle.course.finalProject;
+    const where = `course "${bundle.course.id}".finalProject`;
+    const byWhom = `final project "${project.id}"`;
+    for (const item of project.checklist) {
+      check('lesson', item.lesson, where, `${byWhom} draws on`, CATALOGUE_ORDER_BASE);
+    }
+    for (const produced of project.produces) {
+      check('decoration', produced, where, `${byWhom} produces`, CATALOGUE_ORDER_BASE);
+    }
+  }
+
   for (const { lesson, path, order: lessonOrder } of walkLessons(bundle)) {
     for (const step of lesson.steps) {
       if (step.template === undefined) continue;
@@ -201,6 +222,17 @@ const decorationsAreProduced: Rule = (bundle: ContentBundle): readonly Diagnosti
     for (const decoration of lesson.produces) produced.add(decoration);
   }
 
+  /*
+   * **Spec 011's final project is deliberately NOT a producer here, and must never become one.**
+   *
+   * This rule's message says a learner cannot make what nothing *teaches*. A final project teaches
+   * nothing — it is what a learner attempts once the lessons are behind them — so adding
+   * `bundle.course.finalProject.produces` to the set above would let a decoration that only the
+   * final project names pass a rule whose entire purpose is that no lesson teaches it. The project
+   * referring to a decoration the catalogue does not declare is a different failure and is
+   * `R-DANGLING-REF`'s, below.
+   */
+
   const found: Diagnostic[] = [];
   let order = CATALOGUE_ORDER_BASE;
   for (const decoration of bundle.catalogue.decorations) {
@@ -218,9 +250,40 @@ const decorationsAreProduced: Rule = (bundle: ContentBundle): readonly Diagnosti
   return found;
 };
 
+/**
+ * Two worked examples of one project may not share an identifier.
+ *
+ * **No requirement asks for this**, and that is said here rather than hidden: it was added by the
+ * plan, not by the specification, because two examples sharing an identifier collide as list keys
+ * and as fragment targets, and spec 010's `R-DUPLICATE-OPTION` and `R-DUPLICATE-QUESTION` are the
+ * precedent for refusing exactly that. It is in plan.md's deviation table so the maintainer can
+ * strike it rather than discover it.
+ */
+const examplesAreDistinct: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
+  const project = bundle.course.finalProject;
+  const seen = new Set<string>();
+  const found: Diagnostic[] = [];
+
+  for (const [index, example] of project.examples.entries()) {
+    if (seen.has(example.id)) {
+      found.push({
+        rule: 'R-DUPLICATE-EXAMPLE',
+        path: `course "${bundle.course.id}".finalProject`,
+        message: `final project "${project.id}" declares two worked examples with the identifier "${example.id}". An identifier must be unique within its project.`,
+        severity: 'error',
+        order: CATALOGUE_ORDER_BASE + index,
+      });
+    }
+    seen.add(example.id);
+  }
+
+  return found;
+};
+
 export const referenceRules: readonly Rule[] = [
   uniqueIds,
   resolvableReferences,
   templatesMatchTheirLesson,
   decorationsAreProduced,
+  examplesAreDistinct,
 ];

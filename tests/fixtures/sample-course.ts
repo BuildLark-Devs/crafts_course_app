@@ -413,7 +413,14 @@ export const course: Course = {
       alt: { en: 'Placeholder project picture.', es: 'Imagen provisional del proyecto.' },
     },
     produces: ['fondant-rose'],
-    edible: true,
+    // Inedible, so that marking any decoration inedible cannot contradict the project and make an
+    // unrelated case fail. Spec 002's `accepts a decoration marked inedible however it is made`
+    // does exactly that to `fondant-rose`, and with an edible project here it began failing on
+    // R-PROJECT-EDIBLE-FROM-INEDIBLE -- a true positive about a bundle the case had made
+    // inconsistent in a second way it never meant to. Inedible is always accepted, so this keeps the
+    // fixture's cases independent of each other. The two cases that do test the rule set the flag
+    // themselves.
+    edible: false,
     checklist: [
       {
         lesson: 'fondant-rose-lesson',
