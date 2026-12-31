@@ -14,8 +14,10 @@ import { porcelainChristeningPieces } from './course/porcelain-christening-piece
 import { porcelainChristmasFigures } from './course/porcelain-christmas-figures';
 import { porcelainChristmasGreens } from './course/porcelain-christmas-greens';
 import { porcelainNameTiles } from './course/porcelain-name-tiles';
+import { porcelainReliefKeepsake } from './course/porcelain-relief-keepsake';
 import { rolledRose } from './course/rolled-rose';
 import { simpleFigure } from './course/simple-figure';
+import { wiredFlowerSpray } from './course/wired-flower-spray';
 
 /**
  * The course.
@@ -108,6 +110,19 @@ export const course: AuthoredCourse = {
       },
       difficulty: 'beginner',
       lessons: [porcelainChristmasGreens, porcelainChristmasFigures],
+    },
+    {
+      id: 'wire-and-relief',
+      title: { en: 'Wire and relief', es: 'Alambre y relieve' },
+      summary: {
+        en: 'Flowers on wire stems bound into one spray, and relief that takes paint without lifting. Nothing here is edible.',
+        es: 'Flores sobre tallos de alambre atadas en un solo ramo, y relieve que admite pintura sin levantarse. Aquí nada se come.',
+      },
+      // A unit's difficulty is its EASIEST lesson, and both of these are advanced. This is the
+      // first advanced anything in the course: on main no lesson was advanced at all, so a
+      // learner who filtered the library by advanced was shown the empty result.
+      difficulty: 'advanced',
+      lessons: [wiredFlowerSpray, porcelainReliefKeepsake],
     },
   ],
   finalProject: {

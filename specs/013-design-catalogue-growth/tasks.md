@@ -314,9 +314,9 @@ difficulty filter returned nothing.
 
 **Independent test**: filter the library by advanced and find six designs.
 
-- [ ] T068 [US1] Generate unit 6's **28** pictures; record cost and discards.
-- [ ] T069 [US1] Declare origins and regenerate the manifest.
-- [ ] T070 [US1] Add unit 6's six decorations verbatim from data-model.md §3:
+- [X] T068 [US1] Generate unit 6's **28** pictures; record cost and discards.
+- [X] T069 [US1] Declare origins and regenerate the manifest.
+- [X] T070 [US1] Add unit 6's six decorations verbatim from data-model.md §3:
   `fondant-wired-blossom` (Wired blossom / Flor con alambre, L12 step 4, W C, **`edible: false`**),
   `fondant-wired-leaf` (Wired leaf / Hoja con alambre, L12 step 6, W X, **`edible: false`**),
   `fondant-bound-spray` (Bound spray / Ramo atado, L12 step 8, W, **`edible: false`**),
@@ -326,7 +326,7 @@ difficulty filter returned nothing.
   **The first three are fondant and are inedible because of the wire, not because of the paste** —
   write that in a comment, because it is the single most likely place in this specification for
   somebody to "fix" a value that is already right.
-- [ ] T070a [US1] Add the two materials to `src/content/catalogue/items.ts`, verbatim from
+- [X] T070a [US1] Add the two materials to `src/content/catalogue/items.ts`, verbatim from
   data-model.md §1 and **in this commit** — deviation 5: `floral-wire` (Floral wire / Alambre de
   floristería, **`edible: false`**) and `acrylic-paint` (Acrylic paint / Pintura acrílica,
   **`edible: false`**). Write the comment beside `floral-wire` saying that it is why three
@@ -334,36 +334,36 @@ difficulty filter returned nothing.
   decoration, `R-EDIBLE-FROM-INEDIBLE` fails the build if a wired piece claims otherwise, and a
   careless author will reach for `true` because the paste is fondant. The comment exists for that
   author.
-- [ ] T071 [US3] Write `src/content/course/wired-flower-spray.ts`: fondant, **advanced**, 60 minutes,
+- [X] T071 [US3] Write `src/content/course/wired-flower-spray.ts`: fondant, **advanced**, 60 minutes,
   **hazard `wire`** with its `precaution` in both languages, materials including `floral-wire`, tools
   foam-pad, leaf-cutter, ball-tool, small-brush; eight steps; its three pieces. It earns `advanced`
   because it is the only lesson that puts a material **through** a piece rather than beside it, and a
   learner who gets the wire wrong has a spray that falls apart and a piece that can no longer be
   eaten.
-- [ ] T072 [US3] Write L12's comparison question — **wire pushed through the face of a petal, so it
+- [X] T072 [US3] Write L12's comparison question — **wire pushed through the face of a petal, so it
   shows** — and confirm it is **the first question in this project to name a hazardous step**. Spec
   010 recorded that none of its eighteen questions named one, so its FR-022 had nothing to bite on.
   **The options MUST NOT restate the precaution**: a precaution is not a quiz, and a learner who gets
   the question wrong has not thereby been warned less.
-- [ ] T073 [US3] Write `src/content/course/porcelain-relief-keepsake.ts`: cold-porcelain,
+- [X] T073 [US3] Write `src/content/course/porcelain-relief-keepsake.ts`: cold-porcelain,
   **advanced**, 55 minutes, no hazard, materials including `acrylic-paint`, tools rolling-pin,
   veining-tool, small-brush, palette-knife; eight steps; its three pieces; comparison **paint on paste
   that was still damp, so the colour lifts**. It earns `advanced` because it is the first thing in
   this course judged on a surface rather than on a shape.
-- [ ] T074 [US1] **Refusal 6 (C3)** — set `edible: true` on `fondant-wired-blossom`. The build must
+- [X] T074 [US1] **Refusal 6 (C3)** — set `edible: true` on `fondant-wired-blossom`. The build must
   fail **naming the decoration and `floral-wire`**. This is **not a hypothetical here**: three fondant
   decorations are inedible solely because of the wire, and the paste being fondant is exactly what
   will make somebody reach for `true`. Report the message, restore.
-- [ ] T075 [US1] **Refusal 7 (C3)** — set `edible: false` on an ordinary fondant piece such as
+- [X] T075 [US1] **Refusal 7 (C3)** — set `edible: false` on an ordinary fondant piece such as
   `fondant-rolled-rose`. This must be **ACCEPTED**, and the task must **report that it was accepted**.
   An author may be more cautious than the materials require, never less; a check that refuses caution
   is the check somebody loosens the first time they have a legitimate reason. Restore.
-- [ ] T076 [US1] Add unit 6 to `src/content/course.ts`: `wire-and-relief`, "Wire and relief" /
+- [X] T076 [US1] Add unit 6 to `src/content/course.ts`: `wire-and-relief`, "Wire and relief" /
   "Alambre y relieve", **advanced** — both of its lessons are.
-- [ ] T077 [US1] Run `npm run check`; exit 0.
-- [ ] T078 [US1] Run `npm run check:built`; exit 0, with **382** localised pages and **401** published
+- [X] T077 [US1] Run `npm run check`; exit 0.
+- [X] T078 [US1] Run `npm run check:built`; exit 0, with **382** localised pages and **401** published
   pages.
-- [ ] T079 [US1] Commit phase 8 as one commit.
+- [X] T079 [US1] Commit phase 8 as one commit.
 
 ---
 

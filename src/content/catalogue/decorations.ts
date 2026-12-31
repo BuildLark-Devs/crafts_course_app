@@ -600,4 +600,98 @@ export const DECORATIONS = [
       },
     },
   },
+  {
+    id: 'fondant-wired-blossom',
+    name: { en: 'Wired blossom', es: 'Flor con alambre' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'floral-wire'],
+    occasions: ['wedding', 'christening'],
+    // FONDANT AND NOT EDIBLE, and the wire is the only reason. Edibility is declared on the
+    // material and restated here; `floral-wire` is declared inedible, so `true` would be refused by
+    // R-EDIBLE-FROM-INEDIBLE naming this decoration and that material. The paste being fondant is
+    // exactly what makes a later author reach for `true`.
+    edible: false,
+    image: {
+      asset: 'fondant-wired-blossom-design',
+      alt: {
+        en: 'A wired fondant blossom held upright by its stem, the wire entering at the base of the flower and visible below it.',
+        es: 'Una flor de fondant con alambre sujeta de pie por su tallo, con el alambre entrando por la base de la flor y visible por debajo.',
+      },
+    },
+  },
+  {
+    id: 'fondant-wired-leaf',
+    name: { en: 'Wired leaf', es: 'Hoja con alambre' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'floral-wire', 'gel-colour'],
+    occasions: ['wedding', 'christmas'],
+    edible: false,
+    image: {
+      asset: 'fondant-wired-leaf-design',
+      alt: {
+        en: 'A wired fondant leaf, veined on its face with the wire emerging as a stem at its base.',
+        es: 'Una hoja de fondant con alambre, con nervaduras marcadas en la cara y el alambre saliendo como tallo por la base.',
+      },
+    },
+  },
+  {
+    id: 'fondant-bound-spray',
+    name: { en: 'Bound spray', es: 'Ramo atado' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'floral-wire', 'gel-colour'],
+    occasions: ['wedding'],
+    edible: false,
+    image: {
+      asset: 'fondant-bound-spray-design',
+      alt: {
+        en: 'A bound fondant spray: three wired pieces with their stems wrapped together into a single stem.',
+        es: 'Un ramo de fondant atado: tres piezas con alambre con los tallos envueltos juntos en un solo tallo.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-hanging-ornament',
+    name: { en: 'Hanging ornament', es: 'Adorno colgante' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christmas', 'christening'],
+    edible: false,
+    image: {
+      asset: 'porcelain-hanging-ornament-design',
+      alt: {
+        en: 'A cold-porcelain hanging ornament with a pressed relief on its face and a clean hole at its top.',
+        es: 'Un adorno colgante de porcelanicrón con un relieve marcado en la cara y un agujero limpio en la parte de arriba.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-pressed-relief',
+    name: { en: 'Pressed relief panel', es: 'Panel en relieve' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christening', 'wedding'],
+    edible: false,
+    image: {
+      asset: 'porcelain-pressed-relief-design',
+      alt: {
+        en: 'A cold-porcelain relief panel, its raised areas crisp against an even ground.',
+        es: 'Un panel en relieve de porcelanicrón, con las zonas altas nítidas sobre un fondo parejo.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-painted-keepsake',
+    name: { en: 'Painted keepsake', es: 'Recuerdo pintado' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste', 'acrylic-paint'],
+    occasions: ['christening', 'baby-shower'],
+    edible: false,
+    image: {
+      asset: 'porcelain-painted-keepsake-design',
+      alt: {
+        en: 'A painted cold-porcelain keepsake, colour sitting in the low parts of the relief with the raised parts left pale.',
+        es: 'Un recuerdo de porcelanicrón pintado, con el color asentado en las partes bajas del relieve y las altas en tono claro.',
+      },
+    },
+  },
 ] as const satisfies readonly AuthoredDecoration[];

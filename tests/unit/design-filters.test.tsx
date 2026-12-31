@@ -65,21 +65,34 @@ describe('a filter offers only values some design has', () => {
     expect(options.difficulties.length).toBeGreaterThan(0);
   });
 
-  it('does not offer advanced, which is declared and which nothing teaches', () => {
+  it('offers only the difficulties the designs shown actually have', () => {
     /*
-     * **This is the live half of FR-014 and the only half the real content exercises.** `advanced`
-     * is in the difficulty union, so an implementation that offered the union rather than the data
-     * would offer it — and a learner who chose it would be told that nothing matches, by a control
-     * that should never have let them ask.
+     * **This asserted that `advanced` was NOT offered, and spec 013 made that false on purpose.**
+     * On `main` the course had four beginner lessons and two intermediate and none advanced, so a
+     * learner who filtered by advanced was shown the empty result by a control that should never
+     * have let them ask. That was the defect; `wired-flower-spray` and
+     * `porcelain-relief-keepsake` are the fix, and every declared difficulty is now answered.
+     *
+     * So the real content no longer exercises FR-014's negative half at the level of the whole
+     * library — there is no declared value the data lacks. It still exercises it one level down: a
+     * NARROWED set of designs must narrow the list with it. Spec 009 reached for a fixture in the
+     * same position, in `design-occasions`; none is needed here, because a subset of the real cards
+     * is a real surface a learner reaches by opening an occasion page.
      */
     expect(DIFFICULTY_ORDER).toContain('advanced');
     const taught = new Set(
       course.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.difficulty)),
     );
-    expect(taught, 'no lesson is advanced, so no design can be').not.toContain(
+    expect(taught, 'spec 013 was written so that some lesson is advanced').toContain(
       'advanced',
     );
-    expect(options.difficulties.map((option) => option.id)).not.toContain('advanced');
+    expect(options.difficulties.map((option) => option.id)).toContain('advanced');
+
+    const beginnerOnly = cards.filter((card) => card.difficultyId === 'beginner');
+    expect(beginnerOnly.length, 'beginner designs to narrow to').toBeGreaterThan(0);
+    const narrowed = filterOptions(beginnerOnly).difficulties.map((option) => option.id);
+    expect(narrowed).toEqual(['beginner']);
+    expect(narrowed).not.toContain('advanced');
   });
 
   it('offers every craft and difficulty that some design does have', () => {

@@ -67,6 +67,21 @@ export const MATERIALS = [
     name: { en: 'Gel food colour', es: 'Colorante en gel' },
     edible: true,
   },
+  {
+    id: 'floral-wire',
+    name: { en: 'Floral wire', es: 'Alambre floral' },
+    // **This is why three FONDANT decorations are inedible**, and it is the only reason they are.
+    // Edibility is declared HERE and restated by the decoration; it is never inferred along a
+    // recipe, in either direction. A wired blossom is made of fondant paste, which is edible, and
+    // the paste being fondant is exactly what will make a later author reach for .
+    // R-EDIBLE-FROM-INEDIBLE refuses that, naming the decoration and this material.
+    edible: false,
+  },
+  {
+    id: 'acrylic-paint',
+    name: { en: 'Acrylic paint', es: 'Pintura acrílica' },
+    edible: false,
+  },
 ] as const satisfies readonly Material[];
 
 export const TOOLS = [
