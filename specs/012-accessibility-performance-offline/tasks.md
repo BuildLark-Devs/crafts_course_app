@@ -33,17 +33,17 @@ data-model.md, contracts/hardening.md (C1–C8, 20 refusals), quickstart.md (10 
 **No story.** Nothing a learner sees changes. This phase exists because spec 011 named it and because
 phase 2's parity check needs the list to compare against.
 
-- [ ] T001 Create `src/ui/storage.ts` holding `storage(): Storage | undefined`, reading
+- [X] T001 Create `src/ui/storage.ts` holding `storage(): Storage | undefined`, reading
   `globalThis.localStorage` inside a `try` and returning `undefined` on throw. **It must import
   nothing.** That is what makes it a leaf, and the leaf is what makes this extraction possible.
-- [ ] T002 Record in the file's own header why three copies existed: `clearAllProgress` imports the
+- [X] T002 Record in the file's own header why three copies existed: `clearAllProgress` imports the
   clearers of `checkpoint-answers.ts` and `gallery-store.ts`, so those modules importing *back* would
   be a cycle the dependency gate refuses. **A leaf that imports nothing is not in that cycle** —
   checked in D13, not assumed.
-- [ ] T003 [P] Remove the copy of `storage()` from `src/ui/lesson-progress.ts` and import the leaf.
-- [ ] T004 [P] Remove the copy from `src/ui/checkpoint-answers.ts` and import the leaf.
-- [ ] T005 [P] Remove the copy from `src/ui/gallery-store.ts` and import the leaf.
-- [ ] T006 Create `src/ui/storage-keys.ts` declaring exactly these five, deriving the union from the
+- [X] T003 [P] Remove the copy of `storage()` from `src/ui/lesson-progress.ts` and import the leaf.
+- [X] T004 [P] Remove the copy from `src/ui/checkpoint-answers.ts` and import the leaf.
+- [X] T005 [P] Remove the copy from `src/ui/gallery-store.ts` and import the leaf.
+- [X] T006 Create `src/ui/storage-keys.ts` declaring exactly these five, deriving the union from the
   declaration rather than declaring it alongside:
 
   | Key | Written by | Spec |
@@ -56,19 +56,25 @@ phase 2's parity check needs the list to compare against.
 
   **`crafts-course.progress.` is NOT an entry.** It is a prefix spec 007 *sweeps*, not a key anything
   writes, and listing it would make phase 2's parity test demand a prefix be scanned for as a key.
-- [ ] T007 Point every store module at `storage-keys.ts` so no key string is written twice.
-- [ ] T008 **Do not export `storage.ts` or `storage-keys.ts` from `src/ui/index.ts`.** Spec 011
+- [X] T007 Point every store module at `storage-keys.ts` so no key string is written twice.
+  **Found while doing it: there was a FOURTH site.** `src/ui/locale-choice.ts` repeats the same
+  `try` around `globalThis.localStorage` **inlined twice** rather than named as a function, which is
+  why the three *named* copies were the ones counted. It reads through the leaf now, and
+  `globalThis.localStorage` appears in exactly one file in `src/`.
+- [X] T008 **Do not export `storage.ts` or `storage-keys.ts` from `src/ui/index.ts`.** Spec 011
   recorded why: `player-surface.test.ts` lists every export beginning with a capital, and a
   SCREAMING_SNAKE constant entered that list as though it rendered something. Import them directly.
-- [ ] T009 **Delete** `tests/unit/storage-parity.test.ts` (the three-copy parity test). Its purpose
-  was to pin three copies to one answer, and its own body says it cannot make a future fix reach all
-  three. With one copy there is nothing to pin. Record in the commit that its honest-table row
-  **closes** — the first row in this project closed by making the problem not exist.
-- [ ] T010 **Refusal 17** — reintroduce a second copy of `storage()` in `gallery-store.ts`. A test
+- [X] T009 **Corrected during implementation: there is no `tests/unit/storage-parity.test.ts`.** The
+  parity assertion is a `describe` block **inside `tests/unit/gallery-store.test.ts`**, found by
+  grepping rather than assumed. So nothing is deleted: the block keeps its value as contract C7's
+  refusal 18 and loses its limitation. Its name drops "all three" and its comment records that one
+  copy remains, that there is nothing left to pin, and that its honest-table row **closes** — the
+  first in this project closed by making the problem not exist.
+- [X] T010 **Refusal 17** — reintroduce a second copy of `storage()` in `gallery-store.ts`. A test
   must fail naming the file. Restore by re-applying; report what it printed.
-- [ ] T011 **Refusal 18** — give the leaf a `localStorage` that throws on the property itself. It must
+- [X] T011 **Refusal 18** — give the leaf a `localStorage` that throws on the property itself. It must
   answer `undefined` rather than propagate, exactly as all three copies did. Report.
-- [ ] T012 Run `npm run check`. Confirm `tests/unit/progress-store.test.ts`,
+- [X] T012 Run `npm run check`. Confirm `tests/unit/progress-store.test.ts`,
   `tests/unit/checkpoint-answers.test.ts` and `tests/unit/gallery-store.test.ts` all pass **untouched**
   — this phase changed how they reach storage, never what they store.
 

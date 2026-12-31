@@ -1,4 +1,6 @@
 import { DEFAULT_LOCALE, isLocaleCode, type LocaleCode } from '../core/index';
+import { storage } from './storage';
+import type { StorageKey } from './storage-keys';
 
 /**
  * The learner's language choice, kept on their own device.
@@ -8,12 +10,18 @@ import { DEFAULT_LOCALE, isLocaleCode, type LocaleCode } from '../core/index';
  * knows its language from its address, and the address always wins (FR-015).
  */
 
-const STORAGE_KEY = 'crafts-course.locale';
+const STORAGE_KEY: StorageKey = 'crafts-course.locale';
 
-/** Reading storage can throw where a browser has disabled it, and a refused read is simply no choice. */
+/**
+ * Reading storage can throw where a browser has disabled it, and a refused read is simply no choice.
+ *
+ * This module held a fourth copy of that `try` until spec 012, inlined twice rather than named as a
+ * function, which is why the three *named* copies were the ones counted. It reads through the one
+ * accessor now.
+ */
 export function readStoredLocale(): LocaleCode | undefined {
   try {
-    const stored = globalThis.localStorage?.getItem(STORAGE_KEY);
+    const stored = storage()?.getItem(STORAGE_KEY);
     return stored !== null && stored !== undefined && isLocaleCode(stored)
       ? stored
       : undefined;
@@ -25,7 +33,7 @@ export function readStoredLocale(): LocaleCode | undefined {
 /** Writing is best effort for the same reason. A learner who cannot store a choice can still read. */
 export function storeLocale(locale: LocaleCode): void {
   try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, locale);
+    storage()?.setItem(STORAGE_KEY, locale);
   } catch {
     // A browser with storage disabled is not an error the learner should be shown.
   }

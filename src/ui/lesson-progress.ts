@@ -1,6 +1,8 @@
 import type { LessonProgress, ProgressRecord } from '../engine/index';
 import { clearCheckpointAnswers } from './checkpoint-answers';
 import { clearGallery } from './gallery-store';
+import { storage } from './storage';
+import type { StorageKey } from './storage-keys';
 
 /**
  * What a learner's device remembers, kept on that device and sent nowhere.
@@ -24,22 +26,13 @@ import { clearGallery } from './gallery-store';
  */
 
 /** The only key this version writes. Research D1. */
-const KEY = 'crafts-course.progress.v2';
+const KEY: StorageKey = 'crafts-course.progress.v2';
 
 /** Spec 004 wrote `crafts-course.progress.<lessonId>`; the shared start is how they are found. */
 const PREFIX = 'crafts-course.progress.';
 
 /** A key under the prefix belongs to some version of this record, not to a lesson. */
 const VERSION_SUFFIX = /^v\d+$/;
-
-function storage(): Storage | undefined {
-  try {
-    return globalThis.localStorage ?? undefined;
-  } catch {
-    // Some browsers throw on the property itself when storage is blocked.
-    return undefined;
-  }
-}
 
 /* -------------------------------------------------------------------------- *
  * Reading
@@ -225,7 +218,7 @@ function migrateLegacy(): ProgressRecord | undefined {
 let writeFailed = false;
 
 /** Where "the learner has been told" is remembered across a page load. See below for why. */
-const TOLD_KEY = 'crafts-course.progress.told';
+const TOLD_KEY: StorageKey = 'crafts-course.progress.told';
 
 /**
  * Whether a write has failed and the learner has not yet been told.

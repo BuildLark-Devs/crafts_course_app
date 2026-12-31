@@ -196,10 +196,13 @@ describe('clearing all progress takes the photographs with it', () => {
 });
 
 describe('a browser that blocks storage on the property itself', () => {
-  it('answers nothing from all three stores rather than propagating', () => {
-    // The parity of three copies of `storage()`. What this cannot do is make a future fix to one
-    // copy reach the other two; extracting them is spec 012's work, named in plan.md's deviation
-    // table, and the limit is a row in its honest table.
+  it('answers nothing rather than propagating', () => {
+    // This asserted the parity of THREE copies of `storage()` until spec 012, and said here that it
+    // could not make a future fix to one copy reach the other two. There is one copy now, in
+    // `src/ui/storage.ts`, so there is nothing left to pin and nothing for a fix to miss: the test
+    // kept its value as contract C7's refusal 18 and lost its limitation. Its honest-table row is
+    // closed rather than carried forward — the first in this project closed by making the problem
+    // not exist.
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
     try {
       Object.defineProperty(globalThis, 'localStorage', {

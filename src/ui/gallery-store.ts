@@ -1,4 +1,6 @@
 import { MAX_CAPTION_CHARS, MAX_GALLERY_CHARS, MAX_PHOTOGRAPHS } from './gallery-limits';
+import { storage } from './storage';
+import type { StorageKey } from './storage-keys';
 
 /**
  * The photographs a learner has added, kept on their device and sent nowhere.
@@ -27,22 +29,11 @@ import { MAX_CAPTION_CHARS, MAX_GALLERY_CHARS, MAX_PHOTOGRAPHS } from './gallery
  */
 
 /** The only key this version writes. */
-const KEY = 'crafts-course.gallery.v1';
+const KEY: StorageKey = 'crafts-course.gallery.v1';
 
 /**
  * A third copy of spec 007's four lines, for the reason given above.
- *
- * Some browsers throw on the property itself when storage is blocked, which is why this is a `try`
- * around a property read and not around a method call.
  */
-function storage(): Storage | undefined {
-  try {
-    return globalThis.localStorage ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 /** One photograph a learner added. */
 export interface GalleryPhotograph {
   /** Generated on the device. Every merge unions by this. */
