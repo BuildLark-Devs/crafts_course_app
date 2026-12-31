@@ -101,7 +101,8 @@ describe('R-CHECKPOINT-TOO-LONG', () => {
     const bundle = mutate((draft) => {
       const checkpoint = lessonAt(draft, 0).checkpoint;
       const first = at(checkpoint.questions, 0, 'a checkpoint question');
-      for (const suffix of ['b', 'c', 'd']) {
+      // The fixture declares two questions, so two clones make four.
+      for (const suffix of ['b', 'c']) {
         checkpoint.questions.push({
           ...structuredClone(first),
           id: `${first.id}-${suffix}`,
@@ -119,7 +120,10 @@ describe('R-CHECKPOINT-TOO-LONG', () => {
     const bundle = mutate((draft) => {
       const checkpoint = lessonAt(draft, 0).checkpoint;
       const first = at(checkpoint.questions, 0, 'a checkpoint question');
-      for (const suffix of ['b', 'c']) {
+      // Two declared plus one clone is three. This pair of cases is the reason the limit is right:
+      // the first attempt at breaking the rule added one question to a two-question checkpoint,
+      // nothing fired, and taking that for a failure of the rule would have made the limit two.
+      for (const suffix of ['b']) {
         checkpoint.questions.push({
           ...structuredClone(first),
           id: `${first.id}-${suffix}`,
@@ -133,7 +137,66 @@ describe('R-CHECKPOINT-TOO-LONG', () => {
   });
 });
 
+describe('R-CHECKPOINT-NO-COMPARISON', () => {
+  it('names the lesson and how many comparisons it found', () => {
+    const bundle = mutate((draft) => {
+      const checkpoint = lessonAt(draft, 0).checkpoint;
+      checkpoint.questions = checkpoint.questions.filter((q) => q.kind !== 'comparison');
+    });
+    const diagnostic = expectRule(bundle, 'R-CHECKPOINT-NO-COMPARISON', [
+      'fondant-rose-lesson',
+      '0',
+    ]);
+    expect(diagnostic.severity).toBe('error');
+  });
+
+  it('refuses two as well as none, because FR-035 says exactly one', () => {
+    const bundle = mutate((draft) => {
+      const checkpoint = lessonAt(draft, 0).checkpoint;
+      const comparison = checkpoint.questions.find((q) => q.kind === 'comparison');
+      if (comparison === undefined) throw new Error('the fixture must have a comparison');
+      checkpoint.questions = [
+        comparison,
+        { ...structuredClone(comparison), id: `${comparison.id}-again` },
+      ];
+    });
+    expectRule(bundle, 'R-CHECKPOINT-NO-COMPARISON', ['fondant-rose-lesson', '2']);
+  });
+});
+
 describe('the two loops this feature added to rules that already existed', () => {
+  it('R-UNKNOWN-ASSET fires on a comparison picture the manifest does not declare', () => {
+    // The loop in assetsExist that examined nothing until the pictures arrived. This is the third
+    // time that rule has been found short for the same reason: it enumerates reference sites, so
+    // every new asset reference in the model is a new loop there and nothing says so.
+    const bundle = mutate((draft) => {
+      const checkpoint = lessonAt(draft, 0).checkpoint;
+      const comparison = checkpoint.questions.find((q) => q.kind === 'comparison');
+      if (comparison === undefined) throw new Error('the fixture must have a comparison');
+      const half = at(comparison.options, 0, 'a comparison option');
+      half.image.asset = 'no-such-picture';
+      // The other half still resolves, which is why the fixture declares two manifest entries.
+      expect(at(comparison.options, 1, 'the other half').image.asset).toBe(
+        'placeholder-comparison',
+      );
+    });
+    expectRule(bundle, 'R-UNKNOWN-ASSET', ['no-such-picture']);
+  });
+
+  it('R-EMPTY-TEXT fires per locale on a blank comparison picture alternative text', () => {
+    const bundle = mutate((draft) => {
+      const checkpoint = lessonAt(draft, 0).checkpoint;
+      const comparison = checkpoint.questions.find((q) => q.kind === 'comparison');
+      if (comparison === undefined) throw new Error('the fixture must have a comparison');
+      at(comparison.options, 0, 'a comparison option').image.alt.es = '  ';
+    });
+    const diagnostic = expectRule(bundle, 'R-EMPTY-TEXT', [
+      'picture alternative text',
+      '"es"',
+    ]);
+    expect(diagnostic.severity).toBe('error');
+  });
+
   it('R-EMPTY-TEXT fires per locale on a blank prompt, label and reason', () => {
     const bundle = mutate((draft) => {
       const question = firstQuestion(draft);

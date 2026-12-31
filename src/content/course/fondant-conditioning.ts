@@ -188,10 +188,11 @@ export const fondantConditioning: AuthoredLesson = {
   /**
    * The short check for this lesson.
    *
-   * Two text questions here, each naming the step it checks, each option carrying its own reason
-   * in both languages. The comparison question this checkpoint must hold arrives with its two
-   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
-   * rule would fail every build.
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
    */
   checkpoint: {
     questions: [
@@ -281,6 +282,54 @@ export const fondantConditioning: AuthoredLesson = {
             reason: {
               en: 'With none the paste sticks to the board and tears when you lift it.',
               es: 'Sin nada, la pasta se pega a la tabla y se rompe al levantarla.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-is-ready',
+        step: 3,
+        prompt: {
+          en: 'Which of these is ready to roll out?',
+          es: '¿Cuál de estas está lista para estirar?',
+        },
+        answer: 'ready',
+        options: [
+          {
+            id: 'dry',
+            label: {
+              en: 'The one cracked open along the fold.',
+              es: 'La que se abrió en grietas por el doblez.',
+            },
+            reason: {
+              en: 'Cracks at the fold mean it is still too dry — and that chalky surface is the cornstarch that dried it.',
+              es: 'Las grietas en el doblez significan que todavía está demasiado seca, y esa superficie como de tiza es la maicena que la resecó.',
+            },
+            image: {
+              asset: 'checkpoint-fondant-dry',
+              alt: {
+                en: 'A ball of white fondant folded once, the fold split open into dry cracks, the surface chalky with cornstarch.',
+                es: 'Una bola de fondant blanco doblada una vez, con el doblez abierto en grietas secas y la superficie como de tiza por la maicena.',
+              },
+            },
+          },
+          {
+            id: 'ready',
+            label: {
+              en: 'The one with a thumb dent holding its shape.',
+              es: 'La que conserva la marca del pulgar.',
+            },
+            reason: {
+              en: 'The fold is unbroken and the dent stays put: that is the test the step gives, and it needs no ruler.',
+              es: 'El doblez no se rompe y la marca se queda: esa es la prueba que da el paso, y no hace falta regla.',
+            },
+            image: {
+              asset: 'checkpoint-fondant-ready',
+              alt: {
+                en: 'A ball of white fondant folded once, the fold smooth and unbroken, a clean thumb dent holding its shape.',
+                es: 'Una bola de fondant blanco doblada una vez, con el doblez liso y entero, y una marca de pulgar limpia que se mantiene.',
+              },
             },
           },
         ],

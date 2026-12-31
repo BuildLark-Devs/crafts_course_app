@@ -162,10 +162,11 @@ export const basicShapes: AuthoredLesson = {
   /**
    * The short check for this lesson.
    *
-   * Two text questions here, each naming the step it checks, each option carrying its own reason
-   * in both languages. The comparison question this checkpoint must hold arrives with its two
-   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
-   * rule would fail every build.
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
    */
   checkpoint: {
     questions: [
@@ -255,6 +256,54 @@ export const basicShapes: AuthoredLesson = {
             reason: {
               en: 'A dry surface makes a log stick or tear, not swell in the middle.',
               es: 'Una mesa seca hace que el cilindro se pegue o se rompa, no que engorde en el centro.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-ball',
+        step: 2,
+        prompt: {
+          en: 'Which of these balls is ready to become another shape?',
+          es: '¿Cuál de estas bolas está lista para convertirse en otra forma?',
+        },
+        answer: 'smooth',
+        options: [
+          {
+            id: 'creased',
+            label: {
+              en: 'The one with a crease across it.',
+              es: 'La que tiene una arruga atravesada.',
+            },
+            reason: {
+              en: 'That crease is a crack later, and every shape made from this ball would inherit it.',
+              es: 'Esa arruga es una grieta más tarde, y todas las formas hechas con esta bola la heredarían.',
+            },
+            image: {
+              asset: 'checkpoint-ball-creased',
+              alt: {
+                en: 'A ball of white fondant on a work surface with a single deep crease running across it.',
+                es: 'Una bola de fondant blanco sobre la mesa, con una sola arruga profunda que la atraviesa.',
+              },
+            },
+          },
+          {
+            id: 'smooth',
+            label: {
+              en: 'The one with no crease anywhere.',
+              es: 'La que no tiene ninguna arruga.',
+            },
+            reason: {
+              en: 'Rolled in circles between the palms until nothing shows: this is what the other four shapes start from.',
+              es: 'Rodada en círculos entre las palmas hasta que no se ve nada: de aquí salen las otras cuatro formas.',
+            },
+            image: {
+              asset: 'checkpoint-ball-smooth',
+              alt: {
+                en: 'A ball of white fondant on a work surface, the surface smooth all over with no crease.',
+                es: 'Una bola de fondant blanco sobre la mesa, con la superficie lisa por completo y sin arrugas.',
+              },
             },
           },
         ],

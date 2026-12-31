@@ -183,8 +183,9 @@ export const course: Course = {
             },
           ],
           produces: ['fondant-rose'],
-          // A text-only checkpoint. The fixture declares no comparison, because a comparison needs
-          // two pictures and the fixture's manifest holds one placeholder.
+          // One text question and one comparison, which is the smallest valid checkpoint once
+          // R-CHECKPOINT-NO-COMPARISON exists. The two halves point at two manifest entries rather
+          // than one used twice, so a test can break one half and leave the other resolving.
           checkpoint: {
             questions: [
               {
@@ -217,6 +218,45 @@ export const course: Course = {
                     reason: {
                       en: 'A petal that thick will not bend into a curl.',
                       es: 'Un pétalo así de grueso no se curva.',
+                    },
+                  },
+                ],
+              },
+              {
+                kind: 'comparison',
+                id: 'which-one-rose',
+                step: 2,
+                prompt: { en: 'Which one is right?', es: '¿Cuál está bien?' },
+                answer: 'right',
+                options: [
+                  {
+                    id: 'right',
+                    label: { en: 'The first one.', es: 'La primera.' },
+                    reason: {
+                      en: 'Because the step says so.',
+                      es: 'Porque lo dice el paso.',
+                    },
+                    image: {
+                      asset: 'placeholder-step',
+                      alt: {
+                        en: 'Fixture comparison, correct half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad correcta. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                  {
+                    id: 'wrong',
+                    label: { en: 'The other one.', es: 'La otra.' },
+                    reason: {
+                      en: 'Because the step says otherwise.',
+                      es: 'Porque el paso dice lo contrario.',
+                    },
+                    image: {
+                      asset: 'placeholder-comparison',
+                      alt: {
+                        en: 'Fixture comparison, wrong half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad equivocada. La fixture no necesita fichero en disco.',
+                      },
                     },
                   },
                 ],
@@ -314,6 +354,45 @@ export const course: Course = {
                   },
                 ],
               },
+              {
+                kind: 'comparison',
+                id: 'which-one-figure',
+                step: 2,
+                prompt: { en: 'Which one is right?', es: '¿Cuál está bien?' },
+                answer: 'right',
+                options: [
+                  {
+                    id: 'right',
+                    label: { en: 'The first one.', es: 'La primera.' },
+                    reason: {
+                      en: 'Because the step says so.',
+                      es: 'Porque lo dice el paso.',
+                    },
+                    image: {
+                      asset: 'placeholder-step',
+                      alt: {
+                        en: 'Fixture comparison, correct half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad correcta. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                  {
+                    id: 'wrong',
+                    label: { en: 'The other one.', es: 'La otra.' },
+                    reason: {
+                      en: 'Because the step says otherwise.',
+                      es: 'Porque el paso dice lo contrario.',
+                    },
+                    image: {
+                      asset: 'placeholder-comparison',
+                      alt: {
+                        en: 'Fixture comparison, wrong half. The fixture needs no file on disk.',
+                        es: 'Comparacion de la fixture, mitad equivocada. La fixture no necesita fichero en disco.',
+                      },
+                    },
+                  },
+                ],
+              },
             ],
           },
         },
@@ -350,6 +429,21 @@ export const assets: AssetManifest = [
     height: 842,
     bytes: 1024,
     origin: 'drawn',
+  },
+  {
+    // The second half of a fixture comparison. Last rather than first, because
+    // tests/unit/content-validation.test.ts addresses manifest entries by index — `at(draft.assets,
+    // 1, 'the template asset')` is petal-outlines-a4 — and inserting at the front renumbered them
+    // silently. Two entries rather than one used twice, so a test can point one half at an
+    // undeclared asset and leave the other half resolving.
+    id: 'placeholder-comparison',
+    file: 'assets/line-art/placeholder-step.svg',
+    kind: 'line-art',
+    format: 'svg',
+    width: 160,
+    height: 120,
+    bytes: 886,
+    origin: 'fixture',
   },
 ];
 

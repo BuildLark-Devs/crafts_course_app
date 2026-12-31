@@ -17,12 +17,12 @@ import { walkLessons } from '../walk';
  * what they are about and these five are about one new entity. Somebody asking why a checkpoint was
  * refused should not have to read a file about dangling references.
  *
- * **`R-CHECKPOINT-NO-COMPARISON` is deliberately not here yet.** FR-035 requires exactly one
- * comparison per checkpoint, but a comparison needs two pictures, and until those pictures exist no
- * checkpoint has one — so the rule would fail every build between the phase that writes it and the
- * phase that generates them. It arrives with the thing it checks. That is spec 007's lesson, which
- * cost a red branch to learn: a check unable to resolve anything yet cannot join lint before the
- * thing it checks exists.
+ * **`R-CHECKPOINT-NO-COMPARISON` arrived two phases after the other four, and the gap was the
+ * point.** FR-035 requires exactly one comparison per checkpoint, but a comparison needs two
+ * pictures, and until those pictures existed no checkpoint had one — so the rule would have failed
+ * every build in between. It landed with the thing it checks. That is spec 007's lesson, which cost
+ * a red branch to learn: a check unable to resolve anything yet cannot join lint before the thing it
+ * checks exists.
  */
 
 /** At most this many questions in one checkpoint. Three is the only testable form of *short*. */
@@ -170,7 +170,43 @@ const checkpointsAreShort: Rule = (bundle: ContentBundle): readonly Diagnostic[]
   return found;
 };
 
+/**
+ * Every checkpoint holds exactly one comparison question (FR-035).
+ *
+ * **This rule could not exist before the pictures did.** Between the phase that declared the
+ * checkpoint type and the phase that generated the twelve photographs, no checkpoint had a
+ * comparison, so this would have failed every build in between — spec 007's lesson that a check
+ * unable to resolve anything yet cannot join lint before the thing it checks. It arrives with the
+ * thing it checks, and the note above records the gap deliberately rather than quietly.
+ *
+ * Exactly one, not at least one: a second comparison would be a second pair of photographs nobody
+ * budgeted, and FR-035 says one per lesson. The upper bound is also what keeps
+ * `R-CHECKPOINT-TOO-LONG`'s three from being spent entirely on pictures.
+ */
+const everyCheckpointCompares: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
+  const found: Diagnostic[] = [];
+
+  for (const { lesson, path: lessonPath, order } of walkLessons(bundle)) {
+    const comparisons = lesson.checkpoint.questions.filter(
+      (question) => question.kind === 'comparison',
+    ).length;
+    if (comparisons === 1) continue;
+    found.push({
+      rule: 'R-CHECKPOINT-NO-COMPARISON',
+      path: `${lessonPath}.checkpoint`,
+      message:
+        `lesson "${lesson.id}" has ${comparisons} comparison questions in its checkpoint. ` +
+        `Every checkpoint holds exactly one.`,
+      severity: 'error',
+      order,
+    });
+  }
+
+  return found;
+};
+
 export const checkpointRules: readonly Rule[] = [
+  everyCheckpointCompares,
   answerIsAnOption,
   identifiersAreDistinct,
   questionStepsExist,

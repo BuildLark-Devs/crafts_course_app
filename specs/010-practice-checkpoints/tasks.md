@@ -148,7 +148,7 @@ anything exists that could spend it.
 
 - [X] T080 Put the shortlist of candidate faults from [spec.md](./spec.md) in front of the maintainer, one row per lesson, drawn from what each lesson's own steps and tips already warn about, and ask which fault each comparison shows
 - [X] T081 Quote the cost in the same message: **twelve pictures at $0.01 each, $0.12**, that `imagery/budgets.json` and the roadmap's table already declare exactly that so **no budget file is edited**, and that the cost does not depend on which fault is chosen — it is twelve pictures whatever they show
-- [ ] T082 **END THE TURN HERE.** Write no prompt, prepare no run, generate nothing. Phase 6 does not open until the maintainer has answered
+- [X] T082 **END THE TURN HERE.** Write no prompt, prepare no run, generate nothing. Phase 6 does not open until the maintainer has answered
 
 ---
 
@@ -159,21 +159,21 @@ anything exists that could spend it.
 **Independent test**: six comparisons, twelve pictures, each pair matched; and the rule that requires
 one fires when a checkpoint has none.
 
-- [ ] T083 [US5] Write `specs/010-practice-checkpoints/faults.md` recording the maintainer's choice: which fault each lesson's comparison shows, in their words, **before any prompt exists** (FR-036a)
-- [ ] T084 [US5] Write `specs/010-practice-checkpoints/prompts.md` from `faults.md`, following spec 006's and spec 009's precedent: the style preamble, the twelve prompts in a table, the prohibitions each with its reason, and the plain statement that **a picture of the wrong fault passes every automated check there is**
-- [ ] T085 [US5] Run `npm run imagery:generate -- --dry-run` for one prompt and confirm the quote reads one image, the model, $0.01 and *charged to spec 010*
-- [ ] T086 [US5] Generate the twelve pictures as `echo y | npm run imagery:generate -- …`. **`imagery:generate` has no `--yes` flag** and its confirmation reads stdin: spec 009 ran it six times in a non-terminal where it read EOF, printed that it had declined and **exited 0**, so six runs looked successful while nothing had been generated and nothing spent. The maintainer's answer in chat is the authority for that yes. The credential is read by the tool through Node's own `--env-file` and is never seen, printed, logged or committed
-- [ ] T087 [US5] Read `imagery/ledger.jsonl` and confirm **twelve entries for spec 010, $0.12 incurred against $0.12 quoted, all `delivered`**. If the cost comes out different from the quote, **say so plainly rather than continuing**
-- [ ] T088 [US5] Confirm `imagery/origins.json` holds twelve new `generated` declarations, taking it from 64 to **76**
-- [ ] T089 [US5] Run `npm run imagery:check -- --write` to regenerate `src/content/assets.ts`, confirm **72 photographs and 4 line-art drawings**, then run `npm run imagery:check` and confirm it agrees with disk and ledger field by field
-- [ ] T090 [US5] Add one comparison question to each of the six checkpoints in `src/content/course/*.ts`, each with exactly two `ComparisonOption`s, each carrying its picture and alternative text in both languages
-- [ ] T091 [US5] Add `R-CHECKPOINT-NO-COMPARISON` to `src/core/validation/rules/checkpoints.ts` and register it, **now that it has something to resolve**
-- [ ] T092 [US5] Break it: remove one checkpoint's comparison, confirm `R-CHECKPOINT-NO-COMPARISON` names the lesson, restore, record what it printed
-- [ ] T093 [US5] Write `tests/unit/checkpoint-pictures.test.ts` with **the coverage guard first**: twelve comparison pictures resolve and six questions are comparisons, asserted **before** the aspect-ratio assertion. That assertion must say **in its own words** that it is necessary and nowhere near sufficient — a picture of the wrong fault passes it, and so does the right fault photographed from across the room
-- [ ] T094 [US5] Point a comparison option's picture at an asset nothing declares, run `npm run check`, confirm `R-UNKNOWN-ASSET` names the lesson, the question and the asset, restore, record. **In spec 009 the build passed on exactly this until the loop was added**
-- [ ] T095 [US5] Blank the Spanish half of a prompt, an option label, an option reason and a comparison picture's alternative text, confirm `R-EMPTY-TEXT` fires **per locale** naming each, restore, record. **Spec 009's blank Spanish alternative text passed the build for the same reason**
-- [ ] T096 [US5] Extend `tests/built/checkpoint-pages.test.ts` to assert every comparison picture reaches `out/` at the manifest's path
-- [ ] T097 [US5] Run `npm run check` and `npm run check:built`. Both green
+- [X] T083 [US5] Write `specs/010-practice-checkpoints/faults.md` recording the maintainer's choice: which fault each lesson's comparison shows, in their words, **before any prompt exists** (FR-036a)
+- [X] T084 [US5] Write `specs/010-practice-checkpoints/prompts.md` from `faults.md`, following spec 006's and spec 009's precedent: the style preamble, the twelve prompts in a table, the prohibitions each with its reason, and the plain statement that **a picture of the wrong fault passes every automated check there is**
+- [X] T085 [US5] Run `npm run imagery:generate -- --dry-run` for one prompt and confirm the quote reads one image, the model, $0.01 and *charged to spec 010*
+- [X] T086 [US5] Generate the twelve pictures as `echo y | npm run imagery:generate -- …`. **`imagery:generate` has no `--yes` flag** and its confirmation reads stdin: spec 009 ran it six times in a non-terminal where it read EOF, printed that it had declined and **exited 0**, so six runs looked successful while nothing had been generated and nothing spent. The maintainer's answer in chat is the authority for that yes. The credential is read by the tool through Node's own `--env-file` and is never seen, printed, logged or committed
+- [X] T087 [US5] Read `imagery/ledger.jsonl` and confirm **twelve entries for spec 010, $0.12 incurred against $0.12 quoted, all `delivered`**. If the cost comes out different from the quote, **say so plainly rather than continuing**
+- [X] T088 [US5] Confirm `imagery/origins.json` holds twelve new `generated` declarations, taking it from 64 to **76**
+- [X] T089 [US5] Run `npm run imagery:check -- --write` to regenerate `src/content/assets.ts`, confirm **72 photographs and 4 line-art drawings**, then run `npm run imagery:check` and confirm it agrees with disk and ledger field by field
+- [X] T090 [US5] Add one comparison question to each of the six checkpoints in `src/content/course/*.ts`, each with exactly two `ComparisonOption`s, each carrying its picture and alternative text in both languages
+- [X] T091 [US5] Add `R-CHECKPOINT-NO-COMPARISON` to `src/core/validation/rules/checkpoints.ts` and register it, **now that it has something to resolve**
+- [X] T092 [US5] Break it: remove one checkpoint's comparison, confirm `R-CHECKPOINT-NO-COMPARISON` names the lesson, restore, record what it printed
+- [X] T093 [US5] Write `tests/unit/checkpoint-pictures.test.ts` with **the coverage guard first**: twelve comparison pictures resolve and six questions are comparisons, asserted **before** the aspect-ratio assertion. That assertion must say **in its own words** that it is necessary and nowhere near sufficient — a picture of the wrong fault passes it, and so does the right fault photographed from across the room
+- [X] T094 [US5] Point a comparison option's picture at an asset nothing declares, run `npm run check`, confirm `R-UNKNOWN-ASSET` names the lesson, the question and the asset, restore, record. **In spec 009 the build passed on exactly this until the loop was added**
+- [X] T095 [US5] Blank the Spanish half of a prompt, an option label, an option reason and a comparison picture's alternative text, confirm `R-EMPTY-TEXT` fires **per locale** naming each, restore, record. **Spec 009's blank Spanish alternative text passed the build for the same reason**
+- [X] T096 [US5] Extend `tests/built/checkpoint-pages.test.ts` to assert every comparison picture reaches `out/` at the manifest's path
+- [X] T097 [US5] Run `npm run check` and `npm run check:built`. Both green
 
 ---
 

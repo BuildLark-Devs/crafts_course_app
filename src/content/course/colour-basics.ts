@@ -177,10 +177,11 @@ export const colourBasics: AuthoredLesson = {
   /**
    * The short check for this lesson.
    *
-   * Two text questions here, each naming the step it checks, each option carrying its own reason
-   * in both languages. The comparison question this checkpoint must hold arrives with its two
-   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
-   * rule would fail every build.
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
    */
   checkpoint: {
     questions: [
@@ -270,6 +271,54 @@ export const colourBasics: AuthoredLesson = {
             reason: {
               en: 'Wiping is not cleaning, and the pot cannot be inspected once it is spoiled.',
               es: 'Limpiar de pasada no es limpiar, y el bote ya no se puede revisar una vez estropeado.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-is-even',
+        step: 4,
+        prompt: {
+          en: 'Which of these is coloured all the way through?',
+          es: '¿Cuál de estas tiene el color hasta el centro?',
+        },
+        answer: 'even',
+        options: [
+          {
+            id: 'streaked',
+            label: {
+              en: 'The one with veins across the cut face.',
+              es: 'La que tiene vetas en la cara del corte.',
+            },
+            reason: {
+              en: 'This is what the cut is for: the outside looked finished and the middle was still marbled.',
+              es: 'Para esto sirve el corte: por fuera parecía terminada y el centro seguía veteado.',
+            },
+            image: {
+              asset: 'checkpoint-colour-streaked',
+              alt: {
+                en: 'A ball of pink fondant cut in half, the cut face marbled with pale streaks and darker veins.',
+                es: 'Una bola de fondant rosa cortada por la mitad, con la cara del corte veteada de franjas claras y vetas más oscuras.',
+              },
+            },
+          },
+          {
+            id: 'even',
+            label: {
+              en: 'The one that is one colour across the cut.',
+              es: 'La que es de un solo color en todo el corte.',
+            },
+            reason: {
+              en: 'One even colour on the cut face, and clean hands: the gel was folded inside before it was kneaded.',
+              es: 'Un color parejo en la cara del corte, y las manos limpias: el gel se dobló dentro antes de amasar.',
+            },
+            image: {
+              asset: 'checkpoint-colour-even',
+              alt: {
+                en: 'A ball of pink fondant cut in half, the cut face one even colour all the way through.',
+                es: 'Una bola de fondant rosa cortada por la mitad, con la cara del corte de un color parejo en todo su espesor.',
+              },
             },
           },
         ],

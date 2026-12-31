@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ASSETS } from '../../src/content/assets';
 import { course } from '../../src/content/index';
 import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
@@ -144,6 +145,34 @@ describe('what the built bytes contain', () => {
       );
       expect(html).toContain(CATALOGUES[locale]['checkpoint.showAnswer']);
     }
+  });
+
+  it.each(LOCALE_CODES)('%s serves both halves of every comparison', (locale) => {
+    // The pictures reach the page at the manifest's paths, with their alternative text. Six pairs,
+    // one per lesson; the count guard above already established that six comparisons exist.
+    let served = 0;
+    for (const lesson of LESSONS) {
+      const html = markup(checkpointPage(locale, lesson.id));
+      for (const question of lesson.checkpoint.questions) {
+        if (question.kind !== 'comparison') continue;
+        for (const option of question.options) {
+          const entry = ASSETS.find((asset) => asset.id === option.image.asset);
+          expect(entry, `${option.image.asset} must be in the manifest`).toBeDefined();
+          expect(html, `${lesson.id} serves ${option.image.asset}`).toContain(
+            `/${entry?.file}`,
+          );
+          expect(html, `${lesson.id} describes ${option.image.asset}`).toContain(
+            localise(option.image.alt, locale),
+          );
+          expect(
+            existsSync(join(OUT, entry?.file ?? '')),
+            `${entry?.file} must exist in out/`,
+          ).toBe(true);
+          served += 1;
+        }
+      }
+    }
+    expect(served).toBe(12);
   });
 
   it.each(LOCALE_CODES)('%s says in its own words what is remembered', (locale) => {

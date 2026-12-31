@@ -195,10 +195,11 @@ export const coldPorcelainMaking: AuthoredLesson = {
   /**
    * The short check for this lesson.
    *
-   * Two text questions here, each naming the step it checks, each option carrying its own reason
-   * in both languages. The comparison question this checkpoint must hold arrives with its two
-   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
-   * rule would fail every build.
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
    */
   checkpoint: {
     questions: [
@@ -288,6 +289,54 @@ export const coldPorcelainMaking: AuthoredLesson = {
             reason: {
               en: 'More glue is more of what is already in excess.',
               es: 'Más cola es más de lo que ya sobra.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-is-kneaded',
+        step: 6,
+        prompt: {
+          en: 'Which of these has been kneaded enough?',
+          es: '¿Cuál de estas ya se amasó lo suficiente?',
+        },
+        answer: 'clean',
+        options: [
+          {
+            id: 'sticky',
+            label: {
+              en: 'The one leaving strings on the hand.',
+              es: 'La que deja hilos en la mano.',
+            },
+            reason: {
+              en: 'While it still sticks it is not finished, and strings that will not knead out mean there was too much glue for the cornstarch.',
+              es: 'Mientras se siga pegando no está terminada, y unos hilos que no se van amasando significan que había demasiada cola para la maicena.',
+            },
+            image: {
+              asset: 'checkpoint-porcelain-sticky',
+              alt: {
+                en: 'A hand lifting from white cold porcelain paste with fine strings of it clinging to the palm and fingers.',
+                es: 'Una mano que se levanta de una masa de porcelanicrón blanco con hilos finos pegados a la palma y los dedos.',
+              },
+            },
+          },
+          {
+            id: 'clean',
+            label: {
+              en: 'The one coming away clean.',
+              es: 'La que se despega limpia.',
+            },
+            reason: {
+              en: 'An even surface that stops sticking to your hands is what finished looks like here.',
+              es: 'Una superficie pareja que deja de pegarse a las manos es el aspecto de lo terminado aquí.',
+            },
+            image: {
+              asset: 'checkpoint-porcelain-ready',
+              alt: {
+                en: 'A hand lifting from white cold porcelain paste and coming away clean, the surface even and matte.',
+                es: 'Una mano que se levanta de una masa de porcelanicrón blanco y sale limpia, con la superficie pareja y mate.',
+              },
             },
           },
         ],

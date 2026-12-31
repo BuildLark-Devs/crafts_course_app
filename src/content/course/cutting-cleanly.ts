@@ -163,10 +163,11 @@ export const cuttingCleanly: AuthoredLesson = {
   /**
    * The short check for this lesson.
    *
-   * Two text questions here, each naming the step it checks, each option carrying its own reason
-   * in both languages. The comparison question this checkpoint must hold arrives with its two
-   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
-   * rule would fail every build.
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
    */
   checkpoint: {
     questions: [
@@ -256,6 +257,54 @@ export const cuttingCleanly: AuthoredLesson = {
             reason: {
               en: 'Then the next clean edge is the one that pays for it.',
               es: 'Entonces el que lo paga es el siguiente borde limpio.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-edge',
+        step: 8,
+        prompt: {
+          en: 'Which of these came off a washed cutter?',
+          es: '¿Cuál de estas salió de un cortador lavado?',
+        },
+        answer: 'clean',
+        options: [
+          {
+            id: 'dragged',
+            label: {
+              en: 'The one with torn, furred petal edges.',
+              es: 'La de bordes de pétalo rotos y deshilachados.',
+            },
+            reason: {
+              en: 'Dried paste left in a cutter drags the edge as it lifts, which is why the washing happens at once and not later.',
+              es: 'La pasta seca que queda en un cortador arrastra el borde al levantar, y por eso se lava en seguida y no después.',
+            },
+            image: {
+              asset: 'checkpoint-edge-dragged',
+              alt: {
+                en: 'A flower shape cut from thin white fondant, its outline dragged and ragged, the petal edges torn and furred.',
+                es: 'Una flor recortada en fondant blanco fino, con el contorno arrastrado y los bordes de los pétalos rotos y deshilachados.',
+              },
+            },
+          },
+          {
+            id: 'clean',
+            label: {
+              en: 'The one with crisp, unbroken edges.',
+              es: 'La de bordes nítidos y enteros.',
+            },
+            reason: {
+              en: 'A clean cutter and the twist before lifting: that is the whole of a clean edge.',
+              es: 'Un cortador limpio y el giro antes de levantar: en eso consiste un borde limpio.',
+            },
+            image: {
+              asset: 'checkpoint-edge-clean',
+              alt: {
+                en: 'A flower shape cut from thin white fondant, its outline clean and sharp, the petal edges crisp and unbroken.',
+                es: 'Una flor recortada en fondant blanco fino, con el contorno limpio y nítido y los bordes de los pétalos enteros.',
+              },
             },
           },
         ],

@@ -173,10 +173,11 @@ export const simpleFigure: AuthoredLesson = {
   /**
    * The short check for this lesson.
    *
-   * Two text questions here, each naming the step it checks, each option carrying its own reason
-   * in both languages. The comparison question this checkpoint must hold arrives with its two
-   * pictures; `R-CHECKPOINT-NO-COMPARISON` arrives with it, because until a comparison exists the
-   * rule would fail every build.
+   * Two text questions and one comparison, each naming the step it checks, each option carrying
+   * its own reason in both languages. The comparison came two phases later, with its two
+   * photographs and with `R-CHECKPOINT-NO-COMPARISON`: until a comparison existed that rule would
+   * have failed every build. Which fault it shows was settled by the maintainer before any prompt
+   * was written, and is recorded in specs/010-practice-checkpoints/faults.md.
    */
   checkpoint: {
     questions: [
@@ -266,6 +267,54 @@ export const simpleFigure: AuthoredLesson = {
             reason: {
               en: 'A firm surface takes the water no better; it just does not fold under the head.',
               es: 'Una superficie firme no recibe mejor el agua; simplemente no se hunde bajo la cabeza.',
+            },
+          },
+        ],
+      },
+      {
+        kind: 'comparison',
+        id: 'which-figure',
+        step: 1,
+        prompt: {
+          en: 'Which of these had its body left to firm up first?',
+          es: '¿A cuál de estas se le dejó endurecer el cuerpo primero?',
+        },
+        answer: 'upright',
+        options: [
+          {
+            id: 'slumped',
+            label: {
+              en: 'The one leaning to one side.',
+              es: 'La que se inclina hacia un lado.',
+            },
+            reason: {
+              en: 'The body was still soft under the weight of the head, and it slumped while nobody was looking.',
+              es: 'El cuerpo todavía estaba blando bajo el peso de la cabeza, y se venció mientras nadie miraba.',
+            },
+            image: {
+              asset: 'checkpoint-figure-slumped',
+              alt: {
+                en: 'A small white fondant figure of a head on a cone body, leaning hard to one side, the body bulged where the head sits.',
+                es: 'Una figurita de fondant blanco, una cabeza sobre un cuerpo cónico, muy inclinada hacia un lado y con el cuerpo abultado donde apoya la cabeza.',
+              },
+            },
+          },
+          {
+            id: 'upright',
+            label: {
+              en: 'The one standing square.',
+              es: 'La que está derecha.',
+            },
+            reason: {
+              en: 'A body that has firmed up holds its shape under the head, which is why the waiting comes first.',
+              es: 'Un cuerpo que ya endureció conserva su forma bajo la cabeza, y por eso la espera va primero.',
+            },
+            image: {
+              asset: 'checkpoint-figure-upright',
+              alt: {
+                en: 'A small white fondant figure of a head on a cone body, standing upright and square.',
+                es: 'Una figurita de fondant blanco, una cabeza sobre un cuerpo cónico, derecha y firme.',
+              },
             },
           },
         ],
