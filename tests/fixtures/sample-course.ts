@@ -399,6 +399,61 @@ export const course: Course = {
       ],
     },
   ],
+  // Required since spec 011. The fixture needs one so the now-required field is satisfied; rule R6
+  // keeps this file importing `core` only, so the assets it names are the fixture's own.
+  finalProject: {
+    id: 'sample-project',
+    title: { en: 'Sample final project', es: 'Proyecto final de prueba' },
+    brief: {
+      en: 'Placeholder brief for the fixture project.',
+      es: 'Resumen provisional del proyecto de prueba.',
+    },
+    image: {
+      asset: 'placeholder-step',
+      alt: { en: 'Placeholder project picture.', es: 'Imagen provisional del proyecto.' },
+    },
+    produces: ['fondant-rose'],
+    // Inedible, so that marking any decoration inedible cannot contradict the project and make an
+    // unrelated case fail. Spec 002's `accepts a decoration marked inedible however it is made`
+    // does exactly that to `fondant-rose`, and with an edible project here it began failing on
+    // R-PROJECT-EDIBLE-FROM-INEDIBLE -- a true positive about a bundle the case had made
+    // inconsistent in a second way it never meant to. Inedible is always accepted, so this keeps the
+    // fixture's cases independent of each other. The two cases that do test the rule set the flag
+    // themselves.
+    edible: false,
+    // Two items, not one. With a single item, dropping the last one from the engine's mapping
+    // leaves nothing, so the order assertion fails alongside the count guard and the guard cannot be
+    // shown to be the one that catches it. Two makes that demonstration honest.
+    checklist: [
+      {
+        lesson: 'fondant-rose-lesson',
+        contribution: {
+          en: 'Placeholder contribution for the fixture checklist.',
+          es: 'Aportación provisional de la lista de prueba.',
+        },
+      },
+      {
+        lesson: 'porcelain-figure-lesson',
+        contribution: {
+          en: 'A second placeholder contribution, so the count guard can be broken on its own.',
+          es: 'Una segunda aportación provisional, para poder romper la guarda de recuento sola.',
+        },
+      },
+    ],
+    examples: [
+      {
+        id: 'sample-stage',
+        stage: { en: 'Placeholder stage.', es: 'Etapa provisional.' },
+        image: {
+          asset: 'placeholder-step',
+          alt: {
+            en: 'Placeholder stage picture.',
+            es: 'Imagen provisional de la etapa.',
+          },
+        },
+      },
+    ],
+  },
 };
 
 /**

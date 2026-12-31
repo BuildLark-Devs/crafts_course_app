@@ -1,5 +1,25 @@
 export type { DesignCard, DesignLibraryProps, DesignLink } from './DesignLibrary';
+export type { GalleryStrings, PersonalGalleryProps } from './PersonalGallery';
+export { PersonalGallery } from './PersonalGallery';
+export type { ProjectChecklistItem, ProjectChecklistProps } from './ProjectChecklist';
+export { ProjectChecklist } from './ProjectChecklist';
 export { DesignLibrary } from './DesignLibrary';
+// The three declared figures are NOT re-exported here, deliberately.
+// `tests/unit/player-surface.test.ts` lists every export of this module whose name begins with a
+// capital, because that is what a component name looks like, and a SCREAMING_SNAKE constant would
+// enter that list as though it rendered something. Widening that filter would weaken the one check
+// that makes adding a component visible. Whoever needs the figures imports
+// `./gallery-limits` directly; it is four constants and a dimension, with no behaviour to hide.
+export type { AddRefusal, AddResult, GalleryPhotograph } from './gallery-store';
+export {
+  addPhotograph,
+  canStoreGallery,
+  clearGallery,
+  galleryUnreadable,
+  readGallery,
+  removePhotograph,
+  setCaption,
+} from './gallery-store';
 
 /**
  * UI: presentational components.

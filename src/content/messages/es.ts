@@ -109,4 +109,40 @@ export const ES_MESSAGES = {
   'hazard.heat': 'Este paso usa calor.',
   'hazard.blade': 'Este paso usa una cuchilla.',
   'hazard.wire': 'Este paso usa alambre.',
+  // Spec 011. El proyecto final y la galería del aprendiz.
+  'project.heading': 'Tu proyecto final',
+  'project.produces': 'Lo que vas a hacer',
+  'project.examples': 'Cómo se ve por el camino',
+  'project.checklist': 'En qué se apoya este proyecto',
+  'project.checklist.done': 'Hecho',
+  'project.complete':
+    'Has recorrido todas las lecciones en las que se apoya este proyecto. Lo que hagas a partir de aquí es tuyo.',
+  'project.link': 'El proyecto final',
+  'gallery.heading': 'Tus fotografías',
+  'gallery.empty':
+    'Aquí se guardarán, en este dispositivo, las fotografías que añadas de lo que hayas hecho.',
+  'gallery.add': 'Añadir una fotografía',
+  'gallery.limits':
+    'Puedes guardar aquí hasta {count} fotografías, y cada una se almacena en unos {size} kilobytes.',
+  'gallery.reduces':
+    'Las fotografías se reducen antes de guardarse, para que añadirlas nunca impida a este dispositivo recordar por dónde vas.',
+  'gallery.refused.notAnImage':
+    'Ese fichero no es una imagen que este navegador pueda abrir, así que no se guardó nada.',
+  'gallery.refused.tooLarge':
+    'Esa fotografía tiene demasiado detalle para guardarse a este tamaño, incluso reducida, así que no se guardó nada. Una imagen con menos detalle fino sí cabrá.',
+  'gallery.refused.full':
+    'La galería está llena. Quita una fotografía que ya no necesites e inténtalo de nuevo.',
+  'gallery.refused.storage':
+    'Este dispositivo no quiso guardar esa fotografía, así que no se añadió. Todo lo que ya había sigue intacto.',
+  'gallery.unreadable':
+    'Aquí hay algo guardado que este navegador no puede leer. Se ha dejado exactamente como estaba.',
+  'gallery.caption.add': 'Di algo sobre esta fotografía',
+  'gallery.description': 'Una fotografía que añadiste a tu galería.',
+  'gallery.needsScripts':
+    'Para añadir fotografías hacen falta los scripts, que están desactivados. Todo lo demás de esta página funciona sin ellos.',
+  'gallery.remove': 'Quitar esta fotografía',
+  'gallery.remove.confirm':
+    '¿Quitar esta fotografía? Un paso se puede volver a andar; una fotografía no se puede volver a tomar.',
+  'progress.cannotBeUndoneWithGallery':
+    'Esto no se puede deshacer, y también quita las fotografías de tu galería.',
 } as const satisfies MessageCatalogue;

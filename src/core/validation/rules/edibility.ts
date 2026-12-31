@@ -98,4 +98,47 @@ const substitutions: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
   return found;
 };
 
-export const edibilityRules: readonly Rule[] = [edibleFromInedible, substitutions];
+/**
+ * A final project marked edible may produce no decoration declared inedible.
+ *
+ * One hop, not two. `R-EDIBLE-FROM-INEDIBLE` above already establishes each decoration's `edible`
+ * against its own materials, so this rule reads the decoration's declared flag rather than walking
+ * its materials again. Composing beats duplicating: if the material rule is ever widened, this one
+ * inherits the widening.
+ *
+ * The reverse is always allowed, as everywhere else in this file: a project marked inedible passes
+ * whatever it produces, because an author may be more cautious than the materials require, never
+ * less (FR-006, SC-005).
+ */
+const projectEdibleFromInedible: Rule = (
+  bundle: ContentBundle,
+): readonly Diagnostic[] => {
+  const project = bundle.course.finalProject;
+  if (!project.edible) return [];
+
+  const edibleDecoration = new Map(
+    bundle.catalogue.decorations.map((decoration) => [decoration.id, decoration.edible]),
+  );
+
+  const found: Diagnostic[] = [];
+  for (const [index, produced] of project.produces.entries()) {
+    // A decoration the catalogue does not declare is R-DANGLING-REF's business, not ours.
+    if (edibleDecoration.get(produced) === false) {
+      found.push({
+        rule: 'R-PROJECT-EDIBLE-FROM-INEDIBLE',
+        path: `course "${bundle.course.id}".finalProject`,
+        message: `final project "${project.id}" is marked edible but produces decoration "${produced}", which is declared inedible.`,
+        severity: 'error',
+        order: CATALOGUE_ORDER_BASE + index,
+      });
+    }
+  }
+
+  return found;
+};
+
+export const edibilityRules: readonly Rule[] = [
+  edibleFromInedible,
+  substitutions,
+  projectEdibleFromInedible,
+];

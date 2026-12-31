@@ -42,10 +42,21 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      // Spec 011. The learner's own photographs, kept on their device. It earns its place because
+      // every control it carries renders only after mount: a file input, a caption field and a remove
+      // button are exactly the controls specs 009 and 010 refused to put in the built bytes, and the
+      // arrangement of a picture, its description and its caption is one decision that belongs in one
+      // place. It sits here because the list is sorted alphabetically and not chronologically.
+      'PersonalGallery',
       // Spec 007. One summary used three times — per lesson, per unit, and for the course — because
       // those differ only in their numbers and their noun, and three components would be three
       // places for the same question to be answered slightly differently.
       'ProgressSummary',
+      // Spec 011. What the project draws on, and which of it the learner has behind them. It earns
+      // its place for the same reason the made mark did in spec 009: the mark must be read in the
+      // browser, because `src/app` runs before any learner exists. Neither this nor PersonalGallery
+      // renders a step's text, and nothing here writes to any record.
+      'ProjectChecklist',
       'ResumeLink',
       // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
       // they have finished. It must run in the browser because it writes to the learner's device

@@ -28,8 +28,8 @@ export const course: AuthoredCourse = {
   id: 'crafts-course',
   title: { en: 'Fondant and cold porcelain', es: 'Fondant y porcelanicrón' },
   description: {
-    en: 'Placeholder description. The first real unit arrives with spec 006.',
-    es: 'Descripción provisional. La primera unidad real llega con la spec 006.',
+    en: 'Make decorations by hand in fondant and cold porcelain: both pastes from scratch, colour, clean cutting, the five shapes every figure is built from, and a figure of your own to finish with.',
+    es: 'Haz decoraciones a mano en fondant y porcelanicrón: las dos pastas desde cero, el color, cortar limpio, las cinco formas con las que se construye toda figura y, para terminar, una figura tuya.',
   },
   units: [
     {
@@ -50,4 +50,135 @@ export const course: AuthoredCourse = {
       ],
     },
   ],
+  finalProject: {
+    id: 'celebration-set',
+    title: {
+      en: 'A decorated set for one celebration',
+      es: 'Un juego de decoraciones para una celebración',
+    },
+    brief: {
+      en: 'Make a set of three pieces for one celebration of your choosing: a cut flower, the five basic shapes in a colour you mixed yourself, and a standing figure. Work at your own pace over as many sittings as you like. Nothing here is timed and nothing is marked.',
+      es: 'Haz un juego de tres piezas para la celebración que elijas: una flor recortada, las cinco formas básicas en un color que hayas mezclado tú y una figura de pie. Trabaja a tu ritmo y en tantas sesiones como quieras. Aquí nada se cronometra y nada se califica.',
+    },
+    image: {
+      asset: 'celebration-set',
+      alt: {
+        en: 'The three finished pieces resting together: a veined cut flower, the five basic shapes in a row, and a standing figure, all in one soft colour on a plain surface.',
+        es: 'Las tres piezas terminadas juntas: una flor recortada con nervaduras, las cinco formas básicas en fila y una figura de pie, todas en un mismo color suave sobre una superficie lisa.',
+      },
+    },
+    produces: ['fondant-cut-flower', 'fondant-shape-set', 'fondant-figure'],
+    edible: true,
+    checklist: [
+      {
+        lesson: 'fondant-conditioning',
+        contribution: {
+          en: 'The paste every piece in the set is made from, worked until it stops tearing.',
+          es: 'La pasta con la que está hecha cada pieza del juego, trabajada hasta que deja de romperse.',
+        },
+      },
+      {
+        lesson: 'cold-porcelain-making',
+        contribution: {
+          en: 'The other paste, in case you would rather the set were kept than eaten.',
+          es: 'La otra pasta, por si prefieres que el juego se guarde en vez de comerse.',
+        },
+      },
+      {
+        lesson: 'colour-basics',
+        contribution: {
+          en: 'The colour of the shapes, mixed evenly enough that it does not go blotchy.',
+          es: 'El color de las formas, mezclado lo bastante parejo como para que no quede a manchas.',
+        },
+      },
+      {
+        lesson: 'cutting-cleanly',
+        contribution: {
+          en: 'The flower, and edges that look cut rather than torn.',
+          es: 'La flor, y unos bordes que parezcan cortados y no desgarrados.',
+        },
+      },
+      {
+        lesson: 'basic-shapes',
+        contribution: {
+          en: 'The five shapes themselves, which every piece in the set is built from.',
+          es: 'Las cinco formas en sí, con las que está construida cada pieza del juego.',
+        },
+      },
+      {
+        lesson: 'simple-figure',
+        contribution: {
+          en: 'The figure, and how the shapes are joined so it stands up.',
+          es: 'La figura, y cómo se unen las formas para que se tenga en pie.',
+        },
+      },
+    ],
+    /*
+     * The four stages, chosen by the maintainer on 2026-12-31 before any prompt was written
+     * (FR-002b): A, G, J and F out of the eleven candidates in stages.md, which names the step each
+     * one comes from. A picture of the wrong stage passes every automated check there is — the
+     * build sees a file, an origin and two alt texts — so the frame is the maintainer's eye, and
+     * that is a row in the plan's honest table rather than a test that pretends otherwise.
+     *
+     * They are in the order a learner meets them, not the order the lessons sit in.
+     */
+    examples: [
+      {
+        id: 'coloured-paste',
+        stage: {
+          en: 'The paste coloured and ready, before any shape is made.',
+          es: 'La pasta ya coloreada y lista, antes de hacer ninguna forma.',
+        },
+        image: {
+          asset: 'coloured-paste',
+          alt: {
+            en: 'A ball of coloured fondant cut in half, both halves cut-face up, the colour even right through with no streak left in it.',
+            es: 'Una bola de fondant coloreado cortada por la mitad, las dos mitades con la cara del corte hacia arriba, el color parejo de lado a lado y sin una sola veta.',
+          },
+        },
+      },
+      {
+        id: 'cut-flower',
+        stage: {
+          en: 'The flower cut and lifted, with its edges still clean.',
+          es: 'La flor recortada y levantada, con los bordes aún limpios.',
+        },
+        image: {
+          asset: 'cut-flower',
+          alt: {
+            en: 'A single flat fondant flower resting alone, its petal edges unbroken and fine veins pressed from the centre outward across each petal.',
+            es: 'Una flor plana de fondant reposando sola, con los bordes de los pétalos sin romper y nervaduras finas marcadas desde el centro hacia afuera en cada pétalo.',
+          },
+        },
+      },
+      {
+        id: 'shape-set',
+        stage: {
+          en: 'The five shapes rolled and set out together.',
+          es: 'Las cinco formas hechas y dispuestas juntas.',
+        },
+        image: {
+          asset: 'shape-set',
+          alt: {
+            en: 'Five fondant shapes side by side in a row: a round ball, a teardrop drawn to a point, an even log, a flat disc and a cone standing on its base.',
+            es: 'Cinco formas de fondant una al lado de otra: una bola redonda, una lágrima terminada en punta, un cilindro parejo, un disco plano y un cono de pie sobre su base.',
+          },
+        },
+      },
+      {
+        id: 'figure-assembled',
+        stage: {
+          en: 'The figure assembled and standing, before the set is arranged.',
+          es: 'La figura montada y de pie, antes de componer el juego.',
+        },
+        image: {
+          asset: 'figure-assembled',
+          alt: {
+            en: 'A small fondant figure standing square: a cone body, a round head, two tapered arms at the shoulders and two short legs. The face is still blank, with no eyes opened in it.',
+            es: 'Una figurita de fondant de pie y aplomada: cuerpo de cono, cabeza redonda, dos brazos afinados en los hombros y dos piernas cortas. La cara sigue en blanco, sin ojos abiertos todavía.',
+          },
+        },
+      },
+    ],
+  },
 };

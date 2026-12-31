@@ -1,23 +1,31 @@
 #!/usr/bin/env node
 /**
- * A learner's progress has no way to leave their device.
+ * A learner's progress, and now their photographs, have no way to leave their device.
  *
  * Spec 007 keeps per-step completion in the browser, with no account and no server at runtime. FR-027
  * says it must never be sent anywhere and FR-028 says the build must establish that by a check and
- * record what the check proves.
+ * record what the check proves. Spec 011 added photographs a learner takes themselves, which is a far
+ * more serious thing to leak than a list of completed step numbers, and grew this check accordingly.
  *
  * WHAT THIS ESTABLISHES: this project's own code contains no means of sending anything anywhere, and
- * no installed package exists whose purpose is to.
+ * no installed package exists whose purpose is to. For spec 011 specifically, it establishes that
+ * nothing here creates an object URL, builds a `FormData`, renders a form or an `action`, accepts a
+ * drop, or offers a downloading anchor other than spec 008's printable template.
  *
  * WHAT IT DOES NOT, stated here rather than left for somebody to assume:
  *
+ *   - **It does NOT establish that a photograph never leaves a learner's device.** It establishes
+ *     only that THIS PROJECT'S OWN CODE contains no means of sending one. No gate in this repository
+ *     can establish the first, and FR-024 requires the difference to be said here rather than blurred
+ *     into a claim the check cannot support.
  *   - Nothing about the framework. Next.js's client runtime contains `fetch` for its own route
  *     prefetching, which is why the network scan covers src/ and not out/. A scan over the built
  *     output would have to pass something it cannot distinguish from an exfiltration, or fail always.
  *   - Nothing about a future dependency, a browser extension, or the hosting provider's own logging.
  *   - Nothing about behaviour. This is an argument from absence, as spec 005's three checks are.
  *
- * Recorded in specs/007-learner-progress/contracts/progress-store.md C6.
+ * Recorded in specs/007-learner-progress/contracts/progress-store.md C6 and
+ * specs/011-final-project-gallery/contracts/final-project.md C7.
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -44,6 +52,37 @@ const NETWORK_PRIMITIVES = [
   { pattern: /\bnew\s+WebSocket\b/, what: 'WebSocket' },
   { pattern: /["'`]https?:\/\//, what: 'an absolute http(s) URL' },
 ];
+
+/**
+ * Ways a learner's own bytes could now leave, added by spec 011.
+ *
+ * **Every one of these is at ZERO in `src/` today**, which was established by grepping for each
+ * before the patterns were written rather than by reasoning about it — the same way spec 009 found
+ * two of its nine honest rows. A pattern that already matched something would have failed the build
+ * on its first run, which is how the `download` pin below came to exist.
+ */
+const EXFILTRATION_PRIMITIVES = [
+  { pattern: /\bcreateObjectURL\b/, what: 'URL.createObjectURL' },
+  { pattern: /\bFormData\b/, what: 'FormData' },
+  { pattern: /<form\b/, what: 'a form element' },
+  { pattern: /\bformAction[=:]/, what: 'formAction' },
+  { pattern: /\saction=["'{]/, what: 'an action attribute' },
+  { pattern: /\bonDrop\b|\bondrop\b|\bonDragOver\b/, what: 'a drop target' },
+];
+
+/**
+ * The one downloading anchor this project intends, pinned by file AND by count.
+ *
+ * **A blanket refusal would have failed the build on an intended feature on its first run.**
+ * `download` appears nine times in `src/`, and one of them is shipped: `TemplateSheet.tsx` renders
+ * `<a download href={src}>` so a learner can keep spec 008's printable template. That was found by
+ * running a grep, not by thinking about it.
+ *
+ * Pinned by count as well as by file, so a SECOND downloading anchor in that same file is refused
+ * too. Spec 011 adds none; a learner's photograph is never offered as a download.
+ */
+const DOWNLOAD_ANCHOR = /<a\s[^>]*\bdownload\b|\bdownload\b\s*(?:=\s*\{?true|\/>|>)/;
+const DOWNLOAD_PIN = { file: 'src/ui/TemplateSheet.tsx', count: 1 };
 
 /** The key spec 007 stores progress under, per research D1. */
 const PROGRESS_KEY = 'crafts-course.progress.v2';
@@ -94,8 +133,10 @@ if (!existsSync(SOURCE_DIR)) {
   if (sources.length === 0) {
     failures.push(`${SOURCE_DIR}/ NOT SCANNED: no source file was found under it.`);
   }
+  let downloadAnchors = 0;
   for (const file of sources) {
     const lines = readFileSync(file, 'utf8').split('\n');
+    const relative = file.split('\\').join('/');
     lines.forEach((line, index) => {
       for (const { pattern, what } of NETWORK_PRIMITIVES) {
         if (pattern.test(line)) {
@@ -104,7 +145,31 @@ if (!existsSync(SOURCE_DIR)) {
           );
         }
       }
+      for (const { pattern, what } of EXFILTRATION_PRIMITIVES) {
+        if (pattern.test(line)) {
+          failures.push(
+            `${file}:${index + 1} uses ${what}. Nothing in src/ may take a learner's bytes out of it.`,
+          );
+        }
+      }
+      if (DOWNLOAD_ANCHOR.test(line)) {
+        downloadAnchors += 1;
+        if (!relative.endsWith(DOWNLOAD_PIN.file)) {
+          failures.push(
+            `${file}:${index + 1} renders a downloading anchor. The only one this project intends is ` +
+              `in ${DOWNLOAD_PIN.file}, for spec 008's printable template. A learner's photograph is ` +
+              'never offered as a download.',
+          );
+        }
+      }
     });
+  }
+  if (downloadAnchors !== DOWNLOAD_PIN.count) {
+    failures.push(
+      `src/ holds ${downloadAnchors} downloading anchors; exactly ${DOWNLOAD_PIN.count} is intended, ` +
+        `in ${DOWNLOAD_PIN.file}. Pinned by count as well as by file so a second one in that same ` +
+        'file is refused too.',
+    );
   }
 }
 

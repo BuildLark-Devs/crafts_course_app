@@ -120,4 +120,53 @@ export const EN_MESSAGES = {
   'hazard.heat': 'This step involves heat.',
   'hazard.blade': 'This step involves a blade.',
   'hazard.wire': 'This step involves wire.',
+  // Spec 011. The final project, and the learner's own gallery.
+  'project.heading': 'Your final project',
+  'project.produces': 'What you will make',
+  'project.examples': 'What it looks like along the way',
+  'project.checklist': 'What this project draws on',
+  // The mark an item carries once its lesson is finished. There is no companion for an unmarked
+  // one, deliberately: see the note beside these keys in src/core/i18n/keys.ts.
+  'project.checklist.done': 'Done',
+  // What the course says when every lesson is finished. It acknowledges and issues NOTHING --
+  // no certificate, no badge, no diploma, no downloadable token of any kind (FR-014, SC-013).
+  'project.complete':
+    'You have been through every lesson this project draws on. What you make next is yours.',
+  'project.link': 'The final project',
+  'gallery.heading': 'Your photographs',
+  // Said to somebody who has added nothing. What the gallery is FOR, never that it is empty, late
+  // or waiting -- the same rule the checklist follows with nothing marked (FR-013).
+  'gallery.empty':
+    'Photographs you add of what you have made will be kept here, on this device.',
+  'gallery.add': 'Add a photograph',
+  // ONE translatable unit with the figures inside it. "Up to", "8", "photographs" and the size do
+  // not divide the same way in Spanish, which is spec 007's finding about "3 of 8 steps done"
+  // (FR-036). The figures are the subject of this sentence, which is why it is the one key here
+  // that contains a digit.
+  'gallery.limits':
+    'You can keep up to {count} photographs here, and each one is stored at about {size} kilobytes.',
+  'gallery.reduces':
+    'Photographs are made smaller before they are kept, so that adding them can never stop this device remembering where you are.',
+  'gallery.refused.notAnImage':
+    'That file is not a picture this browser can open, so nothing was kept.',
+  'gallery.refused.tooLarge':
+    'That photograph is too detailed to store at this size, even made smaller, so nothing was kept. A picture with less fine detail in it will fit.',
+  'gallery.refused.full':
+    'The gallery is full. Remove a photograph you no longer need and try again.',
+  'gallery.refused.storage':
+    'This device would not keep that photograph, so it was not added. Everything already here is untouched.',
+  'gallery.unreadable':
+    'Something is stored here that this browser cannot read. It has been left exactly as it is.',
+  'gallery.caption.add': 'Say something about this photograph',
+  // The description every photograph carries, with or without a caption (FR-034). A caption is
+  // shown BESIDE this, never in place of it: a caption reading "finally!" would otherwise be the
+  // only thing a learner using a screen reader was given.
+  'gallery.description': 'A photograph you added to your gallery.',
+  'gallery.needsScripts':
+    'Adding photographs needs scripts, which are switched off. Everything else on this page works without them.',
+  'gallery.remove': 'Remove this photograph',
+  'gallery.remove.confirm':
+    'Remove this photograph? A step can be walked again; a photograph cannot be retaken.',
+  'progress.cannotBeUndoneWithGallery':
+    'This cannot be undone, and it removes the photographs in your gallery as well.',
 } as const satisfies MessageCatalogue;

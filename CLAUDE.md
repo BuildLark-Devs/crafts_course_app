@@ -380,3 +380,87 @@ Added by spec 010. The facts that are easy to get wrong:
 - **No question names a hazardous step, so FR-022 has nothing to bite on yet.** Three lessons declare
   a hazard; none of the eighteen questions names one. The test is written as a count that fails the
   day one does, with the vacuity stated rather than dressed up as coverage.
+
+## The final project and the personal gallery
+
+Added by spec 011. The facts that are easy to get wrong:
+
+- **`Course.finalProject` is required, and no field this feature adds is optional.** That is the
+  fourth time the answer has been *required* — spec 006's lesson cover, 009's decoration picture,
+  010's checkpoint — and it is what keeps `specs/002-content-model/data-model.md` needing no new row
+  and `tests/unit/optional-fields-documented.test.ts` green with an empty diff. FR-002a says a
+  project *may* declare worked examples; the type says *does*, which is a deviation recorded in
+  `plan.md` and not an oversight.
+- **`R-DECORATION-NOT-PRODUCED` must never grow to include the project.** Its message says a learner
+  cannot make what nothing *teaches*, and a final project teaches nothing — it is what a learner
+  attempts once the lessons are behind them. Adding `finalProject.produces` to its produced set would
+  let a decoration that only the project names pass a rule whose entire purpose is that no lesson
+  teaches it. The reason is a comment in the rule itself, not only here.
+- **The asset loop and the text loop have each now been found short FOUR times** — lesson covers in
+  006, decoration pictures in 009, comparison pictures in 010, the project's five pictures now. In
+  009 the build accepted an unknown asset and a blank Spanish alternative text until the loops were
+  grown. Each loop records its own count, because that is where somebody adding a reference will read
+  it.
+- **No new reference rule was needed, which was a surprise.** `kindsOf` in `references.ts` already
+  registers `lesson` and `decoration`, so growing one loop made `R-DANGLING-REF` cover both halves of
+  FR-004. A separate `R-CHECKLIST-LESSON-UNKNOWN` would have been a second rule saying what one
+  already says.
+- **`crafts-course.gallery.v1` sits outside the `crafts-course.progress.` prefix**, so spec 007's
+  sweep cannot reach it — which is exactly why FR-022 needs an explicit `clearGallery()` line in
+  `clearAllProgress` and could never have been a consequence of the sweep. That line and its import
+  are the only change this feature makes to spec 007's code.
+- **`progress.cannotBeUndone` could not be re-worded, and the plan said to re-word it.** Both clear
+  controls pass it — the lesson-scoped one on every lesson page and the everything-scoped one on the
+  course page — so re-wording it to mention the photographs would have made the lesson control claim
+  something false. `progress.cannotBeUndoneWithGallery` is a new key used only where the scope is
+  everything. `ClearProgress.tsx` is untouched; it already took `warning` as a plain string prop.
+- **`addPhotograph` RETURNS whether it kept the photograph.** Spec 010's quickstart found that a
+  module flag cannot survive a whole page load, which every page here is, so a page that never writes
+  never sees one. A caller that uses a return value cannot miss it.
+- **This is the THIRD copy of `storage()`, and the direction is forced the same way it was for spec
+  010.** `clearAllProgress` imports this module's clearer, so importing back would be a cycle the
+  dependency gate refuses. A parity test pins all three to the same answer and says in its own body
+  that it cannot make a future fix reach all three. Extracting them is spec 012's work.
+- **The three figures are an EQUALITY, not a bound.** `MAX_PHOTOGRAPHS × MAX_PHOTOGRAPH_CHARS ===
+  MAX_GALLERY_CHARS` exactly, and the assertion names all three values and which pair disagreed, in
+  one assertion, because "mismatch" would leave an author guessing which of three numbers to change.
+  Spec 008 paired the margin and the limits the same way. They are in characters, not bytes, because
+  characters are what `localStorage` counts; a byte figure would need the measured 1.3334 applied at
+  every comparison.
+- **The three figures are deliberately NOT exported from `src/ui/index.ts`.**
+  `tests/unit/player-surface.test.ts` lists every export whose name begins with a capital, because
+  that is what a component name looks like, and a SCREAMING_SNAKE constant entered that list as
+  though it rendered something. Widening that filter would weaken the one check that makes adding a
+  component visible. Import `./gallery-limits` directly.
+- **An order assertion written as *returned equals declared* silently subsumes its count guard.**
+  T054 was meant to drop a checklist item and fail the count alone; it failed the order assertion
+  too, twice, until that assertion was narrowed to *relative* order. A guard that another assertion
+  subsumes can never be shown to be load-bearing.
+- **The gallery's controls render only after mount, and the built assertion is scoped to the
+  gallery's own region** by CSS-module class **suffix**, because Next.js hashes the name. A page-wide
+  *no `<input`* would be hostage to whatever the layout adds next and would be loosened by whoever hit
+  it. Proven load-bearing by rendering them the ordinary way and watching the failure name `<input`.
+- **`download` was already a shipped feature, and a blanket refusal would have failed the build on
+  it.** `TemplateSheet.tsx` renders `<a download href={src}>` for spec 008's printable template. So
+  `check-no-exfiltration.mjs` pins it by file **and by count** — a second anchor inside that same file
+  passes the file check and is caught by the count alone, which is why the count exists. Found by
+  running a grep, not by reasoning about it.
+- **The reduction cannot be tested by a gate and nothing pretends otherwise.** jsdom does no canvas
+  rendering, as it does no layout for spec 008's touch target. A gate establishes that a file over the
+  limit is routed to the reducer, that a result still over it is refused, and that the figures agree.
+  Whether the reduced photograph is still a recognisable picture is quickstart §3. Decoding, canvas
+  and encoding are browser facilities; no dependency was added.
+- **There is deliberately no `project.checklist.notYet` key.** A word for *not done* is precisely where
+  FR-013 would break — the checklist must read as what the project needs, never as what the learner
+  lacks — and the surest way to stop it being written is to leave nowhere to write it.
+- **The address `/{locale}/project` takes no parameter**, so `generateStaticParams` enumerates the
+  locales and nothing else. Every other localised route here needed a decision about which values get
+  a page; spec 009's occasion route needed `occasionsWithDesigns()`. There is one final project.
+- **`tests/built/built-pages.test.ts` passes UNCHANGED, and that is the guard.** It walks
+  `out/{locale}/lesson` and `out/{locale}.html` only, so the project page sitting outside `lesson/`
+  leaves its formula alone — and an unchanged `2 × (1 + 2 × lessons + steps)` is what proves no
+  existing address moved.
+- **Which stage each worked example shows was chosen before any prompt existed.** `stages.md` offered
+  eleven candidates for four places, each naming the step it comes from; the maintainer chose A, G, J
+  and F on 2026-12-31, and `prompts.md` was written from that. A picture of the wrong stage passes
+  every automated check there is.

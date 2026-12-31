@@ -1,0 +1,77 @@
+/*
+ * The final project's page and the learner's gallery.
+ *
+ * No measurement here is checked by a gate: jsdom does no layout, which spec 008 recorded for the
+ * 44-by-44 touch target. The target sizes below are checked by hand at 375 pixels, per the quickstart.
+ */
+
+.checklist,
+.gallery {
+  margin-block: 2rem;
+}
+
+.checklistItems,
+.photographs {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.photographs {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.checklistItem,
+.photograph {
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.checklistItem p,
+.photograph p {
+  margin-block: 0.5rem 0;
+}
+
+.done,
+.complete {
+  font-weight: 600;
+}
+
+.galleryNote,
+.refusal {
+  max-width: 60ch;
+}
+
+/* 44 by 44 at least, as every other control in this course. Checked by hand, not by a gate. */
+.add,
+.photograph button {
+  display: inline-block;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1rem;
+}
+
+.photograph img {
+  height: auto;
+  max-width: 100%;
+}
+
+.projectImage {
+  height: auto;
+  max-width: 100%;
+}
+
+.produces {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.produces img {
+  height: auto;
+  max-width: 100%;
+}

@@ -102,6 +102,27 @@ const assetsExist: Rule = (bundle: ContentBundle): readonly Diagnostic[] => {
     }
   }
 
+  /*
+   * Spec 011: the final project's picture and every worked example's.
+   *
+   * **This is the FOURTH time this loop has been found short**, and the count is kept here rather
+   * than in a specification because this is where somebody adding a reference will read it: lesson
+   * covers in spec 006, decoration pictures in 009, comparison pictures in 010, and these now. In
+   * spec 009 the build accepted a decoration naming an asset no manifest entry held until the loop
+   * was grown, which is the whole reason the count is written down instead of being quietly
+   * corrected each time.
+   */
+  const project = bundle.course.finalProject;
+  const projectPath = `course "${bundle.course.id}".finalProject`;
+  check(project.image.asset, projectPath, CATALOGUE_ORDER_BASE);
+  for (const [index, example] of project.examples.entries()) {
+    check(
+      example.image.asset,
+      `${projectPath} › example "${example.id}"`,
+      CATALOGUE_ORDER_BASE + index + 1,
+    );
+  }
+
   return found;
 };
 
