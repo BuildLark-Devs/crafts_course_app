@@ -52,8 +52,18 @@ can establish which.
 (lines 277–288) catches every exception from `setItem` and sets a module flag. It does not throw. So
 if a learner's photographs fill the origin's `localStorage` budget, **the next write of their lesson
 progress fails silently** and the record spec 007 exists to protect stops being updated, with nothing
-but a notice to say so. A gallery that destroys the progress record is worse than no gallery. This is
-why FR-016 forbids a photograph from ever occupying `localStorage`.
+but a notice to say so. A gallery that destroys the progress record is worse than no gallery.
+
+**What was decided against that measurement, and the arithmetic that followed.** Photographs are kept
+in `localStorage` all the same, beside the record rather than away from it, so FR-016's obligation is
+a declared ceiling rather than a separation. The expansion was then measured on a real course file
+rather than estimated: `basic-shapes-1.webp`, 56,974 bytes, becomes 75,968 base64 characters — a
+ratio of **1.3334**. A 5 MB phone photograph therefore becomes **6.67 MB of characters**, which
+exceeds Safari's documented ceiling on its own before the progress record is given a byte, and a 3 MB
+one becomes 4.00 MB and fills about four fifths of a budget the two share. The whole 72-photograph
+library, encoded the same way, is **5.27 MB**, so the heading above is not a figure of speech. That
+arithmetic is why FR-019 now requires a photograph to be reduced before it is stored — the first
+draft of this specification forbade exactly that.
 
 ### Nothing in this project has ever accepted bytes from a learner
 
@@ -101,6 +111,28 @@ specification refuses both: the checklist **derives** from what spec 007 already
 nothing of its own, and the course issues nothing.
 
 ---
+
+## Clarifications
+
+### Session 2026-12-31
+
+- Q: Where is a photograph a learner adds to their gallery kept? → A: In the same facility the
+  progress record lives in, under this feature's own key name — not in a separate store intended for
+  files.
+- Q: If photographs share the progress record's storage budget, a 5 MB phone photograph occupies
+  6.67 MB as text and does not fit on Safari; what gives? → A: The course reduces a photograph to a
+  declared stored size before keeping it, and says on the page that it does so. The refusal of an
+  oversized photograph is replaced by a reduction the learner is told about.
+- Q: How many images does this specification commission, and at what cost? → A: Five and $0.05 — the
+  picture of the finished project and four worked examples of intermediate stages. The roadmap's
+  figure and `imagery/budgets.json` stand as they are; nothing moves and no new roadmap entry is
+  created.
+- Q: May a learner write a caption, and who describes the photograph for somebody not looking at the
+  screen? → A: A learner may write one and it is shown as visible text; the course supplies the
+  description from its own catalogue in both languages **always**, and a caption is never used as
+  that description.
+- Q: Does clearing all progress take the photographs too? → A: Yes, and the confirmation says so
+  before the learner confirms.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -168,16 +200,18 @@ browser without scripts, or without storage — while the feature still delivers
 checklist.
 
 **Independent Test**: add two photographs, reload the page, confirm both are still there; add one
-larger than the declared limit and confirm it is refused with a reason; remove one and confirm it is
-gone after a reload.
+larger than the declared stored size and confirm it is reduced and kept, with the page having said
+beforehand that the course reduces photographs; add a file that is not an image and confirm it is
+refused with a reason; remove one and confirm it is gone after a reload.
 
 **Acceptance Scenarios**:
 
 1. **Given** a learner on the gallery with scripts running, **When** they choose a photograph from
    their device, **Then** it appears in the gallery and is still there after a reload.
-2. **Given** a learner adding a file that is not an image, or an image above the declared size,
-   **When** they choose it, **Then** it is refused and the page says which limit it exceeded, in
-   their own language.
+2. **Given** a learner adding a photograph larger than the declared stored size, **When** they
+   choose it, **Then** it is reduced to that size and kept, and the page had already said that the
+   course reduces photographs; **and given** a file that is not an image the browser can decode,
+   **Then** it is refused with the reason named, in their own language.
 3. **Given** a learner with photographs in their gallery, **When** they remove one, **Then** it is
    gone from the gallery and from the device's storage after a reload, and the others are untouched.
 4. **Given** a learner with scripts disabled, **When** they open the gallery, **Then** they are told
@@ -205,20 +239,21 @@ caption is shown as the literal characters the learner typed and is nowhere trea
    is shown with the photograph and is still there after a reload.
 2. **Given** a learner who writes a caption containing characters that look like markup, **When** the
    gallery shows it, **Then** those characters appear as themselves and nothing is interpreted.
-3. **Given** a photograph with no caption, **When** the gallery shows it, **Then** it still carries a
-   description for anyone not looking at the screen, from the course's own words rather than from
-   silence.
+3. **Given** any photograph in the gallery, with a caption or without one, **When** the gallery
+   shows it, **Then** it carries a description in both languages from the course's own words, and a
+   caption where there is one is shown beside that description rather than in place of it.
 
 ### Edge Cases
 
-- **A photograph larger than the declared limit.** Refused before anything is stored, with the limit
-  named. Never silently resized, because resizing a learner's photograph without saying so changes
-  what they chose to keep.
+- **A photograph larger than the declared stored size.** Reduced to it and kept, with the page
+  having said beforehand that the course reduces photographs. Never reduced silently: what makes
+  reduction acceptable is that the learner was told, not that the change was small.
 - **A file that is not an image at all**, or an image in a format the browser cannot decode. Refused
   with the same wording as a size refusal; the gallery does not try to guess.
-- **The device's storage refuses mid-way.** The photograph is not added, the learner is told, and
-  **nothing already stored is lost** — in particular, spec 007's progress record is untouched,
-  because FR-016 keeps photographs out of its budget entirely.
+- **The device's storage refuses mid-way.** The photograph is not added, the learner is told in
+  words rather than by a flag nobody sees, and **nothing already stored is lost**. The progress
+  record is still writable afterwards, which is what FR-016's declared ceiling exists to buy and what
+  SC-014 checks.
 - **Two tabs, both adding photographs.** Both survive. Nothing replaces a gallery wholesale.
 - **A stored photograph the gallery cannot decode**, because the browser changed or the record was
   written by something else. It is reported in place and left byte for byte alone, following spec
@@ -237,9 +272,15 @@ caption is shown as the literal characters the learner typed and is nowhere trea
   reaches it rather than after.
 - **The learner's own file name.** Never shown and never stored. A file name can carry a person's
   name, a place or a date, and nothing in this feature needs it.
-- **A photograph whose orientation is carried in its metadata.** Shown as the browser shows it. The
-  feature does not read, strip or rewrite metadata, and FR-026 records that it therefore does not
-  remove any either.
+- **A photograph whose orientation is carried in its metadata.** Reducing it re-encodes it, and an
+  orientation flag does not survive that, so a photograph the camera marked as rotated may appear
+  rotated in the gallery. The feature neither reads the flag nor corrects for it; FR-026 records this
+  as a consequence of reducing rather than as a protection the feature performs.
+- **A learner who has added nothing.** The gallery says what it is for, in the course's own words,
+  and never that it is empty, late or waiting — the same rule FR-013 applies to an unmarked
+  checklist.
+- **A learner removing one photograph.** Confirmed before it goes, in the pattern the course already
+  uses for clearing progress, because a photograph is the one thing here that cannot be retaken.
 
 ## Requirements *(mandatory)*
 
@@ -253,6 +294,13 @@ caption is shown as the literal characters the learner typed and is nowhere trea
   required one makes forgetting it a compile error rather than a silence.
 - **FR-002**: A final project MUST declare a title, a brief, a picture of the finished piece, at
   least one decoration it produces, and at least one checklist item.
+- **FR-002a**: A final project MAY declare worked examples of intermediate stages, each with its own
+  picture and a line in both languages saying which stage it shows. This specification declares
+  **four**, and their pictures obey FR-005 like any other.
+- **FR-002b**: Which stage each of the four shows MUST be chosen and recorded before any prompt is
+  written, by the maintainer, against what the lessons actually teach. Spec 010 established the
+  reason: a picture of the wrong thing passes every automated check there is, and twelve pictures
+  were nearly commissioned against subjects nobody had named.
 - **FR-003**: A final project with no checklist item, or that produces nothing, MUST be
   **unrepresentable** rather than merely refused, by the same construct spec 002 used for
   `HazardousStep.hazards` and spec 010 used for `Checkpoint.questions`.
@@ -292,20 +340,32 @@ caption is shown as the literal characters the learner typed and is nowhere trea
 **Where a photograph lives**
 
 - **FR-016**: Adding photographs MUST NOT be able to stop a learner's progress from being recorded.
-  They MUST NOT be kept anywhere that shares a storage budget with that record, however full the
-  gallery becomes. *Why this is a requirement and not a precaution is in the Context above: one phone
-  photograph exceeds the course's entire 72-photograph library, the measured ceiling of the place
-  the record lives varies between roughly 5 MB and 49 MB by browser, and the record's writer swallows
-  a refusal rather than reporting it. The three together mean photographs in that budget would stop
-  progress being recorded and say nothing.*
-- **FR-017**: Photographs MUST be kept in a store intended for files of their size, under this
-  feature's own name, which spec 007 neither reads nor writes.
-- **FR-018**: Each photograph MUST be subject to a declared maximum size, and the gallery to a
-  declared maximum number. Both figures MUST be stated in one place and shown to the learner before
-  they meet them.
-- **FR-019**: A photograph above the limit, or a file that is not an image the browser can decode,
-  MUST be refused before anything is stored, with the limit it exceeded named in the learner's own
-  language.
+  Photographs share the facility that record lives in, so this obligation MUST be met by a declared
+  ceiling on what the gallery may occupy in total — low enough that the record can still be written
+  against the smallest ceiling any supported browser offers — and never by trusting that a learner
+  will add few. *Why this needs a requirement rather than a precaution is in the Context above: the
+  measured ceiling varies between roughly 5 MB and 49 MB by browser, base64 expands a photograph by a
+  measured 1.3334, and the record's writer swallows a refusal rather than reporting it. The three
+  together mean an unbounded gallery would stop progress being recorded and say nothing.*
+- **FR-016a**: This feature's own writes MUST report a refusal rather than swallow one. Where storage
+  refuses, the learner MUST be told in words that the photograph was not kept; the feature MUST NOT
+  set a flag nobody sees and continue, as spec 007's writer does. Spec 007's writer is not changed by
+  this — the requirement binds the new code only.
+- **FR-017**: Photographs MUST be kept under a name of this feature's own, which spec 007 neither
+  reads nor writes, and which neither spec 007's reset nor its migration can reach except where
+  FR-022 requires. *Spec 010 recorded why this needs saying: spec 007 sweeps and migrates by name
+  prefix, so a gallery named under that prefix would be destroyed or misread depending only on how
+  its name ended.*
+- **FR-018**: The stored size of one photograph, the greatest number of photographs the gallery
+  holds, and the total the gallery may occupy MUST each be declared, stated in one place, and shown
+  to the learner before they meet them. The three MUST agree with each other: the number multiplied
+  by the stored size MUST NOT exceed the declared total, and the total MUST leave the progress record
+  room to be written against the smallest supported ceiling.
+- **FR-019**: A photograph larger than the declared stored size MUST be reduced to it before it is
+  kept, and the page MUST say that the course does this **before** the learner adds one rather than
+  after. Reduction is never silent; what makes it acceptable is that the learner was told, not that
+  it was small. A file that is not an image the browser can decode is a different case and MUST be
+  refused outright, before anything is stored, in the learner's own language.
 - **FR-020**: Adding a photograph MUST NOT replace the gallery. Every write MUST leave every other
   photograph exactly as it was, so that two tabs cannot lose each other's work — spec 007's
   read-merge-write rule, applied to a different store.
@@ -326,9 +386,12 @@ caption is shown as the literal characters the learner typed and is nowhere trea
   establish that no photograph ever leaves a learner's device**, and no gate in this repository can.
 - **FR-025**: No photograph, caption, file name, dimension, byte count or count of photographs may be
   placed in a URL, a query string, a fragment, a cookie, a header or a log.
-- **FR-026**: The feature MUST NOT read, rewrite or strip a photograph's embedded metadata, and MUST
-  record that it therefore removes none either. A photograph may carry a location; it stays on the
-  device, where it already was.
+- **FR-026**: The feature MUST NOT read a photograph's embedded metadata, and MUST NOT present
+  itself as removing it on purpose. Reducing a photograph re-encodes it, and re-encoding discards
+  embedded metadata as a side effect — including any location, any capture time and any orientation
+  flag. That MUST be stated plainly rather than claimed as a protection: the photograph never left
+  the device, so there was nothing to protect it from, and what the learner keeps is a re-encoded
+  copy of what they chose.
 
 **Without scripts, and what reaches the built page**
 
@@ -351,11 +414,14 @@ caption is shown as the literal characters the learner typed and is nowhere trea
   ever be interpreted as markup, a style, a link or an address.
 - **FR-033**: A caption MUST be capped at a declared length, with the cap stated before the learner
   reaches it.
-- **FR-034**: Every photograph MUST carry a description for anyone not looking at the screen. Where
-  the learner has written a caption it is theirs; where they have not, the course MUST supply one
-  from its own catalogue in both languages. **A photograph with no description at all is not
-  acceptable**, and this is the one place in the course where that obligation cannot be met by the
-  type system, because there is nobody to write the words at build time.
+- **FR-034**: Every photograph MUST carry a description for anyone not looking at the screen, and
+  that description MUST come from the course's own catalogue, in both languages, **always** —
+  whether or not the learner wrote a caption. A caption MUST NOT be used as that description. A
+  learner using a screen reader therefore receives the course's words and, where there is one, the
+  learner's caption beside them: never less than the course can say, and more wherever the learner
+  wrote something. **A photograph with no description at all is not acceptable**, and this is the one
+  place in the course where that obligation cannot be met by the type system, because the picture
+  does not exist at build time.
 - **FR-035**: A learner's file name MUST NOT be shown or stored.
 
 **What the interface says, and in which language**
@@ -387,10 +453,12 @@ caption is shown as the literal characters the learner typed and is nowhere trea
 - **Checklist item**: one line of the project's checklist. Names a lesson the course has and says
   what that lesson contributes. Carries no state of its own; whether it is marked is read from spec
   007's record at the time of reading.
-- **Gallery entry**: one photograph a learner added, with an optional caption of their own. Lives on
-  the learner's device, outside spec 007's record and outside `localStorage`. Has no manifest entry,
-  no declared origin, no ledger line, and no author-written alternative text — the first picture in
-  this course of which all four are true.
+- **Gallery entry**: one photograph a learner added, reduced to the declared stored size, with an
+  optional caption of their own. Lives on the learner's device, under this feature's own key name
+  beside spec 007's record rather than away from it, and within a declared ceiling that leaves that
+  record room to be written. Has no manifest entry, no declared origin, no ledger line, and no
+  author-written alternative text — the first picture in this course of which all four are true. Its
+  description comes from the course's catalogue always, never from its caption.
 
 ## Success Criteria *(mandatory)*
 
@@ -399,6 +467,9 @@ caption is shown as the literal characters the learner typed and is nowhere trea
 - **SC-001**: The course declares exactly one final project, and a course declaring none does not
   compile.
 - **SC-002**: A final project with no checklist item, or producing nothing, does not compile.
+- **SC-002a**: The final project declares four worked examples of intermediate stages, each with a
+  picture and a line in both languages naming the stage it shows, and which stage each shows is
+  recorded before any prompt for it is written.
 - **SC-003**: A checklist item naming a lesson the course does not have fails the build by name, and
   so does a produced decoration the catalogue does not declare.
 - **SC-004**: Every text the final project declares has a required half per locale, and a blank half
@@ -421,18 +492,23 @@ caption is shown as the literal characters the learner typed and is nowhere trea
 - **SC-013**: With every lesson marked finished, the course issues no certificate, badge, diploma,
   award or downloadable token of any kind.
 - **SC-014**: With the gallery filled to its declared maximum, a learner's progress record is still
-  readable, still writable, and unchanged — and no photograph occupies the place that record lives
-  in.
-- **SC-015**: A photograph above the declared size, and a file that is not a decodable image, are
-  both refused before anything is stored, with the limit named.
+  readable, still writable and unchanged, and a write made after that point succeeds.
+- **SC-014a**: Where storage refuses a photograph, the learner is told in words that it was not
+  kept, and nothing about it is left half-written.
+- **SC-015**: A photograph larger than the declared stored size is reduced to it and kept, with the
+  page having said beforehand that the course reduces photographs; a file that is not a decodable
+  image is refused before anything is stored, with the reason named.
 - **SC-016**: Adding a photograph in one tab leaves a photograph added in another in place.
 - **SC-017**: An unreadable stored photograph is reported and left byte for byte unchanged.
 - **SC-018**: Clearing all progress removes every photograph, and the confirmation says so before the
   learner confirms.
 - **SC-019**: A caption containing characters that look like markup is shown as those literal
   characters and is interpreted nowhere.
-- **SC-020**: Every photograph carries a description in both languages, whether or not the learner
-  wrote a caption.
+- **SC-020**: Every photograph carries a description from the course's own catalogue in both
+  languages, whether or not the learner wrote a caption, and no caption is ever used as that
+  description.
+- **SC-020a**: The feature reads no embedded metadata, and the fact that reducing a photograph
+  discards it is recorded rather than claimed as a protection.
 - **SC-021**: No photograph, caption, file name, dimension or count appears anywhere a value travels
   or is retained outside the gallery's own store — an address, anything appended to one, a stored
   marker a request would carry, or a log.
@@ -443,19 +519,22 @@ caption is shown as the literal characters the learner typed and is nowhere trea
 
 ### What the build establishes, and what it does not
 
-FR-039 requires this table. Eight rows, four of which are new in kind rather than new in subject —
-nothing in the ten previous specifications has had to say any of them.
+FR-039 requires this table. Nine rows, five of which are new in kind rather than new in subject —
+nothing in the ten previous specifications has had to say any of them. Two were added after the
+clarification session: keeping photographs beside the progress record and reducing them before
+storing them each buy something the build cannot check.
 
 | Claim | What the build establishes | What it does not | Who checks the rest |
 | --- | --- | --- | --- |
 | A learner's photograph never leaves their device | That this project's own code contains no network primitive, no absolute URL, no submitting form, no downloading anchor and no runtime dependency whose purpose is to send | **Nothing about the framework, the browser, an extension, the hosting provider or a future dependency.** It is an argument from absence over `src/`, as spec 005's three checks are | Nobody, and that is stated rather than implied. The guarantee rests on there being no server at runtime and no code that could reach one |
 | A photograph is a photograph of what the learner made | Nothing whatsoever | Everything. A learner may add a photograph of anything at all, and that is their business | Nobody. The gallery is theirs |
 | A caption is appropriate, accurate or in the learner's own language | That it is shown as literal characters and interpreted nowhere | Whether it says anything true, whether it is in either of the course's languages, or whether it is text at all | Nobody, by design. It is the learner's own writing and the course does not read it |
-| Every photograph carries a description | That the course supplies one in both languages where the learner wrote no caption | Whether a learner's caption **describes the picture**. A caption reading *"finally!"* satisfies every gate and describes nothing to somebody who cannot see it | Nobody. This is the one accessibility obligation in the course that cannot be met at build time, because the words do not exist until a learner writes them |
-| The size and count limits are the right ones | That a photograph above the limit is refused and the limit is stated | Whether the figures are generous enough to be useful or small enough to be safe on a five-year-old phone | The maintainer, by adding photographs on a real device until something gives |
+| Every photograph carries a description | That the course supplies one in both languages for every photograph, with or without a caption, and that no caption is ever used as that description | Whether the course's own words describe **that** photograph. They are the same words for every picture in the gallery, because the course cannot see any of them | Nobody, and nobody can. The caption shown beside the description is the learner's own and is the only thing that could describe the picture — which is why the clarification session moved it beside the description rather than leaving it in place of one |
+| The declared size, number and total keep the progress record writable | That with the gallery filled to its declared maximum the record is still readable, writable and unchanged, and that a write after that point succeeds | **Whether the figures hold on a browser whose ceiling nobody here has measured.** Chromium was probed and refused at 49 MiB; Safari's roughly 5 MB is documented, not measured, and Firefox's neither. The ceiling is a judgement against one measured number and one read one | The maintainer, by filling the gallery on a real device in each browser they care about and then using the course |
+| What reducing a photograph costs | That the feature reads no embedded metadata and writes none | **What the re-encoding discards**: an orientation flag, a location, a capture time, and some picture quality. No gate compares a learner's file with what the gallery kept, because the original is never stored to compare it against | Nobody. It is stated in FR-026 and shown to the learner rather than measured |
 | A photograph survives a reload | That it is written to and read from a store, in a test environment | **Whether a real browser keeps it.** A browser may evict storage under pressure, and private-browsing modes discard it on close | The maintainer, by hand, in each browser they care about |
 | The checklist is not a judgement | That no string contains a digit and that no count, fraction or percentage is rendered | Whether the **wording** reads as a verdict. *"Still to do"* has no digit in it | The maintainer, reading every new string in both languages — the same row spec 010 carried, for the same reason |
-| The picture of the finished piece shows the finished piece | That a picture exists, is declared, has alternative text in both languages, and resolves to a file | What is in it. A photograph of the wrong thing, or of nothing, passes every check | The maintainer, looking at it beside the brief — spec 009's and spec 010's row, a third time |
+| The picture of the finished piece, and the four worked examples, show what they claim | That five pictures exist, are declared, have alternative text in both languages, and resolve to files | What is in any of them. A photograph of the wrong thing, or of the wrong stage, passes every check | The maintainer, looking at each beside the brief and the stage it names — spec 009's and spec 010's row, a third time, and the reason FR-002b fixes the four subjects before a prompt exists |
 
 ## Assumptions
 
@@ -472,40 +551,63 @@ Each records what was chosen and what was rejected.
 - **The checklist derives and stores nothing.** Rejected: a record of its own, which would be a second
   meaning of completion sitting beside spec 007's `finished` and able to disagree with it. Deriving
   means the two can never diverge, because there is only one.
-- **Photographs are kept in storage meant for bytes, not in `localStorage`.** Rejected, and this is
-  the specification's central rejection: base64 in `localStorage`, which the measurements show would
-  put one photograph past the whole course's image library, against a ceiling that varies by browser
-  between roughly 5 MB and 49 MB, in a budget shared with the progress record whose writer swallows
-  the failure. Also rejected: keeping nothing, which makes "see what they have made" false; and
-  keeping photographs only for the current visit, which makes a gallery a slideshow.
-- **A declared cap on size and on number, refusing rather than resizing.** Rejected: silently
-  shrinking a learner's photograph, which changes what they chose to keep without telling them; and
-  no cap at all, which turns the first very large photograph into a storage failure the learner
-  cannot interpret.
+- **Photographs are kept in `localStorage`, beside the progress record, within a declared ceiling.**
+  Decided in the clarification session against the measurement rather than in ignorance of it, and
+  recorded here with what it costs. Rejected: a store intended for files, which would have kept
+  photographs out of the record's budget entirely at the price of this project's first asynchronous
+  code and its first store outside spec 007's module. What the chosen store costs instead is a
+  ceiling low enough to be safe where a browser offers roughly 5 MB, a photograph reduced rather
+  than kept as the learner took it, and a gallery measured in a handful of pictures rather than a
+  hundred. Also rejected: keeping nothing, which makes "see what they have made" false; and keeping
+  photographs only for the current visit, which makes a gallery a slideshow.
+- **A declared stored size, number and total, reducing rather than refusing.** The first draft
+  forbade resizing and refused anything too large. The arithmetic made that untenable once the store
+  was settled: a 5 MB phone photograph is 6.67 MB of characters and would have been refused on every
+  browser, which is a gallery that accepts almost nothing. Rejected therefore: refusing an oversized
+  photograph, now that nearly every phone photograph is one; reducing without saying so, which
+  changes what a learner chose to keep behind their back; and no cap at all, which turns the first
+  very large photograph into a storage failure the learner cannot interpret.
 - **A learner may caption a photograph, and the caption is data rather than content.** Rejected:
   forbidding captions, which leaves a grid nobody can read; and treating a caption as content, which
   would demand a half per locale from somebody who speaks one language and has no reason to supply
   two.
-- **Where there is no caption, the course describes the photograph from its own catalogue.** Rejected:
-  no description at all, which leaves a learner using a screen reader with an unlabelled image; and
-  generating a description from the file name, which would mean reading and keeping a file name
-  FR-035 forbids.
+- **The course describes every photograph from its own catalogue, always, and a caption never serves
+  as that description.** Rejected, and this was the first draft's rule: using the caption as the
+  description wherever the learner wrote one, which sounds respectful and is strictly weaker — a
+  caption reading *"finally!"* then becomes the only thing a learner using a screen reader is given,
+  where showing it as visible text beside the course's own description gives them both. Also
+  rejected: no description at all, which leaves an unlabelled image; and deriving one from the file
+  name, which would mean reading and keeping a name FR-035 forbids.
 - **The file name is never shown and never stored.** It can carry a person's name, a place or a date,
   and nothing here needs it.
-- **Metadata is neither read nor stripped.** Rejected: stripping it, which sounds protective and is
-  not — the photograph never leaves the device, so there is nothing to protect it from, and stripping
-  would mean rewriting a learner's file. What is recorded instead is that nothing is removed.
+- **Metadata is neither read nor deliberately stripped, and reducing discards it anyway.** Rejected:
+  claiming the feature strips metadata protectively, which would be a protection against nothing,
+  since the photograph never leaves the device; and claiming it preserves metadata, which reducing
+  makes false. What is recorded instead is the consequence: the learner keeps a re-encoded copy, and
+  an orientation flag, a location or a capture time does not survive it.
 - **Clearing all progress takes the photographs, and says so first.** Rejected: sparing them, which
   would mean a learner who asked to be forgotten is not; and taking them silently, which would
   destroy the only irreplaceable thing in the course without warning.
-- **One picture, one cent.** The roadmap and `imagery/budgets.json` both declare **5 images and
-  $0.05**. Checked against the content, this specification needs **one**: a photograph of the
-  finished project, which is what the learner is aiming at. The gallery needs no authored picture by
-  definition — it holds the learner's own — and worked examples of intermediate stages duplicate what
-  six lessons of eight steps already photograph fifty-four times over. So **1 image and $0.01**, with
-  **4 images and $0.04 moved to a new roadmap entry** rather than deleted, exactly as spec 009 moved
-  39 images and $0.39 to entry 013. **The total stays 140 images and $1.40**, and the total row is
-  kept by hand because the budget script matches three-digit rows only.
+- **Five pictures, five cents, exactly as already declared.** The roadmap and `imagery/budgets.json`
+  both declare **5 images and $0.05** for this entry, and the clarification session kept the figure
+  rather than reducing it: a photograph of the finished project, and four worked examples of
+  intermediate stages. **Nothing moves, no new roadmap entry is created, and the total stays 140
+  images and $1.40** — the budget script needs no change and the total row stays as it is, which it
+  would not have done under the alternative. Rejected: one picture and $0.01, with four and $0.04
+  moved to a new entry as spec 009 moved 39 and $0.39 to entry 013, on the reasoning that six
+  eight-step lessons already photograph the stages fifty-four times over. A worked example of a whole
+  project was judged a different thing from a step of one lesson. What is **not** yet decided is
+  which stage each of the four shows: FR-002b keeps that in front of the maintainer before a prompt
+  exists, rather than leaving it to whoever writes one.
+- **Removing one photograph is confirmed first.** Assumed rather than asked, on the pattern the
+  course already has for clearing progress and because a photograph cannot be retaken. Rejected: a
+  single click that destroys it, which is faster and irreversible; and an undo, which would mean
+  keeping a photograph the learner asked to be rid of.
+- **The course's placeholder description is replaced in this branch.** Not asked in the
+  clarification session, which spent its five questions on decisions that change the size of the
+  work; kept on the ground that this is the first specification since 002 to touch `Course` at all,
+  and that a placeholder six specifications have shipped past will otherwise ship past a seventh.
+  Rejected: leaving it, which costs nothing now and means FR-008 and SC-006 come out together.
 - **Nothing about accessibility beyond this feature's own obligations.** Spec 012 is the audit;
   pre-empting it here would be two specifications in one branch.
 
@@ -520,5 +622,6 @@ Each records what was chosen and what was rejected.
 - Any version of spec 007's progress record, and any migration of it.
 - Any account, any server, any upload, any sync, any sharing of a learner's photograph with anyone,
   including with another of their own devices.
-- Any editing of a photograph: no crop, no rotate, no filter, no resize.
+- Any editing of a photograph beyond the reduction FR-019 requires: no crop, no rotate, no filter,
+  no correction of any kind.
 - Anything that scores, ranks, certifies or compares one learner with another.
