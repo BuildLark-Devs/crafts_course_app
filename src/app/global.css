@@ -127,3 +127,43 @@ html {
     break-after: auto;
   }
 }
+
+/*
+ * The focus indicator. Spec 012, FR-001 to FR-004.
+ *
+ * Until this rule there was not one focus declaration in the whole stylesheet: `:focus-visible`
+ * appeared zero times and `:focus` zero times. Every control in this course -- finish a lesson,
+ * clear all progress, remove a photograph, choose an answer -- showed a keyboard learner where they
+ * were only by whatever the browser happened to draw, and an `outline: none` added later would have
+ * removed it silently with no gate noticing.
+ *
+ * Declared ONCE, globally, and deliberately not per module stylesheet: there are six of those, which
+ * would be six places to forget, and the seventh added later would not have it. Declaring it here is
+ * also what lets this specification change no design.
+ *
+ * `:focus-visible` rather than `:focus`, so a learner using a pointer does not get a ring they did
+ * not ask for.
+ *
+ * `--ink` because it is the only declared colour that clears 3:1 on BOTH surfaces a control can sit
+ * on: 14.78:1 against `--paper` and 13.50:1 against `--warning-paper`. No new colour is introduced.
+ *
+ * WHAT NO GATE ESTABLISHES: that this can actually be seen. jsdom does no layout and no painting,
+ * exactly as it does none for spec 008's 44 x 44 touch target. `scripts/check-focus-indicator.mjs`
+ * establishes that a rule exists and that nothing removes one without declaring a replacement.
+ * Whether a human eye finds it is quickstart 1.
+ */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/*
+ * There is no motion in this course to reduce.
+ *
+ * `transition`, `animation`, `@keyframes` and `scroll-behavior` are each at zero occurrences, so a
+ * `prefers-reduced-motion` block here would honour a preference there is no occasion to honour --
+ * the unverifiable claim principle V forbids. `check-focus-indicator.mjs` keeps the count at zero
+ * and names this media query as the obligation that arrives with the first animation, so that the
+ * day motion is added is not the day somebody discovers it was never handled.
+ */

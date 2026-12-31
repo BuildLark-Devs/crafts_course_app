@@ -216,34 +216,34 @@ currently **unusable** rather than merely imperfect.
 
 **Independent test**: tab every page kind in both languages and see where you are at every stop.
 
-- [ ] T045 [US1] Declare `:focus-visible` **once** in `src/ui/global.css`, for every focusable
+- [X] T045 [US1] Declare `:focus-visible` **once** in `src/ui/global.css`, for every focusable
   element, using the seven colours already declared. **No new colour.** Record why it is global: nine
   module stylesheets would be nine places to forget, and the tenth added later would not have it.
-- [ ] T046 [US1] `:focus-visible` rather than `:focus`, so a pointer user does not get a ring they did
+- [X] T046 [US1] `:focus-visible` rather than `:focus`, so a pointer user does not get a ring they did
   not ask for.
-- [ ] T047 [US1] The indicator must reach **3:1** against every surface it can appear on, including
+- [X] T047 [US1] The indicator must reach **3:1** against every surface it can appear on, including
   the warning surface (`--warning-paper`) and inside a gallery card. Compute and record the ratios.
-- [ ] T048 [US1] Create `scripts/check-focus-indicator.mjs` refusing `outline: none` and `outline: 0`
+- [X] T048 [US1] **The check's first version did not fire refusal 12**, and the negative check found it: in `outline\s*:\s*(?!none|0)` the engine backtracks `\s*` to zero and puts the lookahead in front of a SPACE, so `outline: none` matched as its own replacement. The lookaheads now sit immediately after the colon. Create `scripts/check-focus-indicator.mjs` refusing `outline: none` and `outline: 0`
   in this project's own stylesheets **unless the same rule block declares a replacement** — a
   `box-shadow`, a `border`, or an `outline` set to something visible.
-- [ ] T049 [US1] Record the distinction in the script: **refusing `outline: none` outright is the
+- [X] T049 [US1] Record the distinction in the script: **refusing `outline: none` outright is the
   version that gets loosened by the first person with a legitimate reason, and a check loosened once
   protects nothing afterwards.** Refusing *removal without replacement* is the rule that can hold.
-- [ ] T050 [US1] Add a **reduced-motion guard** to the same script: `transition`, `animation`,
+- [X] T050 [US1] Add a **reduced-motion guard** to the same script: `transition`, `animation`,
   `@keyframes` and `scroll-behavior` must stay at **zero** in this project's stylesheets, **or** a
   `prefers-reduced-motion` block must exist. Record that writing a media query for motion that does
   not exist would be the unverifiable claim principle V forbids, and that this check names the media
   query as the obligation arriving with the first animation.
-- [ ] T051 [US1] Add both to `npm run check`.
-- [ ] T052 [US1] Add `tests/built/accessibility.test.ts` asserting the built CSS contains a
+- [X] T051 [US1] Add both to `npm run check`.
+- [X] T052 [US1] Add `tests/built/accessibility.test.ts` asserting the built CSS contains a
   `:focus-visible` rule, in both locales' stylesheets.
-- [ ] T053 [US1] **Refusal 12** — add `outline: none` to a rule with no replacement. The check must
+- [X] T053 [US1] **Refusal 12** — add `outline: none` to a rule with no replacement. The check must
   name the **file, the line and the selector**. Restore; report.
-- [ ] T054 [US1] **Refusal 13 — the half that proves the check is not blunt.** Add `outline: none`
+- [X] T054 [US1] **Refusal 13 — the half that proves the check is not blunt.** Add `outline: none`
   **with** a `box-shadow` in the same block. The check must **accept** it. Report that it accepted.
-- [ ] T055 [US1] **Refusal 14** — remove the `:focus-visible` rule entirely. The built test must fail.
+- [X] T055 [US1] **Refusal 14** — remove the `:focus-visible` rule entirely. The built test must fail.
   Restore; report.
-- [ ] T056 [US1] Run both gates. Commit phase 4.
+- [X] T056 [US1] Run both gates. Commit phase 4.
 
 ---
 
