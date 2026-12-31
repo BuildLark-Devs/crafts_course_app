@@ -29,6 +29,22 @@ rather than by reasoning, and each changes what this work is:
 The first two are defects that exist today and would exist whether or not this specification ever
 mentioned offline. They are the reason this is called hardening.
 
+## Clarifications
+
+### Session 2026-12-31
+
+- Q: Is offline availability in scope for this specification, and in what form? → A: Yes — every
+  visited lesson, its steps, its printable templates and its photographs.
+- Q: May an audit tool this project does not have be used, and with what attachment? → A: By hand
+  during the audit only; never added to `package.json` and never wired into a gate.
+- Q: A step page pulls 606 KB of code to show a 56 KB photograph. What is budgeted, at what figure? →
+  A: The application's own code at 650 KB and one lesson step at 700 KB, and the specification states
+  that the code, not the photographs, is the performance problem.
+- Q: With a connection and a stored copy older than the published lesson, which does a learner see? →
+  A: The published one. The stored copy is used only when there is no connection.
+- Q: Does clearing all progress also remove the lessons stored for offline use? → A: No. They are the
+  course's content, not the learner's.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A learner who does not use a mouse (Priority: P1)
@@ -101,6 +117,31 @@ learner's language, through a route a screen reader announces.
 
 ---
 
+### User Story 4 - A learner whose connection comes and goes (Priority: P2)
+
+Daniela works in a kitchen with no signal. She opens the lessons she needs while she has one, and
+later follows them with none.
+
+**Why this priority**: it is the third thing the roadmap's scope names, and it is the only one of the
+four stories that adds a capability rather than repairing one.
+
+**Independent Test**: open a lesson, drop the connection, and walk its steps and print its template.
+
+**Acceptance Scenarios**:
+
+1. **Given** a lesson a learner has visited, **When** the connection is gone, **Then** its pages, its
+   steps, its printable templates and its photographs are all still available.
+2. **Given** a lesson a learner has never visited, **When** the connection is gone, **Then** the
+   course says plainly that this one is not stored, rather than failing without explanation.
+3. **Given** a learner **with** a connection and a stored copy of a lesson that has since changed,
+   **When** they open it, **Then** they are shown the **published** lesson, not the stored copy.
+4. **Given** a learner reading a stored copy with no connection, **When** the page loads, **Then**
+   they are told it is a stored copy, in their own language.
+5. **Given** a learner who clears all progress, **When** the reset finishes, **Then** the stored
+   lessons remain and the confirmation never claimed otherwise.
+
+---
+
 ### Edge Cases
 
 - A `outline: none` added to any stylesheet later, silently removing the one thing a keyboard learner
@@ -118,7 +159,11 @@ learner's language, through a route a screen reader announces.
 - A focus indicator that passes a contrast check against the page but sits on a control whose own
   background differs.
 - A learner who tabs to the skip link and does not take it: focus must continue in reading order.
-- An offline copy of a lesson that is older than the lesson. What tells the learner which they have?
+- A stored copy older than the published lesson, read by a learner who **has** a connection. FR-024
+  makes that unrepresentable rather than unlikely, and a precaution is why.
+- A learner with no connection reaching for a lesson they never visited. Nothing is stored; what are
+  they told?
+- The first code in this project that runs outside a page, in the one directory no gate examines.
 - The three copies of `storage()` diverging between now and whenever they are merged.
 
 ## Requirements *(mandatory)*
@@ -132,7 +177,10 @@ learner's language, through a route a screen reader announces.
 - **FR-002**: The focus indicator MUST remain visible against every surface it can appear on,
   including the warning surface and inside the gallery's cards.
 - **FR-003**: Every page MUST offer, as its first focusable element, a way to move directly to the
-  main content, and taking it MUST place focus inside the main content region.
+  main content, and taking it MUST place focus inside the main content region. Its label is a
+  user-facing string and MUST therefore go through the internationalisation layer with a required
+  half per locale. Adding a key *uses* that layer; it does not *change* it, which is what this
+  specification's Out of Scope forbids — spec 011 added twenty-three keys under the same wording.
 - **FR-004**: A check MUST refuse any rule in the project's own stylesheets that removes a focus
   indicator without declaring a replacement.
 - **FR-005**: The design library's headings MUST descend without skipping a level. No other page is
@@ -171,11 +219,18 @@ learner's language, through a route a screen reader announces.
 
 #### What ships, and what refuses to grow
 
-- **FR-013**: A budget MUST be declared for the weight of the application's own code that a learner
-  downloads, measured over the built output, and the build MUST fail when it is exceeded.
-- **FR-014**: A budget MUST be declared for what a single lesson step costs to open — its page, its
-  code and its one photograph — because that, not the eleven-megabyte total, is what a learner
-  actually waits for.
+- **FR-013**: The weight of the application's own code that a learner downloads MUST NOT exceed
+  **650 KB**, measured over the built output, and the build MUST fail when it does. Today it is
+  **622 KB** across fourteen files, so the ceiling leaves a little room and refuses drift.
+- **FR-013a**: The specification records that **this is the performance problem, and the photographs
+  are not.** Opening one lesson step pulls **606 KB of code** across ten files to show a **56 KB**
+  photograph and **13 KB** of text — nine times the content — in a course that is pre-rendered at
+  build time and navigates by plain anchors. Reducing that figure is in scope. Photographs are
+  deliberately **outside** every budget, so that spec 013 may add thirty-nine of them without
+  breaking one.
+- **FR-014**: What a single lesson step costs to open — its page, its stylesheet, the code it
+  references and its one photograph — MUST NOT exceed **700 KB**, because that, not the
+  eleven-megabyte total, is what a learner actually waits for. Today it is **680 KB**.
 - **FR-015**: Every budget MUST report what it measured. A budget that examined nothing MUST say so
   and fail, never pass silently.
 - **FR-016**: The documented way to raise a budget MUST be stated beside the budget itself, so that
@@ -199,21 +254,38 @@ learner's language, through a route a screen reader announces.
 
 #### The duplication spec 011 named
 
-- **FR-022**: The three copies of the storage accessor MUST be reduced to one, without reintroducing
-  the import cycle that forced them apart, and the parity test that pins them MUST be replaced by the
-  fact that there is nothing left to pin. If the cycle cannot be avoided, this requirement is
-  withdrawn on the record and the honest-table row carries forward rather than disappearing.
+- **FR-022**: The three copies of the storage accessor MUST be reduced to one, and the parity test
+  that pins them MUST be replaced by the fact that there is nothing left to pin. **The cycle that
+  forced them apart does not stand in the way**, which was checked rather than assumed: the accessor
+  imports nothing at all, so a module holding only it is a leaf that all three may import, while the
+  cycle spec 011 described was between the reset and the two clearers, which this does not touch.
 
 #### Offline
 
-- **FR-023**: [NEEDS CLARIFICATION: whether offline availability is in scope at all for this
-  specification, and in what form — see the Assumptions section for what the research found, which is
-  that the obstacle is not the one the roadmap implies]
-- **FR-024**: If offline is in scope, a learner MUST be able to tell what they are looking at is a
-  stored copy, and MUST NOT be shown a stored lesson that is older than one they could fetch without
-  being told.
-- **FR-025**: If offline is in scope, nothing it introduces may be able to send anything anywhere,
-  and the checks of FR-019 to FR-021 MUST cover it as they cover everything else.
+- **FR-023**: A lesson a learner has visited MUST remain available without a connection: its pages,
+  its steps, its printable templates and its photographs. A lesson never visited need not be. At the
+  limit — every lesson in both languages — that is **6.63 MB**; one lesson in one language is about
+  **757 KB**, plus **628 KB** of shared code stored once.
+- **FR-023a**: Offline MUST be served by code that runs **on the learner's own device**, serving
+  bytes that were pre-rendered at build time. **This does not conflict with the constitution**, which
+  was checked against its own words rather than a paraphrase: it requires that the published
+  application need "no **server-side** execution to serve a lesson". `CLAUDE.md` paraphrases that as
+  "no request-time code", which is looser than the rule it describes; the constitution governs, and
+  `CLAUDE.md` MUST be corrected to match.
+- **FR-024**: A learner **with a connection MUST be shown the published lesson**, never a stored copy
+  of it. The stored copy is used only when there is no connection. This course declares hazards and
+  precautions, and the precaution precedes the instruction by design; serving a corrected precaution a
+  day late to a learner who was online is a state this requirement makes **unrepresentable** rather
+  than unlikely. It costs loading speed and it does not cost correctness.
+- **FR-024a**: A learner reading a stored copy MUST be told that it is one, in their own language,
+  through the internationalisation layer.
+- **FR-025**: Nothing offline introduces may be able to send anything anywhere, and the refusals of
+  FR-019 to FR-021 MUST cover it exactly as they cover the application's own code. It is the first
+  code in this project to run outside a page, which is precisely why FR-020 cannot wait for it.
+- **FR-025a**: Clearing all progress MUST NOT remove the lessons stored for offline use, and the
+  confirmation MUST NOT claim that it does. Spec 011 put the photographs into that reset because they
+  are the learner's and cannot be taken again; a stored lesson is a copy of something anyone may
+  fetch again, so removing it forgets nothing of theirs and only charges them the data a second time.
 
 #### Honesty about what is checked
 
@@ -223,8 +295,12 @@ learner's language, through a route a screen reader announces.
 - **FR-027**: The specification MUST carry a table of what the gates do not catch, and that table
   MUST name who checks each item instead. This project has carried such a table since spec 005 and
   this specification is expected to need the longest one yet.
-- **FR-028**: [NEEDS CLARIFICATION: whether a tool this project does not have may be added to check
-  what the current gates cannot — see Assumptions for what it would buy and what it would cost]
+- **FR-028**: A tool that renders and inspects a page MAY be run **by hand** during the audit, and
+  its findings MUST be fixed. It MUST NOT be added to `package.json` and MUST NOT be wired into any
+  gate. The reason is this specification's own subject: a gate reporting "accessible" because a tool
+  did not complain is exactly the unverifiable claim the constitution forbids, and it would be read
+  as an assurance no tool can give. The audit therefore buys the findings without the maintenance or
+  the false authority, and the honest table keeps saying what is checked by nobody.
 
 ### Key Entities
 
@@ -233,6 +309,9 @@ learner's language, through a route a screen reader announces.
 - **Storage key**: a name the course writes to a learner's device. Four exist; the exfiltration
   check knows one.
 - **Focus indicator**: the visible mark showing which control a keyboard learner has reached.
+- **Stored lesson**: a copy of a visited lesson's pages, templates and photographs held on the
+  learner's device. It is the course's content, not the learner's, so the reset leaves it alone and a
+  learner with a connection is never served it in place of the published lesson.
 
 ## Success Criteria *(mandatory)*
 
@@ -247,12 +326,13 @@ learner's language, through a route a screen reader announces.
   without the learner going to look for it.
 - **SC-005**: Every text in the course meets 4.5:1 against its background, and every boundary that
   alone distinguishes a control meets 3:1.
-- **SC-006**: The build fails when what ships exceeds its declared budget, and the failure names the
-  figure, what exceeded it and how to raise it.
+- **SC-006**: The build fails when the application's own code exceeds **650 KB**, or when one lesson
+  step exceeds **700 KB**, and the failure names the figure, what exceeded it and how to raise it.
 - **SC-007**: Every budget reports what it measured, and a budget that measured nothing fails rather
   than passes.
-- **SC-008**: Opening a lesson step on a mid-range phone over a slow connection costs no more than
-  the declared per-step budget.
+- **SC-008**: Opening a lesson step costs no more than **700 KB**, and the code a learner downloads
+  to read one sentence and see one photograph is smaller at the end of this specification than the
+  **606 KB** it is at the start.
 - **SC-009**: A page carrying several photographs fetches only those a learner can see.
 - **SC-010**: Nothing on any page moves as a photograph arrives.
 - **SC-011**: The exfiltration check knows every storage key the course writes, and a new key cannot
@@ -267,6 +347,13 @@ learner's language, through a route a screen reader announces.
 - **SC-016**: `imagery/budgets.json` and `docs/ROADMAP.md` have an empty diff.
 - **SC-017**: Every check that existed before this specification still passes, unchanged, except
   those this specification deliberately strengthens.
+- **SC-018**: A learner can open a lesson, lose their connection, and still read every step, see
+  every photograph and print every template of that lesson.
+- **SC-019**: A learner with a connection is never shown a stored copy of a lesson that has changed.
+- **SC-020**: A learner reading a stored copy is told so in their own language.
+- **SC-021**: Clearing all progress leaves the stored lessons in place, and no confirmation claims
+  otherwise.
+- **SC-022**: No tool added for this audit appears in `package.json` or in any gate.
 
 ## What the gates will not catch
 
@@ -286,22 +373,41 @@ its arguments from absence.
 | Headings do not skip | That the built markup's heading levels descend | Whether the headings describe anything useful | A person reading them |
 | A message is announced | That the markup carries a route for announcing it | **That a screen reader announces it.** No gate here runs one | A person with a screen reader |
 | Reduced motion is honoured | That no motion is declared | Nothing, today — there is no motion to reduce. **This row will become real the day motion is added**, and is written now so that day is not the day it is discovered | Whoever adds motion |
+| A visited lesson works offline | That the code which stores it ships, and that it sends nothing | **That a real browser, on a real device, actually serves it with the radio off.** No gate here drops a connection | A person, by turning it off |
+| A learner online never sees a stale lesson | That the order of preference is what it is in this project's own code | What a browser does with a copy it already holds, or what an intermediate cache does | A person, by changing a lesson and reloading |
+| The audit found what there is to find | Nothing. **The tool is run by hand and is in no gate, by FR-028** | Everything. A later regression is caught by no tool here | A person, at the next audit |
+| 650 KB and 700 KB are the right figures | That the built output is under them | **Whether they are generous enough to ship and tight enough to matter.** They are drawn from today's 622 KB and 680 KB, which is a starting point, not a judgement about a learner's phone | A person, on a real device and a real connection |
 
 ## Assumptions
 
 **What the research found about offline, which is not what the roadmap implies.** The obstacle was
 expected to be that the check refusing network code in the application's own source would refuse the
-code offline needs. It would — but only if that code sat in the application's source. The directory
-a static site places such a file in is examined by nothing at all, so offline could be added today
-without any check noticing. **That is worse than the collision that was expected**, and it is why
-FR-020 is a requirement regardless of what is decided about offline. Whether offline is then worth
-having is a separate question, and it is the first thing this specification asks.
+code offline needs. It would — but only if that code sat in the application's source. The directory a
+static site places such a file in is examined by nothing at all, so offline could be added today
+without any check noticing. **That is worse than the collision that was expected.** It is why FR-020
+stands whatever happens to offline, and it is why FR-025 exists: offline is the first code here to run
+outside a page, so it is the first thing that would walk straight through that hole.
 
-**What a tool would buy and cost.** The gates here cannot see a rendered page, so a large part of an
-accessibility audit cannot be repeated by the build. A tool that renders and inspects would close
-much of that gap. It would also be the first dependency added to this project for a reason other
-than building the thing, it would need to be kept current, and a rule it gets wrong is a rule
-somebody must then argue with. This specification does not add it, and asks instead.
+**The constitution was read rather than paraphrased, and it does not forbid this.** The expectation
+going in was that offline would need a constitutional amendment, because `CLAUDE.md` says the site is
+fully pre-rendered with "no request-time code". The constitution's own words are narrower: the
+published application "MUST require no **server-side** execution to serve a lesson", and every page a
+learner can reach must be pre-rendered at build time. Offline here runs on the learner's device and
+serves bytes that *were* pre-rendered, so both hold. The constitution governs and `CLAUDE.md` is the
+document that must be corrected — which is what it says itself.
+
+**The tool is used and not installed, and the reason is this specification's own subject.** The gates
+cannot see a rendered page, so much of an accessibility audit cannot be repeated by the build. A tool
+run by hand closes much of that gap for the audit itself. Wiring it into a gate would also make the
+build appear to assert something no tool can assert — that the course is accessible — which is the
+unverifiable claim the constitution forbids, and the honest table would quietly shrink by rows
+nothing had actually started checking. So the findings are bought and the authority is not.
+
+**The performance problem is the code, and that was a surprise.** The eleven megabytes invited the
+assumption that the photographs were the cost. Measuring one step page found **606 KB of code across
+ten files** against a **56 KB** photograph and **13 KB** of text, in a course that is pre-rendered and
+navigates by plain anchors. The budgets are therefore drawn around the code, and photographs sit
+outside them on purpose, so that spec 013's thirty-nine images break nothing.
 
 **Recorded without being asked, because the evidence is unambiguous:**
 
@@ -313,6 +419,12 @@ somebody must then argue with. This specification does not add it, and asks inst
 - Explicit dimensions stay on every photograph (FR-018). *Rejected*: letting lazy loading remove
   them, which would undo what spec 004 protected.
 - The specification adds no image and edits neither budget file (SC-016).
+- The extraction of the three storage accessors happens here (FR-022), and the cycle does not prevent
+  it — the accessor imports nothing, so a module holding only it is a leaf. *Rejected*: carrying the
+  honest-table row forward a second time, which was the fallback had the cycle really been in the way.
+- The skip link's label is a new message key in both catalogues (FR-003). *Rejected*: reading Out of
+  Scope's "no change to the internationalisation layer" as forbidding a new key, which would also have
+  forbidden spec 011's twenty-three.
 
 ## Out of Scope
 
@@ -321,6 +433,8 @@ somebody must then argue with. This specification does not add it, and asks inst
 - Any change to the content model, the internationalisation layer, the imagery pipeline's spending
   controls, or the stored progress record.
 - Any new image, and any edit to `imagery/budgets.json` or `docs/ROADMAP.md`.
-- Any account, server, upload or synchronisation.
+- Any account, server, upload or synchronisation. Offline stores the course on the learner's own
+  device and sends nothing anywhere; it is not a sync.
+- Storing a lesson the learner never visited, and any control to choose lessons to store in advance.
 - Any redesign. This specification makes what exists work for everyone; it does not restyle it.
 - A dark colour scheme, per FR-012.

@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -24,36 +24,54 @@
 
 ## Feature Readiness
 
-- [ ] All functional requirements have clear acceptance criteria
+- [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
 ## Notes
 
-**14 of 16 pass. The two that do not are the same two questions, and they are deliberate.**
+**16 of 16 pass** after the clarification session of 2026-12-31. The two that failed were the two
+`[NEEDS CLARIFICATION]` markers and the acceptance criteria they blocked; both are now answered and
+recorded in the requirements rather than appended as a list.
 
-FR-023 and FR-028 carry `[NEEDS CLARIFICATION]` markers, which fails *no markers remain* and, because
-those two requirements have no acceptance criteria until they are answered, also fails *all
-functional requirements have clear acceptance criteria*. Both are scope questions that no reasonable
-default settles, which is the one case the command reserves markers for:
+**FR-023 — offline is in scope, at its widest reading**: every visited lesson, its steps, its
+printable templates and its photographs. The maintainer chose this against the recommendation to
+defer it, which is recorded here because the recommendation was wrong about the obstacle. Two things
+were checked rather than assumed before the answer was integrated:
 
-1. **FR-023 — is offline in scope, and in what form?** The research changed the question rather than
-   answering it. The expected obstacle was that the check refusing network code in the application's
-   own source would refuse what offline needs. It would — but the directory a static site puts such a
-   file in is examined by **nothing at all**, so offline could be added today and no gate would see
-   it. That makes offline *possible* and makes the protection *hollow*, which are different problems
-   with different answers. Guessing here would set or drop a whole third of the roadmap's stated
-   scope for this entry.
-2. **FR-028 — may a tool be added that can see a rendered page?** The gates cannot see one, so a large
-   part of an accessibility audit cannot be repeated by the build. A tool would close much of that
-   gap and would be the first dependency added for a reason other than building the thing. The
-   project's standing rule is to stop and say so rather than add one, and that is what this marker
-   does.
+- **The constitution does not forbid it.** Its words are "no **server-side** execution to serve a
+  lesson"; `CLAUDE.md` paraphrases that as "no request-time code", which is looser than the rule it
+  describes. Offline runs on the learner's device and serves bytes pre-rendered at build time, so
+  both the pre-rendering requirement and the no-server requirement hold. `CLAUDE.md` is the document
+  that must be corrected, per its own governance clause.
+- **The cost was measured, not guessed**: 6.63 MB for the whole course in both languages, about
+  757 KB for one lesson in one language, plus 628 KB of shared code stored once.
 
-**Everything else was decided rather than asked**, with what was rejected recorded beside it in
-Assumptions: the borders at 1.35:1 are decorative; a dark scheme is out of scope; lazy loading
-affects two page kinds and not a lesson step; explicit dimensions stay.
+**FR-028 — a tool may be run by hand and must not be installed or gated.** A gate reporting
+"accessible" because a tool did not complain is the unverifiable claim the constitution forbids, and
+it would shrink the honest table by rows nothing had begun to check.
 
-**Resolve both in `/speckit-clarify` before `/speckit-plan`.** They are scope questions, and
-answering them after planning would invalidate the plan.
+**Three questions were asked that the markers did not name**, and all three changed the specification:
+
+1. **The budget had no figure.** Measuring one step page found **606 KB of code** against a **56 KB**
+   photograph — nine times the content, in a pre-rendered course navigating by plain anchors. The
+   budgets are now 650 KB for the code and 700 KB for a step, photographs deliberately outside both
+   so spec 013's thirty-nine images break nothing, and FR-013a states that the code is the problem.
+2. **A stale lesson is a safety question here.** This course declares hazards and the precaution
+   precedes the instruction by design, so FR-024 makes "an online learner reading a superseded
+   precaution" unrepresentable rather than unlikely: the stored copy is used only with no connection.
+3. **The reset does not remove stored lessons** (FR-025a). Spec 011 put the photographs in because
+   they are the learner's and cannot be retaken; a stored lesson is a copy anyone may fetch again.
+
+**Two things were resolved without asking**, because the repository settled them:
+
+- **FR-022's extraction happens here.** The accessor imports nothing, so a module holding only it is
+  a leaf all three may import; the cycle spec 011 described was between the reset and the clearers,
+  which this does not touch. The fallback — carrying the honest-table row forward again — is recorded
+  as rejected rather than silently dropped.
+- **FR-003's skip link gets a message key in both catalogues.** Adding a key uses the
+  internationalisation layer; it does not change it. Spec 011 added twenty-three under identical
+  out-of-scope wording.
+
+Ready for `/speckit-plan`.
