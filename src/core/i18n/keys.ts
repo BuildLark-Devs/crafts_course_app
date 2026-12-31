@@ -144,6 +144,7 @@ export const MESSAGE_KEYS = [
   // the photographs would have made the lesson control claim something false (FR-022, SC-018).
   'progress.cannotBeUndoneWithGallery',
   'a11y.skipToContent',
+  'offline.storedCopy',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

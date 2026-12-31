@@ -112,7 +112,17 @@ if (!existsSync(PUBLIC_DIR)) {
   scanned.push(`  of which ${assets} are declared assets`);
 
   if (existsSync(WORKER_PIN.file)) {
-    const contents = readFileSync(WORKER_PIN.file, 'utf8');
+    // Comments are stripped before counting. The worker's own header explains that this check
+    // counts its network calls, so counting raw text made the file's explanation of itself into a
+    // violation of itself -- and it caught the real worker on its first run.
+    //
+    // This is the THIRD time this shape appeared in spec 012: a storage key mentioned only in a
+    // comment passed the key-parity test in phase 2, and the words transition and animation in a
+    // stylesheet comment counted as motion in phase 4. Prose is not code, and a check that cannot
+    // tell them apart either fires on nothing or fires on everything.
+    const contents = readFileSync(WORKER_PIN.file, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*\/\/.*$/gm, '');
     const found = (contents.match(WORKER_PIN.pattern) ?? []).length;
     scanned.push(
       `${WORKER_PIN.file}: ${found} of ${WORKER_PIN.count} permitted network call`,

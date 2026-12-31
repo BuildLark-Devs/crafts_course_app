@@ -76,6 +76,8 @@ export { StepAdvance } from './StepAdvance';
 export type { StepNavigationProps } from './StepNavigation';
 export { StepNavigation } from './StepNavigation';
 export type { StepViewProps } from './StepView';
+export { OfflineNotice } from './OfflineNotice';
+export { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
 export { SkipLink } from './SkipLink';
 export { StepView } from './StepView';
 export type { StepVisitProps, StorageNoticeProps } from './StepVisit';

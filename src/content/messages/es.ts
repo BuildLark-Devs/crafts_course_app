@@ -146,4 +146,6 @@ export const ES_MESSAGES = {
   'progress.cannotBeUndoneWithGallery':
     'Esto no se puede deshacer, y también quita las fotografías de tu galería.',
   'a11y.skipToContent': 'Saltar a la lección',
+  'offline.storedCopy':
+    'Estás sin conexión. Esta es la copia guardada en tu dispositivo la última vez que la abriste.',
 } as const satisfies MessageCatalogue;

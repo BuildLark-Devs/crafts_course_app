@@ -311,11 +311,11 @@ holds no forbidden pattern, that `clearAllProgress` does not name the cache, and
 renders only after mount. **Everything it does is quickstart §3, §4 and §5.** Say so in the code
 rather than writing a test that appears to cover it.
 
-- [ ] T071 [US4] Add `offline.storedCopy` to `MESSAGE_KEYS` and both catalogues, 108 → **109**.
-- [ ] T072 [US4] Record in `keys.ts` that there is deliberately **no key for a lesson never visited**:
+- [X] T071 [US4] Add `offline.storedCopy` to `MESSAGE_KEYS` and both catalogues, 108 → **109**.
+- [X] T072 [US4] Record in `keys.ts` that there is deliberately **no key for a lesson never visited**:
   with no connection and no stored copy there is no page on which to render one, and the browser's own
   failure is what a learner sees. **Quickstart §4 judges whether that is acceptable.**
-- [ ] T073 [US4] Create `public/sw.js`, scope `/`. Constraints, quoted from data-model.md:
+- [X] T073 [US4] Create `public/sw.js`, scope `/`. Constraints, quoted from data-model.md:
 
   | Property | Value |
   | --- | --- |
@@ -326,43 +326,43 @@ rather than writing a test that appears to cover it.
   | Ceiling | **none** — the course is finite at 6.63 MB in both locales |
   | Cleared by the reset | **no** (FR-025a) |
 
-- [ ] T074 [US4] **A response that is not successful MUST NOT be written.** A stored error page would
+- [X] T074 [US4] **A response that is not successful MUST NOT be written.** A stored error page would
   be served by the fallback forever. Put the reason in the worker itself.
-- [ ] T075 [US4] Record in the worker why network-first and not cache-first: **three lessons declare
+- [X] T075 [US4] Record in the worker why network-first and not cache-first: **three lessons declare
   hazards, the precaution precedes the instruction by design since spec 004 and is checked at four
   separate points including byte offsets in built pages, and a corrected precaution reaching a learner
   a day late defeats all four.** It costs a faster first paint, always.
-- [ ] T076 [US4] The worker must contain no storage-key identifier, no absolute URL to any host but
+- [X] T076 [US4] The worker must contain no storage-key identifier, no absolute URL to any host but
   its own origin, and no means of sending anything anywhere.
-- [ ] T077 [US4] Create `src/ui/ServiceWorkerRegistration.tsx`, a client component that registers
+- [X] T077 [US4] Create `src/ui/ServiceWorkerRegistration.tsx`, a client component that registers
   **only after mount**, so a learner without scripts is unaffected — and because `src/app` runs at
   build time where no learner exists, which specs 009, 010 and 011 each proved by building it.
-- [ ] T078 [US4] Create `src/ui/OfflineNotice.tsx`, a client component taking the **resolved sentence
+- [X] T078 [US4] Create `src/ui/OfflineNotice.tsx`, a client component taking the **resolved sentence
   as a plain value**. `Messages` holds functions and cannot cross the boundary (spec 004).
-- [ ] T079 [US4] Render both from the two root layouts.
-- [ ] T080 [US4] Create `tests/built/offline.test.ts` asserting: `out/sw.js` exists; it holds no
+- [X] T079 [US4] Render both from the two root layouts.
+- [X] T080 [US4] Create `tests/built/offline.test.ts` asserting: `out/sw.js` exists; it holds no
   forbidden pattern; `clearAllProgress` does not name the cache; and **the registration's markup is
   absent from the built bytes**, scoped to its own region **by CSS-module class suffix**, because
   Next.js hashes the name. Record that a page-wide assertion would be hostage to whatever the layout
   adds next and would be loosened by whoever hit it — spec 010 and spec 011 each proved that.
-- [ ] T081 [US4] Prove T080's after-mount assertion **load-bearing**: render the registration the
+- [X] T081 [US4] Prove T080's after-mount assertion **load-bearing**: render the registration the
   ordinary way, run `npm run check:built`, confirm the failure names it, and put the after-mount
   rendering back. Report what it printed.
-- [ ] T082 [US4] **Refusal 7** — invert the worker to cache-first. The built test must fail **naming
+- [X] T082 [US4] **Refusal 7** — invert the worker to cache-first. The built test must fail **naming
   the order**. Restore; report.
-- [ ] T083 [US4] **Refusal 8** — write a response that is not successful. The test must fail. Restore;
+- [X] T083 [US4] **Refusal 8** — write a response that is not successful. The test must fail. Restore;
   report.
-- [ ] T084 [US4] **Refusal 5, now for real** — add a second `fetch(` to `public/sw.js`. The file check
+- [X] T084 [US4] **Refusal 5, now for real** — add a second `fetch(` to `public/sw.js`. The file check
   passes; the **count check must fail**. Restore; report both halves.
-- [ ] T085 [US4] Confirm `clearAllProgress` does **not** name the cache and that neither confirmation
+- [X] T085 [US4] Confirm `clearAllProgress` does **not** name the cache and that neither confirmation
   sentence claims the stored lessons are removed. FR-025a: a stored lesson is the course's content,
   not the learner's — spec 011 put the photographs in the reset because they cannot be retaken.
-- [ ] T086 [US4] Update `tests/unit/player-surface.test.ts`: 17 → **20**, adding `OfflineNotice` and
+- [X] T086 [US4] Update `tests/unit/player-surface.test.ts`: 17 → **20**, adding `OfflineNotice` and
   `ServiceWorkerRegistration`. Alphabetical position. This is the **second and last** time this list
   changes in this spec.
-- [ ] T087 [US4] Confirm `tests/unit/progress-store.test.ts` and `tests/unit/gallery-store.test.ts`
+- [X] T087 [US4] Confirm `tests/unit/progress-store.test.ts` and `tests/unit/gallery-store.test.ts`
   still pass untouched.
-- [ ] T088 Run both gates. Commit phase 6.
+- [X] T088 Run both gates. Commit phase 6.
 
 ---
 

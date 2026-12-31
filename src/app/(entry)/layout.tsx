@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import { catalogueFor } from '../../content/messages/index';
 import { createMessages, DEFAULT_LOCALE, localeOf } from '../../core/index';
-import { SkipLink } from '../../ui/index';
+import { ServiceWorkerRegistration, SkipLink } from '../../ui/index';
 
 /**
  * The root layout for the one address that states no locale.
@@ -29,6 +29,7 @@ export default function EntryLayout({
             'a11y.skipToContent',
           )}
         />
+        <ServiceWorkerRegistration />
         {children}
       </body>
     </html>

@@ -24,3 +24,13 @@
 .skipLink:focus {
   left: 0;
 }
+
+/* The stored-copy notice. Quiet: it states a fact, it does not warn. */
+.offlineNotice {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+  color: var(--quiet);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
