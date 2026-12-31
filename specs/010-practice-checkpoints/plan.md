@@ -268,3 +268,31 @@ recorded here.
   checkpoint page sets it. Every gate was green. `CheckpointView` now reads `canStore()` and renders
   `storage.cannotSave` itself, and `tests/unit/checkpoint-view.test.tsx` fails when that line is
   reverted.
+
+
+## The eighteen success criteria, and where each was settled
+
+| # | Settled by | Evidence |
+| --- | --- | --- |
+| SC-001 | The type, and `R-CHECKPOINT-TOO-LONG` | `Lesson.checkpoint` is required and `questions` is a non-empty tuple; four questions refused, three accepted |
+| SC-002 | `R-QUESTION-STEP-UNKNOWN`, `R-ANSWER-NOT-AN-OPTION` | Both broken against the real content; messages recorded in the phase 2 commit |
+| SC-003 | The type, and `R-EMPTY-TEXT` | `reason` is required on every option; a blank Spanish half fires per locale, naming the field |
+| SC-004 | `tests/unit/checkpoint-view.test.tsx`, and §2 by hand | A wrong choice shows its own reason **and** the answer's, confirmed in the browser |
+| SC-005 | `tests/unit/checkpoint-questions.test.ts`, §2 by hand | No new key's value contains a digit; four changes of mind left one feedback region with no digit in it. **What it cannot see** is a wording that implies a verdict without arithmetic — T106, the maintainer's |
+| SC-006 | `tests/built/checkpoint-pages.test.ts` | A `<details>` per question, every prompt, label and reason in the built bytes of both locales |
+| SC-007 | `tests/unit/checkpoint-gating.test.ts`, built page counts | Nothing is gated; forty-eight step pages per locale, unchanged |
+| SC-008 | The route, and the built test's path assertions | Pre-rendered per locale per lesson; no `checkpoint` inside a `step` segment |
+| SC-009 | `tests/unit/progress-store.test.ts`, untouched | 49 tests pass with an empty diff after every phase |
+| SC-009a | `tests/unit/checkpoint-view.test.tsx`, §5 by hand | One mark after a reload, on the question answered correctly, and none on the one answered wrongly |
+| SC-009b | `tests/unit/checkpoint-answers.test.ts`, §5 by hand | The stored bytes were `{"lessons":{"fondant-conditioning":["ready-to-roll"]}}` |
+| SC-009c | `tests/unit/checkpoint-answers.test.ts`, §5 by hand | Two tabs' answers merged to `["how-much-cornstarch","which-is-ready"]` |
+| SC-009d | `tests/unit/checkpoint-answers.test.ts`, §6 by hand | Both keys gone through the real controls, locale untouched |
+| SC-010 | `tests/types/unrepresentable.ts` | Five `@ts-expect-error` assertions; two of them caught a misplacement on the way in |
+| SC-011 | `src/core/validation/rules/checkpoints.ts` | Five rules, each broken on purpose, each naming the lesson, the question and the value |
+| SC-012 | The ledger and `imagery:check` | Twelve `delivered` entries, $0.12 incurred against $0.12 quoted, no budget file edited |
+| SC-013 | **A person.** Approved by the maintainer on 2026-12-31 | No gate can do it; the aspect-ratio assertion says so in its own words |
+| SC-014 | Measured above | Both gates exit 0; `package.json` untouched |
+
+Two remain the maintainer's and are not claimed here: **SC-005's wording half** and **SC-013's
+framing half**, which are T106 and T105 of the task list. T105 was answered on 2026-12-31; T106 is
+the review of this pull request.
