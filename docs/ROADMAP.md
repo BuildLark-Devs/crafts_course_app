@@ -206,6 +206,36 @@ being added now beyond what the designs always cost.
 
 ---
 
+### 014 · Interface and momentum
+
+**Goal** The course looks like something a person wants to open, and somebody who starts a lesson
+comes back to finish the course.
+**Scope** A minimalist interface with persistent navigation across all eight routes, and a
+methodology that works against abandonment. What the navigation carries, where the personal gallery
+lives and how a milestone stops being shown are that specification's to decide.
+**Depends on** 004, 007, 009, 010, 011, 012.
+**Imagery** 0 images · $0.00. The interface is built in code and nothing here is generated. Zero is
+a **declared figure, not an omission**: a later wish for an illustration is a budget raise needing
+the maintainer's explicit yes
+**Status** planned.
+
+**Why this entry exists, and why it was not planned from the start.** Every specification to 013
+added capability — a player, progress, templates, a library, checkpoints, a project, hardening,
+content — and each one dressed its own addition in the plainest markup that would carry it. That
+was the right order: an interface over a course with six designs would have been an interface over
+almost nothing. At nineteen lessons and forty-five designs the course has the opposite problem.
+There is **no persistent navigation anywhere in the application**, so forty-five designs sit behind
+a single link in the body text of one page, and the entire motivation layer is one sentence
+reporting a count.
+
+**And this entry costs nothing to produce, which is itself the finding.** The maintainer offered to
+pay for generated pictures of the proposed interface. Generated pictures of an interface render
+illegible text, so they cannot show navigation honestly — and since the interface is built in code
+anyway, the truthful mockup is a photograph of that code. Five screens were built and approved on
+2026-12-31 for **$0.00**, and what was approved is what gets built rather than an impression of it.
+
+---
+
 ## Imagery budget for the whole roadmap
 
 <!-- BUDGET TABLE: checked against imagery/budgets.json. Do not reformat. -->
@@ -224,6 +254,7 @@ being added now beyond what the designs always cost.
 | 011 · Final project | 5 | $0.05 |
 | 012 · Hardening | 0 | $0.00 |
 | 013 · Design catalogue growth | 182 | $1.82 |
+| 014 · Interface and momentum | 0 | $0.00 |
 | **Total** | **283** | **$2.83** |
 <!-- END BUDGET TABLE -->
 
