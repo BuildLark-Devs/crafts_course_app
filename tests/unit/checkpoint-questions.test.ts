@@ -125,28 +125,56 @@ describe('FR-022: no safety caution re-worded, and what that check can see today
     expect(added.filter((key) => /hazard|safety|choking|edible/i.test(key))).toEqual([]);
   });
 
-  it('names no hazardous step today, so the content half of FR-022 examines nothing', () => {
+  it('never lets a question that names a hazardous step reproduce its precaution', () => {
     /*
-     * **This assertion is honest about being vacuous, which is the point of writing it.**
+     * **This assertion was vacuous BY DESIGN until spec 013, and said so in its own body.** It read
+     * `expect(hazardous).toEqual([])`, and its comment promised that the count would fail "the day a
+     * question names a hazardous step, which is when somebody must look at FR-022 properly".
      *
-     * Three lessons declare a hazard — the blade in fondant-conditioning step 5 and
-     * cutting-cleanly step 4, the heat in cold-porcelain-making steps 3 and 5 — and not one of the
-     * twelve questions names any of them. So there is no question whose text could restate a
-     * precaution differently, and a check that walked the questions looking for one would pass
-     * while reading nothing.
+     * That day is spec 013. Five of its thirteen lessons declare a blade or wire, and questions in
+     * cut-letters-and-numbers and bows-and-bands name steps that carry one. So the obligation is
+     * checked instead of deferred: a precaution is not a quiz, and a learner must meet ONE sentence
+     * about a blade — in the step, before the instruction — and never a second version of it in a
+     * check.
      *
-     * Recorded rather than dressed up as coverage. It is the state three earlier checks in this
-     * repository passed in for whole specifications. The count below fails the day a question names
-     * a hazardous step, which is when somebody must look at FR-022 properly.
+     * **What this can establish and what it cannot.** It can see whether an option REPRODUCES the
+     * precaution's words, which is the failure a careless author actually commits: copying the
+     * sentence across so the question "covers safety". It cannot see a paraphrase, and nothing in
+     * this repository can. That limitation is a row in the plan's honest table and is not dressed
+     * up here as coverage.
      */
     const hazardous = course.units
       .flatMap((unit) => unit.lessons)
       .flatMap((lesson) => {
-        const positions = new Set(
-          lesson.steps.filter((step) => step.hazards.length > 0).map((s) => s.position),
+        const dangerous = lesson.steps.filter((step) => step.hazards.length > 0);
+        const positions = new Set(dangerous.map((step) => step.position));
+        const precautions = dangerous.flatMap((step) =>
+          step.precaution === undefined ? [] : [step.precaution.en, step.precaution.es],
         );
-        return lesson.checkpoint.questions.filter((q) => positions.has(q.step));
+        return lesson.checkpoint.questions
+          .filter((question) => positions.has(question.step))
+          .map((question) => ({ lesson: lesson.id, question, precautions }));
       });
-    expect(hazardous).toEqual([]);
+
+    // Non-empty, or this proves nothing — which is the state it was honestly in until now.
+    expect(hazardous.length).toBeGreaterThan(0);
+
+    for (const { lesson, question, precautions } of hazardous) {
+      for (const option of question.options) {
+        const texts = [
+          option.label.en,
+          option.label.es,
+          option.reason.en,
+          option.reason.es,
+        ];
+        for (const text of texts) {
+          for (const precaution of precautions) {
+            expect(text, `"${question.id}" in lesson "${lesson}"`).not.toContain(
+              precaution,
+            );
+          }
+        }
+      }
+    }
   });
 });

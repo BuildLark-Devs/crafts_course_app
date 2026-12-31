@@ -240,4 +240,139 @@ export const DECORATIONS = [
       },
     },
   },
+  {
+    id: 'fondant-initial',
+    name: { en: 'Cut initial', es: 'Inicial recortada' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['birthday', 'graduation', 'baby-shower'],
+    edible: true,
+    image: {
+      asset: 'fondant-initial-design',
+      alt: {
+        en: 'A single fondant letter cut from firmed paste, its strokes even and its corners square.',
+        es: 'Una letra de fondant recortada en pasta ya firme, con los trazos parejos y las esquinas en ángulo.',
+      },
+    },
+  },
+  {
+    id: 'fondant-number',
+    name: { en: 'Cut number', es: 'Número recortado' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['birthday', 'graduation'],
+    edible: true,
+    image: {
+      asset: 'fondant-number-design',
+      alt: {
+        en: 'A single fondant number cut from firmed paste, its strokes the same width throughout.',
+        es: 'Un número de fondant recortado en pasta ya firme, con los trazos del mismo grosor en todo su recorrido.',
+      },
+    },
+  },
+  {
+    id: 'fondant-name-plaque',
+    name: { en: 'Name plaque', es: 'Cartel con nombre' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['birthday', 'graduation', 'christening', 'baby-shower'],
+    edible: true,
+    image: {
+      asset: 'fondant-name-plaque-design',
+      alt: {
+        en: 'A rectangular fondant plaque with square corners and a shallow border pressed in just inside its edge.',
+        es: 'Un cartel rectangular de fondant con las esquinas en ángulo y un filete suave marcado justo por dentro del borde.',
+      },
+    },
+  },
+  {
+    id: 'fondant-mortarboard',
+    name: { en: 'Mortarboard cap', es: 'Birrete' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'gel-colour'],
+    occasions: ['graduation'],
+    edible: true,
+    image: {
+      asset: 'fondant-mortarboard-design',
+      alt: {
+        en: 'A fondant mortarboard standing square, its flat top level and the dome hidden beneath it.',
+        es: 'Un birrete de fondant aplomado, con la tapa plana nivelada y la media esfera escondida debajo.',
+      },
+    },
+  },
+  {
+    id: 'fondant-diploma-scroll',
+    name: { en: 'Diploma scroll', es: 'Diploma enrollado' },
+    craft: 'fondant',
+    materials: ['fondant-paste'],
+    occasions: ['graduation'],
+    edible: true,
+    image: {
+      asset: 'fondant-diploma-scroll-design',
+      alt: {
+        en: 'A fondant scroll rolled from both ends, the two rolls meeting in the middle.',
+        es: 'Un diploma de fondant enrollado desde los dos extremos, con los dos rollos juntándose en el centro.',
+      },
+    },
+  },
+  {
+    id: 'fondant-tassel',
+    name: { en: 'Tassel', es: 'Borla' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'gel-colour'],
+    occasions: ['graduation'],
+    edible: true,
+    image: {
+      asset: 'fondant-tassel-design',
+      alt: {
+        en: 'A fondant tassel bound at the top, its threads hanging loose and even below the binding.',
+        es: 'Una borla de fondant atada por arriba, con los hilos cayendo sueltos y parejos por debajo del atado.',
+      },
+    },
+  },
+  {
+    id: 'fondant-flat-bow',
+    name: { en: 'Flat bow', es: 'Lazo plano' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['birthday', 'baby-shower', 'graduation'],
+    edible: true,
+    image: {
+      asset: 'fondant-flat-bow-design',
+      alt: {
+        en: 'A flat fondant bow with two loops and two short tails, a narrow band wrapped across its middle.',
+        es: 'Un lazo plano de fondant con dos lazadas y dos cabos cortos, con una cinta estrecha cruzada por el centro.',
+      },
+    },
+  },
+  {
+    id: 'fondant-looped-bow',
+    name: { en: 'Looped bow', es: 'Lazo de lazadas' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['wedding', 'baby-shower'],
+    edible: true,
+    image: {
+      asset: 'fondant-looped-bow-design',
+      alt: {
+        en: 'A fondant bow whose loops stand out in a ring around a filled centre, each loop holding its opening.',
+        es: 'Un lazo de fondant con las lazadas abiertas en corona alrededor de un centro relleno, cada una manteniendo su hueco.',
+      },
+    },
+  },
+  {
+    id: 'fondant-ribbon-band',
+    name: { en: 'Ribbon band', es: 'Cinta de borde' },
+    craft: 'fondant',
+    materials: ['fondant-paste', 'cornstarch'],
+    occasions: ['wedding', 'birthday', 'graduation'],
+    edible: true,
+    image: {
+      asset: 'fondant-ribbon-band-design',
+      alt: {
+        en: 'A fondant ribbon band laid in a shallow curve, both of its cut edges still crisp and straight.',
+        es: 'Una cinta de fondant colocada en curva suave, con los dos bordes cortados aún nítidos y rectos.',
+      },
+    },
+  },
 ] as const satisfies readonly AuthoredDecoration[];

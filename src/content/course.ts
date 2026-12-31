@@ -1,10 +1,13 @@
 import type { AuthoredCourse } from './authoring';
 import { basicShapes } from './course/basic-shapes';
+import { bowsAndBands } from './course/bows-and-bands';
 import { coldPorcelainMaking } from './course/cold-porcelain-making';
 import { colourBasics } from './course/colour-basics';
+import { cutLettersAndNumbers } from './course/cut-letters-and-numbers';
 import { cuttingCleanly } from './course/cutting-cleanly';
 import { fivePetalBlossoms } from './course/five-petal-blossoms';
 import { fondantConditioning } from './course/fondant-conditioning';
+import { graduationSet } from './course/graduation-set';
 import { leavesAndTendrils } from './course/leaves-and-tendrils';
 import { rolledRose } from './course/rolled-rose';
 import { simpleFigure } from './course/simple-figure';
@@ -64,6 +67,19 @@ export const course: AuthoredCourse = {
       },
       difficulty: 'beginner',
       lessons: [rolledRose, fivePetalBlossoms, leavesAndTendrils],
+    },
+    {
+      id: 'letters-bows-and-signs',
+      title: {
+        en: 'Letters, bows and small signs',
+        es: 'Letras, lazos y carteles',
+      },
+      summary: {
+        en: 'Letters and numbers cut from firmed paste, a graduation set, and bows whose loops stay open.',
+        es: 'Letras y números recortados en pasta firme, un juego de graduación y lazos con las lazadas abiertas.',
+      },
+      difficulty: 'beginner',
+      lessons: [cutLettersAndNumbers, graduationSet, bowsAndBands],
     },
   ],
   finalProject: {

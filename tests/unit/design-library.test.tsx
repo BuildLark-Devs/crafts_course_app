@@ -107,6 +107,7 @@ describe('every entry states all six facts', () => {
     expect(withSheet.map((card) => card.id).sort()).toEqual([
       'fondant-cut-flower',
       'fondant-disc',
+      'fondant-initial',
       'fondant-shape-set',
       'porcelain-disc',
     ]);

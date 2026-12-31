@@ -193,9 +193,9 @@ Also the one printable sheet.
 **Independent test**: filter the library by graduation and find six designs; print the letter sheet
 and cut an initial to size.
 
-- [ ] T034 [US1] Generate unit 3's **42** pictures; record cost and discards.
-- [ ] T035 [US1] Declare origins and regenerate the manifest.
-- [ ] T036 [US1] Add unit 3's nine decorations verbatim from data-model.md §3: `fondant-initial`
+- [X] T034 [US1] Generate unit 3's **42** pictures; record cost and discards.
+- [X] T035 [US1] Declare origins and regenerate the manifest.
+- [X] T036 [US1] Add unit 3's nine decorations verbatim from data-model.md §3: `fondant-initial`
   (Cut initial / Inicial recortada, L4 step 4, B G S), `fondant-number` (Cut number / Número
   recortado, L4 step 6, B G), `fondant-name-plaque` (Name plaque / Cartel con nombre, L4 step 8,
   B G C S), `fondant-mortarboard` (Mortarboard cap / Birrete, L5 step 5, G),
@@ -203,44 +203,44 @@ and cut an initial to size.
   (Tassel / Borla, L5 step 8, G), `fondant-flat-bow` (Flat bow / Lazo plano, L6 step 4, B S G),
   `fondant-looped-bow` (Looped bow / Lazo de lazadas, L6 step 6, W S), `fondant-ribbon-band` (Ribbon
   band / Cinta de borde, L6 step 8, W B G) — all edible, all fondant.
-- [ ] T036a [US1] Add `scissors` (Scissors / Tijeras) to `src/content/catalogue/items.ts`, in this
+- [X] T036a [US1] Add `scissors` (Scissors / Tijeras) to `src/content/catalogue/items.ts`, in this
   commit and not earlier — deviation 5. L5 uses it here and L10 uses it again in phase 7.
-- [ ] T037 [P] [US3] Write `src/content/course/cut-letters-and-numbers.ts`: fondant, **beginner**, 30
+- [X] T037 [P] [US3] Write `src/content/course/cut-letters-and-numbers.ts`: fondant, **beginner**, 30
   minutes, **hazard `blade`** on the cutting steps, each carrying its `precaution` **in both
   languages**, tools rolling-pin, craft-knife, palette-knife, smoother; eight steps; its three pieces;
   `templates: ['fondant-letter-template']`; comparison **a letter cut while soft, so the strokes
   spread**.
-- [ ] T038 [P] [US3] Write `src/content/course/graduation-set.ts`: fondant, **intermediate**, 40
+- [X] T038 [P] [US3] Write `src/content/course/graduation-set.ts`: fondant, **intermediate**, 40
   minutes, **hazard `blade`**, tools rolling-pin, craft-knife, scissors, small-brush; eight steps; its
   three pieces; comparison **a mortarboard pressed down, so the square bows**.
-- [ ] T039 [P] [US3] Write `src/content/course/bows-and-bands.ts`: fondant, **intermediate**, 35
+- [X] T039 [P] [US3] Write `src/content/course/bows-and-bands.ts`: fondant, **intermediate**, 35
   minutes, **hazard `blade`**, tools rolling-pin, craft-knife, toothpick, smoother; eight steps; its
   three pieces; comparison **a bow tied before the loops dried, so it sags flat**.
-- [ ] T040 [US1] Draw `public/assets/line-art/letter-template.svg` under spec 008's rules, which are
+- [X] T040 [US1] Draw `public/assets/line-art/letter-template.svg` under spec 008's rules, which are
   not negotiable here: **one user unit is one millimetre**, so the file declares `width="124mm"`,
   `height="160mm"` and `viewBox="0 0 124 160"` — break any of the three and
   `tests/unit/template-files.test.ts` names the declaration, all three file values and which
   disagreed, in one assertion. The **100 mm measuring square** with its locale-neutral `100 mm` label
   is drawn **into** the file, because composed at print time it would be missing from the copy a
   learner downloads, which FR-035 of spec 008 forbids. The drawing stays inside **184 × 254 mm**.
-- [ ] T041 [US1] Add `fondant-letter-template` to `src/content/catalogue/templates.ts`: kind
+- [X] T041 [US1] Add `fondant-letter-template` to `src/content/catalogue/templates.ts`: kind
   `outline`, decoration `fondant-initial`, 124 × 160 mm, asset `letter-template`; and declare its
   origin in `imagery/origins.json` as **`drawn`**, which `R-TEMPLATE-NOT-DRAWN` requires and which is
   also why it costs nothing.
-- [ ] T042 [US1] Add the case for the new sheet to `tests/unit/template-files.test.ts`. **This is the
+- [X] T042 [US1] Add the case for the new sheet to `tests/unit/template-files.test.ts`. **This is the
   only non-empty diff among the eleven protected tests**, and it is deviation 2 in plan.md rather than
   an oversight.
-- [ ] T043 [US3] **Refusal 8 (C4)** — remove the `precaution` from one of L4's blade steps. Confirm
+- [X] T043 [US3] **Refusal 8 (C4)** — remove the `precaution` from one of L4's blade steps. Confirm
   it is a **compile error**, not a diagnostic: `HazardousStep` requires it. Report the message,
   restore.
-- [ ] T044 [US3] **Refusal 9 (C4)** — blank the Spanish half of one precaution.
+- [X] T044 [US3] **Refusal 9 (C4)** — blank the Spanish half of one precaution.
   `R-HAZARD-NO-PRECAUTION` must fire **for `es`** and name the step. A Spanish reader must never meet
   an English warning before a blade. Report, restore.
-- [ ] T045 [US1] Add unit 3 to `src/content/course.ts`: `letters-bows-and-signs`, "Letters, bows and
+- [X] T045 [US1] Add unit 3 to `src/content/course.ts`: `letters-bows-and-signs`, "Letters, bows and
   small signs" / "Letras, lazos y carteles", **beginner**.
-- [ ] T046 [US1] Run `npm run check`; exit 0.
-- [ ] T047 [US1] Run `npm run check:built`; exit 0.
-- [ ] T048 [US1] Commit phase 5 as one commit.
+- [X] T046 [US1] Run `npm run check`; exit 0.
+- [X] T047 [US1] Run `npm run check:built`; exit 0.
+- [X] T048 [US1] Commit phase 5 as one commit.
 
 ---
 

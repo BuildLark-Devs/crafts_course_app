@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124mm" height="160mm" viewBox="0 0 124 160">
+  <title>Size guide for cut letters, numbers and a name plaque</title>
+  <!-- The measuring reference. 100 user units, which this viewBox makes 100 mm on paper. The label
+       is a unit symbol and no word, because one file serves both locales. -->
+  <g fill="none" stroke="#000" stroke-width="0.4">
+    <rect x="12" y="12" width="100" height="100" />
+  </g>
+  <text x="12" y="122" font-family="sans-serif" font-size="5" fill="#000">100 mm</text>
+  <!-- A size guide and not an outline, because one outline carries one letter and a learner's
+       initial is their own. What every letter and number needs is the height to cut to and the
+       stroke width that still holds together: both are held against a piece, never cut around. -->
+  <g fill="none" stroke="#000" stroke-width="0.6">
+    <!-- Letter height, 40 mm. -->
+    <rect x="22" y="32" width="28" height="40" />
+    <!-- Stroke width, 4 mm, drawn the same height so the two can be compared at a glance. -->
+    <rect x="66" y="32" width="4" height="40" />
+    <!-- The plaque, 70 by 26 mm, with its border 4 mm inside the edge. -->
+    <rect x="12" y="130" width="70" height="26" />
+    <rect x="16" y="134" width="62" height="18" />
+  </g>
+</svg>
