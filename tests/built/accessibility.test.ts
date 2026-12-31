@@ -172,6 +172,51 @@ describe('no page skips a heading level', () => {
   });
 });
 
+describe('photographs are deferred where a learner scrolls, and nowhere else', () => {
+  it('defers on the designs page and the project page, in both locales', () => {
+    const scrolling = pages.filter(
+      (page) => page.endsWith('/designs.html') || page.endsWith('/project.html'),
+    );
+
+    // The guard before the property. Without it this passes by examining nothing.
+    expect(scrolling.length, 'neither page kind was built').toBeGreaterThanOrEqual(4);
+
+    const eager = scrolling.filter(
+      (page) => !readFileSync(page, 'utf8').includes('loading="lazy"'),
+    );
+    expect(eager, eager.join(', ')).toEqual([]);
+  });
+
+  it('never defers a lesson step, because that picture is why the page exists', () => {
+    const steps = pages.filter((page) => /\/step\/\d+\.html$/.test(page));
+    expect(steps.length, 'no step page was built').toBeGreaterThan(90);
+
+    const deferred = steps.filter((page) =>
+      readFileSync(page, 'utf8').includes('loading="lazy"'),
+    );
+    expect(
+      deferred,
+      deferred.length === 0
+        ? ''
+        : `these step pages defer their one photograph: ${deferred.join(', ')}`,
+    ).toEqual([]);
+  });
+
+  it('keeps explicit dimensions on every image everywhere', () => {
+    // FR-018. Dimensions and deferral are INDEPENDENT: dimensions stop the layout moving as a
+    // picture arrives, which is what spec 004 protected; deferral only delays the request. If lazy
+    // loading had cost the dimensions, this is where it would show.
+    const offenders: string[] = [];
+    for (const page of pages) {
+      for (const tag of readFileSync(page, 'utf8').match(/<img\b[^>]*>/g) ?? []) {
+        if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag))
+          offenders.push(`${page}: ${tag.slice(0, 70)}`);
+      }
+    }
+    expect(offenders, offenders.slice(0, 3).join('; ')).toEqual([]);
+  });
+});
+
 describe('every locale is built', () => {
   it('has pages in both', () => {
     for (const locale of LOCALES) {

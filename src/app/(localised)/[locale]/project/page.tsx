@@ -62,6 +62,7 @@ export default async function ProjectPage({
               <img
                 alt={produced.image.alt}
                 height={produced.image.height}
+                loading="lazy"
                 src={produced.image.src}
                 width={produced.image.width}
               />
@@ -79,6 +80,7 @@ export default async function ProjectPage({
               <img
                 alt={example.image.alt}
                 height={example.image.height}
+                loading="lazy"
                 src={example.image.src}
                 width={example.image.width}
               />

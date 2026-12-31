@@ -370,18 +370,18 @@ rather than writing a test that appears to cover it.
 
 **User story 2.**
 
-- [ ] T089 [US2] Add lazy loading to the photographs on the designs page (six) and the project page
+- [X] T089 [US2] Add lazy loading to the photographs on the designs page (six) and the project page
   (eight), and **to no other page**.
-- [ ] T090 [US2] **A lesson step keeps its one photograph eager.** That picture is why the page
+- [X] T090 [US2] **A lesson step keeps its one photograph eager.** That picture is why the page
   exists.
-- [ ] T091 [US2] Confirm explicit `width` and `height` stay on **every** image. Record that
+- [X] T091 [US2] Confirm explicit `width` and `height` stay on **every** image. Record that
   dimensions and deferral are **independent**: dimensions stop the layout moving, lazy loading defers
   the request, and spec 004 protected the first while saying nothing of the second.
-- [ ] T092 [US2] Extend `tests/built/accessibility.test.ts` to assert the attribute is on those two
+- [X] T092 [US2] Extend `tests/built/accessibility.test.ts` to assert the attribute is on those two
   page kinds and **not** on a step page, in both locales.
-- [ ] T093 [US2] Confirm `tests/built/precaution-order.test.ts` and `tests/unit/template-files.test.ts`
+- [X] T093 [US2] Confirm `tests/built/precaution-order.test.ts` and `tests/unit/template-files.test.ts`
   still pass untouched.
-- [ ] T094 Run both gates. Commit phase 7.
+- [X] T094 Run both gates. Commit phase 7.
 
 ---
 
