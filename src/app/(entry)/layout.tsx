@@ -1,7 +1,9 @@
 import '../global.css';
 import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
-import { DEFAULT_LOCALE, localeOf } from '../../core/index';
+import { catalogueFor } from '../../content/messages/index';
+import { createMessages, DEFAULT_LOCALE, localeOf } from '../../core/index';
+import { ServiceWorkerRegistration, SkipLink } from '../../ui/index';
 
 /**
  * The root layout for the one address that states no locale.
@@ -21,7 +23,15 @@ export default function EntryLayout({
 }: Readonly<{ children: ReactNode }>): ReactElement {
   return (
     <html lang={localeOf(DEFAULT_LOCALE).documentLanguage}>
-      <body>{children}</body>
+      <body>
+        <SkipLink
+          label={createMessages(DEFAULT_LOCALE, catalogueFor(DEFAULT_LOCALE)).t(
+            'a11y.skipToContent',
+          )}
+        />
+        <ServiceWorkerRegistration />
+        {children}
+      </body>
     </html>
   );
 }

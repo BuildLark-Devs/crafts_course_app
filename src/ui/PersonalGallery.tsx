@@ -186,7 +186,7 @@ export function PersonalGallery({ strings }: PersonalGalleryProps): ReactElement
           </label>
 
           {refusalSentence === undefined ? null : (
-            <p className={styles.refusal} role="status">
+            <p className={styles.refusal} role="status" aria-live="polite">
               {refusalSentence}
             </p>
           )}

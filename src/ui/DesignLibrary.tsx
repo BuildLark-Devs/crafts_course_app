@@ -204,14 +204,32 @@ export function DesignLibrary({
           {shown.map((design) => (
             <li className={styles.card} key={design.id}>
               {/* Width and height from the manifest, so a picture cannot move the text as it loads. */}
+              {/*
+               * Deferred. This page carries six photographs and a learner scrolls to most of them.
+               * An image already in view still loads at once, so the first card costs nothing.
+               *
+               * width and height STAY, and the two are independent: dimensions stop the layout
+               * moving as a picture arrives, which is what spec 004 protected and said nothing
+               * about deferral. A lesson step keeps its one photograph eager, because that picture
+               * is why the page exists.
+               */}
               <img
                 alt={design.imageAlt}
                 className={styles.picture}
                 height={design.imageHeight}
+                loading="lazy"
                 src={design.imageSrc}
                 width={design.imageWidth}
               />
-              <h3 className={styles.name}>{design.name}</h3>
+              {/*
+               * h2, not h3. The designs page went h1 then h3 with no h2 between, which is WCAG
+               * 1.3.1 and the one page in the course that skipped a level — the project page is h1
+               * then five h2, the course page h1 then h2. Nothing depends on this level: it carries
+               * no id and no aria-labelledby points at it. TemplateSheet.tsx also renders an h3 and
+               * is CORRECT and untouched: it sits beneath an h2 on a lesson page and its id is what
+               * spec 009's aria-labelledby relies on.
+               */}
+              <h2 className={styles.name}>{design.name}</h2>
               {made.has(design.id) ? (
                 <p className={styles.made}>{design.madeLabel}</p>
               ) : null}

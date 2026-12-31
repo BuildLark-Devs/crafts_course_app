@@ -111,7 +111,7 @@ export default async function StepPage({
   );
 
   return (
-    <main>
+    <main id="main-content">
       <h1>{localise(lesson.title, locale)}</h1>
       {/*
         The view is handed the blocks the engine ordered. This page does not know that a precaution

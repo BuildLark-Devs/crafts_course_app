@@ -40,7 +40,7 @@ export default async function LocalisedHomePage({
   const catalogue = catalogueFor(locale);
 
   return (
-    <main>
+    <main id="main-content">
       <h1>{localise(course.title, locale)}</h1>
       <p>{localise(course.description, locale)}</p>
       {/*

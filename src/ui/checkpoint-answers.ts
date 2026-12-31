@@ -1,5 +1,7 @@
 import type { CheckpointAnswers } from '../engine/index';
 import { mergeAnswers } from '../engine/index';
+import { storage } from './storage';
+import type { StorageKey } from './storage-keys';
 
 /**
  * Which checkpoint questions a learner has answered correctly, kept on their device and sent
@@ -24,22 +26,11 @@ import { mergeAnswers } from '../engine/index';
  */
 
 /** The only key this version writes. */
-const KEY = 'crafts-course.checkpoints.v1';
+const KEY: StorageKey = 'crafts-course.checkpoints.v1';
 
 /**
  * A copy of spec 007's four lines, for the reason given above.
- *
- * Some browsers throw on the property itself when storage is blocked, which is why this is a `try`
- * around a property read and not around a method call.
  */
-function storage(): Storage | undefined {
-  try {
-    return globalThis.localStorage ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 /**
  * Whether this device can store anything at all.
  *

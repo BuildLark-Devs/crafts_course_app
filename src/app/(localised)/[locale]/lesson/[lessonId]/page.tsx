@@ -102,7 +102,7 @@ export default async function LessonPage({
   });
 
   return (
-    <main>
+    <main id="main-content">
       <h1>{localise(lesson.title, locale)}</h1>
       {/* How much of this lesson is done, before the controls that resume or start it (FR-014). */}
       <ProgressSummary

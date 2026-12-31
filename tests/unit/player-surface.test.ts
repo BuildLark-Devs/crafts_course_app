@@ -42,6 +42,7 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      'OfflineNotice',
       // Spec 011. The learner's own photographs, kept on their device. It earns its place because
       // every control it carries renders only after mount: a file input, a caption field and a remove
       // button are exactly the controls specs 009 and 010 refused to put in the built bytes, and the
@@ -58,6 +59,8 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // renders a step's text, and nothing here writes to any record.
       'ProjectChecklist',
       'ResumeLink',
+      'ServiceWorkerRegistration',
+      'SkipLink',
       // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
       // they have finished. It must run in the browser because it writes to the learner's device
       // and because the finished state it shows is not knowable when the page is built.

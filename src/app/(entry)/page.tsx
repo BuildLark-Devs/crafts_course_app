@@ -28,7 +28,7 @@ export default function EntryPage() {
   }, []);
 
   return (
-    <main>
+    <main id="main-content">
       {LOCALES.map((locale) => {
         const messages = createMessages(locale.code, catalogueFor(locale.code));
         return (

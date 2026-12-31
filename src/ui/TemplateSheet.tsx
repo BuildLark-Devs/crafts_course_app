@@ -89,7 +89,16 @@ export function TemplateSheet({
       className={`${styles.sheet} print-sheet`}
       aria-labelledby={`template-${id}`}
     >
-      <h3 id={`template-${id}`}>{name}</h3>
+      {/*
+       * h2, not h3 — and the plan said this heading was CORRECT and should be left alone, on the
+       * belief that it sat beneath an h2 on a lesson page. It does not. The built test found six
+       * pages going h1 then h3 with nothing between: the three steps that carry a template, in
+       * both locales. A step with no template has only an h1.
+       *
+       * The id is untouched. Spec 009 relies on it for aria-labelledby and for the fragment the
+       * design library links to; the heading LEVEL is part of neither.
+       */}
+      <h2 id={`template-${id}`}>{name}</h2>
       <p>{use}</p>
 
       {figures.length > 0 ? (
