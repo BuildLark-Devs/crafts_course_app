@@ -180,6 +180,13 @@ export const EN_MESSAGES = {
   'nav.current': 'Current section',
   'workshop.heading': 'My workshop',
   'workshop.intro': 'Everything you have made so far. Nothing here ever goes down.',
+  'momentum.stepsTaken': 'Steps taken',
+  'momentum.lessonsFinished': 'Lessons finished',
+  'momentum.piecesYouCanMake': 'Pieces you can make',
+  'momentum.yourPhotographs': 'Your photographs',
+  'momentum.piecesHeading': 'Pieces you can make',
+  // A beginning, never a reproach (FR-018). Whether it reads that way is quickstart work.
+  'momentum.nothingYet': 'Your first step goes here. Open a lesson and begin.',
   'offline.storedCopy':
     'You are offline. This is the copy saved on your device when you last opened it.',
 } as const satisfies MessageCatalogue;

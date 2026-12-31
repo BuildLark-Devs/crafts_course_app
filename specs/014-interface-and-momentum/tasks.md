@@ -79,8 +79,8 @@ The three records this phase reads, **none of which it writes**:
 | Checkpoint answers | `crafts-course.checkpoints.v1` | the set of questions answered **correctly**, and nothing else | Spec 010 |
 | Personal gallery | `crafts-course.gallery.v1` | the learner's own photographs | Spec 011 |
 
-- [ ] T019 [US3] Write `MomentumPanel` in `src/ui/MomentumPanel.tsx`, a client component taking **plain values only** — spec 004 recorded that `Messages` holds functions and cannot cross the boundary.
-- [ ] T020 [US3] Implement the derivation exactly as data-model.md splits it, with the build-time half resolved in `src/app/` and the browser half read after mount:
+- [X] T019 [US3] Write `MomentumPanel` in `src/ui/MomentumPanel.tsx`, a client component taking **plain values only** — spec 004 recorded that `Messages` holds functions and cannot cross the boundary.
+- [X] T020 [US3] Implement the derivation exactly as data-model.md splits it, with the build-time half resolved in `src/app/` and the browser half read after mount:
 
 | Figure | Build-time half, from `src/app` | Browser half, read after mount |
 | --- | --- | --- |
@@ -92,13 +92,13 @@ The three records this phase reads, **none of which it writes**:
 | Next lesson | the course order, each lesson's name, picture, step count and minutes | the first lesson not finished |
 | A unit reads finished | each unit's lessons | whether every one has `finished: true` |
 
-- [ ] T021 [US3] **No figure may appear in the pre-rendered markup, and an unknown figure renders as NOTHING rather than as zero.** A zero that becomes six is a false statement briefly shown, and on a slow device it is shown for a long time. Spec 012's offline notice is the shape to copy.
-- [ ] T022 [US3] Move `PersonalGallery` from the final project page to the workshop page. **The record does not move**: `crafts-course.gallery.v1` and `tests/unit/gallery-store.test.ts` are untouched, and that distinction is the whole of this task.
-- [ ] T023 [US3] Confirm `/{locale}/project` still exists and still works with the gallery no longer on it. No address breaks; a section moved.
-- [ ] T024 [US3] Confirm `clearAllProgress` still clears the gallery. Spec 011's FR-022 needed an explicit `clearGallery()` line because the key sits outside spec 007's prefix and could never have been reached by the sweep; moving the page changes nothing about that and this task proves it.
-- [ ] T025 [US3] Add `tests/built/momentum-after-mount.test.ts` asserting that no figure is in the built markup, scoped by CSS-module class **suffix** because Next.js hashes the name, with a **counterpart** asserting that something which does render statically appears on many pages — so a change in the hashing convention cannot make the assertion match nothing and prove nothing. Spec 012 recorded that failure mode exactly.
-- [ ] T026 [US3] Update `tests/unit/player-surface.test.ts` for `MomentumPanel`.
-- [ ] T027 [US3] Run both gates, then commit phase 3 as one commit.
+- [X] T021 [US3] **No figure may appear in the pre-rendered markup, and an unknown figure renders as NOTHING rather than as zero.** A zero that becomes six is a false statement briefly shown, and on a slow device it is shown for a long time. Spec 012's offline notice is the shape to copy.
+- [X] T022 [US3] Move `PersonalGallery` from the final project page to the workshop page. **The record does not move**: `crafts-course.gallery.v1` and `tests/unit/gallery-store.test.ts` are untouched, and that distinction is the whole of this task.
+- [X] T023 [US3] Confirm `/{locale}/project` still exists and still works with the gallery no longer on it. No address breaks; a section moved.
+- [X] T024 [US3] Confirm `clearAllProgress` still clears the gallery. Spec 011's FR-022 needed an explicit `clearGallery()` line because the key sits outside spec 007's prefix and could never have been reached by the sweep; moving the page changes nothing about that and this task proves it.
+- [X] T025 [US3] Add `tests/built/momentum-after-mount.test.ts` asserting that no figure is in the built markup, scoped by CSS-module class **suffix** because Next.js hashes the name, with a **counterpart** asserting that something which does render statically appears on many pages — so a change in the hashing convention cannot make the assertion match nothing and prove nothing. Spec 012 recorded that failure mode exactly.
+- [X] T026 [US3] Update `tests/unit/player-surface.test.ts` for `MomentumPanel`.
+- [X] T027 [US3] Run both gates, then commit phase 3 as one commit.
 
 ---
 

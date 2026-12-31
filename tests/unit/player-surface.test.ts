@@ -42,6 +42,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      // Spec 014. The workshop's figures, and the fourth time this project has had to put a
+      // derivation in two places. Its props carry the catalogue's half, resolved at build time;
+      // the learner's half is read after mount, because spec 009 put both in src/app and shipped
+      // a flag that was false for everyone forever.
+      'MomentumPanel',
       'OfflineNotice',
       // Spec 011. The learner's own photographs, kept on their device. It earns its place because
       // every control it carries renders only after mount: a file input, a caption field and a remove

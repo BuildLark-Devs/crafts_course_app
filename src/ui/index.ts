@@ -78,6 +78,13 @@ export { StepNavigation } from './StepNavigation';
 export type { StepViewProps } from './StepView';
 export { OfflineNotice } from './OfflineNotice';
 export { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
+export type {
+  MomentumLabels,
+  MomentumLesson,
+  MomentumPanelProps,
+  MomentumPiece,
+} from './MomentumPanel';
+export { MomentumPanel } from './MomentumPanel';
 export type { NavigationDestination, SiteNavigationProps } from './SiteNavigation';
 export { SiteNavigation } from './SiteNavigation';
 export { SkipLink } from './SkipLink';

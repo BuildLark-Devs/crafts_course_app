@@ -155,6 +155,12 @@ export const ES_MESSAGES = {
   'nav.current': 'Sección actual',
   'workshop.heading': 'Mi taller',
   'workshop.intro': 'Todo lo que has hecho hasta ahora. Nada de esto baja nunca.',
+  'momentum.stepsTaken': 'Pasos dados',
+  'momentum.lessonsFinished': 'Lecciones terminadas',
+  'momentum.piecesYouCanMake': 'Piezas que sabes hacer',
+  'momentum.yourPhotographs': 'Tus fotos',
+  'momentum.piecesHeading': 'Piezas que sabes hacer',
+  'momentum.nothingYet': 'Aquí va tu primer paso. Abre una lección y empieza.',
   'offline.storedCopy':
     'Estás sin conexión. Esta es la copia guardada en tu dispositivo la última vez que la abriste.',
 } as const satisfies MessageCatalogue;

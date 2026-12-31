@@ -2,9 +2,9 @@ import type { ReactElement } from 'react';
 import { catalogue, course } from '../../../../content/index';
 import { catalogueFor } from '../../../../content/messages/index';
 import { createMessages, isLocaleCode, LOCALE_CODES } from '../../../../core/index';
-import { PersonalGallery, ProjectChecklist, SiteNavigation } from '../../../../ui/index';
+import { ProjectChecklist, SiteNavigation } from '../../../../ui/index';
 import { content } from '../../../content';
-import { galleryStrings, projectView } from '../../../final-project';
+import { projectView } from '../../../final-project';
 import styles from '../../../../ui/project.module.css';
 import { navigationDestinations } from '../../../navigation';
 
@@ -99,7 +99,12 @@ export default async function ProjectPage({
           items={view.checklist}
         />
 
-        <PersonalGallery strings={galleryStrings(messages)} />
+        {/*
+          Spec 014 moved the gallery to the workshop, where it is a destination rather than a
+          section one scroll below content about a different thing. THE RECORD DID NOT MOVE:
+          crafts-course.gallery.v1 is spec 011's and its tests pass untouched. This address
+          still exists and still works, so no bookmark broke.
+        */}
       </main>
       {/*
         Rendered here and not in the layout: layouts nest and cannot be removed by a child, so a

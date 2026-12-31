@@ -154,6 +154,13 @@ export const MESSAGE_KEYS = [
   'nav.current',
   'workshop.heading',
   'workshop.intro',
+  // The figures. Each is a label beside a number, never a sentence with a number inside it.
+  'momentum.stepsTaken',
+  'momentum.lessonsFinished',
+  'momentum.piecesYouCanMake',
+  'momentum.yourPhotographs',
+  'momentum.piecesHeading',
+  'momentum.nothingYet',
   'offline.storedCopy',
 ] as const;
 
