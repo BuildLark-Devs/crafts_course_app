@@ -187,6 +187,21 @@ export const EN_MESSAGES = {
   'momentum.piecesHeading': 'Pieces you can make',
   // A beginning, never a reproach (FR-018). Whether it reads that way is quickstart work.
   'momentum.nothingYet': 'Your first step goes here. Open a lesson and begin.',
+  'resume.continueHeading': 'Carry on where you stopped',
+  'resume.continueAction': 'Carry on',
+  'resume.startHeading': 'Start here',
+  'resume.startAction': 'Open this lesson',
+  'resume.finishedHeading': 'You have finished every lesson',
+  'resume.finishedBody': 'The final project is waiting whenever you want it.',
+  'resume.projectAction': 'Open the final project',
+  'resume.stepsLeft.one': '{count} step left',
+  'resume.stepsLeft.other': '{count} steps left',
+  'resume.minutesLeft.one': 'about {count} minute',
+  'resume.minutesLeft.other': 'about {count} minutes',
+  // A permanent quiet state, never a celebration: nothing here is transient, so there is nothing
+  // to remember having shown and no key to clear (FR-021).
+  'unit.finished': 'Finished',
+  'unit.lessonsHeading': 'Lessons in this unit',
   'offline.storedCopy':
     'You are offline. This is the copy saved on your device when you last opened it.',
 } as const satisfies MessageCatalogue;

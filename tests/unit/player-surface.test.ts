@@ -63,6 +63,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // browser, because `src/app` runs before any learner exists. Neither this nor PersonalGallery
       // renders a step's text, and nothing here writes to any record.
       'ProjectChecklist',
+      // Spec 014. One component in THREE states, never three components, because the first visit
+      // is not an afterthought and a separate component for it would be the one nobody styled.
+      // Its "not started" state needs no record, so it is also what renders before the device
+      // answers -- unlike the figures, it always has something honest to say.
+      'ResumeCard',
       'ResumeLink',
       'ServiceWorkerRegistration',
       // Spec 014. The course had NO persistent navigation anywhere until this one: eight routes,
@@ -89,7 +94,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // components would be two places for the same sheet to be described differently, and the
       // sentence saying what to do with it is resolved from the template's kind in src/app, so
       // nothing here and nothing in the content can tell a learner to cut around a size guide.
+      // Spec 014. A unit that is finished says so PERMANENTLY and quietly. A celebration that
+      // goes away would have to remember being seen, which is stored state FR-016 forbids; there
+      // is no moment here, so there is nothing to remember and no key to clear.
       'TemplateSheet',
+      'UnitProgress',
     ]);
   });
 

@@ -78,6 +78,10 @@ export { StepNavigation } from './StepNavigation';
 export type { StepViewProps } from './StepView';
 export { OfflineNotice } from './OfflineNotice';
 export { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
+export type { ResumeCardProps, ResumeLabels, ResumeLesson } from './ResumeCard';
+export { ResumeCard } from './ResumeCard';
+export type { UnitProgressProps } from './UnitProgress';
+export { UnitProgress } from './UnitProgress';
 export type {
   MomentumLabels,
   MomentumLesson,

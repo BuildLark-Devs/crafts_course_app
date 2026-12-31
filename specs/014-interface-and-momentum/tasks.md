@@ -122,16 +122,16 @@ The three states of one component, so that the first visit is not an afterthough
 **Before the device answers**, the card renders its *not started* state from content alone, because
 that state needs no record.
 
-- [ ] T028 [US1] Write `ResumeCard` in `src/ui/ResumeCard.tsx` as **one component in three states**, not three components. The states are above; the "not started" state is also the pre-render state.
-- [ ] T029 [US1] The resume target is the **last visited** step, not the first uncompleted one (FR-011a). A step is marked completed by activating the control that leaves it, so the two almost always agree; where they differ the learner went somewhere deliberately and returning them there respects that.
-- [ ] T030 [US1] Write `UnitProgress` in `src/ui/UnitProgress.tsx`. A completed unit reads as **finished, permanently**, with no moment and nothing to dismiss (FR-021) — so there is no milestone component and nothing to remember.
-- [ ] T031 [US1] Completion carries a **tick mark and a word**, never colour alone (FR-023). The primary action is distinguished by position and weight — largest, and the only filled control — not by being the coloured one.
-- [ ] T032 [US1] Add the course home's strings to `src/core/i18n/keys.ts` and both catalogues. **Never assemble a sentence from two translated strings**, in a template or in JSX.
-- [ ] T033 [US1] Rebuild the course page in `src/app/(localised)/[locale]/page.tsx` around the resume card, the progress figures and the six units, resolving every content value to plain strings before passing them down.
-- [ ] T034 [US1] Implement the first-visit state for every figure on this page: **nothing stored must read as a beginning, never as an absence or a failure** (FR-018).
-- [ ] T035 [US1] Where the device refuses storage, say so once and do not present the resulting zeroes as the learner's record (FR-019). `CheckpointView` already renders `storage.cannotSave` itself for the same reason, because spec 007's module flag cannot survive a whole page load.
-- [ ] T036 [US1] Update `tests/unit/player-surface.test.ts` for `ResumeCard` and `UnitProgress`.
-- [ ] T037 [US1] Run both gates, then commit phase 4 as one commit.
+- [X] T028 [US1] Write `ResumeCard` in `src/ui/ResumeCard.tsx` as **one component in three states**, not three components. The states are above; the "not started" state is also the pre-render state.
+- [X] T029 [US1] The resume target is the **last visited** step, not the first uncompleted one (FR-011a). A step is marked completed by activating the control that leaves it, so the two almost always agree; where they differ the learner went somewhere deliberately and returning them there respects that.
+- [X] T030 [US1] Write `UnitProgress` in `src/ui/UnitProgress.tsx`. A completed unit reads as **finished, permanently**, with no moment and nothing to dismiss (FR-021) — so there is no milestone component and nothing to remember.
+- [X] T031 [US1] Completion carries a **tick mark and a word**, never colour alone (FR-023). The primary action is distinguished by position and weight — largest, and the only filled control — not by being the coloured one.
+- [X] T032 [US1] Add the course home's strings to `src/core/i18n/keys.ts` and both catalogues. **Never assemble a sentence from two translated strings**, in a template or in JSX.
+- [X] T033 [US1] Rebuild the course page in `src/app/(localised)/[locale]/page.tsx` around the resume card, the progress figures and the six units, resolving every content value to plain strings before passing them down.
+- [X] T034 [US1] Implement the first-visit state for every figure on this page: **nothing stored must read as a beginning, never as an absence or a failure** (FR-018).
+- [X] T035 [US1] Where the device refuses storage, say so once and do not present the resulting zeroes as the learner's record (FR-019). `CheckpointView` already renders `storage.cannotSave` itself for the same reason, because spec 007's module flag cannot survive a whole page load.
+- [X] T036 [US1] Update `tests/unit/player-surface.test.ts` for `ResumeCard` and `UnitProgress`.
+- [X] T037 [US1] Run both gates, then commit phase 4 as one commit.
 
 ---
 

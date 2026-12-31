@@ -1,10 +1,17 @@
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
-import { ClearProgress, ProgressSummary, SiteNavigation } from '../../../ui/index';
+import {
+  ClearProgress,
+  ProgressSummary,
+  ResumeCard,
+  SiteNavigation,
+  UnitProgress,
+} from '../../../ui/index';
 import { designsAddress, lessonAddress, projectAddress } from '../../addresses';
 import { content } from '../../content';
 import { navigationDestinations } from '../../navigation';
+import { resumeLabels, resumeLessons } from '../../resume';
 
 /**
  * The course, in whichever language its address states.
@@ -46,6 +53,17 @@ export default async function LocalisedHomePage({
         <h1>{localise(course.title, locale)}</h1>
         <p>{localise(course.description, locale)}</p>
         {/*
+          The largest thing on this page, and first, because abandonment begins when returning
+          requires a decision. Its three states are one component: the "not started" state needs
+          no record, so it is also what renders before the device answers.
+        */}
+        <ResumeCard
+          labels={resumeLabels(messages, catalogue)}
+          lessons={resumeLessons(locale)}
+          locale={locale}
+          projectAddress={projectAddress(locale)}
+        />
+        {/*
         The way into the library. FR-008b: a catalogue nothing links to cannot be browsed, which is
         the same lesson spec 004 recorded as "a player nothing links to is a player a learner never
         finds". It sits above the lessons because browsing what you could make comes before picking
@@ -85,6 +103,10 @@ export default async function LocalisedHomePage({
           {course.units.map((unit) => (
             <li key={unit.id}>
               {localise(unit.title, locale)}
+              <UnitProgress
+                finishedLabel={messages.t('unit.finished')}
+                lessonIds={unit.lessons.map((lesson) => lesson.id)}
+              />
               <ProgressSummary
                 locale={locale}
                 notStartedLabel={messages.t('progress.notStarted')}

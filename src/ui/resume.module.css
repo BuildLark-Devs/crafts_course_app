@@ -1,0 +1,58 @@
+/* The way back in. Spec 014. No motion anywhere in this file. */
+
+.card {
+  padding: 1.1rem;
+  margin: 1.25rem 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.heading {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+}
+
+.title {
+  margin: 0.7rem 0 0.3rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--quiet);
+  list-style: none;
+}
+
+/*
+ * The one filled control on the page. It is distinguished by SIZE AND POSITION as well as colour:
+ * largest, last, full width. A learner who cannot distinguish clay from paper still finds it.
+ */
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--paper);
+  text-decoration: none;
+  background: var(--clay);
+  border-radius: var(--radius-small);
+}
