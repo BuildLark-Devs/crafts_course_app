@@ -66,7 +66,6 @@ Thirteen, and the largest block. The quickstart sections are in
 | **T111** | Device | §10 — sample **rendered** contrast, and confirm by hand that every control is at least **44 × 44 px at 375 px**. Spec 008 recorded that no gate measures this and nothing has changed. |
 | **T112** | **Judgement, and it may overturn a requirement** | §10 step 4 — cover the borders at 1.35:1 and see whether a card becomes hard to tell from the next one. **If it does, FR-009 is wrong and should be changed, not defended.** The spec judged those borders decorative; this is the test of that judgement. |
 | **T113** | Bookkeeping | Write everything T102–T112 showed into `quickstart.md`, under "After the walkthrough". |
-| **T114** | Bookkeeping | Both gates a final time, then commit phase 8. |
 
 ---
 
@@ -83,5 +82,25 @@ doing first because the rest is cheaper if they hold:
 
 And one that costs money rather than code:
 
-- **009 T089** — a seventh image is a seventh charge against a budget declared for six. That needs
-  the maintainer's yes before anything is generated, under the same rule as every other spend.
+- ~~**009 T089**~~ — **absorbed by spec 013 and struck from this register.** That specification
+  re-generated nothing: all 182 of its pictures are new, 182 generations produced 182 shipped
+  pictures with nothing discarded, and the six pictures T089 was about are unchanged. Whether one of
+  those six is the wrong decoration is now part of spec 013's own picture review below, which looks
+  at 259 pictures rather than six, and a re-generation remains a charge needing the maintainer's yes.
+
+## Spec 013 · Design catalogue growth
+
+The largest by-hand review this project has had, because the whole specification is content.
+
+| Task | Kind | What a person must do |
+| --- | --- | --- |
+| **T110** | Judgement | Read all **104 new steps in both languages** and answer, per lesson: would somebody following these end up with the piece, and where is each of the three pieces made? A lesson failing either is **rewritten before the pull request**, not noted for later. |
+| **T111** | Judgement | Look at all **182 new pictures** against their alternative text, the stage they claim and the seventy-seven that already ship. A picture of the wrong stage passes every automated check there is. |
+| **T112** | Judgement | Open all **six occasion pages** and judge whether each reads as a **set** rather than as things sharing a tag. A design on the wrong page is **removed**, even if that takes the occasion below five. |
+| **T113** | Decision | Look at forty-five designs and answer, **with a number**, whether one unpaginated unsorted list is still the right answer. FR-021 says the decision is reopened by whichever specification grows the catalogue, and this is that specification. |
+| **T114** | Bookkeeping | Both gates a final time, then commit phase 8. |
+| **T115** | Judgement | Work **both advanced lessons** and judge whether `advanced` is a word the content earns. |
+| **T116** | By hand | Print the letter size guide on **A4 and US Letter** and measure the 100 mm square with a ruler. |
+| **T117** | Decision | Fill a **real phone** with aeroplane mode on — not the browser's offline toggle, which spec 012 recorded is not the same thing — and decide whether **34.0 MB** unbounded leaves a learner worse off than a ceiling would. **If the answer is yes, FR-018a was wrong and is reversed, not defended.** |
+| **T118** | By hand | At 375 px in both languages, tab through a new lesson page, a new step page and a new checkpoint page: every control reachable, every focus indicator visible, every touch target 44 by 44 px. **jsdom does no layout**, so no gate measures any of this. |
+| **T119** | Bookkeeping | Record both gate durations and answer whether `check:built` has become slow enough that somebody will stop running it. Measured here: **23.5 s** and **14.5 s**, from 19.8 s and 7.5 s, over 401 pages instead of 133. |

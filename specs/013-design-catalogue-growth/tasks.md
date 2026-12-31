@@ -369,7 +369,7 @@ difficulty filter returned nothing.
 
 ## Phase 9 · The floors, the refusals, the measurements and the records
 
-- [ ] T080 Write `tests/unit/catalogue-coverage.test.ts`, reading the real content through
+- [X] T080 Write `tests/unit/catalogue-coverage.test.ts`, reading the real content through
   `designEntries`, asserting exactly three things and **naming the value that is short** rather than a
   count: every declared occasion is served by at least **five** designs; every declared difficulty is
   served by at least **one**; no craft is served by fewer than **ten**. Derive difficulty through
@@ -377,82 +377,82 @@ difficulty filter returned nothing.
   test's own body that three validation rules were refused instead: a floor of five is a judgement
   about this catalogue, not a property of the model, and as a rule it would become the next
   specification's argument.
-- [ ] T081 **Refusal 10 (C5)** — remove `christmas` from enough decorations to leave it with four. The
+- [X] T081 **Refusal 10 (C5)** — remove `christmas` from enough decorations to leave it with four. The
   test must fail **naming `christmas` and the number four**. Report, restore.
-- [ ] T082 **Refusal 11 (C5)** — change L12 and L13 from `advanced` to `intermediate`. The test must
+- [X] T082 **Refusal 11 (C5)** — change L12 and L13 from `advanced` to `intermediate`. The test must
   fail naming **`advanced`** as the difficulty no design serves. Say in the report that **this is the
   state the course is in on `main`**: four lessons beginner, two intermediate, none advanced, so a
   learner who filters by advanced is shown the empty result. That is the defect FR-013a closes.
   Report, restore.
-- [ ] T083 **Refusal 12 (C5)** — remove enough cold-porcelain decorations to leave nine. The test must
+- [X] T083 **Refusal 12 (C5)** — remove enough cold-porcelain decorations to leave nine. The test must
   fail naming the craft and the count. Report, restore.
-- [ ] T084 **Refusal 13 (C5)**, both halves — declare a seventh occasion that no design serves. Report
+- [X] T084 **Refusal 13 (C5)**, both halves — declare a seventh occasion that no design serves. Report
   **that `W-UNUSED-DEFINITION` stayed silent**, because its three loops walk materials, tools and
   templates and have never walked occasions, **and** that the coverage test is what failed. The
   warning's silence is the finding, not the absence of one: it is why FR-011 needed a test rather than
   a rule. Restore.
-- [ ] T085 **Refusal 1 (C1)** — remove one new decoration from its lesson's `produces` while leaving it
+- [X] T085 **Refusal 1 (C1)** — remove one new decoration from its lesson's `produces` while leaving it
   in the catalogue. `R-DECORATION-NOT-PRODUCED` must fail naming **that decoration**, with *a learner
   cannot make what nothing teaches*. Report, restore.
-- [ ] T086 **Refusal 2 (C1)** — add a decoration the catalogue declares and no lesson names. Same rule,
+- [X] T086 **Refusal 2 (C1)** — add a decoration the catalogue declares and no lesson names. Same rule,
   same failure. Note in the report that this is the most likely real mistake in this specification,
   because the catalogue file is the shortest and the most tempting to fill first. Restore.
-- [ ] T087 **Refusal 14 (C6)** — remove `R-DECORATION-NOT-PRODUCED` from the rule list. Validation must
+- [X] T087 **Refusal 14 (C6)** — remove `R-DECORATION-NOT-PRODUCED` from the rule list. Validation must
   pass and `tests/unit/design-entries.test.ts` must **fail at forty-five**, exactly as it would have at
   six. Report, restore. **Do not leave the rule list edited.**
-- [ ] T088 **Refusal 15 (C6)**, both halves — first move one new lesson from unit 2 to unit 3 and
+- [X] T088 **Refusal 15 (C6)**, both halves — first move one new lesson from unit 2 to unit 3 and
   confirm `tests/built/built-pages.test.ts` **still passes**, because the formula counts lessons and
   steps and not units; then move a lesson's address and confirm it **fails**. The first half proves no
   existing address moved; the second proves the formula is still load-bearing. A guard another
   assertion subsumes can never be shown to be load-bearing — spec 011 learned that from its T054.
   Restore both.
-- [ ] T089 **Refusal 16 (C6)** — add a component to `src/ui/index.ts` and watch
+- [X] T089 **Refusal 16 (C6)** — add a component to `src/ui/index.ts` and watch
   `tests/unit/player-surface.test.ts` fail at twenty-one. This specification must leave it at twenty.
   Report, restore.
-- [ ] T090 **Refusal 17 (C7)** — run
+- [X] T090 **Refusal 17 (C7)** — run
   `git diff --stat main -- src/core src/engine src/ui src/app scripts tools` and confirm it is
   **empty**. Not "reviewed as unchanged": empty. If it is not, either the content model needed
   something after all — a finding worth more than this specification — or something was edited that did
   not need to be. Paste the output, empty or not.
-- [ ] T091 **Refusal 18 (C7)** — confirm `package.json`'s `dependencies`, `devDependencies` and
+- [X] T091 **Refusal 18 (C7)** — confirm `package.json`'s `dependencies`, `devDependencies` and
   `overrides` are byte-identical to `main`. Spec 012 could not achieve an empty `package.json` diff
   because it wired in three gate scripts; this specification adds none, so the **whole file** should be
   identical. Report whether it is.
-- [ ] T092 **Refusal 19 (C7)** — set `imagery/budgets.json` to 182 and leave the `docs/ROADMAP.md` row
+- [X] T092 **Refusal 19 (C7)** — set `imagery/budgets.json` to 182 and leave the `docs/ROADMAP.md` row
   at 39. `check-imagery-budgets.mjs` must fail **naming the specification and the file that lacks it**.
   Restore, and report separately that the `**Total**` row was updated and checked **by hand**, because
   the check matches three-digit rows only and nothing else looks at the total.
-- [ ] T093 [P] Confirm `tests/unit/optional-fields-documented.test.ts` has an empty
+- [X] T093 [P] Confirm `tests/unit/optional-fields-documented.test.ts` has an empty
   `git diff --stat`. No field is added to `src/core/content` — **the sixth consecutive specification
   for which that is true**.
-- [ ] T094 [P] Confirm `tests/built/built-pages.test.ts` has an empty diff. Its
+- [X] T094 [P] Confirm `tests/built/built-pages.test.ts` has an empty diff. Its
   `2 × (1 + 2 × lessons + steps)` is derived from the content, so growth moves the number from 122 to
   **382** and leaves the assertion alone. A diff here would mean an address moved.
-- [ ] T095 [P] Confirm `tests/unit/progress-store.test.ts` has an empty diff: spec 007's record is out
+- [X] T095 [P] Confirm `tests/unit/progress-store.test.ts` has an empty diff: spec 007's record is out
   of scope.
-- [ ] T096 [P] Confirm `tests/unit/checkpoint-answers.test.ts` has an empty diff: thirty-nine new
+- [X] T096 [P] Confirm `tests/unit/checkpoint-answers.test.ts` has an empty diff: thirty-nine new
   questions are new identifiers in an existing shape, and spec 010's record is out of scope.
-- [ ] T097 [P] Confirm `tests/unit/gallery-store.test.ts` has an empty diff: spec 011's gallery is out
+- [X] T097 [P] Confirm `tests/unit/gallery-store.test.ts` has an empty diff: spec 011's gallery is out
   of scope.
-- [ ] T098 [P] Confirm `tests/built/precaution-order.test.ts` has an empty diff. Nothing reorders a
+- [X] T098 [P] Confirm `tests/built/precaution-order.test.ts` has an empty diff. Nothing reorders a
   block; the new hazardous steps are new instances of a guarantee already checked at four points.
-- [ ] T099 [P] Confirm `tests/built/accessibility.test.ts` has an empty diff **and is green over 401
+- [X] T099 [P] Confirm `tests/built/accessibility.test.ts` has an empty diff **and is green over 401
   pages instead of 133**. It walks every page, so the growth is the test.
-- [ ] T100 [P] Confirm `tests/built/offline.test.ts` has an empty diff. Only the worker's **comment**
+- [X] T100 [P] Confirm `tests/built/offline.test.ts` has an empty diff. Only the worker's **comment**
   changes in T104; the test reads the fetch ordering, the `response.ok` guard and the key list, not the
   prose — and every check in this project that counts occurrences strips comments first, which spec 012
   made true after prose was counted as code three times in one specification.
-- [ ] T101 [P] Confirm `tests/unit/design-entries.test.ts` has an empty diff and passes at forty-five.
+- [X] T101 [P] Confirm `tests/unit/design-entries.test.ts` has an empty diff and passes at forty-five.
   **If it fails, `R-DECORATION-NOT-PRODUCED` stopped firing.**
-- [ ] T102 [P] Confirm `tests/unit/design-occasions.test.ts` has an empty diff. It uses a fixture
+- [X] T102 [P] Confirm `tests/unit/design-occasions.test.ts` has an empty diff. It uses a fixture
   because spec 009 found that every declared occasion was referenced, so a test against the real
   content would have examined nothing — **and that is still true after this specification**, which is
   worth stating rather than rediscovering.
-- [ ] T103 [P] Confirm `tests/unit/player-surface.test.ts` has an empty diff at twenty components.
-- [ ] T103a [P] Confirm `tests/integration/real-content.test.ts` has an empty diff and is green —
+- [X] T103 [P] Confirm `tests/unit/player-surface.test.ts` has an empty diff at twenty components.
+- [X] T103a [P] Confirm `tests/integration/real-content.test.ts` has an empty diff and is green —
   **the twelfth protected test, added by deviation 5**. It asserts the real content has no errors
   *and no warnings*, which is what forced every material and tool into the commit that first uses it.
-- [ ] T104 Re-measure the stored course and rewrite the figure everywhere it appears. Run
+- [X] T104 Re-measure the stored course and rewrite the figure everywhere it appears. Run
   `npm run build`, then `du -sh out` and `du -sh public/assets`, and `grep -rn "6.63"` across the
   repository — **the grep is what establishes the list**, because a figure quoted somewhere nobody
   remembered is exactly the failure being corrected. Rewrite each occurrence with the measured one; the
@@ -460,7 +460,7 @@ difficulty filter returned nothing.
   `public/sw.js`. **The worker's executable content does not change.** Keep the decision it supports —
   unbounded, no ceiling, no eviction — and restate the reasoning against the new figure rather than
   leaving it resting on one that is no longer true.
-- [ ] T105 Add a "Design catalogue growth" section to `CLAUDE.md` in the style of the existing ones:
+- [X] T105 Add a "Design catalogue growth" section to `CLAUDE.md` in the style of the existing ones:
   that a decoration taught by its own lesson costs twelve pictures and the roadmap's thirty-nine was a
   count of pictures mistaken for a count of decorations; that `Lesson.produces` being a list makes one
   picture per decoration reachable and that route is refused because the rule cannot tell teaching from
@@ -468,17 +468,17 @@ difficulty filter returned nothing.
   declared; that `W-UNUSED-DEFINITION` has never walked occasions, which is why the floors are a test;
   that three fondant decorations are inedible because of the wire; and that the unit structure changed
   because one unit titled *The two pastes* cannot hold a lesson on holly.
-- [ ] T106 Record every deviation in `plan.md` and close the honest table, adding any row found by
+- [X] T106 Record every deviation in `plan.md` and close the honest table, adding any row found by
   running a check rather than by reasoning — spec 009 found two of its nine that way and the quickstarts
   of 010, 011 and 012 each found a real defect every gate had passed.
-- [ ] T107 Strike spec 009's T089 from `docs/PENDING-REVIEW.md`, saying how it was settled, and add
+- [X] T107 Strike spec 009's T089 from `docs/PENDING-REVIEW.md`, saying how it was settled, and add
   this specification's own by-hand tasks to the register in the same three kinds.
-- [ ] T108 Measure both gates and the page count and **report rather than meet a target**:
+- [X] T108 Measure both gates and the page count and **report rather than meet a target**:
   `npm run check` against 19,826 ms and 943 tests, `npm run check:built` against 7,474 ms and 196
   tests, and the page count against 133. **Say plainly if `check:built` has become slow enough that
   somebody will stop running it** — a gate too slow to run has stopped protecting anything, and spec 012
   set the precedent by narrowing a requirement rather than changing what was measured.
-- [ ] T109 Commit phase 9 as one commit.
+- [X] T109 Commit phase 9 as one commit.
 
 ---
 

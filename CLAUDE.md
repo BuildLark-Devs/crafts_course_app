@@ -528,8 +528,13 @@ Added by spec 012. The facts that are easy to get wrong:
   lessons declare hazards and the precaution precedes the instruction by design, checked at four
   points including byte offsets. A corrected precaution reaching an online learner late would defeat
   all four, so that state is **unrepresentable**, not merely unlikely. It costs a faster first
-  paint, always. **No ceiling and no eviction**: the course is finite at 6.63 MB, unlike spec 011's
-  gallery.
+  paint, always. **No ceiling and no eviction**: the course is finite, unlike spec 011's gallery.
+  **Re-measured by spec 013: 34.0 MB**, where spec 012 measured 6.63 MB — 16.6 MB of photographs and
+  drawings, 13.7 MB of markup across 401 pages, and 671 KB of shared code stored once. Spec 013's own
+  specification estimated about 16 MB and was wrong by a factor of two, because it counted the added
+  photographs and forgot that the HTML and the route payloads grow with the PAGES. The decision is
+  unchanged and the reasoning is restated rather than inherited: 34.0 MB is still a known maximum,
+  which is what distinguishes it from a gallery a learner can always add to.
 - **No gate in this project runs the service worker.** jsdom has no Cache Storage and no network, so
   it never executes in any check — unlike spec 011's reduction, where a gate could at least
   establish routing. What is checked: it ships, it is network-first, it writes nothing unsuccessful,
@@ -547,3 +552,98 @@ Added by spec 012. The facts that are easy to get wrong:
   `scroll-behavior` are at zero once comments are stripped, so a `prefers-reduced-motion` block
   would honour a preference there is no occasion to honour — the unverifiable claim principle V
   forbids. The check names that media query as the obligation arriving with the first animation.
+
+## The design catalogue
+
+Added by spec 013, the largest content change this project has had: six designs to **45**, six
+lessons to **19**, one unit to **six**, 77 pictures to **259**. The facts that are easy to get wrong:
+
+- **A decoration taught by its own lesson costs TWELVE pictures, not one, and the roadmap's 39 was a
+  count of pictures mistaken for a count of decorations.** Every lesson file declares exactly eleven
+  assets — one cover, eight step photographs, two comparison pictures — and the decoration adds a
+  twelfth. Spec 009 moved the catalogue picture here and left the lesson's eleven behind, so the
+  entry inherited a budget that bought three decorations. Thirty-nine in thirteen lessons of three
+  pieces each is 13 × 11 + 39 = **182**, and the roadmap total went from 140 and $1.40 to **283 and
+  $2.83**.
+- **Three pieces to a lesson is a ratio a reader can VERIFY, not a `produces` list grown to fit a
+  budget.** A rosebud is a rose stopped at step 4; a filler blossom is the same cutter at half the
+  size. `R-DECORATION-NOT-PRODUCED` cannot tell a lesson that teaches a piece from one whose list was
+  lengthened, so the only defence is that the steps really work each piece — which is a row in the
+  honest table and a person's job in the quickstart.
+- **`W-UNUSED-DEFINITION` is PROVEN not to walk occasions.** Phase 1 declared four unreferenced
+  occasions and the gate stayed silent; the same phase's two materials and three tools produced five
+  warnings and turned it red. So an occasion nothing serves is reported by nothing at all and simply
+  gets no page, which is why FR-012's floor had to be `tests/unit/catalogue-coverage.test.ts` and not
+  a rule.
+- **A warning turns the gate red even though it stops no build.** `assertContentValid` throws on
+  errors only, and research D4 concluded from that it was safe to declare vocabulary before the
+  lessons that use it. `tests/integration/real-content.test.ts` asserts the real content has no
+  errors **and no warnings**, and nobody can skip it. Every material and tool therefore lands in the
+  phase whose lessons use it: `foam-pad` and `leaf-cutter` in unit 2, `scissors` in unit 3,
+  `floral-wire` and `acrylic-paint` in unit 6.
+- **`floral-wire` is why three FONDANT decorations are inedible, and the paste is exactly what will
+  make somebody reach for `true`.** Edibility is declared on the material and restated by the
+  decoration. The reason is a comment on the material itself, not only here.
+- **`R-SUBSTITUTE-EDIBILITY` fired five times, on the same reflex each time.** Writing
+  `substitutes: ['cold-porcelain-paste']` under a fondant lesson is natural and it is a **promise
+  that the result can still be eaten**. The tip saying the technique also works in cold porcelain
+  stays: advice is not a substitution.
+- **FR-015 is no longer reachable from the whole library, and that is this specification working.**
+  Spec 009 named cold porcelain with beginner as the combination nothing answers; a beginner lesson
+  in cold porcelain now answers it three times over, and every other offered pair is answered too.
+  The empty result survives on an **occasion page**, where each list is narrowed to that page's
+  designs and the pairs still are not. `tests/unit/design-filters.test.ts` searches the whole library
+  and then every occasion and fails if no surface anywhere can produce it.
+- **`engine-craft-free` matched SUBSTRINGS, and two ordinary nouns broke it.** A `Star` and a `Bell`
+  in the catalogue made it find "star" in `start` and "bell" in `aria-labelledby`, reporting four
+  files that know nothing about any craft. It matches word boundaries now, case-sensitively so
+  camelCase is still caught, and it was re-proven load-bearing by appending `fondantPaste` and
+  `'cold-porcelain'` to `src/engine/position.ts`. **The content was not renamed to suit a check.**
+  This is the fourth check here that could not tell an ordinary English word, or prose, from code.
+- **Six literal count guards could not survive growth.** Six lessons, six comparisons, twelve
+  pictures, six decorations, four sheets. A literal has to be raised once per unit, and each raise is
+  indistinguishable from one that hides a comparison that went missing, so they are derived now with
+  the floor the literal was really setting. `content-edibility` fails **with the decoration's name**.
+- **A lesson that teaches three pieces appears under three cards**, so its name is no longer unique
+  on the design library page and `getByText` found multiple elements. The guard is unchanged — the
+  name links to that lesson's address — and no longer depends on one design per lesson.
+- **The letter sheet is a SIZE GUIDE, where the plan said outline.** An outline carries one letter and
+  a learner's initial is their own, so the A would be help for one learner in twenty-six. What every
+  letter needs is the height and the stroke width, held against a piece rather than cut around, which
+  is the distinction `kind` exists to carry. The plan's prediction that
+  `tests/unit/template-files.test.ts` would need a new case was wrong: it is `describe.each(TEMPLATES)`
+  and picked the fifth sheet up with no edit.
+- **Spec 010's vacuous FR-022 assertion came due.** It read `expect(hazardous).toEqual([])` and its
+  own comment promised to fail "the day a question names a hazardous step". Five of the new lessons
+  declare a blade or wire and two of their questions name such a step, so no option may now reproduce
+  its step's precaution, in either language, with a non-empty guard. It sees a **copy**, never a
+  paraphrase, and nothing here can see a paraphrase.
+- **`check-claims` counts a digit in learner-facing text as a claim about the world**, so a
+  checkpoint reason saying "step 2" is a defect. It cannot tell a step reference from a measurement
+  and should not try; write "this lesson" or "at the start".
+- **The content model needed NOTHING.** `git diff --stat main -- src/core src/engine src/ui src/app
+  scripts tools` is empty across the whole specification, and no optional field was added — the
+  seventh consecutive specification for which `tests/unit/optional-fields-documented.test.ts` passes
+  with an empty diff.
+- **A test asserted the inference the constitution forbids, and had done since spec 006.**
+  `content-edibility` read `decoration.craft === 'cold-porcelain' ? false : true`. Edibility belongs to
+  a MATERIAL; deriving it from the craft is what principle VI rules out. It was true of every
+  decoration while every fondant piece was made only of food, so it passed for four specifications
+  while asserting the wrong thing. The three wired pieces are the counterexample, and the assertion
+  now guards its own non-vacuity by requiring one to exist.
+- **The first version of `catalogue-coverage` was VACUOUS and the refusal run caught it.** Its
+  difficulty floor compared the difficulties some design answers against the difficulties the LESSONS
+  declare — the same source, one step apart — so demoting both advanced lessons left nothing
+  "declared" that was unanswered. It would have passed on `main`, against the very defect this
+  specification exists to fix. The floor is `DIFFICULTY_ORDER`, the closed union in `core`.
+- **A guard is a NET UNDER a rule, not a detector of its absence.** The plan expected that removing
+  `R-DECORATION-NOT-PRODUCED` would make `design-entries`' count guard fail. It does not: with the
+  content consistent, every decoration is still produced and the count still matches. Disabling the
+  rule **and** adding an unproduced decoration fails three checks at once, which is the combination
+  that matters. Refusals 1 and 2 — a decoration dropped from its lesson's `produces`, and one no
+  lesson names at all — are what catch the rule going quiet, and both fail naming the decoration.
+- **The stored course is 34.0 MB, and the specification estimated 16.** It counted the added
+  photographs and forgot that the markup grows with the PAGES: 16.6 MB of pictures against 13.7 MB of
+  HTML and route payloads across 401 pages. Spec 012's own figure is left where it was measured
+  rather than rewritten, with a pointer to the new one, because falsifying a record is not a
+  correction.

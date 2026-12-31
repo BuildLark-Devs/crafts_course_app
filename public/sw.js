@@ -34,7 +34,8 @@
  * UNREPRESENTABLE. What that costs is loading speed: offline brings this course no faster first
  * paint, ever, and cache-first was rejected knowingly.
  *
- * NO CEILING AND NO EVICTION, because the course is FINITE: 6.63 MB for every page and photograph
+ * NO CEILING AND NO EVICTION, because the course is FINITE: 34.0 MB for every page and photograph
+ * in both languages, re-measured by spec 013 where spec 012 measured 6.63 MB
  * in both languages. That is the difference from spec 011's gallery, which needed three figures and
  * an exact equality between them because a learner may always take another photograph. Nothing a
  * learner does here makes the course bigger.

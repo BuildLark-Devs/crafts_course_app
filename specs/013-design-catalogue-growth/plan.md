@@ -214,6 +214,8 @@ establishes it.
 | 3 | 182 pictures show what their text claims | The asset exists, is declared, ships, is in the format and size band, and has alternative text in both languages | Look at all 182 |
 | 4 | The Spanish reads as Spanish | Both halves exist and neither is blank | Read 182 alternative texts, 13 titles, 13 objectives, 104 instructions, 39 names and 57 questions |
 | 5 | The advanced lesson earns the word | That its `difficulty` is `advanced` | Judge whether wiring a spray is harder than assembling a figure |
+| 18 | Whether an option RE-WORDS a precaution instead of reproducing it | That no option contains the precaution's own words, per locale | Read the two questions that name a hazardous step. FR-022's check sees a **copy**, and nothing here can see a paraphrase |
+| 19 | Whether 34.0 MB on a learner's phone is worse than a ceiling would be | Nothing. No gate in this project runs the service worker | Fill a real phone with aeroplane mode on, per the quickstart. If the answer is yes, FR-018a was **wrong** and is reversed rather than defended |
 | 6 | Five designs read as a choice for an occasion | The count, by the new coverage test | Open each occasion page and see whether it looks like a set |
 | 7 | Thirty-nine pieces are distinct designs rather than a longer list | Nothing. Identifier uniqueness is not distinctness | Look at the library as a whole |
 | 8 | A picture of the wrong stage | Nothing — the build sees a file, an origin and two alt texts | Spec 011 recorded exactly this for its four worked examples |
@@ -252,6 +254,17 @@ change it.
 
 **One exception, declared**: `tests/unit/template-files.test.ts` gains a case for the new letter
 sheet. It is the only test among these **twelve** whose diff is not empty, and deviation 2 says why.
+
+### Found while implementing
+
+| # | The plan said | What landed | Why |
+| --- | --- | --- | --- |
+| 6 | The one printable sheet is an **outline** for `fondant-initial` | A **size guide** | An outline carries ONE letter and a learner's initial is their own, so the A would be help for one learner in twenty-six. What every letter and number needs is the height to cut to and the stroke width that still holds together, and those are held against a piece rather than cut around — which is exactly the distinction `kind` exists to carry, and the reason the verb comes from `kind` and not from a field of the template |
+| 7 | Deviation 2: `tests/unit/template-files.test.ts` gains a case for the new sheet | **It needed no edit at all** | It is `describe.each(TEMPLATES)`. The fifth sheet joined it with no change, so the one declared exception to the must-not-change list turned out not to be one: **all thirteen protected checks are byte-identical to `main`** |
+| 8 | The stored course grows from 6.63 MB to **about 16 MB** | **34.0 MB, measured** | The estimate counted the added photographs and forgot that the markup grows with the PAGES. 16.6 MB of pictures against 13.7 MB of HTML and route payloads across 401 pages. The decision — unbounded, no ceiling, no eviction — is unchanged and restated against the measurement; spec 012's own figure is left where it was measured, with a pointer, because falsifying a record is not a correction |
+| 9 | 39 decorations serving 82 design-occasion pairs, wedding at 18 | 39 decorations serving **83** pairs, wedding at **19** | Arithmetic, found by counting the authored content rather than the table. Every floor still clears by a wide margin |
+
+| 10 | Refusal 14: removing `R-DECORATION-NOT-PRODUCED` from the rule list makes `design-entries`' guard fail | **It does not, and that framing was backwards.** With the rule disabled and the content still consistent, all eleven of its assertions pass: `designEntries` derives one entry per PRODUCED decoration, every decoration is produced, so the count still matches. The guard is a **net under the rule**, not a detector of its absence. Disabling the rule *and* adding an unproduced decoration fails **three** checks — `design-entries`, the new `catalogue-coverage` and `design-library` — and `design-entries`' own message is the one that reads *a short list means a rule stopped firing*. Refusals 1 and 2 are what catch the rule going quiet, and both were run and both failed as promised |
 
 ## Complexity Tracking
 

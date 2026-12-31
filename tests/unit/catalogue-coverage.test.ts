@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { designEntries } from '../../src/engine/index';
+import { DIFFICULTY_ORDER } from '../../src/core/index';
 import { catalogue, course } from '../../src/content/index';
 
 /**
@@ -59,12 +60,20 @@ describe('FR-013a: every declared difficulty is answered', () => {
      * them ask. A design has no difficulty of its own: it inherits the EASIEST lesson that teaches
      * it, which is what `designEntries` answers, so this reads the engine rather than the catalogue.
      */
+    /*
+     * **The first version of this assertion was VACUOUS and the refusal run caught it.** It compared
+     * the difficulties some design answers against the difficulties the LESSONS declare — the same
+     * source, one step apart — so demoting both advanced lessons to intermediate left nothing
+     * "declared" that was unanswered and the check passed. It would have passed on `main` too,
+     * against the very defect this specification exists to fix.
+     *
+     * The floor is `DIFFICULTY_ORDER`, the closed union in `core`: the words the interface has.
+     * A difficulty the vocabulary names and no design answers is the hole, whether or not a lesson
+     * happens to use the word.
+     */
     const difficulties = new Set(entries.map((entry) => entry.difficulty));
-    const declared = new Set(
-      course.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.difficulty)),
-    );
-    const empty = [...declared].filter((each) => !difficulties.has(each));
-    expect(empty, 'difficulties no design answers').toEqual([]);
+    const empty = DIFFICULTY_ORDER.filter((each) => !difficulties.has(each));
+    expect(empty, 'difficulties the vocabulary names and no design answers').toEqual([]);
   });
 });
 

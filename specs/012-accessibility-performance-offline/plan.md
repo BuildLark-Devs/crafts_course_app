@@ -151,6 +151,12 @@ plan says so rather than implying otherwise.
 
 **No ceiling and no eviction.** The course is **finite**: 6.63 MB for every page and photograph in
 both languages, about 757 KB for one lesson in one language plus 628 KB of shared code stored once.
+
+> **Spec 013 re-measured this: 34.0 MB.** The figure above was true when it was measured and is left
+> as the record of that measurement rather than rewritten, which would falsify it. The decision it
+> supports is unchanged and is restated against the new figure in spec 013's `plan.md` and in
+> `CLAUDE.md`. A justification that rests on a measured figure does not survive the figure changing,
+> so the figure is re-measured and the reasoning re-stated — not inherited.
 That is the difference from spec 011's gallery, which was unbounded because a learner may always take
 another photograph. A ceiling here would be arithmetic protecting against a maximum that is already
 known.

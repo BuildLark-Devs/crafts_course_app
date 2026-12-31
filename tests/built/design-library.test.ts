@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { catalogue } from '../../src/content/index';
 import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import type { LocaleCode } from '../../src/core/index';
@@ -95,13 +96,14 @@ describe('a learner with no scripts gets the whole library and no dead control',
 
   it.each(LOCALE_CODES)('%s ships every design, unnarrowed', (locale) => {
     // The coverage guard before the property: a page with no designs would satisfy "no dead control"
-    // perfectly and would also be useless. Six is what the catalogue declares.
+    // perfectly and would also be useless. The figure is what the catalogue declares, derived rather
+    // than written out: it was 6 and spec 013 made it 45.
     const visible = markup(designsPage(locale));
     const pictures = visible.match(/-design\.webp/g) ?? [];
     expect(
       new Set(pictures).size,
       'the built library shows fewer designs than exist',
     ).toBe(1);
-    expect((visible.match(/<img/g) ?? []).length).toBe(6);
+    expect((visible.match(/<img/g) ?? []).length).toBe(catalogue.decorations.length);
   });
 });
