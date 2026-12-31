@@ -180,6 +180,7 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
 | --- | --- |
 | `.specify/memory/constitution.md` | The rules. Read first |
 | `docs/ROADMAP.md` | Every planned spec, in order, with its image budget |
+| `docs/PENDING-REVIEW.md` | Every by-hand task left across the specs. **Not unfinished code**: what no gate can establish |
 | `docs/DEVELOPMENT.md` | Setup, the gates, publishing, dependency justifications |
 | `specs/<nnn>-<slug>/` | One spec: spec, plan, research, tasks, contracts |
 | `tools/imagery/` | The authoring tool: the only code here that can generate an image |
