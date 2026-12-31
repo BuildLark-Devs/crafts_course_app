@@ -399,6 +399,44 @@ export const course: Course = {
       ],
     },
   ],
+  // Required since spec 011. The fixture needs one so the now-required field is satisfied; rule R6
+  // keeps this file importing `core` only, so the assets it names are the fixture's own.
+  finalProject: {
+    id: 'sample-project',
+    title: { en: 'Sample final project', es: 'Proyecto final de prueba' },
+    brief: {
+      en: 'Placeholder brief for the fixture project.',
+      es: 'Resumen provisional del proyecto de prueba.',
+    },
+    image: {
+      asset: 'placeholder-step',
+      alt: { en: 'Placeholder project picture.', es: 'Imagen provisional del proyecto.' },
+    },
+    produces: ['fondant-rose'],
+    edible: true,
+    checklist: [
+      {
+        lesson: 'fondant-rose-lesson',
+        contribution: {
+          en: 'Placeholder contribution for the fixture checklist.',
+          es: 'Aportación provisional de la lista de prueba.',
+        },
+      },
+    ],
+    examples: [
+      {
+        id: 'sample-stage',
+        stage: { en: 'Placeholder stage.', es: 'Etapa provisional.' },
+        image: {
+          asset: 'placeholder-step',
+          alt: {
+            en: 'Placeholder stage picture.',
+            es: 'Imagen provisional de la etapa.',
+          },
+        },
+      },
+    ],
+  },
 };
 
 /**

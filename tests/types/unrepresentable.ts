@@ -1,14 +1,17 @@
 import type { AuthoredLesson } from '../../src/content/index';
 import type {
   Checkpoint,
+  ChecklistItem,
   ComparisonQuestion,
   Decoration,
+  FinalProject,
   Material,
   OutlineTemplate,
   SizeGuideTemplate,
   Step,
   Template,
   TextQuestion,
+  WorkedExample,
 } from '../../src/core/index';
 
 /**
@@ -309,4 +312,110 @@ export const optionWithoutReason: TextQuestion = {
       label: { en: 'That one.', es: 'Esa.' },
     },
   ],
+};
+
+/* -------------------------------------------------------------------------- *
+ * Spec 011 — the final project (contract C1)
+ * -------------------------------------------------------------------------- */
+
+/** The fields every assertion below starts from, so each one differs in exactly one thing. */
+const projectPicture = {
+  asset: 'placeholder',
+  alt: { en: 'A finished set.', es: 'Un juego terminado.' },
+};
+
+const oneItem: ChecklistItem = {
+  lesson: 'a-lesson',
+  contribution: { en: 'It contributes this.', es: 'Aporta esto.' },
+};
+
+const oneExample: WorkedExample = {
+  id: 'a-stage',
+  stage: { en: 'This stage.', es: 'Esta etapa.' },
+  image: projectPicture,
+};
+
+/**
+ * A project cannot have an empty checklist.
+ *
+ * The non-empty tuple, the construct `HazardousStep.hazards` and `Checkpoint.questions` already
+ * use. A project with nothing to check off has no checklist, and FR-003 says that must be
+ * unrepresentable rather than merely refused.
+ */
+export const projectWithoutChecklist: FinalProject = {
+  id: 'empty-checklist',
+  title: { en: 'A project.', es: 'Un proyecto.' },
+  brief: { en: 'Make this.', es: 'Haz esto.' },
+  image: projectPicture,
+  produces: ['a-decoration'],
+  edible: true,
+  // @ts-expect-error a project cannot declare an empty checklist
+  checklist: [],
+  examples: [oneExample],
+};
+
+/** A project cannot produce nothing: there would be nothing to make. */
+export const projectProducingNothing: FinalProject = {
+  id: 'makes-nothing',
+  title: { en: 'A project.', es: 'Un proyecto.' },
+  brief: { en: 'Make this.', es: 'Haz esto.' },
+  image: projectPicture,
+  // @ts-expect-error a project cannot produce nothing
+  produces: [],
+  edible: true,
+  checklist: [oneItem],
+  examples: [oneExample],
+};
+
+/**
+ * A project cannot declare an empty list of worked examples.
+ *
+ * FR-002a says a project *may* declare them; this model says it *does*, so that an asset loop and a
+ * text loop cannot pass by walking an absent list. The narrowing is a recorded deviation.
+ */
+export const projectWithoutExamples: FinalProject = {
+  id: 'no-examples',
+  title: { en: 'A project.', es: 'Un proyecto.' },
+  brief: { en: 'Make this.', es: 'Haz esto.' },
+  image: projectPicture,
+  produces: ['a-decoration'],
+  edible: true,
+  checklist: [oneItem],
+  // @ts-expect-error a project cannot declare an empty list of worked examples
+  examples: [],
+};
+
+/** A checklist item cannot name a lesson and say nothing about it (FR-007). */
+// @ts-expect-error a checklist item cannot omit what its lesson contributes
+export const itemWithoutContribution: ChecklistItem = {
+  lesson: 'a-lesson',
+};
+
+/**
+ * A worked example cannot omit its picture.
+ *
+ * Unlike a precaution, which is required *only when* a hazard is declared, this obligation is
+ * unconditional, so it needs no discriminated union — the same reasoning `StepImage` was given in
+ * spec 004 and `ComparisonOption.image` in spec 010.
+ */
+// @ts-expect-error a worked example cannot omit its picture
+export const exampleWithoutPicture: WorkedExample = {
+  id: 'a-stage',
+  stage: { en: 'This stage.', es: 'Esta etapa.' },
+};
+
+/** A project's picture cannot omit a half of its alternative text. */
+export const projectPictureWithoutSpanishAlt: FinalProject = {
+  id: 'half-alt',
+  title: { en: 'A project.', es: 'Un proyecto.' },
+  brief: { en: 'Make this.', es: 'Haz esto.' },
+  image: {
+    asset: 'placeholder',
+    // @ts-expect-error a picture's alternative text cannot omit a locale
+    alt: { en: 'A finished set.' },
+  },
+  produces: ['a-decoration'],
+  edible: true,
+  checklist: [oneItem],
+  examples: [oneExample],
 };

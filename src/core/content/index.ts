@@ -22,6 +22,7 @@ export type {
 } from './checkpoint';
 export type { Course, Unit } from './course';
 export type { Decoration } from './decoration';
+export type { ChecklistItem, FinalProject, WorkedExample } from './final-project';
 export type { CraftId, EntityId, OccasionId } from './ids';
 export { edibilityKey, hazardKey } from './labels';
 export type { Lesson, LessonMaterial, Quantity } from './lesson';
