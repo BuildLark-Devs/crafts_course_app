@@ -519,7 +519,7 @@ Every one of these is a quickstart scenario and none is covered by a gate. **Sto
   reaching `main`.
 - [ ] T119 Record both gate durations and the page count, and answer the question in T108 as a person
   rather than as a figure.
-- [ ] T120 Open the pull request, listing what was done, what was spent against what was quoted, and
+- [X] T120 Open the pull request, listing what was done, what was spent against what was quoted, and
   every judgement from T110 to T119.
 
 ---
