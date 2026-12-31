@@ -236,6 +236,20 @@ anyway, the truthful mockup is a photograph of that code. Five screens were buil
 
 ---
 
+### 015 · Create your own designs
+
+**Goal** A learner who has finished the course can go on making, instead of reaching the end of it.
+**Scope** Not yet specified. The maintainer asked on 2026-12-31 for a "create your own designs"
+destination and said its content would be decided later; spec 014 reserves the place on the course
+screen and ships no control pointing at it until it exists.
+**Depends on** 013, 014.
+**Imagery** Not yet declared, and therefore deliberately absent from the budget table below. A
+figure invented for unspecified work would be a false declaration, and the budget check compares
+that table with `imagery/budgets.json` row by row
+**Status** not yet specified.
+
+---
+
 ## Imagery budget for the whole roadmap
 
 <!-- BUDGET TABLE: checked against imagery/budgets.json. Do not reformat. -->

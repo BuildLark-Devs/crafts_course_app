@@ -63,7 +63,25 @@ follow from that and this specification must close them rather than inherit them
 3. **A celebration that goes away.** The approved methodology says a milestone fires when a unit is
    genuinely finished and then stops being shown. **Stopping requires remembering it was seen, and
    remembering is new stored state, which this specification forbids.** That contradiction is real,
-   it was found by taking the approved design seriously, and it is FR-021.
+   it was found by taking the approved design seriously, and it is resolved by FR-021 in the direction
+   that costs nothing: the celebration becomes a permanent quiet state, so there is no moment to
+   remember and no key to add.
+
+## Clarifications
+
+### Session 2026-12-31
+
+- Q: A milestone that "goes away" requires remembering it was seen, which is stored state FR-016
+  forbids. Which way out? → A: **A permanent quiet state, with no moment and nothing to dismiss.**
+- Q: Does the navigation appear on a step page, which is 304 of the 401 built pages? → A: **No. The
+  step owns the screen.**
+- Q: Does the personal destination get an address of its own? → A: **Yes.** 401 built pages become
+  403.
+- Q: Does the resume control open the last visited step or the first uncompleted one? → A: **The
+  last visited step.**
+- Q: What does the course screen offer when every lesson is finished? → A: **The final project, and
+  an entry point for creating your own designs** — whose content is a later specification's, and is
+  deliberately not designed here.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -146,15 +164,15 @@ implies, and that no figure can fall when the learner does nothing.
 
 ### Edge Cases
 
-- **A learner who has finished every lesson.** There is no next step to resume. What the home
-  screen offers instead must be decided rather than left to produce an empty card.
+- **A learner who has finished every lesson.** Answered by FR-013a: the final project takes the
+  resume card's place.
 - **A learner mid-lesson whose last visited step no longer exists**, because the lesson was
   shortened by a later specification. The resume control must not offer an address that is not
   built.
 - **A learner who has finished a lesson but not the unit.** The unit is partly complete; the
   milestone must not fire.
 - **A learner who finishes a unit's last lesson and then re-opens the same page.** Covered by
-  FR-021, and the reason it is a question rather than a requirement.
+  FR-021: there is no moment to repeat, because the unit simply reads as finished.
 - **A learner whose device refuses storage.** Every figure is zero and will stay zero. The
   interface must say so once, as spec 010's checkpoint already does, and must not present the
   zeroes as the learner's record.
@@ -163,7 +181,8 @@ implies, and that no figure can fall when the learner does nothing.
 - **A learner on a wide screen.** Everything is centred at 34rem today; a navigation control fixed
   to the bottom of a 1,600-pixel window is a different proposition from one on a phone.
 - **A learner who prefers reduced motion**, if any motion is introduced at all.
-- **A learner who has bookmarked the final project page**, if the gallery moves out of it.
+- **A learner who has bookmarked the final project page.** That address still exists under FR-025;
+  what changes is that a section is no longer on it.
 - **The moment before the device answers**, on every page load, for every figure.
 
 ## Requirements *(mandatory)*
@@ -189,10 +208,14 @@ implies, and that no figure can fall when the learner does nothing.
 - **FR-007**: The control MUST NOT displace the skip link's target, MUST NOT precede the skip link
   in the tab order, and every page MUST keep exactly one main-content target that the skip link
   reaches.
-- **FR-008**: Whether the control appears on a **step** page MUST be decided.
-  [NEEDS CLARIFICATION: a step page's purpose is the next control, and a persistent bar competes
-  for the same thumb. Options: present everywhere for consistency; hidden on step pages so the step
-  owns the screen; or present but visually recessive. Each changes what a learner reaches for mid-lesson.]
+- **FR-008**: The navigation control MUST NOT appear on a **step** page. The step owns the screen.
+  A step page is 304 of the 401 built pages, already carries a step counter, progress segments, a
+  photograph, an instruction, a tip, two movement controls, a keep-awake control and sometimes a
+  finish control, and its whole purpose is the control that advances it. A learner still leaves a
+  step through the routes the player already provides. This also protects the roughly 36 KB of
+  headroom at the worst step page, which is where it is thinnest.
+- **FR-008a**: The absence of the navigation on step pages MUST be the only such exception, so that
+  the rule a reader has to remember is one sentence rather than a list.
 
 ### The momentum layer, and what it must never become
 
@@ -205,10 +228,23 @@ implies, and that no figure can fall when the learner does nothing.
 - **FR-011**: The course screen MUST offer a resume control naming the lesson, the position within
   it, the steps remaining and the estimated minutes remaining, and activating it MUST arrive at
   that step.
+- **FR-011a**: The resume control MUST offer the **last visited** step, not the first uncompleted
+  one. A step is marked completed by activating the control that leaves it, so the two almost
+  always agree; where they differ it is because the learner went to a step deliberately, and
+  returning them there respects that decision rather than overriding it. The control says
+  *continue where you left off* and must mean it literally.
 - **FR-012**: Progress MUST be expressed in steps as well as lessons, because a step is reachable
   now and a lesson is not.
 - **FR-013**: The interface MUST offer a named next lesson with its picture, its step count and its
   estimated minutes, never an unnamed exhortation to continue.
+- **FR-013a**: When every lesson is finished there is no step to resume, and the course screen MUST
+  offer the **final project** in that place.
+- **FR-013b**: The course screen MUST also carry an entry point for **creating your own designs**.
+  What that destination contains is **deliberately not specified here** and belongs to a later
+  specification; it is recorded in the roadmap so that it is not lost. **This specification MUST
+  NOT render a control that leads nowhere**: the entry point ships only once its destination
+  exists, and until then the place is reserved and nothing is promised that the course cannot yet
+  deliver.
 - **FR-014**: The checkpoint screen MUST state that it does not grade and that mistakes are not
   kept. This is already true of the stored data and has never been said to the learner.
 - **FR-015**: A personal destination MUST gather the pieces a learner can make, the steps taken,
@@ -231,11 +267,18 @@ implies, and that no figure can fall when the learner does nothing.
 
 - **FR-020**: A milestone MUST fire only when a unit is genuinely complete — every lesson in it
   finished — and MUST NOT fire on partial completion.
-- **FR-021**: How a milestone stops being shown MUST be decided.
-  [NEEDS CLARIFICATION: "fires and then goes away" requires remembering it was seen, which is new
-  stored state that FR-016 forbids. Options: show it whenever the unit is complete and accept the
-  repetition; let it become a permanent quiet "finished" state rather than a celebration; or accept
-  one new stored value and amend FR-016 explicitly rather than silently.]
+- **FR-021**: A completed unit MUST read as finished wherever units are listed, as a **permanent
+  quiet state** rather than a celebration that appears and is dismissed. There is no transient
+  moment, nothing to dismiss and nothing to remember.
+- **FR-021a**: The interface MUST NOT say anything about a milestone that it could not still mean
+  on the learner's hundredth visit. **This resolves the contradiction rather than working around
+  it**: a celebration that goes away would have required remembering it was seen, and remembering
+  is stored state FR-016 forbids. The alternatives were weighed and rejected on the record —
+  repeating the congratulation on every visit is the likeliest thing to read as patronising, and a
+  new stored value would have cost a versioned key outside spec 007's prefix, its own reader, its
+  own writer, its own line in the clearer and its own tests, which is exactly what spec 011's
+  gallery needed and could never inherit from the sweep. **FR-016 and SC-003 stand unamended**,
+  which was the point.
 
 ### The visual system
 
@@ -245,10 +288,14 @@ implies, and that no figure can fall when the learner does nothing.
   a mark, a label or a position — so that no state is signalled by colour alone.
 - **FR-024**: Behaviour at widths above a phone MUST be defined rather than inherited, since
   everything is centred at a single measure today and the approved screens were drawn at 375 pixels.
-- **FR-025**: Whether the personal destination becomes an address of its own MUST be decided.
-  [NEEDS CLARIFICATION: it lives inside the final project page today. Moving it adds two built
-  pages and changes an address spec 011 shipped, which breaks any bookmark; leaving it keeps the
-  gallery one scroll below content about a different thing, which is what made it invisible.]
+- **FR-025**: The personal destination MUST become an address of its own, taking the built page
+  count from 401 to **403**. **No address breaks**, and an earlier draft of this specification
+  overstated that risk: the final project's address continues to exist and what moves out of it is
+  a section. The formula that guards addresses walks the lesson subtree and the entry pages only —
+  spec 011 proved exactly this when its project page sat outside its lesson subtree and left the
+  formula alone. The alternative, a navigation target pointing into the middle of another page, was
+  rejected: a learner would arrive under a heading about something else, which is the condition
+  that made the gallery invisible in the first place.
 
 ### Motion
 
@@ -258,8 +305,8 @@ implies, and that no figure can fall when the learner does nothing.
 
 ### What must not break
 
-- **FR-027**: Every address that exists today MUST continue to exist, except where FR-025 is
-  decided otherwise and the cost is stated.
+- **FR-027**: Every address that exists today MUST continue to exist. FR-025 adds two and removes
+  none.
 - **FR-028**: The application's own code MUST stay inside its declared budget and a lesson step
   page inside its own, both measured rather than assumed, with roughly 36 KB of headroom at the
   worst step page today.
@@ -308,6 +355,9 @@ This specification introduces **no new entity and no new stored record**. It rea
 - **SC-011**: The stored records of specs 007, 010 and 011 and their tests are **byte-identical**.
 - **SC-012**: A learner with no connection still reaches every visited lesson, and the navigation
   works there too.
+- **SC-013**: The built page count is **403**, two more than today, and every address that existed
+  before still exists.
+- **SC-014**: **Zero** controls ship that lead to a destination which does not exist.
 
 ## What the build can establish, and what it cannot
 
@@ -327,7 +377,8 @@ checking is weakest. The table is honest about that rather than dressed up.
 | 9 | The navigation does not compete with the step control | Nothing | Work a lesson on a phone with fondant on your fingers |
 | 10 | The colour pairs are distinguishable | Contrast ratios, as spec 012 established | Judge the pairs spec 012 recorded as decorative, which were exempted by reading markup rather than by covering them up |
 | 11 | The budgets still hold | Both budgets, exactly, by measurement | Nothing |
-| 12 | No address moved | The page count and the formula, exactly | Confirm a real bookmark still opens, if FR-025 moves anything |
+| 12 | No address moved and two were added | The page count, exactly: 401 becomes 403, and the formula that guards the lesson subtree is untouched | Confirm a real bookmark for the final project still opens, since a section left that page |
+| 16 | The place reserved for "create your own designs" promises nothing | That no control ships pointing at a destination that does not exist | Judge whether reserving the place reads as a plan or as a gap |
 | 13 | The interface works offline | That the worker ships and is network-first. **No gate in this project runs the service worker** | Fill a phone, turn on aeroplane mode |
 | 14 | Reduced motion is honoured | That the accommodation exists, if motion exists | Set the preference and watch |
 | 15 | A learner whose device refuses storage is not misled | That the sentence renders | Read the screen with storage refused and judge whether the zeroes read as a record |
@@ -361,8 +412,11 @@ checking is weakest. The table is honest about that rather than dressed up.
 - Any change to the i18n layer itself, as distinct from adding keys to the catalogues.
 - Any change to the imagery pipeline or its spending controls, and any generated image.
 - Any change to the **stored shapes** of spec 007's progress, spec 010's checkpoints or spec 011's
-  gallery, except as FR-021 may force and only if decided explicitly.
+  gallery. FR-021 was settled in the direction that needs none, so this exclusion is now absolute.
 - Any new validation rule, unless the interface genuinely needs one.
 - Any account, server, upload or synchronisation.
 - A dark theme.
+- **What "create your own designs" contains.** FR-013b reserves the place and records the work in
+  the roadmap; designing that destination is a later specification's, and this one ships no control
+  that leads to it before it exists.
 - Anything that would make the published application need server-side execution.
