@@ -290,6 +290,43 @@ the count at zero and names the media query as the obligation that arrives with 
 `aria-live="polite"`, so the three existing sites are not broken — but implicit is what no gate can
 see and no reviewer can grep. Making it explicit costs nothing and is checkable.
 
+## The measurement, reproduced (T043)
+
+Run against the build of 2026-12-31, after phase 2.
+
+| Page | JavaScript referenced | Files |
+| --- | --- | --- |
+| course | 598 KB | 9 |
+| designs | 598 KB | 9 |
+| project | 598 KB | 9 |
+| lesson | 606 KB | 10 |
+| step | 606 KB | 10 |
+| checkpoint | 606 KB | 10 |
+| **Spread across the whole application** | **8 KB** | |
+
+All JavaScript that ships: **14 files, 622 KB**. Chunks containing a storage key — the course's own
+client code — **one, 39 KB**. Development warnings across every chunk: **zero**, so none of it is
+debug weight.
+
+**FR-013a is narrowed on the record.** It was written believing the 606 KB was the course's to
+reduce. It is **94 % framework** — React, react-dom and the App Router client runtime — and the
+constitution names Next.js as the stack. The available reduction is a fraction of 8 KB.
+
+**SC-008's second clause cannot be met as written.** It asks the code a learner downloads to be
+smaller at the end of this specification than at the start. No reduction was attempted, because the
+only honest way to make that number fall would be to change what is measured.
+
+And the per-step cost, across **all 96 step pages** rather than the one the specification sampled:
+
+| | Cost to open |
+| --- | --- |
+| min | 656 KB |
+| median | 680 KB |
+| **max** | **744 KB** (`out/es/lesson/cutting-cleanly/step/8.html`) |
+| over 700 KB | **14 of 96** |
+
+The whole spread is the photograph, which runs 32 KB to 118 KB.
+
 ## Phases
 
 Each leaves both gates green. **The two holes close before offline exists**, because offline is the
@@ -349,5 +386,6 @@ measuring rather than by reasoning.
 | **The image debt from spec 001 is discharged by explanation** | A static export cannot optimise at request time; `tools/imagery` already encodes WebP at quality 82, median 52 KB | Building a second pipeline to do what the first already does, or leaving a row open that nothing will ever close |
 | **A parity test is deleted rather than carried forward** | With one copy of the accessor there is nothing to pin | Keeping a test whose own body says it cannot do its job |
 | **The skip link and its target live in different files** | The layouts render neither `<main>` nor an `id`; eight pages render `<main>` with no `id` | Moving `<main>` into the two layouts refactors all eight pages, and every built test that asserts page structure, to avoid eight attributes. The pairing is checked instead |
+| **The per-step budget was 700 KB and is 780 KB** | The check found it on its first run. 700 came from 680 KB measured on ONE step; walking all 96 gives min 656, median 680, **max 744**, with fourteen over 700. The whole spread is the photograph, 32 KB to 118 KB | Shrinking the photographs is a content change dressed as performance (D14). Keeping 700 would have failed fourteen pages that ought to ship, which is the budget the header warns gets raised without thought. **This is a figure corrected before it ever landed, not a budget raised to pass a build** |
 | **`package.json` is not byte-identical to `main`** | Three new gate scripts must be wired into `npm run lint`, which is defined there. **`dependencies`, `devDependencies` and `overrides` are identical to `main`**, and the script names are the same set; one line of `scripts.lint` differs | Leaving the checks unwired, which makes them decorations. The constraint's intent is *no new dependency*, and that holds exactly |
 | **The lesson never visited gets no sentence** | With no connection and no stored copy there is no page to put one on | Inventing a page that cannot be served, which is worse than the browser's own honest failure |

@@ -170,7 +170,7 @@ code this project has ever shipped from `public/`, the directory nothing examine
 
 **Independent test**: the build fails when either figure is exceeded, and says what it measured.
 
-- [ ] T036 [US2] Create `scripts/check-budgets.mjs` with both figures and **the documented route to
+- [X] T036 [US2] Create `scripts/check-budgets.mjs` with both figures and **the documented route to
   raising them in the same header comment**:
 
   | Figure | Value | Measured over | Today |
@@ -180,20 +180,20 @@ code this project has ever shipped from `public/`, the directory nothing examine
 
   **Photographs are outside both figures, deliberately.** A budget that fires on content which ought
   to ship is a budget that gets raised without thought, and spec 013 adds thirty-nine images.
-- [ ] T037 [US2] The step page is found by **walking `out/`**, never by a path written into the
+- [X] T037 [US2] The step page is found by **walking `out/`**, never by a path written into the
   script. A hard-coded path that stops existing makes the check examine nothing while reporting
   success.
-- [ ] T038 [US2] It prints what it scanned and **fails** when it scanned nothing — `out/ NOT SCANNED`,
+- [X] T038 [US2] It prints what it scanned and **fails** when it scanned nothing — `out/ NOT SCANNED`,
   spec 005's wording.
-- [ ] T039 [US2] Add it to `npm run check` and to CI's "Built output" step.
-- [ ] T040 [US2] **Refusal 9** — lower the code figure below what ships. The failure must name the
+- [X] T039 [US2] Add it to `npm run check` and to CI's "Built output" step.
+- [X] T040 [US2] **Refusal 9** — lower the code figure below what ships. The failure must name the
   figure, the measured value, what exceeded it, **and the documented route to raising it**. Restore;
   report.
-- [ ] T041 [US2] **Refusal 10 — a vacuity guard.** Run with `out/` absent. Must print
+- [X] T041 [US2] **Refusal 10 — a vacuity guard.** Run with `out/` absent. Must print
   `out/ NOT SCANNED` and **fail**. Restore; report.
-- [ ] T042 [US2] **Refusal 11 — a vacuity guard.** Point the per-step measurement at a path that does
+- [X] T042 [US2] **Refusal 11 — a vacuity guard.** Point the per-step measurement at a path that does
   not exist. It must **fail rather than skip**. Restore; report.
-- [ ] T043 [US2] **This is a measurement task, not a code task, and it must not try to make a number
+- [X] T043 [US2] **This is a measurement task, not a code task, and it must not try to make a number
   fall.** Reproduce and record in `plan.md`:
   - every page in the application references between **598 KB and 606 KB** of JavaScript;
   - the course page, the designs page and the project page reference **598 KB**; a lesson page, a step
@@ -205,7 +205,7 @@ code this project has ever shipped from `public/`, the directory nothing examine
   State that **FR-013a is narrowed on the record** and that **SC-008's second clause cannot be met as
   written**. If a measurable reduction *is* found, report it **as a figure with the measurement that
   proves it**, never as a claim.
-- [ ] T044 [US2] Run `npm run check` and `npm run check:built`. Both green. Commit phase 3.
+- [X] T044 [US2] Run `npm run check` and `npm run check:built`. Both green. Commit phase 3.
 
 ---
 
