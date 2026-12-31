@@ -140,15 +140,22 @@ describe('the address that states no locale carries no course text', () => {
  * How many pages there should be.
  *
  * SC-010 states it as a formula so the build can be checked against it rather than eyeballed:
- * 2 × (1 + lessons + steps), being both locales times the course page, one materials page per
- * lesson and one page per step. Added by spec 004 (T063, T064).
+ * 2 × (1 + 2 × lessons + steps), being both locales times the course page, one materials page and
+ * one checkpoint page per lesson, and one page per step. Added by spec 004 (T063, T064).
+ *
+ * **The second `lessons` term is spec 010's**, which made `Lesson.checkpoint` required and gave
+ * every lesson a checkpoint page. The formula is deliberately still a formula and not a number: a
+ * count written as 108 would have been "corrected" to 120 by whoever next hit this, with nothing
+ * saying which pages the extra twelve were. Spec 004's own assertion below — which pages, not how
+ * many — is untouched, and the assertion that no checkpoint lives inside a step segment is in
+ * `tests/built/checkpoint-pages.test.ts`.
  */
 describe('the build emitted a page for everything and nothing more', () => {
   const lessons = content.course.units.flatMap((unit) => unit.lessons);
   const steps = lessons.reduce((total, lesson) => total + lesson.steps.length, 0);
 
-  it('emitted 2 × (1 + lessons + steps) localised pages', () => {
-    const expected = 2 * (1 + lessons.length + steps);
+  it('emitted 2 × (1 + 2 × lessons + steps) localised pages', () => {
+    const expected = 2 * (1 + 2 * lessons.length + steps);
     const found: string[] = [];
     for (const locale of LOCALE_CODES) {
       const walk = (directory: string): void => {

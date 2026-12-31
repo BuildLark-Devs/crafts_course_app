@@ -86,6 +86,25 @@ export const MESSAGE_KEYS = [
   'designs.openTemplate',
   'designs.madeOf',
   'designs.forOccasion',
+  // Practice checkpoints, spec 010. Two keys are deliberately NOT here because they already are:
+  // 'storage.cannotSave' says exactly what a browser that cannot store does to a checkpoint
+  // (FR-021a), and every 'hazard.*' and 'safety.*' key is reused word for word where a question
+  // concerns a step that declares a hazard (FR-022). Spec 009's FR-010b is the precedent: a
+  // learner must not meet one sentence about a blade in a lesson and a different one in a check.
+  //
+  // No value of any key below contains a digit. There is no "n of m", no "you got k right", and
+  // nothing that counts — which is what keeps a check from becoming a verdict (FR-018, FR-020).
+  'checkpoint.title',
+  'checkpoint.intro',
+  'checkpoint.open',
+  'checkpoint.backToLesson',
+  'checkpoint.aboutStep',
+  'checkpoint.showAnswer',
+  'checkpoint.correct',
+  'checkpoint.incorrect',
+  'checkpoint.answerIs',
+  'checkpoint.alreadyRight',
+  'checkpoint.remembered',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

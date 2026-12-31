@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../../../content/messages/index';
 import {
@@ -17,7 +18,7 @@ import {
   ProgressSummary,
   ResumeLink,
 } from '../../../../../ui/index';
-import { stepAddress } from '../../../../addresses';
+import { checkpointAddress, stepAddress } from '../../../../addresses';
 import { content } from '../../../../content';
 import { sheetFor } from '../../../../template-sheet';
 
@@ -138,6 +139,16 @@ export default async function LessonPage({
         scope={{ kind: 'lesson', lessonId: lesson.id }}
         warning={messages.t('progress.cannotBeUndone')}
       />
+      {/*
+        The checkpoint, offered and never required (FR-025, FR-028). It sits after the controls that
+        start or resume the lesson because a learner arriving for the first time wants the lesson;
+        it is still one step from the top of the page.
+      */}
+      <p>
+        <Link href={checkpointAddress(locale, lesson.id)}>
+          {messages.t('checkpoint.open')}
+        </Link>
+      </p>
       <ResumeLink
         lessonId={lesson.id}
         startLabel={messages.t('lesson.start')}

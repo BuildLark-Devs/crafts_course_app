@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../../../../../content/messages/index';
 import {
@@ -22,7 +23,11 @@ import {
   StepVisit,
   StorageNotice,
 } from '../../../../../../../ui/index';
-import { lessonAddress, stepAddress } from '../../../../../../addresses';
+import {
+  checkpointAddress,
+  lessonAddress,
+  stepAddress,
+} from '../../../../../../addresses';
 import { assetHref, resolveAsset } from '../../../../../../assets';
 import { content } from '../../../../../../content';
 import { sheetFor } from '../../../../../../template-sheet';
@@ -142,6 +147,18 @@ export default async function StepPage({
             ))}
           </ul>
         </section>
+      ) : null}
+      {place.next === undefined ? (
+        /*
+          The checkpoint, on the last step, **beside** the control that finishes the lesson and never
+          in place of it (FR-026). A learner who wants to say they are done says it; a learner who
+          wants to check first checks. Neither is a precondition of the other.
+        */
+        <p>
+          <Link href={checkpointAddress(locale, lesson.id)}>
+            {messages.t('checkpoint.open')}
+          </Link>
+        </p>
       ) : null}
       <KeepAwakeToggle
         offLabel={messages.t('keepAwake.off')}

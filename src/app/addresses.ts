@@ -17,6 +17,18 @@ export function lessonAddress(locale: LocaleCode, lessonId: string): string {
   return `/${locale}/lesson/${lessonId}`;
 }
 
+/**
+ * A lesson's checkpoint, spec 010.
+ *
+ * No unit segment, for the reason above. **No question position either**: FR-024 requires that
+ * adding or removing a question change no address, and a question is exactly the kind of thing an
+ * author adds. `checkpoint` is a fixed segment under the lesson, so it cannot collide with a step,
+ * whose segment is `step/` followed by a number.
+ */
+export function checkpointAddress(locale: LocaleCode, lessonId: string): string {
+  return `/${locale}/lesson/${lessonId}/checkpoint`;
+}
+
 export function stepAddress(
   locale: LocaleCode,
   lessonId: string,
