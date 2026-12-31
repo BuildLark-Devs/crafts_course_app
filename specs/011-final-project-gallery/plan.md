@@ -178,8 +178,13 @@ invisible to it and is kept by hand — nothing here relies on the script to pro
 
 ## What the gates will not catch
 
-Twelve rows. The spec's own table carries nine; three more arrived from the design, and the first of
-them was found by running a grep rather than by reasoning about it.
+**Fourteen rows, and the table is closed.** The spec's own table carried nine; three more arrived
+from the design, the first of them found by running a grep rather than by reasoning about it; and
+**two more were found by building the thing**, which is the same way spec 009 found two of its nine.
+
+Every row below was re-read against the finished code. The twelve that were there are unchanged and
+still true; what the quickstart confirmed by hand is recorded in `quickstart.md` beside each
+scenario, not claimed here.
 
 | Claim | What the build establishes | What it does not | Who checks the rest |
 | --- | --- | --- | --- |
@@ -195,6 +200,8 @@ them was found by running a grep rather than by reasoning about it.
 | A photograph survives a reload | That it is written and read back, in a test environment | **Whether a real browser keeps it.** Storage is evicted under pressure; private browsing discards it | The maintainer, by hand, per browser |
 | The checklist is not a judgement | That no string contains a digit and no count, fraction or percentage is rendered | Whether the **wording** reads as a verdict. *"Still to do"* has no digit in it | The maintainer, reading every new string in both languages — spec 010's row, for the same reason |
 | The five pictures show what they claim | That five exist, are declared, have alternative text in both languages, and resolve to files | What is in any of them. A picture of the wrong stage passes every check | The maintainer, each beside the stage it names — spec 009's and spec 010's row, a fourth time |
+| No control a learner cannot use reaches the built page | That **the gallery's own region** carries no `<input` and no `<button`, in both locales, scoped by CSS-module class suffix | **Nothing about the rest of the project page.** The scope is deliberate — a page-wide assertion would be hostage to whatever the layout adds next — but a control added outside that region is not covered by it | The maintainer, reviewing anything added to the project page. Found by writing the assertion and asking what it did not reach |
+| The gallery notices that storage is unavailable | That `canStoreGallery()` and `galleryUnreadable()` answer correctly when asked | **That they are asked again.** Both are read once at mount, because every page here is a whole load; storage revoked mid-session is not noticed until the next load | Nobody. Acceptable because a learner's next action reloads, and stated rather than discovered |
 
 ## Complexity Tracking
 
@@ -207,3 +214,18 @@ them was found by running a grep rather than by reasoning about it.
 | `download` is pinned to one file rather than refused, where FR-023 asks for *an anchor that downloads* to be caught | Spec 008 ships one at `src/ui/TemplateSheet.tsx:164` so a learner can keep a printable template. A blanket refusal fails the build on an intended feature on its first run | Refusing it outright would have to be reverted immediately. Narrowing the pattern to blob and data URLs would not catch an anchor pointed at a stored data URL, which is exactly the risk |
 | A **third** copy of `storage()` rather than extracting the shared four lines | `clearAllProgress` must import this feature's clearer and importing back would be a cycle the dependency gate refuses — the direction spec 010 recorded, forced again | Extracting would edit `src/ui/checkpoint-answers.ts`, which this spec's Out of Scope puts beyond reach, and rewrite a parity test. It is spec 012's work and is named as such rather than smuggled in here |
 | `R-DUPLICATE-EXAMPLE`, which no requirement asks for | Two worked examples sharing an identifier collide as list keys and as fragment targets, and `R-DUPLICATE-OPTION`/`R-DUPLICATE-QUESTION` are spec 010's precedent | Leaving it out means the collision is found by a learner rather than by the build. Named here so the maintainer can strike it rather than find it |
+
+
+### Found during implementation, not planned
+
+> Six more. Each is a place where the repository contradicted the plan and the plan was corrected,
+> rather than the repository being bent to it.
+
+| Deviation | Why Needed | What the plan had said |
+|-----------|------------|------------------------|
+| `progress.cannotBeUndoneWithGallery` is a **new key**, and `progress.cannotBeUndone` is untouched | That key is passed by **both** clear controls — the lesson-scoped one on every lesson page and the everything-scoped one on the course page. Re-wording it would have made the lesson control claim it removes photographs, which it does not | T060 said to re-word `progress.clear.warning` in both catalogues. The key does not exist under that name, and the one that does is shared |
+| **22** message keys, taking the catalogue to **106**, not 20 to 104 | The extra is the warning key above, plus `project.link` for the course page's link, which the count had not allowed for | The tasks said twenty keys and 84 → 104 |
+| The three figures are **not** exported from `src/ui/index.ts` | `tests/unit/player-surface.test.ts` lists every export whose name begins with a capital, so a SCREAMING_SNAKE constant entered the component list as though it rendered something. Whoever needs them imports `./gallery-limits` directly | T038 said to export them from the barrel. Doing so failed a check that must fail exactly once, and for the components |
+| `ProjectProduced` is declared in `src/app/final-project.ts`, not `src/ui` | The page renders those pictures itself; no component takes them. A type in the UI barrel that no component uses would be vocabulary with nothing to say | Implied by the plan's structure section, which put every view type in `src/ui` |
+| The fixture's project is `edible: false` and carries **two** checklist items | `R-PROJECT-EDIBLE-FROM-INEDIBLE` made spec 002's *accepts a decoration marked inedible however it is made* fail — a **true positive** about a bundle that case had made inconsistent in a second way it never meant to. And one checklist item made T054's demonstration degenerate | Phase 1 declared one item and `edible: true`. The fix was the fixture, not either test |
+| The engine test's order assertion states **relative** order, not completeness | Written as *returned ids equal declared ids* it silently subsumed the count guard, so dropping an entry failed both and the guard could never be shown to be the thing that catches it | T053 said only "assert the order". The obvious phrasing destroys T054 |
