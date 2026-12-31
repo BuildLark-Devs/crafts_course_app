@@ -510,4 +510,94 @@ export const DECORATIONS = [
       },
     },
   },
+  {
+    id: 'porcelain-holly-sprig',
+    name: { en: 'Holly sprig', es: 'Ramita de acebo' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste', 'gel-colour'],
+    occasions: ['christmas'],
+    edible: false,
+    image: {
+      asset: 'porcelain-holly-sprig-design',
+      alt: {
+        en: 'A cold-porcelain holly sprig: two veined leaves joined at the stem with three dark red berries bedded into the join.',
+        es: 'Una ramita de acebo de porcelanicrón: dos hojas con nervaduras unidas por el tallo y tres bayas rojo oscuro asentadas en la unión.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-pine-sprig',
+    name: { en: 'Pine sprig', es: 'Ramita de pino' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste', 'gel-colour'],
+    occasions: ['christmas'],
+    edible: false,
+    image: {
+      asset: 'porcelain-pine-sprig-design',
+      alt: {
+        en: 'A cold-porcelain pine sprig, its needles pressed outward along both sides of the stem and denser at the tip.',
+        es: 'Una ramita de pino de porcelanicrón, con las agujas marcadas hacia fuera a los dos lados del tallo y más densas en la punta.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-pinecone',
+    name: { en: 'Pinecone', es: 'Piña' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste', 'gel-colour'],
+    occasions: ['christmas'],
+    edible: false,
+    image: {
+      asset: 'porcelain-pinecone-design',
+      alt: {
+        en: 'A cold-porcelain pinecone, its scales lifted in overlapping rows from base to tip.',
+        es: 'Una piña de porcelanicrón, con las escamas levantadas en hileras superpuestas de la base a la punta.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-snowman',
+    name: { en: 'Snowman', es: 'Muñeco de nieve' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christmas'],
+    edible: false,
+    image: {
+      asset: 'porcelain-snowman-design',
+      alt: {
+        en: 'A cold-porcelain snowman, three rounds stacked plumb with smooth joins between them.',
+        es: 'Un muñeco de nieve de porcelanicrón, tres bolas apiladas a plomo con las uniones lisas.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-star',
+    name: { en: 'Star', es: 'Estrella' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christmas', 'graduation'],
+    edible: false,
+    image: {
+      asset: 'porcelain-star-design',
+      alt: {
+        en: 'A cold-porcelain star with five even points, each drawn to a clean tip.',
+        es: 'Una estrella de porcelanicrón de cinco puntas parejas, cada una rematada en punta limpia.',
+      },
+    },
+  },
+  {
+    id: 'porcelain-bell',
+    name: { en: 'Bell', es: 'Campana' },
+    craft: 'cold-porcelain',
+    materials: ['cold-porcelain-paste'],
+    occasions: ['christmas', 'wedding'],
+    edible: false,
+    image: {
+      asset: 'porcelain-bell-design',
+      alt: {
+        en: 'A cold-porcelain bell, hollow and open at the bottom, its rim level and its crown smooth.',
+        es: 'Una campana de porcelanicrón, hueca y abierta por abajo, con el borde nivelado y la cúpula lisa.',
+      },
+    },
+  },
 ] as const satisfies readonly AuthoredDecoration[];

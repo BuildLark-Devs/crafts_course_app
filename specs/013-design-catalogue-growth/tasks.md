@@ -286,24 +286,24 @@ christening and baby shower above their floors.
 
 **Independent test**: filter by Christmas and find a set rather than an empty result.
 
-- [ ] T059 [US1] Generate unit 5's **28** pictures; record cost and discards.
-- [ ] T060 [US1] Declare origins and regenerate the manifest.
-- [ ] T061 [US1] Add unit 5's six decorations verbatim from data-model.md §3:
+- [X] T059 [US1] Generate unit 5's **28** pictures; record cost and discards.
+- [X] T060 [US1] Declare origins and regenerate the manifest.
+- [X] T061 [US1] Add unit 5's six decorations verbatim from data-model.md §3:
   `porcelain-holly-sprig` (Holly sprig / Ramita de acebo, L10 step 5, X), `porcelain-pine-sprig`
   (Pine sprig / Ramita de pino, L10 step 6, X), `porcelain-pinecone` (Pinecone / Piña, L10 step 8, X),
   `porcelain-snowman` (Snowman / Muñeco de nieve, L11 step 5, X), `porcelain-star` (Star / Estrella,
   L11 step 6, X G), `porcelain-bell` (Bell / Campana, L11 step 8, X W) — all `edible: false`.
-- [ ] T062 [P] [US3] Write `src/content/course/porcelain-christmas-greens.ts`: cold-porcelain,
+- [X] T062 [P] [US3] Write `src/content/course/porcelain-christmas-greens.ts`: cold-porcelain,
   **beginner**, 30 minutes, no hazard, tools rolling-pin, leaf-cutter, veining-tool, scissors; eight
   steps; its three pieces; comparison **berries fixed on dry paste, so they sit proud and fall**.
-- [ ] T063 [P] [US3] Write `src/content/course/porcelain-christmas-figures.ts`: cold-porcelain,
+- [X] T063 [P] [US3] Write `src/content/course/porcelain-christmas-figures.ts`: cold-porcelain,
   **intermediate**, 40 minutes, no hazard, tools ball-tool, palette-knife, toothpick, small-brush;
   eight steps; its three pieces; comparison **a snowman stacked too wet, so the body spreads**.
-- [ ] T064 [US1] Add unit 5 to `src/content/course.ts`: `pieces-for-christmas`, "Pieces for Christmas"
+- [X] T064 [US1] Add unit 5 to `src/content/course.ts`: `pieces-for-christmas`, "Pieces for Christmas"
   / "Piezas para Navidad", **beginner**.
-- [ ] T065 [US1] Run `npm run check`; exit 0.
-- [ ] T066 [US1] Run `npm run check:built`; exit 0.
-- [ ] T067 [US1] Commit phase 7 as one commit.
+- [X] T065 [US1] Run `npm run check`; exit 0.
+- [X] T066 [US1] Run `npm run check:built`; exit 0.
+- [X] T067 [US1] Commit phase 7 as one commit.
 
 ---
 

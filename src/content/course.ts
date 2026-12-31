@@ -11,6 +11,8 @@ import { graduationSet } from './course/graduation-set';
 import { leavesAndTendrils } from './course/leaves-and-tendrils';
 import { porcelainBabyBooties } from './course/porcelain-baby-booties';
 import { porcelainChristeningPieces } from './course/porcelain-christening-pieces';
+import { porcelainChristmasFigures } from './course/porcelain-christmas-figures';
+import { porcelainChristmasGreens } from './course/porcelain-christmas-greens';
 import { porcelainNameTiles } from './course/porcelain-name-tiles';
 import { rolledRose } from './course/rolled-rose';
 import { simpleFigure } from './course/simple-figure';
@@ -96,6 +98,16 @@ export const course: AuthoredCourse = {
       },
       difficulty: 'beginner',
       lessons: [porcelainNameTiles, porcelainBabyBooties, porcelainChristeningPieces],
+    },
+    {
+      id: 'pieces-for-christmas',
+      title: { en: 'Pieces for Christmas', es: 'Piezas para Navidad' },
+      summary: {
+        en: 'Holly whose berries sit down into it, a pine sprig, a pinecone, and three figures that stand plumb.',
+        es: 'Acebo con las bayas asentadas, una ramita de pino, una piña y tres figuras aplomadas.',
+      },
+      difficulty: 'beginner',
+      lessons: [porcelainChristmasGreens, porcelainChristmasFigures],
     },
   ],
   finalProject: {
