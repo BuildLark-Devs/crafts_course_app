@@ -71,7 +71,7 @@ export default async function CheckpointPage({
   const messages = createMessages(locale, catalogueFor(locale));
 
   return (
-    <main>
+    <main id="main-content">
       <h1>{localise(lesson.title, locale)}</h1>
       <p>{messages.t('checkpoint.intro')}</p>
       {/*

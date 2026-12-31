@@ -211,7 +211,15 @@ export function DesignLibrary({
                 src={design.imageSrc}
                 width={design.imageWidth}
               />
-              <h3 className={styles.name}>{design.name}</h3>
+              {/*
+               * h2, not h3. The designs page went h1 then h3 with no h2 between, which is WCAG
+               * 1.3.1 and the one page in the course that skipped a level — the project page is h1
+               * then five h2, the course page h1 then h2. Nothing depends on this level: it carries
+               * no id and no aria-labelledby points at it. TemplateSheet.tsx also renders an h3 and
+               * is CORRECT and untouched: it sits beneath an h2 on a lesson page and its id is what
+               * spec 009's aria-labelledby relies on.
+               */}
+              <h2 className={styles.name}>{design.name}</h2>
               {made.has(design.id) ? (
                 <p className={styles.made}>{design.madeLabel}</p>
               ) : null}

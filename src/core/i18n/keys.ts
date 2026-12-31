@@ -143,6 +143,7 @@ export const MESSAGE_KEYS = [
   // on a lesson page and the everything-scoped one on the course page -- so re-wording it to mention
   // the photographs would have made the lesson control claim something false (FR-022, SC-018).
   'progress.cannotBeUndoneWithGallery',
+  'a11y.skipToContent',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

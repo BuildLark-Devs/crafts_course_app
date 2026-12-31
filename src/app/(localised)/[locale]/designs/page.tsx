@@ -38,7 +38,7 @@ export default async function DesignsPage({
   const { crafts, difficulties } = filterOptions(cards);
 
   return (
-    <main>
+    <main id="main-content">
       <h1>{messages.t('designs.title')}</h1>
       <p>{messages.t('designs.intro')}</p>
       {/*

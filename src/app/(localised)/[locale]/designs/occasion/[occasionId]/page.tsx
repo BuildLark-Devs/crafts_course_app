@@ -53,7 +53,7 @@ export default async function OccasionPage({
   const { crafts, difficulties } = filterOptions(cards);
 
   return (
-    <main>
+    <main id="main-content">
       <h1>
         {messages.t('designs.forOccasion', { occasion: localise(occasion.name, locale) })}
       </h1>

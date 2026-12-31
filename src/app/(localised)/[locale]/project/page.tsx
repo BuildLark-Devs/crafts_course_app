@@ -36,7 +36,7 @@ export default async function ProjectPage({
   const view = projectView(course, catalogue, locale, messages);
 
   return (
-    <main>
+    <main id="main-content">
       <h1>{view.heading}</h1>
       <h2>{view.title}</h2>
       {/*

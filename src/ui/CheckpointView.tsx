@@ -133,7 +133,7 @@ export function CheckpointView({
   return (
     <div className={styles.checkpoint}>
       {cannotSave ? (
-        <p className={styles.cannotSave} role="status">
+        <p className={styles.cannotSave} role="status" aria-live="polite">
           {cannotSaveLabel}
         </p>
       ) : null}
@@ -184,7 +184,7 @@ export function CheckpointView({
               case also gives the answer's, so a learner is never left to go and look for it (FR-017).
             */}
             {chosenOption === undefined ? null : (
-              <div className={styles.feedback} role="status">
+              <div className={styles.feedback} role="status" aria-live="polite">
                 <p>{chosenOption.isAnswer ? correctLabel : incorrectLabel}</p>
                 <p>{chosenOption.reason}</p>
                 {chosenOption.isAnswer || answer === undefined ? null : (

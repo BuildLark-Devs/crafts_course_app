@@ -61,7 +61,7 @@ export function StorageNotice({ message }: StorageNoticeProps): ReactElement | n
   if (!failed) return null;
 
   return (
-    <p className={styles.cannotSave} role="status">
+    <p className={styles.cannotSave} role="status" aria-live="polite">
       {message}
     </p>
   );

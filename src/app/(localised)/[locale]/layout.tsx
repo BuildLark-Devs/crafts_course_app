@@ -9,6 +9,7 @@ import {
   localeOf,
   otherLocale,
 } from '../../../core/index';
+import { SkipLink } from '../../../ui/index';
 import Switcher from './switcher';
 
 /**
@@ -55,6 +56,8 @@ export default async function LocalisedLayout({
   return (
     <html lang={localeOf(locale).documentLanguage}>
       <body>
+        {/* Before the switcher: the whole point is that Tab reaches it first. */}
+        <SkipLink label={messages.t('a11y.skipToContent')} />
         <Switcher
           current={locale}
           other={other}

@@ -1,0 +1,26 @@
+/*
+ * The skip link: out of the way until a keyboard learner reaches it.
+ *
+ * Not `display: none` and not `visibility: hidden`, because both remove it from the tab order and
+ * the whole point is that Tab reaches it first. It is positioned off the page and comes back on
+ * focus, which is the one technique that keeps it focusable while keeping it out of a sighted
+ * pointer user's way.
+ *
+ * It takes the focus ring from `:focus-visible` in global.css like every other control; nothing
+ * here removes or replaces an outline.
+ */
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  min-height: var(--touch-min);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.skipLink:focus {
+  left: 0;
+}

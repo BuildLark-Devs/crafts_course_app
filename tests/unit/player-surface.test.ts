@@ -58,6 +58,7 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // renders a step's text, and nothing here writes to any record.
       'ProjectChecklist',
       'ResumeLink',
+      'SkipLink',
       // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
       // they have finished. It must run in the browser because it writes to the learner's device
       // and because the finished state it shows is not knowable when the page is built.

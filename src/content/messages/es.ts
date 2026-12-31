@@ -145,4 +145,5 @@ export const ES_MESSAGES = {
     '¿Quitar esta fotografía? Un paso se puede volver a andar; una fotografía no se puede volver a tomar.',
   'progress.cannotBeUndoneWithGallery':
     'Esto no se puede deshacer, y también quita las fotografías de tu galería.',
+  'a11y.skipToContent': 'Saltar a la lección',
 } as const satisfies MessageCatalogue;

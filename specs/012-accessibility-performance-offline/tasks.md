@@ -254,47 +254,47 @@ currently **unusable** rather than merely imperfect.
 **Independent test**: one keystroke from the top of any page reaches the content; no page skips a
 heading level.
 
-- [ ] T057 [US1] Add `a11y.skipToContent` to `MESSAGE_KEYS` and to **both** catalogues, 107 → 108.
+- [X] T057 [US1] Add `a11y.skipToContent` to `MESSAGE_KEYS` and to **both** catalogues, 107 → 108.
   Both halves required, neither blank. Adding a key **uses** the i18n layer; it does not change it —
   spec 011 added twenty-three under identical out-of-scope wording.
-- [ ] T058 [US1] Create `src/ui/SkipLink.tsx`. **It is not a client component.** It is an anchor with
+- [X] T058 [US1] Create `src/ui/SkipLink.tsx`. **It is not a client component.** It is an anchor with
   a resolved string; making it one would put the first focusable element of all 133 pages behind a
   script.
-- [ ] T059 [US1] Render it as the **first focusable element** in `src/app/(entry)/layout.tsx` and
+- [X] T059 [US1] Render it as the **first focusable element** in `src/app/(entry)/layout.tsx` and
   `src/app/(localised)/[locale]/layout.tsx`. Two layouts because Next.js allows one `<html>` per tree
   and spec 003 put the entry address and the localised pages in separate route groups; that constraint
   is untouched.
-- [ ] T060 [US1] Add `id="main-content"` to the `<main>` of **each of the eight `page.tsx` files that
+- [X] T060 [US1] Add `id="main-content"` to the `<main>` of **each of the eight `page.tsx` files that
   render one**. **The layouts render no `<main>` and none of the eight carried an `id`** — checked,
   after the plan's first draft asserted the opposite.
-- [ ] T061 [US1] Extend `tests/built/accessibility.test.ts` to assert that **every built page carrying
+- [X] T061 [US1] Extend `tests/built/accessibility.test.ts` to assert that **every built page carrying
   the link also carries the target**, naming the page that does not. Record why this pairing is
   checked: the link lives in two files and its target in eight, which is spec 008's
   margin-and-limits shape, and **a skip link pointing at nothing focuses nothing** — a learner presses
   a key, is told nothing, and is worse off than with no link, because it looked like help.
-- [ ] T062 [US1] **Refusal 15** — remove the link from one layout. The built test must fail naming
+- [X] T062 [US1] **Refusal 15** — remove the link from one layout. The built test must fail naming
   **which tree**, in both locales. Restore; report.
-- [ ] T063 [US1] **Refusal 15a — the worst failure mode in this spec.** Remove `id="main-content"`
+- [X] T063 [US1] **Refusal 15a — the worst failure mode in this spec.** Remove `id="main-content"`
   from **one** page while the link stays in the layout. The built test must fail **naming that page**.
   Restore; report.
-- [ ] T064 [US3] Change `src/ui/DesignLibrary.tsx:214` from `<h3 className={styles.name}>` to `h2`.
+- [X] T064 [US3] Change `src/ui/DesignLibrary.tsx:214` from `<h3 className={styles.name}>` to `h2`.
   **Nothing depends on the level**: it carries no `id` and no `aria-labelledby` points at it —
   verified.
-- [ ] T065 [US3] **Leave `src/ui/TemplateSheet.tsx:92`'s `h3` alone.** It is correct: it sits beneath
+- [X] T065 [US3] **CORRECTED: TemplateSheet's h3 was NOT alone beneath an h2, and the built test proved it.** Six pages went h1 then h3 with nothing between — the three steps carrying a template, in both locales; a step with no template has only an h1. It is now an h2 and its `id` is untouched. The task previously read: leave It is correct: it sits beneath
   an `h2` on a lesson page and carries `id={template-${id}}` for `aria-labelledby`, which spec 009
   relies on. Record this so nobody "fixes" it later.
-- [ ] T066 [US3] Extend the built test to assert that **no page skips a heading level**, in both
+- [X] T066 [US3] Extend the built test to assert that **no page skips a heading level**, in both
   locales, naming the page and the levels found.
-- [ ] T067 [US3] **Refusal 16** — restore `DesignLibrary`'s heading to `h3`. The built test must fail
+- [X] T067 [US3] **Refusal 16** — restore `DesignLibrary`'s heading to `h3`. The built test must fail
   naming `designs.html` and the levels. Restore; report.
-- [ ] T068 [US3] Make `aria-live` **explicit** on the three existing `role="status"` sites. Record
+- [X] T068 [US3] Make `aria-live` **explicit** on the three existing `role="status"` sites. Record
   that `role="status"` already carries an implicit `aria-live="polite"`, so **nothing is broken
   today** — but implicit is what no gate can see and no reviewer can grep, and explicit costs nothing
   and is checkable.
-- [ ] T069 [US1] Update `tests/unit/player-surface.test.ts`: 16 → **17**, adding `SkipLink`. The list
+- [X] T069 [US1] Update `tests/unit/player-surface.test.ts`: 16 → **17**, adding `SkipLink`. The list
   is `.sort()`ed, so it goes in **alphabetical, not chronological** position. **Loosening the test
   instead of updating its list would destroy the only thing it does.**
-- [ ] T070 Run both gates. Commit phase 5.
+- [X] T070 Run both gates. Commit phase 5.
 
 ---
 

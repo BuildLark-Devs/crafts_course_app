@@ -169,4 +169,5 @@ export const EN_MESSAGES = {
     'Remove this photograph? A step can be walked again; a photograph cannot be retaken.',
   'progress.cannotBeUndoneWithGallery':
     'This cannot be undone, and it removes the photographs in your gallery as well.',
+  'a11y.skipToContent': 'Skip to the lesson',
 } as const satisfies MessageCatalogue;
