@@ -40,6 +40,25 @@ branch at `5fe3a03`: `npm run check` **21,323 ms**, exit 0, **872** tests, 198 m
 dependencies cruised with no violations; `npm run check:built` **7,960 ms**, exit 0, **154** tests,
 **131** HTML files in `out/`.
 
+**Measured again at the end of the work**, with everything this spec adds in place:
+
+| | Baseline at `5fe3a03` | Finished | Moved |
+| --- | --- | --- | --- |
+| `npm run check` | 21,323 ms | **18,747 ms** | **−2,576 ms**, and it does more |
+| unit tests | 872 | **940** | +68 |
+| modules cruised | 198 | **214** | +16 |
+| dependencies cruised | 728 | **798** | +70 |
+| `npm run check:built` | 7,960 ms | **7,119 ms** | **−841 ms** |
+| built tests | 154 | **176** | +22 |
+| HTML files in `out/` | 131 | **133** | +2 — one project page per locale |
+
+Both gates exit 0 and **both got faster while doing more**, so the timings are machine noise rather
+than a trend: nothing here should be read as this feature having made the build quicker. What
+matters is that neither grew disproportionately, which was the goal. The two extra HTML files are
+exactly `out/en/project.html` and `out/es/project.html`, which is why
+`tests/built/built-pages.test.ts` passes unchanged — it walks `out/{locale}/lesson` and
+`out/{locale}.html` and neither of those is one of them.
+
 **Constraints**: A full gallery occupies 2,240,000 characters against Safari's documented ~5 MB,
 leaving about 2.76 MB for a progress record that needs a few kilobytes. Base64 expands by a
 **measured 1.3334**.

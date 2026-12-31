@@ -35,6 +35,12 @@ export interface GalleryStrings {
   readonly limits: string;
   readonly reduces: string;
   readonly refusedNotAnImage: string;
+  /**
+   * Said when the picture WAS a picture and would not fit.
+   *
+   * Added after the quickstart found that this case was being told it was not a picture at all.
+   */
+  readonly refusedTooLarge: string;
   readonly refusedFull: string;
   readonly refusedStorage: string;
   readonly unreadable: string;
@@ -63,11 +69,15 @@ export interface PersonalGalleryProps {
  * gate can establish is that a file over the limit is routed here and that a result still over it is
  * refused rather than stored. The rest is quickstart §3, on a real device, by a person.
  */
-async function reduce(file: File): Promise<string | undefined> {
-  if (!file.type.startsWith('image/')) return undefined;
+type Reduced =
+  | { readonly ok: true; readonly image: string }
+  | { readonly ok: false; readonly why: 'not-an-image' | 'will-not-fit' };
+
+async function reduce(file: File): Promise<Reduced> {
+  if (!file.type.startsWith('image/')) return { ok: false, why: 'not-an-image' };
 
   const bitmap = await createImageBitmap(file).catch(() => undefined);
-  if (bitmap === undefined) return undefined;
+  if (bitmap === undefined) return { ok: false, why: 'not-an-image' };
 
   const longEdge = Math.max(bitmap.width, bitmap.height);
   const scale = longEdge > REDUCED_LONG_EDGE_PX ? REDUCED_LONG_EDGE_PX / longEdge : 1;
@@ -76,25 +86,34 @@ async function reduce(file: File): Promise<string | undefined> {
   canvas.height = Math.round(bitmap.height * scale);
 
   const context = canvas.getContext('2d');
-  if (context === null) return undefined;
+  if (context === null) return { ok: false, why: 'not-an-image' };
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
 
-  // Quality stepped down until it fits, rather than guessed at once. A photograph that will not fit
-  // at the lowest quality is refused by the caller, not stored at any size.
+  /*
+   * Quality stepped down until it fits, rather than guessed at once. A photograph that will not fit
+   * at the lowest quality is refused by the caller, not stored at any size.
+   *
+   * **The two failures are told apart, and the first draft did not tell them apart.** Both returned
+   * `undefined`, so the caller showed *that file is not a picture this browser can open* to somebody
+   * whose picture the browser had opened perfectly well and then could not shrink enough. The
+   * quickstart found it; every gate in this repository was green with it in place, because no gate
+   * reads a sentence and asks whether it is true. A learner meets an untranslated `alert` never, and
+   * a false sentence once — which is worse.
+   */
   for (const quality of [0.82, 0.7, 0.6, 0.5]) {
     const encoded = canvas.toDataURL('image/webp', quality);
-    if (encoded.length <= MAX_PHOTOGRAPH_CHARS) return encoded;
+    if (encoded.length <= MAX_PHOTOGRAPH_CHARS) return { ok: true, image: encoded };
   }
-  return undefined;
+  return { ok: false, why: 'will-not-fit' };
 }
 
 export function PersonalGallery({ strings }: PersonalGalleryProps): ReactElement {
   const [ready, setReady] = useState(false);
   const [photographs, setPhotographs] = useState<readonly GalleryPhotograph[]>([]);
-  const [refusal, setRefusal] = useState<AddRefusal | 'not-an-image' | undefined>(
-    undefined,
-  );
+  const [refusal, setRefusal] = useState<
+    AddRefusal | 'not-an-image' | 'will-not-fit' | undefined
+  >(undefined);
   const [unreadable, setUnreadable] = useState(false);
   const [storable, setStorable] = useState(true);
 
@@ -113,13 +132,13 @@ export function PersonalGallery({ strings }: PersonalGalleryProps): ReactElement
       if (file === undefined) return;
 
       setRefusal(undefined);
-      const image = await reduce(file);
-      if (image === undefined) {
-        setRefusal('not-an-image');
+      const reduced = await reduce(file);
+      if (!reduced.ok) {
+        setRefusal(reduced.why);
         return;
       }
 
-      const result = addPhotograph({ id: crypto.randomUUID(), image });
+      const result = addPhotograph({ id: crypto.randomUUID(), image: reduced.image });
       if (!result.kept) setRefusal(result.why);
       setPhotographs(readGallery());
     },
@@ -129,11 +148,16 @@ export function PersonalGallery({ strings }: PersonalGalleryProps): ReactElement
   const refusalSentence =
     refusal === undefined
       ? undefined
-      : refusal === 'not-an-image' || refusal === 'too-large'
+      : refusal === 'not-an-image'
         ? strings.refusedNotAnImage
-        : refusal === 'gallery-full'
-          ? strings.refusedFull
-          : strings.refusedStorage;
+        : refusal === 'will-not-fit' || refusal === 'too-large'
+          ? // Both mean the picture WAS a picture and would not fit; they differ only in whether it
+            // was measured alone or against what is already stored, and a learner has the same thing
+            // to do about either.
+            strings.refusedTooLarge
+          : refusal === 'gallery-full'
+            ? strings.refusedFull
+            : strings.refusedStorage;
 
   return (
     <section aria-labelledby="personal-gallery" className={styles.gallery}>

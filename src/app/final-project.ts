@@ -141,6 +141,7 @@ export function galleryStrings(messages: Messages): GalleryStrings {
     }),
     reduces: messages.t('gallery.reduces'),
     refusedNotAnImage: messages.t('gallery.refused.notAnImage'),
+    refusedTooLarge: messages.t('gallery.refused.tooLarge'),
     refusedFull: messages.t('gallery.refused.full'),
     refusedStorage: messages.t('gallery.refused.storage'),
     unreadable: messages.t('gallery.unreadable'),

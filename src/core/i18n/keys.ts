@@ -127,6 +127,9 @@ export const MESSAGE_KEYS = [
   'gallery.limits',
   'gallery.reduces',
   'gallery.refused.notAnImage',
+  // Added after the quickstart: a picture that will not fit is NOT a file the browser cannot open,
+  // and saying so told a learner something false about their own photograph.
+  'gallery.refused.tooLarge',
   'gallery.refused.full',
   'gallery.refused.storage',
   'gallery.unreadable',

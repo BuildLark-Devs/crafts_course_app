@@ -128,6 +128,8 @@ export const ES_MESSAGES = {
     'Las fotografías se reducen antes de guardarse, para que añadirlas nunca impida a este dispositivo recordar por dónde vas.',
   'gallery.refused.notAnImage':
     'Ese fichero no es una imagen que este navegador pueda abrir, así que no se guardó nada.',
+  'gallery.refused.tooLarge':
+    'Esa fotografía tiene demasiado detalle para guardarse a este tamaño, incluso reducida, así que no se guardó nada. Una imagen con menos detalle fino sí cabrá.',
   'gallery.refused.full':
     'La galería está llena. Quita una fotografía que ya no necesites e inténtalo de nuevo.',
   'gallery.refused.storage':

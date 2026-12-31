@@ -149,6 +149,8 @@ export const EN_MESSAGES = {
     'Photographs are made smaller before they are kept, so that adding them can never stop this device remembering where you are.',
   'gallery.refused.notAnImage':
     'That file is not a picture this browser can open, so nothing was kept.',
+  'gallery.refused.tooLarge':
+    'That photograph is too detailed to store at this size, even made smaller, so nothing was kept. A picture with less fine detail in it will fit.',
   'gallery.refused.full':
     'The gallery is full. Remove a photograph you no longer need and try again.',
   'gallery.refused.storage':

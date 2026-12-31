@@ -1,23 +1,31 @@
 #!/usr/bin/env node
 /**
- * A learner's progress has no way to leave their device.
+ * A learner's progress, and now their photographs, have no way to leave their device.
  *
  * Spec 007 keeps per-step completion in the browser, with no account and no server at runtime. FR-027
  * says it must never be sent anywhere and FR-028 says the build must establish that by a check and
- * record what the check proves.
+ * record what the check proves. Spec 011 added photographs a learner takes themselves, which is a far
+ * more serious thing to leak than a list of completed step numbers, and grew this check accordingly.
  *
  * WHAT THIS ESTABLISHES: this project's own code contains no means of sending anything anywhere, and
- * no installed package exists whose purpose is to.
+ * no installed package exists whose purpose is to. For spec 011 specifically, it establishes that
+ * nothing here creates an object URL, builds a `FormData`, renders a form or an `action`, accepts a
+ * drop, or offers a downloading anchor other than spec 008's printable template.
  *
  * WHAT IT DOES NOT, stated here rather than left for somebody to assume:
  *
+ *   - **It does NOT establish that a photograph never leaves a learner's device.** It establishes
+ *     only that THIS PROJECT'S OWN CODE contains no means of sending one. No gate in this repository
+ *     can establish the first, and FR-024 requires the difference to be said here rather than blurred
+ *     into a claim the check cannot support.
  *   - Nothing about the framework. Next.js's client runtime contains `fetch` for its own route
  *     prefetching, which is why the network scan covers src/ and not out/. A scan over the built
  *     output would have to pass something it cannot distinguish from an exfiltration, or fail always.
  *   - Nothing about a future dependency, a browser extension, or the hosting provider's own logging.
  *   - Nothing about behaviour. This is an argument from absence, as spec 005's three checks are.
  *
- * Recorded in specs/007-learner-progress/contracts/progress-store.md C6.
+ * Recorded in specs/007-learner-progress/contracts/progress-store.md C6 and
+ * specs/011-final-project-gallery/contracts/final-project.md C7.
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';

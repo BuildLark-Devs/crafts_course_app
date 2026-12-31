@@ -370,3 +370,77 @@ times. The only downloading anchor in this course is still spec 008's printable 
 | **3, 4** | Whether the figures are generous enough to be useful in daily use, and whether they hold on a browser nobody has measured — Safari's ~5 MB is documented, Firefox's is neither |
 | **4** | **The defect above.** A picture that will not fit is told it is not a picture |
 | **5** | **The mismatch above.** The reused sentence speaks of lessons under a heading about photographs |
+
+---
+
+# After the walkthrough
+
+## The defect is fixed — **2026-12-31**
+
+`reduce()` now answers **which** of its two failures happened, instead of collapsing both into
+`undefined`:
+
+```ts
+type Reduced =
+  | { readonly ok: true; readonly image: string }
+  | { readonly ok: false; readonly why: 'not-an-image' | 'will-not-fit' };
+```
+
+A new key, `gallery.refused.tooLarge`, was added to `MESSAGE_KEYS` and to both catalogues — taking
+the catalogue from 106 to **107**. `addPhotograph`'s own `'too-large'` now maps to that same
+sentence rather than to *not a picture*, because both mean the picture **was** a picture and would
+not fit; they differ only in whether it was measured alone or against what is already stored, and a
+learner has the same thing to do about either.
+
+Re-run in a real browser, both locales, with a picture the browser opens perfectly well and cannot
+compress under the limit, and with a `text/plain` file:
+
+| What was offered | What it now says |
+| --- | --- |
+| A real picture that will not fit (**en**) | That photograph is too detailed to store at this size, even made smaller, so nothing was kept. **A picture with less fine detail in it will fit.** |
+| A file that is not a picture (**en**) | That file is not a picture this browser can open, so nothing was kept. |
+| A real picture that will not fit (**es**) | Esa fotografía tiene demasiado detalle para guardarse a este tamaño, incluso reducida, así que no se guardó nada. **Una imagen con menos detalle fino sí cabrá.** |
+| A file that is not a picture (**es**) | Ese fichero no es una imagen que este navegador pueda abrir, así que no se guardó nada. |
+
+Nothing was stored in any of the four cases.
+
+`tests/unit/gallery-refusals.test.ts` pins it. **Proven load-bearing**: with the false sentence put
+back on purpose, three of its four assertions fail and the first names the fault exactly —
+
+> `en must not use one sentence for two different refusals: expected 3 to be 4`
+
+That test says in its own body what it cannot do: it can establish that four distinct sentences
+exist and that the code has four distinct states to map onto them. **It cannot read a sentence and
+decide whether it is true of the case that shows it.** That is why the walkthrough is in the plan.
+
+## §10 · Reading all the strings for a verdict — **passed**
+
+All **23** new strings read in both languages, looking for anything that reads as a verdict, a
+deadline or a deficit. SC-012's digit scan cannot catch any of this, because *"Still to do"* has no
+digit in it.
+
+What was looked for, and found nowhere: *still, yet, remaining, incomplete, missing, failed, wrong,
+should have, must finish, behind, overdue, not done, unfinished* — and in Spanish *todavía, aún,
+pendiente, incompleto, falta(n), fallaste, mal, deberías, atrasado, sin terminar*.
+
+**One hit, read by eye and dismissed.** `gallery.needsScripts` in Spanish contains *hacen falta*:
+
+> Para añadir fotografías **hacen falta** los scripts, que están desactivados. Todo lo demás de esta
+> página funciona sin ellos.
+
+That is the idiom *to be needed*, said of the browser's scripts, not a deficit attributed to the
+learner — and the sentence goes on to say what **does** work. A false positive of the scan, recorded
+rather than silently excluded.
+
+Three properties worth naming, because they are what keeps the tone right:
+
+- **Every refusal is about the file or the device, never about the learner.** *That file is not…*,
+  *The gallery is full*, *This device would not keep…*. None makes the learner the agent of a
+  mistake.
+- **The checklist heading describes the project, not the person.** *What this project draws on* —
+  and there is no key for an unmarked item, so an unmarked item carries no word at all.
+- **The acknowledgement hands it over rather than awarding anything**: *What you make next is
+  yours.* / *Lo que hagas a partir de aquí es tuyo.*
+
+No digit appears in any of the 23 but `gallery.limits`, where the figures are the sentence's subject
+and are carried as values inside one translatable unit.
