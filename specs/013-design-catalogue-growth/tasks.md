@@ -72,7 +72,7 @@ because **a warning stops nothing**.
 
 No code. The maintainer cannot approve a number; they can approve 182 described pictures.
 
-- [ ] T008 Create `specs/013-design-catalogue-growth/prompts.md` with the fixed preamble quoted
+- [X] T008 Create `specs/013-design-catalogue-growth/prompts.md` with the fixed preamble quoted
   **verbatim from `imagery/ledger.jsonl`**, where it was read rather than invented: "Soft, even
   daylight from the upper left. Matte pale-grey work surface, shallow depth of field. Overhead
   three-quarter view. Muted, natural colour. No text, no watermarks, no brand marks. One subject,
@@ -80,22 +80,22 @@ No code. The maintainer cannot approve a number; they can approve 182 described 
   the seventy-seven pictures that ship are consistent because every one of them began with those
   sentences, so consistency across 182 is a matter of **not deviating** rather than of judgement, and
   the one thing that varies — the subject sentence — is what the maintainer reviews at T021.
-- [ ] T009 [P] Write the 42 prompts for unit 2 in `prompts.md`: 3 covers, 24 step photographs, 6
+- [X] T009 [P] Write the 42 prompts for unit 2 in `prompts.md`: 3 covers, 24 step photographs, 6
   comparison pictures, 9 decoration pictures. Each names its asset identifier and, for a comparison
   pair, says which of the two shows the fault named in data-model.md §5.
-- [ ] T010 [P] Write the 42 prompts for unit 3 in `prompts.md`, on the same terms.
-- [ ] T011 [P] Write the 42 prompts for unit 4 in `prompts.md`, on the same terms.
-- [ ] T012 [P] Write the 28 prompts for unit 5 in `prompts.md`, on the same terms.
-- [ ] T013 [P] Write the 28 prompts for unit 6 in `prompts.md`, on the same terms. The three wired
+- [X] T010 [P] Write the 42 prompts for unit 3 in `prompts.md`, on the same terms.
+- [X] T011 [P] Write the 42 prompts for unit 4 in `prompts.md`, on the same terms.
+- [X] T012 [P] Write the 28 prompts for unit 5 in `prompts.md`, on the same terms.
+- [X] T013 [P] Write the 28 prompts for unit 6 in `prompts.md`, on the same terms. The three wired
   pieces are **fondant and inedible**, and their prompts must show the wire where a learner would see
   it, because a picture that hides the wire contradicts the decoration's own edibility.
-- [ ] T014 Count the prompts in `prompts.md` and assert the arithmetic in the file itself:
+- [X] T014 Count the prompts in `prompts.md` and assert the arithmetic in the file itself:
   42 + 42 + 42 + 28 + 28 = **182**, being 13 × 11 inside the lessons plus 39 catalogue pictures, where
   eleven per lesson is one cover, eight step photographs and two comparison pictures. A prompt with no
   asset identifier, or an asset identifier with no prompt, is a defect found here rather than after
   the spend.
-- [ ] T015 Run `npm run check` and confirm exit 0 — documentation only, so nothing should move.
-- [ ] T016 Commit phase 2 as one commit, saying that every prompt is written before any money is
+- [X] T015 Run `npm run check` and confirm exit 0 — documentation only, so nothing should move.
+- [X] T016 Commit phase 2 as one commit, saying that every prompt is written before any money is
   spent because a prompt no human read before it was paid for is a prompt nobody approved.
 
 ---
