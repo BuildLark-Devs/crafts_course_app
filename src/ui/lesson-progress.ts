@@ -1,5 +1,6 @@
 import type { LessonProgress, ProgressRecord } from '../engine/index';
 import { clearCheckpointAnswers } from './checkpoint-answers';
+import { clearGallery } from './gallery-store';
 
 /**
  * What a learner's device remembers, kept on that device and sent nowhere.
@@ -387,6 +388,11 @@ export function clearAllProgress(): void {
   const store = storage();
   if (store === undefined) return;
   clearCheckpointAnswers();
+  // Spec 011. The gallery's key sits outside this module's `PREFIX`, so `legacyKeys` below cannot
+  // reach it and the sweep never will: FR-022 therefore needs this line and nothing else would do
+  // it. The same note as the line above applies — the version-key test cannot prove this line is
+  // here, because it knows nothing about that key either.
+  clearGallery();
   try {
     store.removeItem(KEY);
     for (const key of legacyKeys(store)) store.removeItem(key);
