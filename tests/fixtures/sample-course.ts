@@ -421,12 +421,22 @@ export const course: Course = {
     // fixture's cases independent of each other. The two cases that do test the rule set the flag
     // themselves.
     edible: false,
+    // Two items, not one. With a single item, dropping the last one from the engine's mapping
+    // leaves nothing, so the order assertion fails alongside the count guard and the guard cannot be
+    // shown to be the one that catches it. Two makes that demonstration honest.
     checklist: [
       {
         lesson: 'fondant-rose-lesson',
         contribution: {
           en: 'Placeholder contribution for the fixture checklist.',
           es: 'Aportación provisional de la lista de prueba.',
+        },
+      },
+      {
+        lesson: 'porcelain-figure-lesson',
+        contribution: {
+          en: 'A second placeholder contribution, so the count guard can be broken on its own.',
+          es: 'Una segunda aportación provisional, para poder romper la guarda de recuento sola.',
         },
       },
     ],

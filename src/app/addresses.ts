@@ -53,6 +53,16 @@ export function designsAddress(locale: LocaleCode): string {
   return `/${locale}/designs`;
 }
 
+/**
+ * The final project, one per course.
+ *
+ * **No parameter, unlike every other localised address here.** There is exactly one final project, so
+ * there is nothing to name in the path and no `generateStaticParams` beyond the locales.
+ */
+export function projectAddress(locale: LocaleCode): string {
+  return `/${locale}/project`;
+}
+
 export function occasionAddress(locale: LocaleCode, occasionId: string): string {
   return `/${locale}/designs/occasion/${occasionId}`;
 }

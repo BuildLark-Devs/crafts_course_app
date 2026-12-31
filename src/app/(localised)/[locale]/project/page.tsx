@@ -1,0 +1,101 @@
+import type { ReactElement } from 'react';
+import { catalogue, course } from '../../../../content/index';
+import { catalogueFor } from '../../../../content/messages/index';
+import { createMessages, isLocaleCode, LOCALE_CODES } from '../../../../core/index';
+import { PersonalGallery, ProjectChecklist } from '../../../../ui/index';
+import { content } from '../../../content';
+import { galleryStrings, projectView } from '../../../final-project';
+import styles from '../../../../ui/project.module.css';
+
+/**
+ * What a learner is invited to make once the lessons are behind them.
+ *
+ * Importing `../../../content` is what puts validation into the build graph (spec 003, T032).
+ *
+ * **`generateStaticParams` enumerates the locales and nothing else, because the address takes no
+ * other parameter.** Every other localised route here has a second segment to enumerate — a lesson, a
+ * step, an occasion — and each needed a decision about which values get a page: spec 009's occasion
+ * route needed `occasionsWithDesigns()` so that an occasion nothing references gets none. There is
+ * exactly one final project per course, so there is no such decision and no such filtering.
+ */
+export function generateStaticParams(): Array<{ locale: string }> {
+  return LOCALE_CODES.map((locale) => ({ locale }));
+}
+
+export default async function ProjectPage({
+  params,
+}: Readonly<{ params: Promise<{ locale: string }> }>): Promise<ReactElement> {
+  const { locale } = await params;
+  if (!isLocaleCode(locale)) {
+    throw new Error(
+      `unreachable: dynamicParams is false, so "${locale}" cannot be requested`,
+    );
+  }
+  void content;
+  const messages = createMessages(locale, catalogueFor(locale));
+  const view = projectView(course, catalogue, locale, messages);
+
+  return (
+    <main>
+      <h1>{view.heading}</h1>
+      <h2>{view.title}</h2>
+      {/*
+        The brief, the picture, what it produces and every worked example render here with no scripts
+        at all (FR-027). Only the checklist's marks and the gallery's controls wait for the browser.
+      */}
+      <p>{view.brief}</p>
+      <img
+        alt={view.image.alt}
+        className={styles.projectImage}
+        height={view.image.height}
+        src={view.image.src}
+        width={view.image.width}
+      />
+      {/* The project's own edibility, in the words spec 002 already had (FR-038). */}
+      <p>{view.edibility}</p>
+
+      <section aria-labelledby="project-produces">
+        <h2 id="project-produces">{view.producesHeading}</h2>
+        <ul className={styles.produces}>
+          {view.produces.map((produced) => (
+            <li key={produced.id}>
+              <img
+                alt={produced.image.alt}
+                height={produced.image.height}
+                src={produced.image.src}
+                width={produced.image.width}
+              />
+              <p>{produced.name}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="project-examples">
+        <h2 id="project-examples">{view.examplesHeading}</h2>
+        <ul className={styles.produces}>
+          {view.examples.map((example) => (
+            <li key={example.id}>
+              <img
+                alt={example.image.alt}
+                height={example.image.height}
+                src={example.image.src}
+                width={example.image.width}
+              />
+              <p>{example.name}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <ProjectChecklist
+        completeLabel={view.completeLabel}
+        doneLabel={view.doneLabel}
+        heading={view.checklistHeading}
+        items={view.checklist}
+      />
+
+      <PersonalGallery strings={galleryStrings(messages)} />
+    </main>
+  );
+}

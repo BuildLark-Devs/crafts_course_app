@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
 import { ClearProgress, ProgressSummary } from '../../../ui/index';
-import { designsAddress, lessonAddress } from '../../addresses';
+import { designsAddress, lessonAddress, projectAddress } from '../../addresses';
 import { content } from '../../content';
 
 /**
@@ -51,6 +51,10 @@ export default async function LocalisedHomePage({
       */}
       <p>
         <a href={designsAddress(locale)}>{messages.t('designs.title')}</a>
+      </p>
+      {/* Spec 011. Offered, never required, and not a thing the course awards (FR-014). */}
+      <p>
+        <a href={projectAddress(locale)}>{messages.t('project.link')}</a>
       </p>
       <h2>{messages.t('course.lessonsHeading')}</h2>
       {/* How big the course is, which is worth knowing before committing to it. One whole
@@ -108,12 +112,17 @@ export default async function LocalisedHomePage({
         A store a learner cannot empty is a store they cannot consent to. The whole-course scope
         lives here because this is where the whole course is (FR-019).
       */}
+      {/*
+        A NEW key, not a re-wording. `progress.cannotBeUndone` is passed by the lesson-scoped
+        control on every lesson page too, and that one takes no photograph with it, so re-wording
+        the shared key would have made it claim something false (FR-022, SC-018).
+      */}
       <ClearProgress
         confirmLabel={messages.t('progress.confirmClear')}
         keepLabel={messages.t('progress.keepIt')}
         label={messages.t('progress.clearAll')}
         scope={{ kind: 'everything' }}
-        warning={messages.t('progress.cannotBeUndone')}
+        warning={messages.t('progress.cannotBeUndoneWithGallery')}
       />
     </main>
   );

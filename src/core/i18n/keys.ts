@@ -105,6 +105,41 @@ export const MESSAGE_KEYS = [
   'checkpoint.answerIs',
   'checkpoint.alreadyRight',
   'checkpoint.remembered',
+  // Spec 011. The final project and the learner's own gallery.
+  //
+  // **There is deliberately no `project.checklist.notYet`.** An unmarked item carries no label at
+  // all. A word for *not done* is precisely where FR-013 would break -- the checklist must read as
+  // what the project needs, never as what the learner lacks -- and the surest way to stop it being
+  // written is to leave nowhere to write it.
+  //
+  // No value of any key below contains a digit except `gallery.limits`, where the figures ARE the
+  // sentence's subject and are placed inside it as values rather than joined to it.
+  'project.heading',
+  'project.produces',
+  'project.examples',
+  'project.checklist',
+  'project.checklist.done',
+  'project.complete',
+  'project.link',
+  'gallery.heading',
+  'gallery.empty',
+  'gallery.add',
+  'gallery.limits',
+  'gallery.reduces',
+  'gallery.refused.notAnImage',
+  'gallery.refused.full',
+  'gallery.refused.storage',
+  'gallery.unreadable',
+  'gallery.caption.add',
+  'gallery.description',
+  'gallery.needsScripts',
+  'gallery.remove',
+  'gallery.remove.confirm',
+  // The warning the everything-scoped reset shows, which had to be a NEW key rather than a
+  // re-wording. `progress.cannotBeUndone` is passed by BOTH clear controls -- the lesson-scoped one
+  // on a lesson page and the everything-scoped one on the course page -- so re-wording it to mention
+  // the photographs would have made the lesson control claim something false (FR-022, SC-018).
+  'progress.cannotBeUndoneWithGallery',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

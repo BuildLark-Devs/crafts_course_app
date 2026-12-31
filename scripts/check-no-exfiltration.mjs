@@ -45,6 +45,37 @@ const NETWORK_PRIMITIVES = [
   { pattern: /["'`]https?:\/\//, what: 'an absolute http(s) URL' },
 ];
 
+/**
+ * Ways a learner's own bytes could now leave, added by spec 011.
+ *
+ * **Every one of these is at ZERO in `src/` today**, which was established by grepping for each
+ * before the patterns were written rather than by reasoning about it — the same way spec 009 found
+ * two of its nine honest rows. A pattern that already matched something would have failed the build
+ * on its first run, which is how the `download` pin below came to exist.
+ */
+const EXFILTRATION_PRIMITIVES = [
+  { pattern: /\bcreateObjectURL\b/, what: 'URL.createObjectURL' },
+  { pattern: /\bFormData\b/, what: 'FormData' },
+  { pattern: /<form\b/, what: 'a form element' },
+  { pattern: /\bformAction[=:]/, what: 'formAction' },
+  { pattern: /\saction=["'{]/, what: 'an action attribute' },
+  { pattern: /\bonDrop\b|\bondrop\b|\bonDragOver\b/, what: 'a drop target' },
+];
+
+/**
+ * The one downloading anchor this project intends, pinned by file AND by count.
+ *
+ * **A blanket refusal would have failed the build on an intended feature on its first run.**
+ * `download` appears nine times in `src/`, and one of them is shipped: `TemplateSheet.tsx` renders
+ * `<a download href={src}>` so a learner can keep spec 008's printable template. That was found by
+ * running a grep, not by thinking about it.
+ *
+ * Pinned by count as well as by file, so a SECOND downloading anchor in that same file is refused
+ * too. Spec 011 adds none; a learner's photograph is never offered as a download.
+ */
+const DOWNLOAD_ANCHOR = /<a\s[^>]*\bdownload\b|\bdownload\b\s*(?:=\s*\{?true|\/>|>)/;
+const DOWNLOAD_PIN = { file: 'src/ui/TemplateSheet.tsx', count: 1 };
+
 /** The key spec 007 stores progress under, per research D1. */
 const PROGRESS_KEY = 'crafts-course.progress.v2';
 
@@ -94,8 +125,10 @@ if (!existsSync(SOURCE_DIR)) {
   if (sources.length === 0) {
     failures.push(`${SOURCE_DIR}/ NOT SCANNED: no source file was found under it.`);
   }
+  let downloadAnchors = 0;
   for (const file of sources) {
     const lines = readFileSync(file, 'utf8').split('\n');
+    const relative = file.split('\\').join('/');
     lines.forEach((line, index) => {
       for (const { pattern, what } of NETWORK_PRIMITIVES) {
         if (pattern.test(line)) {
@@ -104,7 +137,31 @@ if (!existsSync(SOURCE_DIR)) {
           );
         }
       }
+      for (const { pattern, what } of EXFILTRATION_PRIMITIVES) {
+        if (pattern.test(line)) {
+          failures.push(
+            `${file}:${index + 1} uses ${what}. Nothing in src/ may take a learner's bytes out of it.`,
+          );
+        }
+      }
+      if (DOWNLOAD_ANCHOR.test(line)) {
+        downloadAnchors += 1;
+        if (!relative.endsWith(DOWNLOAD_PIN.file)) {
+          failures.push(
+            `${file}:${index + 1} renders a downloading anchor. The only one this project intends is ` +
+              `in ${DOWNLOAD_PIN.file}, for spec 008's printable template. A learner's photograph is ` +
+              'never offered as a download.',
+          );
+        }
+      }
     });
+  }
+  if (downloadAnchors !== DOWNLOAD_PIN.count) {
+    failures.push(
+      `src/ holds ${downloadAnchors} downloading anchors; exactly ${DOWNLOAD_PIN.count} is intended, ` +
+        `in ${DOWNLOAD_PIN.file}. Pinned by count as well as by file so a second one in that same ` +
+        'file is refused too.',
+    );
   }
 }
 

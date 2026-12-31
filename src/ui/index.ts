@@ -1,4 +1,8 @@
 export type { DesignCard, DesignLibraryProps, DesignLink } from './DesignLibrary';
+export type { GalleryStrings, PersonalGalleryProps } from './PersonalGallery';
+export { PersonalGallery } from './PersonalGallery';
+export type { ProjectChecklistItem, ProjectChecklistProps } from './ProjectChecklist';
+export { ProjectChecklist } from './ProjectChecklist';
 export { DesignLibrary } from './DesignLibrary';
 // The three declared figures are NOT re-exported here, deliberately.
 // `tests/unit/player-surface.test.ts` lists every export of this module whose name begins with a
