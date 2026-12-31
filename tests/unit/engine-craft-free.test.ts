@@ -65,6 +65,40 @@ function forbiddenWords(): string[] {
 }
 
 /**
+ * Whether a layer NAMES a term, rather than merely containing its letters.
+ *
+ * **This was `text.toLowerCase().includes(word.toLowerCase())` until spec 013, and spec 013 broke
+ * it with two ordinary English nouns.** A `Star` and a `Bell` joined the catalogue, and a
+ * lowercased substring search then found "star" inside `start` and `startsWith`, and "bell" inside
+ * `labelled` and `aria-labelledby`. It reported `src/engine/position.ts`, `src/core/i18n/keys.ts`,
+ * `src/ui/lesson-progress.ts` and `src/ui/PersonalGallery.tsx` — none of which knows anything about
+ * a craft.
+ *
+ * The fix is boundaries, not a shorter word list and not a renamed decoration. **Bending the
+ * content to satisfy a check is backwards**, and a check that fires on `aria-labelledby` is a check
+ * somebody loosens the first time they are in a hurry.
+ *
+ * Two patterns, both case-sensitive, so camelCase is still caught:
+ *
+ * - `(?<![A-Za-z])term(?![a-z])` catches `bell`, `'bell'` and `bellShape`; `labelled` fails the
+ *   first guard and `start` the second.
+ * - `(?<![A-Z])Term(?![a-z])` catches `Bell`, `BellShape` and `fondantBell`; `Start` fails the
+ *   second guard and `labelledby` has no capital to match.
+ *
+ * Proven still load-bearing: `const fondantPaste = 1` in `src/engine` fails this, and so does
+ * `'cold-porcelain'`. Recorded in the quickstart with what it printed.
+ */
+function names(text: string, word: string): boolean {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, (match) => '\\' + match);
+  const lower = escaped.toLowerCase();
+  const capitalised = lower.charAt(0).toUpperCase() + lower.slice(1);
+  return (
+    new RegExp(`(?<![A-Za-z])${lower}(?![a-z])`).test(text) ||
+    new RegExp(`(?<![A-Z])${capitalised}(?![a-z])`).test(text)
+  );
+}
+
+/**
  * The engine has something in it.
  *
  * Added by spec 004, and it is a correction rather than an addition. For three specifications this
@@ -112,9 +146,9 @@ describe('the engine knows no craft', () => {
     it(`${directory} names none of them`, () => {
       const offences: string[] = [];
       for (const file of sourceFiles(directory)) {
-        const text = withoutComments(readFileSync(file, 'utf8')).toLowerCase();
+        const text = withoutComments(readFileSync(file, 'utf8'));
         for (const word of words) {
-          if (text.includes(word.toLowerCase())) offences.push(`${file} names "${word}"`);
+          if (names(text, word)) offences.push(`${file} names "${word}"`);
         }
       }
       expect(offences, offences.join('\n')).toEqual([]);

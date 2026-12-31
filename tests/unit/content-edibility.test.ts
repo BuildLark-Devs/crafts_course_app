@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DECORATIONS } from '../../src/content/catalogue/decorations';
+import { course } from '../../src/content/course';
 import { MATERIALS } from '../../src/content/catalogue/items';
 
 /**
@@ -41,12 +42,47 @@ describe('a recipe does not carry edibility either way', () => {
 });
 
 describe('every decoration', () => {
-  it('agrees with the craft it is made in', () => {
-    for (const decoration of DECORATIONS) {
-      const expected = decoration.craft === 'cold-porcelain' ? false : true;
-      expect(decoration.edible, `${decoration.id} declares the wrong edibility`).toBe(
-        expected,
+  it('takes its edibility from its MATERIALS and never from its craft', () => {
+    /*
+     * **This read `decoration.craft === 'cold-porcelain' ? false : true` until spec 013, and that
+     * is the exact inference constitution principle VI forbids.** Edibility belongs to a material
+     * and is restated by the decoration; it is never derived, in either direction. The old line was
+     * true of every decoration in the catalogue — while every fondant piece was made only of food —
+     * so it passed for four specifications while asserting the wrong thing.
+     *
+     * Spec 013 produced the counterexample: THREE FONDANT DECORATIONS THAT ARE NOT EDIBLE, each
+     * because it carries `floral-wire`. The paste is edible and the wire inside it is not, and a
+     * learner must not be told otherwise because of what the paste is called.
+     */
+    const fondantInedible = DECORATIONS.filter(
+      (decoration) => decoration.craft === 'fondant' && !decoration.edible,
+    );
+    // Without one of these the assertion proves nothing, which is the state it was in before.
+    expect(
+      fondantInedible.length,
+      'no inedible fondant piece exists, so craft and edibility still happen to agree',
+    ).toBeGreaterThan(0);
+    for (const decoration of fondantInedible) {
+      const inedible = decoration.materials.filter(
+        (material) => byId.get(material)?.edible === false,
       );
+      expect(
+        inedible,
+        `${decoration.id} is inedible but every material it names is food`,
+      ).not.toEqual([]);
+    }
+
+    // And the direction that does hold: an inedible material forces an inedible decoration. The
+    // reverse is always allowed — an author may be more cautious than the materials require.
+    for (const decoration of DECORATIONS) {
+      const carriesInedible = decoration.materials.some(
+        (material) => byId.get(material)?.edible === false,
+      );
+      if (carriesInedible) {
+        expect(decoration.edible, `${decoration.id} names an inedible material`).toBe(
+          false,
+        );
+      }
     }
   });
 
@@ -75,8 +111,17 @@ describe('every decoration', () => {
     expect(fondant?.edible).toBe(true);
     expect(porcelain?.edible).toBe(false);
 
-    // And no decoration is declared that no lesson produces, because that is drift.
-    expect(DECORATIONS).toHaveLength(6);
+    // And no decoration is declared that no lesson produces, because that is drift. This was
+    // `toHaveLength(6)`, which stood in for that sentence while the catalogue was small. Spec 013
+    // took it to forty-five in five commits, so it now says what it meant and FAILS WITH THE
+    // DECORATION'S NAME rather than with a number nobody can act on.
+    const produced = new Set(
+      course.units.flatMap((unit) => unit.lessons).flatMap((lesson) => lesson.produces),
+    );
+    expect(DECORATIONS.length).toBeGreaterThanOrEqual(6);
+    expect(
+      DECORATIONS.filter((each) => !produced.has(each.id)).map((each) => each.id),
+    ).toEqual([]);
   });
 });
 

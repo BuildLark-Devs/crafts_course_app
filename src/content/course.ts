@@ -1,15 +1,31 @@
 import type { AuthoredCourse } from './authoring';
 import { basicShapes } from './course/basic-shapes';
+import { bowsAndBands } from './course/bows-and-bands';
 import { coldPorcelainMaking } from './course/cold-porcelain-making';
 import { colourBasics } from './course/colour-basics';
+import { cutLettersAndNumbers } from './course/cut-letters-and-numbers';
 import { cuttingCleanly } from './course/cutting-cleanly';
+import { fivePetalBlossoms } from './course/five-petal-blossoms';
 import { fondantConditioning } from './course/fondant-conditioning';
+import { graduationSet } from './course/graduation-set';
+import { leavesAndTendrils } from './course/leaves-and-tendrils';
+import { porcelainBabyBooties } from './course/porcelain-baby-booties';
+import { porcelainChristeningPieces } from './course/porcelain-christening-pieces';
+import { porcelainChristmasFigures } from './course/porcelain-christmas-figures';
+import { porcelainChristmasGreens } from './course/porcelain-christmas-greens';
+import { porcelainNameTiles } from './course/porcelain-name-tiles';
+import { porcelainReliefKeepsake } from './course/porcelain-relief-keepsake';
+import { rolledRose } from './course/rolled-rose';
 import { simpleFigure } from './course/simple-figure';
+import { wiredFlowerSpray } from './course/wired-flower-spray';
 
 /**
  * The course.
  *
- * The opening unit: six lessons, forty-eight steps, in two languages.
+ * The opening unit: six lessons, forty-eight steps, in two languages. Spec 013 adds units beside
+ * it rather than lessons inside it, because "The two pastes" describes conditioning fondant and
+ * cooking cold porcelain and cannot honestly hold a lesson on holly or graduation caps. A unit's
+ * difficulty is its EASIEST lesson, which is the same answer `designEntries` gives for a design.
  *
  * The placeholder that spec 002 planted and specs 003 to 005 built on is gone, and it left in the
  * order research D9 set out — content first, then the asset, then the manifest. Both other orders
@@ -48,6 +64,65 @@ export const course: AuthoredCourse = {
         basicShapes,
         simpleFigure,
       ],
+    },
+    {
+      id: 'flowers-and-leaves',
+      title: { en: 'Flowers and leaves', es: 'Flores y hojas' },
+      summary: {
+        en: 'A rose and the bud it passes through, blossoms at two sizes, and leaves with veins that hold.',
+        es: 'Una rosa y el capullo por el que pasa, flores de dos tamaños y hojas con nervaduras que aguantan.',
+      },
+      difficulty: 'beginner',
+      lessons: [rolledRose, fivePetalBlossoms, leavesAndTendrils],
+    },
+    {
+      id: 'letters-bows-and-signs',
+      title: {
+        en: 'Letters, bows and small signs',
+        es: 'Letras, lazos y carteles',
+      },
+      summary: {
+        en: 'Letters and numbers cut from firmed paste, a graduation set, and bows whose loops stay open.',
+        es: 'Letras y números recortados en pasta firme, un juego de graduación y lazos con las lazadas abiertas.',
+      },
+      difficulty: 'beginner',
+      lessons: [cutLettersAndNumbers, graduationSet, bowsAndBands],
+    },
+    {
+      id: 'keepsakes-in-cold-porcelain',
+      title: {
+        en: 'Keepsakes in cold porcelain',
+        es: 'Recuerdos en porcelanicrón',
+      },
+      summary: {
+        en: 'Tiles with square edges, booties that stand, and christening pieces with no joint to crack. Nothing here is edible.',
+        es: 'Placas con los cantos en ángulo, patucos que se tienen de pie y piezas de bautizo sin empalmes que se agrieten. Aquí nada se come.',
+      },
+      difficulty: 'beginner',
+      lessons: [porcelainNameTiles, porcelainBabyBooties, porcelainChristeningPieces],
+    },
+    {
+      id: 'pieces-for-christmas',
+      title: { en: 'Pieces for Christmas', es: 'Piezas para Navidad' },
+      summary: {
+        en: 'Holly whose berries sit down into it, a pine sprig, a pinecone, and three figures that stand plumb.',
+        es: 'Acebo con las bayas asentadas, una ramita de pino, una piña y tres figuras aplomadas.',
+      },
+      difficulty: 'beginner',
+      lessons: [porcelainChristmasGreens, porcelainChristmasFigures],
+    },
+    {
+      id: 'wire-and-relief',
+      title: { en: 'Wire and relief', es: 'Alambre y relieve' },
+      summary: {
+        en: 'Flowers on wire stems bound into one spray, and relief that takes paint without lifting. Nothing here is edible.',
+        es: 'Flores sobre tallos de alambre atadas en un solo ramo, y relieve que admite pintura sin levantarse. Aquí nada se come.',
+      },
+      // A unit's difficulty is its EASIEST lesson, and both of these are advanced. This is the
+      // first advanced anything in the course: on main no lesson was advanced at all, so a
+      // learner who filtered the library by advanced was shown the empty result.
+      difficulty: 'advanced',
+      lessons: [wiredFlowerSpray, porcelainReliefKeepsake],
     },
   ],
   finalProject: {

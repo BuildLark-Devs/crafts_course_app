@@ -18,9 +18,25 @@ export const CRAFTS = [
   { id: 'cold-porcelain', name: { en: 'Cold porcelain', es: 'Porcelanicrón' } },
 ] as const satisfies readonly Craft[];
 
+/**
+ * The occasions a decoration may suit.
+ *
+ * `Baby shower` is identical in both halves and is still stated twice, on exactly the terms
+ * `Fondant` is: inferring a translation from a match would make a forgotten field look finished
+ * (spec 003, FR-005).
+ *
+ * **Nothing in the validator examines occasions.** `W-UNUSED-DEFINITION`'s three reporting loops
+ * walk materials, tools and templates, so an occasion no design references is invisible to it and
+ * simply never gets a page. Spec 013's `tests/unit/catalogue-coverage.test.ts` is the only thing in
+ * this project that looks, and it requires at least five designs per occasion.
+ */
 export const OCCASIONS = [
   { id: 'birthday', name: { en: 'Birthday', es: 'Cumpleaños' } },
   { id: 'wedding', name: { en: 'Wedding', es: 'Boda' } },
+  { id: 'christening', name: { en: 'Christening', es: 'Bautizo' } },
+  { id: 'christmas', name: { en: 'Christmas', es: 'Navidad' } },
+  { id: 'baby-shower', name: { en: 'Baby shower', es: 'Baby shower' } },
+  { id: 'graduation', name: { en: 'Graduation', es: 'Graduación' } },
 ] as const satisfies readonly Occasion[];
 
 /**
@@ -51,6 +67,21 @@ export const MATERIALS = [
     name: { en: 'Gel food colour', es: 'Colorante en gel' },
     edible: true,
   },
+  {
+    id: 'floral-wire',
+    name: { en: 'Floral wire', es: 'Alambre floral' },
+    // **This is why three FONDANT decorations are inedible**, and it is the only reason they are.
+    // Edibility is declared HERE and restated by the decoration; it is never inferred along a
+    // recipe, in either direction. A wired blossom is made of fondant paste, which is edible, and
+    // the paste being fondant is exactly what will make a later author reach for .
+    // R-EDIBLE-FROM-INEDIBLE refuses that, naming the decoration and this material.
+    edible: false,
+  },
+  {
+    id: 'acrylic-paint',
+    name: { en: 'Acrylic paint', es: 'Pintura acrílica' },
+    edible: false,
+  },
 ] as const satisfies readonly Material[];
 
 export const TOOLS = [
@@ -64,6 +95,9 @@ export const TOOLS = [
   { id: 'toothpick', name: { en: 'Toothpick', es: 'Palillo' } },
   { id: 'flower-cutter', name: { en: 'Flower cutter', es: 'Cortador de flor' } },
   { id: 'saucepan', name: { en: 'Saucepan', es: 'Cazo' } },
+  { id: 'foam-pad', name: { en: 'Foam pad', es: 'Almohadilla de gomaespuma' } },
+  { id: 'leaf-cutter', name: { en: 'Leaf cutter', es: 'Cortador de hoja' } },
+  { id: 'scissors', name: { en: 'Scissors', es: 'Tijeras' } },
 ] as const satisfies readonly Tool[];
 
 /**

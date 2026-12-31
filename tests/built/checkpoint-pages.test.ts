@@ -66,13 +66,16 @@ function checkpointRegion(html: string): string {
 }
 
 describe('the coverage guard', () => {
-  it('the course has six lessons of eight steps each', () => {
-    expect(LESSONS).toHaveLength(6);
+  it('the course has lessons, each of eight steps', () => {
+    // `toHaveLength(6)` until spec 013 took the course to nineteen lessons in five commits. The
+    // floor is what the literal was really setting; eight steps a lesson is the pattern every
+    // lesson in this course follows and is still asserted exactly.
+    expect(LESSONS.length).toBeGreaterThanOrEqual(6);
     for (const lesson of LESSONS) expect(lesson.steps).toHaveLength(8);
   });
 
   it.each(LOCALE_CODES)(
-    '%s has forty-eight step pages and six checkpoint pages',
+    '%s has one step page per step and one checkpoint page per lesson',
     (locale) => {
       let steps = 0;
       let checkpoints = 0;
@@ -90,8 +93,12 @@ describe('the coverage guard', () => {
           checkpoints += 1;
         }
       }
-      expect(steps).toBe(48);
-      expect(checkpoints).toBe(6);
+      // Derived from the content: one page per step, one checkpoint page per lesson. The literals
+      // were 48 and 6, which were those two figures at six lessons of eight steps.
+      expect(steps).toBe(
+        LESSONS.reduce((total, lesson) => total + lesson.steps.length, 0),
+      );
+      expect(checkpoints).toBe(LESSONS.length);
     },
   );
 
@@ -172,7 +179,9 @@ describe('what the built bytes contain', () => {
         }
       }
     }
-    expect(served).toBe(12);
+    // Two per lesson, because every checkpoint carries exactly one comparison and every comparison
+    // exactly two options. The literal was 12, which is this figure at six lessons.
+    expect(served).toBe(2 * LESSONS.length);
   });
 
   it.each(LOCALE_CODES)('%s says in its own words what is remembered', (locale) => {

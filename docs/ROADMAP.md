@@ -183,7 +183,11 @@ tuning, and offline availability of visited lessons and their templates.
 **Scope** New decorations, each with the lesson that teaches it and the picture that shows it.
 How many, and which occasions they serve, is that specification's to decide.
 **Depends on** 006, 009.
-**Imagery** one image per new decoration, ~39 images · ~$0.39
+**Imagery** 182 images · $1.82. **Corrected by spec 013**: the thirty-nine moved here from 009 was
+a count of pictures mistaken for a count of decorations. A decoration taught by its own lesson costs
+twelve — one lesson cover, eight step photographs, two comparison pictures and its own catalogue
+picture — so thirty-nine decorations in thirteen lessons of three pieces each is 13 × 11 + 39 = 182.
+About 215 generations and $2.15 once discards are allowed for
 **Status** planned.
 
 **Why this entry exists.** Spec 009 was budgeted at forty-five images on the assumption that the
@@ -191,8 +195,14 @@ catalogue held forty-five designs. It holds six, each taught by exactly one less
 specification needed six pictures and not forty-five. The other thirty-nine were not wrong about the
 ambition — they were **counted twice**: the picture of a decoration that does not exist yet belongs
 to whichever specification authors that decoration and the lesson teaching it, not to the library
-that lists it afterwards. Moving them here keeps the roadmap's total at 140 images and $1.40
-unchanged, which is the plainest possible statement that nothing was abandoned.
+that lists it afterwards. Moving them here kept the roadmap's total at 140 images and $1.40
+unchanged, which was the plainest possible statement that nothing was abandoned.
+
+**And the figure was still wrong, which spec 013 found by counting what a lesson costs.** Thirty-nine
+was a count of **pictures** mistaken for a count of **decorations**. Moving the catalogue picture
+left the lesson's eleven behind, so the entry inherited a budget that bought three decorations rather
+than thirty-nine. The total is now **283 images and $2.83**: nothing was abandoned then and nothing is
+being added now beyond what the designs always cost.
 
 ---
 
@@ -213,13 +223,13 @@ unchanged, which is the plainest possible statement that nothing was abandoned.
 | 010 · Practice checkpoints | 12 | $0.12 |
 | 011 · Final project | 5 | $0.05 |
 | 012 · Hardening | 0 | $0.00 |
-| 013 · Design catalogue growth | 39 | $0.39 |
-| **Total** | **140** | **$1.40** |
+| 013 · Design catalogue growth | 182 | $1.82 |
+| **Total** | **283** | **$2.83** |
 <!-- END BUDGET TABLE -->
 
 Costed at $0.01 per image, the published rate for Muse Image 2.0, which charges the same for 1K
 and 2K output. These figures count images that ship. Discarded candidates are billed too: plan
-for roughly half as many again, so about **$2.10** across the whole roadmap. Each specification
+for roughly half as many again, so about **$4.25** across the whole roadmap. Each specification
 restates its own budget before implementation, and that figure governs.
 
 ---
