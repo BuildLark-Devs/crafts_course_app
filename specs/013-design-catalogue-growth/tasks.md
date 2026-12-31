@@ -102,17 +102,17 @@ No code. The maintainer cannot approve a number; they can approve 182 described 
 
 ## Phase 3 · The money stop
 
-- [ ] T017 Change `imagery/budgets.json` for `"013"` from `{"images": 39, "usd": 0.39}` to
+- [X] T017 Change `imagery/budgets.json` for `"013"` from `{"images": 39, "usd": 0.39}` to
   `{"images": 182, "usd": 1.82}`. The constitution requires the figure to be declared **before**
   implementation, so it lands here rather than at the end.
-- [ ] T018 Change the `013 · Design catalogue growth` row of the budget table in `docs/ROADMAP.md`
+- [X] T018 Change the `013 · Design catalogue growth` row of the budget table in `docs/ROADMAP.md`
   from `| 39 | $0.39 |` to `| 182 | $1.82 |`, and update the `**Total**` row from `140` and `$1.40`
   to **`283`** and **`$2.83`** **by hand** — `check-imagery-budgets.mjs` matches three-digit rows
   only, so the total is invisible to it. Also update the entry's own `**Imagery**` line and the
   roughly-half-again note, which goes from about $2.10 to about **$4.25** across the roadmap.
-- [ ] T019 Run `npm run check` and confirm `check-imagery-budgets.mjs` passes with the two files
+- [X] T019 Run `npm run check` and confirm `check-imagery-budgets.mjs` passes with the two files
   agreeing at 182.
-- [ ] T020 Commit phase 3's declaration as one commit, before anything is generated.
+- [X] T020 Commit phase 3's declaration as one commit, before anything is generated.
 - [ ] T021 **THE MONEY STOP.** Quote to the maintainer: **182 pictures ship, $1.82**; at this
   project's recorded discard rate — ninety-one ledger entries for seventy-seven shipped photographs,
   about eighteen per cent — **roughly 215 generations and about $2.15 spent**. Point at `prompts.md`
