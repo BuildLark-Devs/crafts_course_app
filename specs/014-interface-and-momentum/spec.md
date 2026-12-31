@@ -199,8 +199,10 @@ implies, and that no figure can fall when the learner does nothing.
 
 ### The navigation
 
-- **FR-004**: A persistent navigation control MUST be present on every localised page, carrying the
-  course, the design library, the personal destination and the final project.
+- **FR-004**: A persistent navigation control MUST be present on every localised page except the
+  step pages FR-008 excludes, carrying the course, the design library, the personal destination and
+  the final project. *(This wording was corrected by the plan: the first draft said "every
+  localised page", which contradicted FR-008 in the same document.)*
 - **FR-005**: The control MUST indicate which of its destinations the learner is currently within,
   by something other than colour alone.
 - **FR-006**: Every navigation target MUST measure at least 44 by 44 pixels, the figure already
