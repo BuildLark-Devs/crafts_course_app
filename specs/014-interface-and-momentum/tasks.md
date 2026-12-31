@@ -151,11 +151,11 @@ The only phase where a precaution could move, and the task says so.
 
 ## Phase 6 · The checkpoint and the design library (US3)
 
-- [ ] T045 [US3] Restyle the checkpoint screen, and **state that it does not grade and that mistakes are not kept** (FR-014). This has been true of the stored data since spec 010 and has never been said to the learner.
-- [ ] T046 [US3] Keep the chooser rendering only after mount, and keep the built assertion scoped to the checkpoint's own region by CSS-module class suffix. A page-wide assertion would be hostage to whatever the layout adds next and would be loosened by whoever hit it.
-- [ ] T047 [US3] Restyle the design library's cards and filter chips. The filter controls still render only after mount, because a control a learner can click that does nothing is worse than no control.
-- [ ] T048 [US3] Add the two new sentences to both catalogues, and note in the task that **these are promises**: no gate can see whether the Spanish half means what the English half promises.
-- [ ] T049 [US3] Run both gates, then commit phase 6 as one commit.
+- [X] T045 [US3] Restyle the checkpoint screen, and **state that it does not grade and that mistakes are not kept** (FR-014). This has been true of the stored data since spec 010 and has never been said to the learner.
+- [X] T046 [US3] Keep the chooser rendering only after mount, and keep the built assertion scoped to the checkpoint's own region by CSS-module class suffix. A page-wide assertion would be hostage to whatever the layout adds next and would be loosened by whoever hit it.
+- [X] T047 [US3] Restyle the design library's cards and filter chips. The filter controls still render only after mount, because a control a learner can click that does nothing is worse than no control.
+- [X] T048 [US3] Add the two new sentences to both catalogues, and note in the task that **these are promises**: no gate can see whether the Spanish half means what the English half promises.
+- [X] T049 [US3] Run both gates, then commit phase 6 as one commit.
 
 ---
 

@@ -178,6 +178,7 @@ export const MESSAGE_KEYS = [
   'resume.minutesLeft.other',
   'unit.finished',
   'unit.lessonsHeading',
+  'checkpoint.noGrade',
   'offline.storedCopy',
 ] as const;
 

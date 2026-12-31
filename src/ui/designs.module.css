@@ -70,3 +70,44 @@
 .empty {
   margin-block: 2rem;
 }
+
+/*
+ * Spec 014. The cards become objects and the filters become chips.
+ *
+ * Appended rather than rewritten: every rule above is spec 009's and still does its job, so this
+ * changes how the library looks without changing what it says. No motion anywhere in this file.
+ */
+.card {
+  padding: 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.picture {
+  border-radius: var(--radius-small);
+}
+
+.name {
+  font-size: 1rem;
+}
+
+/* The made mark: a word in sage, and the word is what carries it (FR-023). */
+.made {
+  color: var(--sage);
+}
+
+.control select {
+  padding: 0.5rem 0.7rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--touch-min);
+}
+
+.clear {
+  color: var(--ink);
+  background: var(--clay-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--touch-min);
+}

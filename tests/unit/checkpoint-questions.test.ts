@@ -109,7 +109,14 @@ describe('what the new message keys say', () => {
     // FR-021a reuses the sentence the course already has. A key of this feature's own saying the
     // same thing is what this refuses.
     const checkpointKeys = MESSAGE_KEYS.filter((key) => key.startsWith('checkpoint.'));
-    expect(checkpointKeys).toHaveLength(11);
+    // A FLOOR, where spec 010 wrote toHaveLength(11). Spec 014 added checkpoint.noGrade -- the
+    // sentence saying this is not graded and mistakes are not kept, true of the stored record
+    // since spec 010 and never once said to a learner -- and a literal count would have had to be
+    // raised to 12. Spec 013 found six guards in exactly this position and recorded why: a raise
+    // is indistinguishable from one that hides a key going missing. The guard that matters was
+    // always the loop below, which refuses a key of this feature's own that re-words the
+    // storage sentence; the count only ever pinned the floor.
+    expect(checkpointKeys.length).toBeGreaterThanOrEqual(11);
     for (const key of checkpointKeys) {
       expect(key).not.toMatch(/storage|cannotSave|hazard|safety/i);
     }

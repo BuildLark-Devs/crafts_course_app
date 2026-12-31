@@ -174,6 +174,7 @@ export const ES_MESSAGES = {
   'resume.minutesLeft.other': 'unos {count} minutos',
   'unit.finished': 'Terminada',
   'unit.lessonsHeading': 'Lecciones de esta unidad',
+  'checkpoint.noGrade': 'Sin nota. Nadie guarda tus errores.',
   'offline.storedCopy':
     'Estás sin conexión. Esta es la copia guardada en tu dispositivo la última vez que la abriste.',
 } as const satisfies MessageCatalogue;

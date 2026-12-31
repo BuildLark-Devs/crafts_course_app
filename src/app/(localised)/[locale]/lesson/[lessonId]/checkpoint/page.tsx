@@ -79,6 +79,13 @@ export default async function CheckpointPage({
     <>
       <main id="main-content">
         <h1>{localise(lesson.title, locale)}</h1>
+        {/*
+          FR-014. True of the stored record since spec 010 -- it holds the questions answered
+          CORRECTLY and nothing else, so a wrong answer has nowhere to go -- and never said to a
+          learner until now. Rendered by the page rather than by CheckpointView so that it is in
+          the pre-rendered bytes and reaches somebody with no scripts at all.
+        */}
+        <p>{messages.t('checkpoint.noGrade')}</p>
         <p>{messages.t('checkpoint.intro')}</p>
         {/*
         The way back, as a link and never a redirect. A learner may open this address before reading

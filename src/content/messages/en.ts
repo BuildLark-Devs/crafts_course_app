@@ -202,6 +202,9 @@ export const EN_MESSAGES = {
   // to remember having shown and no key to clear (FR-021).
   'unit.finished': 'Finished',
   'unit.lessonsHeading': 'Lessons in this unit',
+  // Already true of the stored record since spec 010, and never once said to the learner. A
+  // PROMISE: no gate can check that the Spanish half means what the English half promises.
+  'checkpoint.noGrade': 'No grade. Nobody keeps your mistakes.',
   'offline.storedCopy':
     'You are offline. This is the copy saved on your device when you last opened it.',
 } as const satisfies MessageCatalogue;
