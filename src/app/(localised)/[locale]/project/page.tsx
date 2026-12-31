@@ -2,10 +2,11 @@ import type { ReactElement } from 'react';
 import { catalogue, course } from '../../../../content/index';
 import { catalogueFor } from '../../../../content/messages/index';
 import { createMessages, isLocaleCode, LOCALE_CODES } from '../../../../core/index';
-import { PersonalGallery, ProjectChecklist } from '../../../../ui/index';
+import { PersonalGallery, ProjectChecklist, SiteNavigation } from '../../../../ui/index';
 import { content } from '../../../content';
 import { galleryStrings, projectView } from '../../../final-project';
 import styles from '../../../../ui/project.module.css';
+import { navigationDestinations } from '../../../navigation';
 
 /**
  * What a learner is invited to make once the lessons are behind them.
@@ -36,68 +37,79 @@ export default async function ProjectPage({
   const view = projectView(course, catalogue, locale, messages);
 
   return (
-    <main id="main-content">
-      <h1>{view.heading}</h1>
-      <h2>{view.title}</h2>
-      {/*
+    <>
+      <main id="main-content">
+        <h1>{view.heading}</h1>
+        <h2>{view.title}</h2>
+        {/*
         The brief, the picture, what it produces and every worked example render here with no scripts
         at all (FR-027). Only the checklist's marks and the gallery's controls wait for the browser.
       */}
-      <p>{view.brief}</p>
-      <img
-        alt={view.image.alt}
-        className={styles.projectImage}
-        height={view.image.height}
-        src={view.image.src}
-        width={view.image.width}
+        <p>{view.brief}</p>
+        <img
+          alt={view.image.alt}
+          className={styles.projectImage}
+          height={view.image.height}
+          src={view.image.src}
+          width={view.image.width}
+        />
+        {/* The project's own edibility, in the words spec 002 already had (FR-038). */}
+        <p>{view.edibility}</p>
+
+        <section aria-labelledby="project-produces">
+          <h2 id="project-produces">{view.producesHeading}</h2>
+          <ul className={styles.produces}>
+            {view.produces.map((produced) => (
+              <li key={produced.id}>
+                <img
+                  alt={produced.image.alt}
+                  height={produced.image.height}
+                  loading="lazy"
+                  src={produced.image.src}
+                  width={produced.image.width}
+                />
+                <p>{produced.name}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="project-examples">
+          <h2 id="project-examples">{view.examplesHeading}</h2>
+          <ul className={styles.produces}>
+            {view.examples.map((example) => (
+              <li key={example.id}>
+                <img
+                  alt={example.image.alt}
+                  height={example.image.height}
+                  loading="lazy"
+                  src={example.image.src}
+                  width={example.image.width}
+                />
+                <p>{example.name}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <ProjectChecklist
+          completeLabel={view.completeLabel}
+          doneLabel={view.doneLabel}
+          heading={view.checklistHeading}
+          items={view.checklist}
+        />
+
+        <PersonalGallery strings={galleryStrings(messages)} />
+      </main>
+      {/*
+        Rendered here and not in the layout: layouts nest and cannot be removed by a child, so a
+        navigation in the localised layout would reach all 304 step pages FR-008 excludes.
+      */}
+      <SiteNavigation
+        currentLabel={messages.t('nav.current')}
+        destinations={navigationDestinations(locale, messages, 'project')}
+        label={messages.t('nav.label')}
       />
-      {/* The project's own edibility, in the words spec 002 already had (FR-038). */}
-      <p>{view.edibility}</p>
-
-      <section aria-labelledby="project-produces">
-        <h2 id="project-produces">{view.producesHeading}</h2>
-        <ul className={styles.produces}>
-          {view.produces.map((produced) => (
-            <li key={produced.id}>
-              <img
-                alt={produced.image.alt}
-                height={produced.image.height}
-                loading="lazy"
-                src={produced.image.src}
-                width={produced.image.width}
-              />
-              <p>{produced.name}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="project-examples">
-        <h2 id="project-examples">{view.examplesHeading}</h2>
-        <ul className={styles.produces}>
-          {view.examples.map((example) => (
-            <li key={example.id}>
-              <img
-                alt={example.image.alt}
-                height={example.image.height}
-                loading="lazy"
-                src={example.image.src}
-                width={example.image.width}
-              />
-              <p>{example.name}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <ProjectChecklist
-        completeLabel={view.completeLabel}
-        doneLabel={view.doneLabel}
-        heading={view.checklistHeading}
-        items={view.checklist}
-      />
-
-      <PersonalGallery strings={galleryStrings(messages)} />
-    </main>
+    </>
   );
 }

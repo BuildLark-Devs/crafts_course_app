@@ -60,6 +60,12 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'ProjectChecklist',
       'ResumeLink',
       'ServiceWorkerRegistration',
+      // Spec 014. The course had NO persistent navigation anywhere until this one: eight routes,
+      // and the only way between top-level areas was a link in the body text of the course page,
+      // so forty-five designs sat behind it. It is rendered by each page that carries it and never
+      // by a layout, because layouts nest and cannot be removed by a child, and FR-008 keeps it off
+      // the 304 step pages where the next control owns the thumb.
+      'SiteNavigation',
       'SkipLink',
       // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
       // they have finished. It must run in the browser because it writes to the learner's device

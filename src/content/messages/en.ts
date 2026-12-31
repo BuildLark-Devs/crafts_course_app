@@ -170,6 +170,16 @@ export const EN_MESSAGES = {
   'progress.cannotBeUndoneWithGallery':
     'This cannot be undone, and it removes the photographs in your gallery as well.',
   'a11y.skipToContent': 'Skip to the lesson',
+
+  'nav.label': 'Course sections',
+  'nav.course': 'Course',
+  'nav.designs': 'Designs',
+  'nav.workshop': 'My workshop',
+  'nav.project': 'Project',
+  // Read aloud, never seen. The mark a sighted learner reads is drawn, not coloured (FR-023).
+  'nav.current': 'Current section',
+  'workshop.heading': 'My workshop',
+  'workshop.intro': 'Everything you have made so far. Nothing here ever goes down.',
   'offline.storedCopy':
     'You are offline. This is the copy saved on your device when you last opened it.',
 } as const satisfies MessageCatalogue;

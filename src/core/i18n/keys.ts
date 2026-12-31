@@ -144,6 +144,16 @@ export const MESSAGE_KEYS = [
   // the photographs would have made the lesson control claim something false (FR-022, SC-018).
   'progress.cannotBeUndoneWithGallery',
   'a11y.skipToContent',
+
+  // Spec 014. The navigation, and the workshop it made reachable.
+  'nav.label',
+  'nav.course',
+  'nav.designs',
+  'nav.workshop',
+  'nav.project',
+  'nav.current',
+  'workshop.heading',
+  'workshop.intro',
   'offline.storedCopy',
 ] as const;
 

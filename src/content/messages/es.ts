@@ -146,6 +146,15 @@ export const ES_MESSAGES = {
   'progress.cannotBeUndoneWithGallery':
     'Esto no se puede deshacer, y también quita las fotografías de tu galería.',
   'a11y.skipToContent': 'Saltar a la lección',
+
+  'nav.label': 'Secciones del curso',
+  'nav.course': 'Curso',
+  'nav.designs': 'Diseños',
+  'nav.workshop': 'Mi taller',
+  'nav.project': 'Proyecto',
+  'nav.current': 'Sección actual',
+  'workshop.heading': 'Mi taller',
+  'workshop.intro': 'Todo lo que has hecho hasta ahora. Nada de esto baja nunca.',
   'offline.storedCopy':
     'Estás sin conexión. Esta es la copia guardada en tu dispositivo la última vez que la abriste.',
 } as const satisfies MessageCatalogue;
