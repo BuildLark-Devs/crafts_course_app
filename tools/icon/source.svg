@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The application icon for the course. Spec 015, FR-008a to FR-012.
+
+  WHAT IT SHOWS: the five-petal blossom together with the cutter. The blossom says what this course
+  makes; the ring is the cutter seen from above, and it says the pieces are made by hand rather than
+  bought. The cutter earns its place because the course teaches cold porcelain as well as fondant and
+  is not only floral.
+
+  THIS COMBINATION WAS CHOSEN WITH ITS RISK STATED. Two overlapping shapes are exactly what loses
+  definition first at the size a home screen draws an icon, which is 48 x 48 pixels on a crowded
+  screen. The shapes are therefore separated rather than overlapped — the blossom sits inside the
+  ring with a gap of 48 user units, about 4.5 pixels at 48 — and FR-012a requires a person to look
+  at it at that size before it ships. If the two cannot both be read, the decision goes back to the
+  maintainer and a muddle is not shipped.
+
+  NO TEXT (FR-010). A word cannot be translated once it is a picture, and at this size it cannot be
+  read in any language either.
+
+  FULL BLEED (FR-009). The background reaches every edge, so no transparent border shows against a
+  device's own icon shape. The mark's outer radius is 205 of 256, so it occupies 80% of the square:
+  right for a plain icon. The maskable variant is produced by insetting this whole drawing, which is
+  why it is a separate FILE and not a flag — inset artwork looks shrunken wherever nothing crops.
+
+  Colours are this project's own tokens: the clay token (#a8543c) and the paper token (#fdfbf8) from
+  src/app/global.css. They are artwork here, not the manifest's theme_color, which is the paper token and is
+  paired with the stylesheet by tests/unit/manifest-values.test.ts.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#a8543c" />
+
+  <!-- The cutter, seen from above. -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#fdfbf8" stroke-width="30" />
+
+  <!-- The blossom: five petals as one shape, so the silhouette survives at 48 pixels. -->
+  <g fill="#fdfbf8">
+    <circle cx="256.0" cy="185.0" r="56" />
+    <circle cx="323.5" cy="234.1" r="56" />
+    <circle cx="297.7" cy="313.4" r="56" />
+    <circle cx="214.3" cy="313.4" r="56" />
+    <circle cx="188.5" cy="234.1" r="56" />
+    <circle cx="256" cy="256" r="72" />
+  </g>
+
+  <!-- The centre, in the background colour. Negative space is what keeps the blossom from
+       reading as a single blob when it is small. -->
+  <circle cx="256" cy="256" r="27" fill="#a8543c" />
+</svg>

@@ -66,10 +66,10 @@ refuses anything else.
 **Independent test**: `node scripts/check-public-shipped.mjs` passes with the four icons present
 and fails, naming the file, when a fifth appears.
 
-- [ ] T009 [US1] Draw `tools/icon/source.svg` by hand: **the five-petal blossom together with the cutter** (FR-008a). The two must fit without crowding and read as an ordinary mark. Everything identifying must sit inside the safe area a circular crop leaves, and the artwork must fill the square to its edges so no transparent border shows against a device's icon shape (FR-009). **No text** (FR-010). **Record in the file's own comment that this combination was chosen with its risk stated**: two overlapping shapes are what loses definition first at 48 pixels.
-- [ ] T010 [US1] Write `tools/icon/build.ts`, importing `sharp` **lazily** so that merely reading the module does not load a 29 MB native addon, as `tools/imagery/optimise.ts` does. It may import `src/core` only (rule R8) and nothing in `src` may import it (rule R7). It adds no dependency: `sharp@^0.35.6` is already in `devDependencies`.
-- [ ] T011 [US1] Add one npm script, `icon:build`, to `package.json`. **It is run by a person and never by a gate**; no gate may need `sharp`.
-- [ ] T012 [US1] Run `npm run icon:build` and **commit the four produced files**, in the way `src/content/assets.ts` is committed, so a build never depends on the step having been run. Implementing this table from `data-model.md` verbatim:
+- [X] T009 [US1] Draw `tools/icon/source.svg` by hand: **the five-petal blossom together with the cutter** (FR-008a). The two must fit without crowding and read as an ordinary mark. Everything identifying must sit inside the safe area a circular crop leaves, and the artwork must fill the square to its edges so no transparent border shows against a device's icon shape (FR-009). **No text** (FR-010). **Record in the file's own comment that this combination was chosen with its risk stated**: two overlapping shapes are what loses definition first at 48 pixels.
+- [X] T010 [US1] Write `tools/icon/build.ts`, importing `sharp` **lazily** so that merely reading the module does not load a 29 MB native addon, as `tools/imagery/optimise.ts` does. It may import `src/core` only (rule R8) and nothing in `src` may import it (rule R7). It adds no dependency: `sharp@^0.35.6` is already in `devDependencies`.
+- [X] T011 [US1] Add one npm script, `icon:build`, to `package.json`. **It is run by a person and never by a gate**; no gate may need `sharp`.
+- [X] T012 [US1] Run `npm run icon:build` and **commit the four produced files**, in the way `src/content/assets.ts` is committed, so a build never depends on the step having been run. Implementing this table from `data-model.md` verbatim:
 
       | File | Declared `sizes` | `purpose` | Why this one |
       | --- | --- | --- | --- |
@@ -77,9 +77,9 @@ and fails, naming the file, when a fifth appears.
       | `public/icons/icon-512.png` | `512x512` | `any` | The install prompt and the launch screen draw from this |
       | `public/icons/icon-maskable-512.png` | `512x512` | `maskable` | **A separate file, not a flag on the one above**: maskable artwork must be inset so a circular crop does not cut it, and the plain icon must *not* be inset or it looks shrunken where nothing crops |
       | `public/icons/apple-touch-icon-180.png` | — | — | iOS reads this from a `<link>` and ignores the manifest's icons entirely |
-- [ ] T013 [US1] Add a second pin to `scripts/check-public-shipped.mjs`: the four icons, **by an explicit list of exact served paths**, never a directory and never an extension. **This lands in the same commit as T012 and the task says why**: spec 012 closed the `public/` hole *before* shipping the service worker through it, and icons committed in one phase and pinned in the next would leave one commit in this repository's history where `public/` held something no check would refuse. An extension allow-list is refused for the reason the check's own header gives — `.png is fine` is true and useless, and spec 009's build accepted exactly that kind of pass.
-- [ ] T014 [US1] Correct the header of `tools/imagery/optimise.ts`, which states that `sharp` is used "here and nowhere else". **This specification makes that sentence false**, and a comment that is quietly wrong is how spec 012's three prose-counted-as-code findings started.
-- [ ] T015 [US1] Run `npm run check` and `npm run check:built`. Commit phase 2 as one commit.
+- [X] T013 [US1] Add a second pin to `scripts/check-public-shipped.mjs`: the four icons, **by an explicit list of exact served paths**, never a directory and never an extension. **This lands in the same commit as T012 and the task says why**: spec 012 closed the `public/` hole *before* shipping the service worker through it, and icons committed in one phase and pinned in the next would leave one commit in this repository's history where `public/` held something no check would refuse. An extension allow-list is refused for the reason the check's own header gives — `.png is fine` is true and useless, and spec 009's build accepted exactly that kind of pass.
+- [X] T014 [US1] Correct the header of `tools/imagery/optimise.ts`, which states that `sharp` is used "here and nowhere else". **This specification makes that sentence false**, and a comment that is quietly wrong is how spec 012's three prose-counted-as-code findings started.
+- [X] T015 [US1] Run `npm run check` and `npm run check:built`. Commit phase 2 as one commit.
 
 ---
 
