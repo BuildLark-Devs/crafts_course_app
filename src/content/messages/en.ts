@@ -207,4 +207,13 @@ export const EN_MESSAGES = {
   'checkpoint.noGrade': 'No grade. Nobody keeps your mistakes.',
   'offline.storedCopy':
     'You are offline. This is the copy saved on your device when you last opened it.',
+
+  'app.title': 'Fondant and cold porcelain course',
+  'app.name': 'Fondant and cold porcelain course',
+  // ABOUT TWELVE CHARACTERS before a home screen truncates it. No type can express that and no
+  // gate should guess it: the limit differs per device, so a check counting characters would be
+  // inventing one. It is checked by a person, on a phone, against what is actually drawn.
+  'app.shortName': 'Fondant',
+  'app.description':
+    'Learn to make decorations by hand in fondant and cold porcelain, step by step.',
 } as const satisfies MessageCatalogue;

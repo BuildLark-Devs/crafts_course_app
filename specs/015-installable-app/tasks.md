@@ -22,8 +22,8 @@ moment ago. Copy back from a backup and verify with `git diff --stat`.
 
 **Goal**: every value this feature needs exists and is translated, before anything serves it.
 
-- [ ] T001 Add the `015 · Installable application` row to `docs/ROADMAP.md` with **0 images and $0.00**, and add `"015": {"images": 0, "usd": 0}` to `imagery/budgets.json`, **in the same commit**, because `scripts/check-imagery-budgets.mjs` matches three-digit rows and names the file that lacks one. The roadmap totals stay at **283 images and $2.83**.
-- [ ] T002 Create `src/app/manifest-values.ts` as the single source of truth, implementing this table from `data-model.md` verbatim — every value the same in both locales **except** the four marked *per locale*:
+- [X] T001 Add the `015 · Installable application` row to `docs/ROADMAP.md` with **0 images and $0.00**, and add `"015": {"images": 0, "usd": 0}` to `imagery/budgets.json`, **in the same commit**, because `scripts/check-imagery-budgets.mjs` matches three-digit rows and names the file that lacks one. The roadmap totals stay at **283 images and $2.83**.
+- [X] T002 Create `src/app/manifest-values.ts` as the single source of truth, implementing this table from `data-model.md` verbatim — every value the same in both locales **except** the four marked *per locale*:
 
       | Member | Value |
       | --- | --- |
@@ -36,7 +36,7 @@ moment ago. Copy back from a backup and verify with `git diff --stat`.
       | `orientation` | **absent** (FR-004) |
 
       Write as comments in the file, not only here: **`id` and `start_url` hold the same string today and are declared separately on purpose** — they answer *which installation is this* and *where does it open*, and a future change to the second must not hand a learner a second icon. And **`scope` is wider than `start_url` deliberately**: a scope narrowed to the start address would throw a learner out of the installed application the moment they used the language switcher.
-- [ ] T003 Add four keys to `MESSAGE_KEYS` in `src/core/i18n/keys.ts`, implementing this table from `data-model.md` verbatim:
+- [X] T003 Add four keys to `MESSAGE_KEYS` in `src/core/i18n/keys.ts`, implementing this table from `data-model.md` verbatim:
 
       | Key | Read by | Constraint |
       | --- | --- | --- |
@@ -44,17 +44,17 @@ moment ago. Copy back from a backup and verify with `git diff --stat`.
       | `app.name` | Each manifest's `name` | Shown in the install prompt, read once |
       | `app.shortName` | Each manifest's `short_name` | **About twelve characters before a home screen truncates it.** No type can express that and no gate should guess it; it is a catalogue comment and a person's eye |
       | `app.description` | Each manifest's `description` | One sentence, as every value in this catalogue is |
-- [ ] T004 [P] Add the English half of all four to `src/content/messages/en.ts`, with `app.shortName`'s twelve-character constraint as a comment beside it.
-- [ ] T005 [P] Add the Spanish half of all four to `src/content/messages/es.ts`. This is the one file in this specification where Spanish belongs.
-- [ ] T006 Count `MESSAGE_KEYS` and report the real figure against the **137** that exist since spec 014, in the phase commit message. Report what it is, not what was estimated.
-- [ ] T007 Record in `src/app/manifest-values.ts`'s header that **this specification writes none of the three stored records**, quoting `data-model.md` verbatim:
+- [X] T004 [P] Add the English half of all four to `src/content/messages/en.ts`, with `app.shortName`'s twelve-character constraint as a comment beside it.
+- [X] T005 [P] Add the Spanish half of all four to `src/content/messages/es.ts`. This is the one file in this specification where Spanish belongs.
+- [X] T006 Count `MESSAGE_KEYS` and report the real figure against the **137** that exist since spec 014, in the phase commit message. Report what it is, not what was estimated.
+- [X] T007 Record in `src/app/manifest-values.ts`'s header that **this specification writes none of the three stored records**, quoting `data-model.md` verbatim:
 
       | Key | Owner | Written here? |
       | --- | --- | --- |
       | `crafts-course.progress.v2` | Spec 007 | **No** |
       | `crafts-course.checkpoints.v1` | Spec 010 | **No** |
       | `crafts-course.gallery.v1` | Spec 011 | **No** |
-- [ ] T008 Run `npm run check`. Commit phase 1 as one commit.
+- [X] T008 Run `npm run check`. Commit phase 1 as one commit.
 
 ---
 

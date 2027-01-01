@@ -180,6 +180,15 @@ export const MESSAGE_KEYS = [
   'unit.lessonsHeading',
   'checkpoint.noGrade',
   'offline.storedCopy',
+
+  // Spec 015. The application names itself. `app.title` is what a browser tab and a bookmark
+  // show; `app.name` and `app.shortName` are what an install prompt and a home screen show. They
+  // are separate keys because they are separate surfaces: a title could one day become per-page,
+  // and a manifest name cannot.
+  'app.title',
+  'app.name',
+  'app.shortName',
+  'app.description',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];
