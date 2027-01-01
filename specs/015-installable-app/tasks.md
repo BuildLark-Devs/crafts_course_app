@@ -90,11 +90,11 @@ language, with distinct identities.
 
 **Independent test**: build, then read both files out of `out/`.
 
-- [ ] T016 [US1] Create `src/app/(localised)/[locale]/manifest.webmanifest/route.ts` exporting `GET`, `generateStaticParams` returning both locales, and `dynamic = 'force-static'`. **This shape was verified by building it during research (D1), not hoped for** — a spike with exactly it emitted both files. Record in the file's header what the research also found: the framework's own root `manifest.ts` convention **fails** the build under `output: 'export'` without `force-static`, and emits one manifest in any case.
-- [ ] T017 [US1] Resolve `name`, `short_name` and `description` from that locale's catalogue and `lang` from its `documentLanguage`, so each manifest is wholly in its own language. The icons come from `manifest-values.ts` (T002).
-- [ ] T018 [US1] Build and confirm **two** files landed, one per locale, and that their `id` values differ. Absent that difference, installing Spanish silently replaces English and nothing anywhere reports it.
-- [ ] T019 [US1] Confirm the page count is still **403** HTML files, and that `tests/built/built-pages.test.ts` and `tests/built/accessibility.test.ts` both pass untouched — both filter `.html`, which was read at lines 157 to 172 **and** already verified during research by running the suite against a build carrying two manifests.
-- [ ] T020 [US1] Run `npm run check` and `npm run check:built`. Commit phase 3 as one commit.
+- [X] T016 [US1] Create `src/app/(localised)/[locale]/manifest.webmanifest/route.ts` exporting `GET`, `generateStaticParams` returning both locales, and `dynamic = 'force-static'`. **This shape was verified by building it during research (D1), not hoped for** — a spike with exactly it emitted both files. Record in the file's header what the research also found: the framework's own root `manifest.ts` convention **fails** the build under `output: 'export'` without `force-static`, and emits one manifest in any case.
+- [X] T017 [US1] Resolve `name`, `short_name` and `description` from that locale's catalogue and `lang` from its `documentLanguage`, so each manifest is wholly in its own language. The icons come from `manifest-values.ts` (T002).
+- [X] T018 [US1] Build and confirm **two** files landed, one per locale, and that their `id` values differ. Absent that difference, installing Spanish silently replaces English and nothing anywhere reports it.
+- [X] T019 [US1] Confirm the page count is still **403** HTML files, and that `tests/built/built-pages.test.ts` and `tests/built/accessibility.test.ts` both pass untouched — both filter `.html`, which was read at lines 157 to 172 **and** already verified during research by running the suite against a build carrying two manifests.
+- [X] T020 [US1] Run `npm run check` and `npm run check:built`. Commit phase 3 as one commit.
 
 ---
 
