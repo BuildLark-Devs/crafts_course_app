@@ -35,7 +35,9 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SOURCE_DIR = 'src';
-const OUTPUT_DIR = 'out';
+import { SERVED_DIR } from './served-output.mjs';
+
+const OUTPUT_DIR = SERVED_DIR;
 
 /** Exactly what the application is allowed to ship. An analytics package is how progress would leave
  * without anyone writing a line of code to send it. */

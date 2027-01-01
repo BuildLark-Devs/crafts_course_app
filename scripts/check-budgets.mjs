@@ -48,7 +48,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const OUTPUT_DIR = 'out';
+import { SERVED_DIR } from './served-output.mjs';
+
+const OUTPUT_DIR = SERVED_DIR;
 const CODE_LIMIT = 650 * 1024;
 const STEP_LIMIT = 780 * 1024;
 

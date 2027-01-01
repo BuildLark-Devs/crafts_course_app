@@ -5,6 +5,7 @@ import { content } from '../../src/app/content';
 import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import { LOCALE_CODES, type LocaleCode, localise } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * The unit pages this specification adds. Spec 016, FR-014a to FR-014d.
@@ -21,7 +22,7 @@ import { LOCALE_CODES, type LocaleCode, localise } from '../../src/core/index';
  * not move. Putting both here would have made one test the only witness to both.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 const CATALOGUES: Record<LocaleCode, Record<string, string>> = {
   en: EN_MESSAGES,
   es: ES_MESSAGES,

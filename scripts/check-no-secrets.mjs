@@ -22,7 +22,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BUILT_OUTPUT = 'out';
+import { SERVED_DIR } from './served-output.mjs';
+
+// Everything a browser receives, and deliberately NOT the server bundle: there is server code now
+// and it legitimately holds secrets, so the question "did a secret reach the browser" needs a
+// directory that holds only what the browser gets. See scripts/served-output.mjs.
+const BUILT_OUTPUT = SERVED_DIR;
 const COMMITTED = 'imagery';
 const ENV_FILES = ['.env', '.env.local', '.env.production'];
 const MIN_LENGTH = 8;

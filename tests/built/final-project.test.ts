@@ -7,8 +7,9 @@ import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import type { LocaleCode } from '../../src/core/index';
 import { LOCALE_CODES, localise } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
-const OUT = join(process.cwd(), 'out');
+const OUT = join(process.cwd(), resolveServedDir());
 const CATALOGUES = { en: EN_MESSAGES, es: ES_MESSAGES } as const;
 const PROJECT = course.finalProject;
 

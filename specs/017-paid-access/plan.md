@@ -129,14 +129,14 @@ writing requirements.** Forty-two.
 
 | # | What is not established | Who would have to establish it |
 | --- | --- | --- |
-| 35 | **That pre-rendered pages stay pre-rendered under `output: 'standalone'`.** The documentation implies it and does not state it. FR-004 depends on it | Phase 2, by building and counting. **Not by reasoning, and not by this table** |
+| 35 | ~~That pre-rendered pages stay pre-rendered under `output: 'standalone'`.~~ **SETTLED in phase 2 by building**: `.next/server/app` holds 415 pre-rendered HTML files, the build log marks them `● (SSG) prerendered as static HTML`, and both budgets are unmoved at 640 KB of 650 and 763 KB of 780. The documentation still does not state it; this repository now does | — |
 | 36 | That Firebase App Hosting supports Next.js 16. The docs say "13.5.x and higher" and link to a support schedule that was not read | A person, by deploying |
 | 37 | **That idle Cloud Run capacity costs nothing.** The billing page would not load. **No claim about it appears anywhere in these artefacts** | The maintainer, reading it, before believing the price viable |
 | 38 | That the Proxy matcher covers every gated asset and none of the six public pages. A matcher is a regular expression over paths, and nothing here enumerates what it must and must not match | A person, requesting a photograph signed out |
 | 39 | That a fake satisfying the email seam behaves as the real provider does. Every email assertion in phases 1 to 8 is against a fake | A person, with an account |
 | 40 | That Firestore's rules refuse a direct client read. The store is reached from the server, and nothing in this repository configures or tests the rules | A person, in the console |
 | 41 | That the integrity signature is accepted by Wompi. It is SHA-256 over a concatenation and a test can only prove the code agrees with the test | A person, with a sandbox purchase |
-| 42 | **That this plan's phase 2 is possible at all.** It rests on D3, which is an implication drawn from a sentence about environment variables | Phase 2 itself, which is why it is phase 2 and not phase 7 |
+| 42 | ~~That this plan's phase 2 is possible at all.~~ **It was, and phase 2 found four things reasoning would not have**: the 415/415 coincidence of two different memberships, a fifteenth file whose sandbox went invisible, a copy that deleted what it had copied while reporting success, and prose counted as code for the seventh time. **Every one of them was found by running something** | — |
 
 ## Tests that must pass untouched
 
@@ -165,10 +165,20 @@ recorded in the deviations table with its reason, never absorbed.
 
 ## Deviations from this plan
 
-*Recorded during implementation. Empty at the time of writing.*
+*Recorded during implementation.*
 
 | # | What the plan said | What was done | Why |
 | --- | --- | --- | --- |
+| 1 | T007 counts the pre-rendered pages and **expects 421** | It counted **415**, and that is the GO | The six new addresses do not exist until phase 4. **415 *unchanged* is stronger evidence than 421 would have been**, because it shows the hosting change alone moved no page. The task was wrong, not the build |
+| 2 | The fourteen built files change in one way, "the directory they walk" | They do — but the directory had to be **assembled**, by a new script | A standalone build scatters the output across three places and, by its own documentation, "does not copy the public or .next/static folders by default". There was no directory to repoint at until one was built |
+| 3 | *(not anticipated)* | `out/` became **`served/`**, not a renamed `out/` | A reader who saw `out/` would think this is still a static export. A name that misleads is the defect six checks here have been caught by. The cost was nineteen edits |
+| 4 | *(not anticipated)* | **415 in both places was a coincidence of two different memberships** | `out/` held 413 addresses plus `404.html` and `_not-found.html`. `.next/server/app` holds the same 413 plus `_not-found.html` and `_global-error.html`, with `404.html` moved to `.next/server/pages`. **A check comparing only totals would have reported no change while one page left and another arrived.** The 404 is copied back by name and `500.html` is not |
+| 5 | `accessibility` and `no-dead-ends` change **nothing** | Both needed a second edit | Spec 012 excluded the framework pages **by name**, and the names were the full paths `out/404.html` and `out/_not-found.html`. Deriving them from the directory keeps the by-name shape refusal 11 established |
+| 6 | Each built file changes in one place | `template-print` changed in **five** | It names the directory inline rather than through a constant. Still one *reason*, five places |
+| 7 | *(not anticipated)* | **A fifteenth file changed**: `tests/unit/check-no-generation.test.ts` | It is not a built test, so it was not on the list of fourteen — but it **fabricates** the directory the script walks, so the rename made its sandbox invisible and **the script reported a clean pass over nothing**. Exactly the failure `served-output.mjs` exists to prevent, found in the one place nobody was watching |
+| 8 | *(not anticipated)* | **My own check counted `cpSync(` inside a comment** | The assembler's guard found the call in the very comment explaining why there is no such call. **The seventh time in this project that prose could not be told from code**, and the first where the check and the prose were written in the same hour |
+| 9 | *(not anticipated)* | **The first `copyTree` deleted every page it had just copied** | It cleared its target, and `public/` is copied into the served *root*. The run then printed `415 pages … 269 files in all` — **a line that contradicted itself, and the only evidence, because nothing failed.** It is an assertion now: the total must account for the parts |
+| 10 | *(not anticipated)* | `cpSync(…, { recursive: true })` **kills this process silently with status 127** | No stack trace, no output, on a large source. Copying file by file works. Separately, copying over a file left by an earlier run failed with `unlink` reporting errno 0 and the message *"The operation completed successfully"* — an error that says it is not one |
 
 ## Complexity Tracking
 

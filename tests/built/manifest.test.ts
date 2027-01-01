@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { resolveServedDir } from './built-output';
 
 /**
  * Two manifests reached the published bytes, each wholly in its own language.
@@ -10,7 +11,7 @@ import { describe, expect, it } from 'vitest';
  * is row 1 of the plan's honest table and quickstart scenarios 1 and 2.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 const LOCALES = ['en', 'es'] as const;
 
 interface Manifest {

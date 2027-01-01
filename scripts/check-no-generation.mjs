@@ -24,7 +24,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const OUTPUT_DIR = 'out';
+import { SERVED_DIR } from './served-output.mjs';
+
+const OUTPUT_DIR = SERVED_DIR;
 const ENV_FILES = ['.env', '.env.local', '.env.production'];
 
 /** Exactly what the application is allowed to ship. */

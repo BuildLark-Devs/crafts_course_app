@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { SERVED_DIR } from './../built/built-output';
+
 /**
  * The check is tested, not merely run.
  *
@@ -11,6 +13,12 @@ import { afterEach, describe, expect, it } from 'vitest';
  * constitutional rule. The script is run in a temporary directory against a fabricated package
  * manifest and a fabricated output directory, so the assertions are about its behaviour rather than
  * about this repository happening to be clean.
+ *
+ * THE PLAN DID NOT PREDICT THIS FILE WOULD CHANGE, and it is the fifteenth — the thing T016 says
+ * is a finding rather than something to absorb. It is not a built test, so it was not on the
+ * list of fourteen; but it FABRICATES the output directory the script walks, so renaming that
+ * directory made the sandbox invisible and the script reported a clean pass over nothing. The
+ * name is taken from the one declaration now, so the sandbox cannot drift from the script again.
  */
 
 const SCRIPT = resolve('scripts/check-no-generation.mjs');
@@ -27,9 +35,9 @@ function sandbox(
     JSON.stringify({ name: 'probe', dependencies }),
   );
   if (outputFiles !== undefined) {
-    mkdirSync(join(dir, 'out'), { recursive: true });
+    mkdirSync(join(dir, SERVED_DIR), { recursive: true });
     for (const [name, text] of Object.entries(outputFiles)) {
-      writeFileSync(join(dir, 'out', name), text);
+      writeFileSync(join(dir, SERVED_DIR, name), text);
     }
   }
   return dir;

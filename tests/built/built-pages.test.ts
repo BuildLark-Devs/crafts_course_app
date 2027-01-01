@@ -10,6 +10,7 @@ import {
   localise,
   otherLocale,
 } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * What the build actually emitted.
@@ -25,7 +26,7 @@ import {
  * missing, because a test that quietly does nothing is worse than no test.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 const CATALOGUES = { en: EN_MESSAGES, es: ES_MESSAGES } as const;
 
 /**

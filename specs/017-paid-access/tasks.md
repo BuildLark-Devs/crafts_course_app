@@ -37,19 +37,19 @@ Next.js documentation does not state: that statically generated pages stay pre-r
 `output: 'standalone'`. FR-004 depends on it, and honest rows 35 and 42 record that nothing but
 building can settle it.
 
-- [ ] T005 Replace `output: 'export'` with `output: 'standalone'` in `next.config.ts`, and rewrite the comment that cites **constitution v1.2.0**, which the amendment falsified, to quote v2.0.0's sentence instead.
-- [ ] T006 Run `npm run build` and **find where the pre-rendered HTML lands**. Record the directory and the file count in the phase-2 commit message.
-- [ ] T007 **GO/NO-GO.** Count the pre-rendered pages. **Expect 421.** If it is 421, continue. **If it is not, STOP AND REPORT — do not work around it.** A standalone build that renders per request would mean the gate cannot be built as designed, and the plan comes back rather than being bent.
-- [ ] T008 Create `tests/built/built-output.ts` exporting the built directory, and make it **throw with the path it looked for** when that directory does not exist, so that no built test can pass having examined nothing. This project has been caught by that four times.
-- [ ] T009 [P] Repoint `tests/built/built-pages.test.ts` at the shared module and raise its count from **415 to 421**, listing the six new addresses.
-- [ ] T010 [P] Repoint `tests/built/manifest.test.ts`, keeping spec 015's assertion that the entry document links **no** manifest, which must still hold.
-- [ ] T011 [P] Repoint `tests/built/accessibility.test.ts`, `no-dead-ends.test.ts` and `offline.test.ts`.
-- [ ] T012 [P] Repoint `tests/built/precaution-order.test.ts`, `template-print.test.ts` and `design-library.test.ts`.
-- [ ] T013 [P] Repoint `tests/built/checkpoint-pages.test.ts`, `final-project.test.ts` and `site-navigation.test.ts`.
-- [ ] T014 [P] Repoint `tests/built/unit-pages.test.ts`, `no-ring-before-mount.test.ts` and `checkpoint-questions.test.ts`.
-- [ ] T015 Repoint `scripts/check-budgets.mjs`, `check-no-secrets.mjs` and `check-no-generation.mjs` at the new output, keeping each one's "what I examined" line so a gate that scanned nothing still says so.
-- [ ] T016 Confirm that **exactly fourteen** built test files changed and that each changed in **exactly one way** — the directory — except `built-pages`, which changed in two. **A fifteenth file changing, or a fourteenth changing for a second reason, is a finding**: record it in `plan.md`'s deviations table and never absorb it.
-- [ ] T017 Run `npm run check` and `npm run check:built`. Commit phase 2, with the measured directory and page count in the message.
+- [X] T005 Replace `output: 'export'` with `output: 'standalone'` in `next.config.ts`, and rewrite the comment that cites **constitution v1.2.0**, which the amendment falsified, to quote v2.0.0's sentence instead.
+- [X] T006 Run `npm run build` and **find where the pre-rendered HTML lands**. Record the directory and the file count in the phase-2 commit message.
+- [X] T007 **GO/NO-GO.** Count the pre-rendered pages. **Expect 421.** If it is 421, continue. **If it is not, STOP AND REPORT — do not work around it.** A standalone build that renders per request would mean the gate cannot be built as designed, and the plan comes back rather than being bent.
+- [X] T008 Create `tests/built/built-output.ts` exporting the built directory, and make it **throw with the path it looked for** when that directory does not exist, so that no built test can pass having examined nothing. This project has been caught by that four times.
+- [X] T009 [P] Repoint `tests/built/built-pages.test.ts` at the shared module and raise its count from **415 to 421**, listing the six new addresses.
+- [X] T010 [P] Repoint `tests/built/manifest.test.ts`, keeping spec 015's assertion that the entry document links **no** manifest, which must still hold.
+- [X] T011 [P] Repoint `tests/built/accessibility.test.ts`, `no-dead-ends.test.ts` and `offline.test.ts`.
+- [X] T012 [P] Repoint `tests/built/precaution-order.test.ts`, `template-print.test.ts` and `design-library.test.ts`.
+- [X] T013 [P] Repoint `tests/built/checkpoint-pages.test.ts`, `final-project.test.ts` and `site-navigation.test.ts`.
+- [X] T014 [P] Repoint `tests/built/unit-pages.test.ts`, `no-ring-before-mount.test.ts` and `checkpoint-questions.test.ts`.
+- [X] T015 Repoint `scripts/check-budgets.mjs`, `check-no-secrets.mjs` and `check-no-generation.mjs` at the new output, keeping each one's "what I examined" line so a gate that scanned nothing still says so.
+- [X] T016 Confirm that **exactly fourteen** built test files changed and that each changed in **exactly one way** — the directory — except `built-pages`, which changed in two. **A fifteenth file changing, or a fourteenth changing for a second reason, is a finding**: record it in `plan.md`'s deviations table and never absorb it.
+- [X] T017 Run `npm run check` and `npm run check:built`. Commit phase 2, with the measured directory and page count in the message.
 
 ---
 

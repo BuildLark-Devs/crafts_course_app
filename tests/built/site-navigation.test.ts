@@ -3,6 +3,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { catalogueFor } from '../../src/content/messages/index';
 import { createMessages, LOCALE_CODES } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * Where the navigation is and, more importantly, where it is not. Spec 014, FR-004 and FR-008.
@@ -20,7 +21,7 @@ import { createMessages, LOCALE_CODES } from '../../src/core/index';
  * Needs `npm run build`.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 
 function pages(): readonly string[] {
   const found: string[] = [];

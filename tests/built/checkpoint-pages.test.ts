@@ -7,6 +7,7 @@ import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import type { LocaleCode } from '../../src/core/index';
 import { LOCALE_CODES, localise } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * Contract C7, over the bytes a learner is actually sent.
@@ -23,7 +24,7 @@ import { LOCALE_CODES, localise } from '../../src/core/index';
  * had never run for any learner.
  */
 
-const OUT = join(process.cwd(), 'out');
+const OUT = join(process.cwd(), resolveServedDir());
 const CATALOGUES = { en: EN_MESSAGES, es: ES_MESSAGES } as const;
 
 const LESSONS = course.units.flatMap((unit) => unit.lessons);

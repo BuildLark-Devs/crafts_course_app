@@ -2,7 +2,8 @@
 /**
  * Everything in `public/` is copied verbatim into what ships, and until spec 012 no gate looked.
  *
- * `check-no-exfiltration.mjs` has `SOURCE_DIR = 'src'` and `OUTPUT_DIR = 'out'`. dependency-cruiser
+ * `check-no-exfiltration.mjs` has `SOURCE_DIR = 'src'` and an output directory that spec 017
+ * renamed to `served/`. dependency-cruiser
  * does not cover `public/`. Biome is scoped to `src`, `tests`, `scripts` and root config. So the one
  * directory whose contents reach a learner unchanged, unexamined and uncompiled was examined by
  * nothing at all — which made this project's network prohibition a property of WHERE A FILE SITS
