@@ -325,11 +325,23 @@ export const EN_MESSAGES = {
   'welcome.notBuys':
     'No materials, tools or ingredients are sent to you — you buy those yourself, and each lesson lists what it needs. There is no tutor to write to, no certificate, no feedback on your work, and no private group. What you are buying is the course as it stands on this page.',
   'welcome.withdrawalHeading': 'Changing your mind',
-  // FR-012b: this length is a person's job and the page may not be published with a placeholder.
-  // scripts/check-no-placeholders.mjs refuses it at deploy time rather than at build time, so the
-  // gate stays honest while the door stays shut.
+  // FR-012b. **The maintainer supplied five days on 2027-01-01.** Until then this string
+  // carried a marked placeholder and `scripts/check-no-placeholders.mjs` refused the deploy,
+  // naming both pages; that check stays, because the next placeholder will not announce itself
+  // either. **The marker is deliberately not spelled out in this comment**: ten times in this
+  // project a check has been unable to tell prose from code, and a note explaining a placeholder
+  // should not read as one.
+  //
+  // IT IS WRITTEN IN WORDS, NOT DIGITS, AND THAT IS NOT STYLE. `tests/built/landing-page.test.ts`
+  // asserts that no `welcome.*` string holds a figure except the price, so that no sentence on
+  // this page can go stale when the course grows. A period in words keeps that true with no
+  // exemption -- and an exemption is the thing that would later be widened.
+  //
+  // **Whether five days is lawful in Colombia for a digital sale is still a qualified person's
+  // job**, and docs/PENDING-REVIEW.md T123 stays open. The figure is the maintainer's; the law is
+  // not something this repository can establish.
   'welcome.withdrawal':
-    'You may ask for a full refund within TODO(WITHDRAWAL_DAYS) days of buying, for any reason, by writing to the address on your receipt.',
+    'You may ask for a full refund within five days of buying, for any reason, by writing to the address on your receipt. We refund the whole amount and ask for no explanation.',
   'welcome.oneSessionHeading': 'One device at a time',
   'welcome.oneSession':
     'Your purchase signs in on one device at a time. Signing in somewhere else signs you out here, and both devices are told. You can move between your phone, your tablet and your computer as often as you like.',

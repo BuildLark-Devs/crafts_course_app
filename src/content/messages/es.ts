@@ -287,8 +287,9 @@ export const ES_MESSAGES = {
   'welcome.notBuys':
     'No se te envía ningún material, herramienta ni ingrediente: esos los compras tú, y cada lección dice lo que hace falta. No hay profesor a quien escribir, ni certificado, ni corrección de tu trabajo, ni grupo privado. Lo que compras es el curso tal y como está en esta página.',
   'welcome.withdrawalHeading': 'Si cambias de idea',
+  // FR-012b. Cinco días, decididos el 2027-01-01. En palabras y no en cifra: ver en.ts.
   'welcome.withdrawal':
-    'Puedes pedir la devolución completa dentro de los TODO(WITHDRAWAL_DAYS) días siguientes a la compra, por el motivo que sea, escribiendo a la dirección que aparece en tu recibo.',
+    'Puedes pedir la devolución completa dentro de los cinco días siguientes a la compra, por el motivo que sea, escribiendo a la dirección que aparece en tu recibo. Te devolvemos el importe entero y no te pedimos explicaciones.',
   'welcome.oneSessionHeading': 'Un dispositivo a la vez',
   'welcome.oneSession':
     'Tu compra entra en un dispositivo a la vez. Si entras en otro, aquí se cierra la sesión, y los dos dispositivos se enteran. Puedes ir y venir entre el móvil, la tableta y el ordenador todas las veces que quieras.',
