@@ -103,10 +103,10 @@ language, with distinct identities.
 **Goal**: the document title is translated on all 403 pages, the manifest is linked where it
 belongs and nowhere else, and iOS has an icon to read.
 
-- [ ] T021 [US1] Replace the static `metadata` export in `src/app/(localised)/[locale]/layout.tsx` with `generateMetadata`, which receives the same `params` the layout does. A static `metadata` object cannot see route parameters, and this layout needs the locale to pick a catalogue. It declares `title` from `app.title`, `manifest: '/{locale}/manifest.webmanifest'` and `icons: { apple: '/icons/apple-touch-icon-180.png' }`.
-- [ ] T022 [US1] Update `src/app/(entry)/layout.tsx`: `title` from `app.title` resolved in `DEFAULT_LOCALE`, and the Apple icon. **It links NO manifest** (FR-007a) — linking one is the reflex and it is wrong, because the entry address declares no locale and pointing it at either manifest would pick a language for a learner on the one page that exists to ask.
-- [ ] T023 [US1] Confirm no component was added: `src/ui/index.ts` is untouched and `tests/unit/player-surface.test.ts` passes with an empty diff at twenty-four. The two `<link>` elements come from the metadata API, which is not a component.
-- [ ] T024 [US1] Run `npm run check` and `npm run check:built`. Commit phase 4 as one commit.
+- [X] T021 [US1] Replace the static `metadata` export in `src/app/(localised)/[locale]/layout.tsx` with `generateMetadata`, which receives the same `params` the layout does. A static `metadata` object cannot see route parameters, and this layout needs the locale to pick a catalogue. It declares `title` from `app.title`, `manifest: '/{locale}/manifest.webmanifest'` and `icons: { apple: '/icons/apple-touch-icon-180.png' }`.
+- [X] T022 [US1] Update `src/app/(entry)/layout.tsx`: `title` from `app.title` resolved in `DEFAULT_LOCALE`, and the Apple icon. **It links NO manifest** (FR-007a) — linking one is the reflex and it is wrong, because the entry address declares no locale and pointing it at either manifest would pick a language for a learner on the one page that exists to ask.
+- [X] T023 [US1] Confirm no component was added: `src/ui/index.ts` is untouched and `tests/unit/player-surface.test.ts` passes with an empty diff at twenty-four. The two `<link>` elements come from the metadata API, which is not a component.
+- [X] T024 [US1] Run `npm run check` and `npm run check:built`. Commit phase 4 as one commit.
 
 ---
 
