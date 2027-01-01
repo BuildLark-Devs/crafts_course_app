@@ -90,6 +90,7 @@ export default async function LocalisedLayout({
         <Switcher
           current={locale}
           other={other}
+          currentName={localeOf(locale).name}
           otherName={localeOf(other).name}
           otherDocumentLanguage={localeOf(other).documentLanguage}
           label={messages.t('switcher.changeLanguage')}

@@ -34,3 +34,31 @@
   border-bottom: 1px solid var(--rule);
   font-size: 0.9rem;
 }
+
+/*
+ * The language pill. Spec 016, FR-036.
+ *
+ * Both languages, side by side, the current one marked. One control rather than a bare link, so
+ * that a learner who does not read the language they landed in can still see that this is where
+ * the language lives.
+ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--touch-min);
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+/* Never colour alone: the weight says which one is live, and aria-current says it aloud. */
+.here {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.divider {
+  color: var(--rule);
+}

@@ -33,6 +33,7 @@ describe('the switcher stores the choice and decides nothing', () => {
     render(
       <LanguageSwitcher
         current="es"
+        currentName="Español"
         other="en"
         otherName="English"
         otherDocumentLanguage="en"
@@ -51,6 +52,7 @@ describe('the switcher stores the choice and decides nothing', () => {
     render(
       <LanguageSwitcher
         current="es"
+        currentName="Español"
         other="en"
         otherName="English"
         otherDocumentLanguage="en"

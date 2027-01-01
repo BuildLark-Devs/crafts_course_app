@@ -15,6 +15,7 @@ import { LanguageSwitcher } from '../../../ui/index';
 export interface SwitcherProps {
   readonly current: LocaleCode;
   readonly other: LocaleCode;
+  readonly currentName: string;
   readonly otherName: string;
   readonly otherDocumentLanguage: string;
   readonly label: string;
@@ -33,6 +34,7 @@ export default function Switcher(props: Readonly<SwitcherProps>): ReactElement {
     <LanguageSwitcher
       current={props.current}
       other={props.other}
+      currentName={props.currentName}
       otherName={props.otherName}
       otherDocumentLanguage={props.otherDocumentLanguage}
       otherHref={pathInOtherLocale(pathname, props.other)}

@@ -231,32 +231,32 @@ and the navigation get their surfaces.
 **Independent test**: `/es/designs` shows chip rows and a two-column card grid, with **no filter
 control in the built bytes** and the six occasion chips present as links.
 
-- [ ] T039 [US3] Replace the two `<select>` elements in `src/ui/DesignLibrary.tsx` with chip rows
+- [X] T039 [US3] Replace the two `<select>` elements in `src/ui/DesignLibrary.tsx` with chip rows
       that **render only after mount**, exactly where the dropdowns render today.
       `tests/built/design-library.test.ts` fails when a control reaches the built bytes, and **a
       chip that does nothing without scripts is the same defect in a prettier shape**.
-- [ ] T040 [US3] Keep the six occasion chips as **ordinary links that ship in the markup** and
+- [X] T040 [US3] Keep the six occasion chips as **ordinary links that ship in the markup** and
       work with no scripts (FR-026). They are the **opposite** case to T039: leaving them out
       would orphan six pages spec 009 built.
-- [ ] T041 [US3] Add **no *all* chip** (FR-026a), although the approved mockup draws one. It is a
+- [X] T041 [US3] Add **no *all* chip** (FR-026a), although the approved mockup draws one. It is a
       filter state and these are destinations; there is no page for it to lead to, and a chip that
       leads nowhere is the dead-destination defect. **This is the one place this specification
       knowingly departs from a mockup.**
-- [ ] T042 [US3] Make the designs a two-column card grid with picture, name, subtitle and an
+- [X] T042 [US3] Make the designs a two-column card grid with picture, name, subtitle and an
       edibility chip.
-- [ ] T043 [P] [US3] Style the checkpoint's options as cards, the chosen one ringed, the answer in
+- [X] T043 [P] [US3] Style the checkpoint's options as cards, the chosen one ringed, the answer in
       a `--sage-soft` panel — **the first use of a token declared since spec 014 and used
       nowhere.** The chooser still renders only after mount.
-- [ ] T044 [P] [US3] Style the workshop's four figures as rounded cards in a 2 × 2 grid with very
+- [X] T044 [P] [US3] Style the workshop's four figures as rounded cards in a 2 × 2 grid with very
       large numerals.
-- [ ] T045 [P] [US3] Style the gallery as photograph tiles with captions and dashed empty slots.
+- [X] T045 [P] [US3] Style the gallery as photograph tiles with captions and dashed empty slots.
       The `<input type="file">` stays underneath — it is the only way a learner can choose a
       photograph — and the controls still render only after mount.
-- [ ] T046 [US3] Make the language switcher the `ES · EN` pill, both languages visible, the
+- [X] T046 [US3] Make the language switcher the `ES · EN` pill, both languages visible, the
       current one marked, on every page that has one.
-- [ ] T047 [US3] Confirm the **skip link still comes first** in the tab order (FR-037), before the
+- [X] T047 [US3] Confirm the **skip link still comes first** in the tab order (FR-037), before the
       pill and before the navigation.
-- [ ] T048 [US3] Put the four hub icons into `src/ui/SiteNavigation.tsx`, replacing the empty
+- [X] T048 [US3] Put the four hub icons into `src/ui/SiteNavigation.tsx`, replacing the empty
       `<span className={styles.mark} />`. **They are already drawn and already approved** in
       `specs/014-interface-and-momentum/mockups/_tabs.html`; copy them. Quote `data-model.md` §6
       verbatim in the component's header:
@@ -272,17 +272,17 @@ control in the built bytes** and the six occasion chips present as links.
       All four: `viewBox="0 0 24 24"`, `fill="none"`, **`stroke="currentColor"`**,
       `stroke-width="1.8"`. **15.0 KB of HTML across the whole site and 0 bytes against the
       650 KB code budget**, because `SiteNavigation.tsx` carries no `'use client'`.
-- [ ] T049 [US3] Make every icon `aria-hidden` (FR-036d): every destination already says its name
+- [X] T049 [US3] Make every icon `aria-hidden` (FR-036d): every destination already says its name
       in words, and announcing both would say everything twice.
-- [ ] T050 [US3] Add **nothing to `public/`** and **no third pin** to
+- [X] T050 [US3] Add **nothing to `public/`** and **no third pin** to
       `scripts/check-public-shipped.mjs`. Inline SVG needs neither.
-- [ ] T051 [US3] Extend `tests/built/site-navigation.test.ts` — already changed in T016 — to
+- [X] T051 [US3] Extend `tests/built/site-navigation.test.ts` — already changed in T016 — to
       assert four icons, each distinct, in both languages.
-- [ ] T052 [US3] Apply the shared surfaces to the four areas that have **no mockup** (FR-000): the
+- [X] T052 [US3] Apply the shared surfaces to the four areas that have **no mockup** (FR-000): the
       entry address, a lesson's materials page, the final project and the six occasion pages. A
       learner crosses the materials page between the course and every step, so leaving it alone
       would put a seam in the most-walked path.
-- [ ] T053 `npm run check && npm run check:built`. Commit phase 5.
+- [X] T053 `npm run check && npm run check:built`. Commit phase 5.
 
 ---
 

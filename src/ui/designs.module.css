@@ -111,3 +111,38 @@
   border: 1px solid var(--rule);
   border-radius: var(--touch-min);
 }
+
+/*
+ * A filter group. Spec 016, FR-024.
+ *
+ * A fieldset and a legend rather than a label: a label names ONE control and these name a row of
+ * them, so a learner using a screen reader hears "Craft, group" and then each chip's own state
+ * from its aria-pressed. The chip and the row themselves are global classes -- one card, one
+ * panel and one chip shape serve nine areas, and six copies of one shape disagree the first time
+ * somebody changes one.
+ */
+.group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  min-width: 0;
+}
+
+.groupLabel {
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--quiet);
+}
+
+/*
+ * Spec 016, FR-027: two columns at a phone's width, as the approved mockup draws them.
+ *
+ * 9.5rem rather than the 16rem this held before. At 375 px a 16rem minimum fits exactly one card,
+ * which is what shipped and what the gap table recorded. WHETHER TWO COLUMNS ARE RIGHT AT 320 px
+ * is quickstart scenario 5 and no gate can answer it: every mockup was drawn at 375, and jsdom
+ * does no layout at any width.
+ */
+.grid {
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}

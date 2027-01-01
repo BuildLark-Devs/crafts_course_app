@@ -131,3 +131,21 @@
   color: var(--warning-ink);
   font-weight: 600;
 }
+
+/*
+ * Spec 016, FR-000: the shared surfaces reach the lesson's materials page too.
+ *
+ * A LEARNER CROSSES THIS PAGE BETWEEN THE COURSE AND EVERY STEP, which is why the clarification
+ * session put the four areas with no approved mockup in scope rather than leaving them: a seam
+ * here would be the seam a learner meets most often in the whole course.
+ *
+ * The palette, the focus rule and the absence of motion already reach every page through
+ * global.css with no work. This is the card shape, which does not.
+ */
+.list > li {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  padding: 0.625rem 0.75rem;
+  margin-bottom: 0.5rem;
+}

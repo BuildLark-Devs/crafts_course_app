@@ -63,6 +63,7 @@ describe('every control carries it, not only the player’s own', () => {
     const { container } = render(
       <LanguageSwitcher
         current="es"
+        currentName="Español"
         label={ES_MESSAGES['switcher.label']}
         other="en"
         otherDocumentLanguage="en"
