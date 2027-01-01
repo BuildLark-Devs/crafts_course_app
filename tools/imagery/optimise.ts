@@ -7,7 +7,10 @@ import { REPOSITORY, type Workspace } from './workspace.ts';
 /**
  * Turning what the provider returned into what ships.
  *
- * `sharp` is used here and nowhere else. It is already installed as an optional dependency of Next,
+ * `sharp` is used here and in `tools/icon/build.ts`, and nowhere else. (Until spec 015 this line
+ * said "here and nowhere else", which that specification made false. A comment that is quietly
+ * wrong is how spec 012’s three prose-counted-as-code findings started, so it is corrected rather
+ * than left.) It is already installed as an optional dependency of Next,
  * declared in devDependencies because an optional dependency may be skipped, and reachable from no
  * layer the application is built from (rules R7 and R8). The constitution prefers a package to a
  * bespoke implementation and Node has no image codec, so writing an encoder by hand to avoid a

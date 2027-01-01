@@ -11,7 +11,8 @@
  * closing it.
  *
  * WHAT THIS ESTABLISHES: every file under `public/` is either an asset the content layer declares,
- * or the one pinned service worker. Nothing else ships from here.
+ * the one pinned service worker, or one of the four pinned application icons. Nothing else ships
+ * from here.
  *
  * WHAT IT DOES NOT: anything about what the service worker DOES. jsdom has no Cache Storage and no
  * network, so the worker never executes in any gate in this project. That is quickstart §3, §4 and
@@ -37,6 +38,32 @@ const MANIFEST = 'src/content/assets.ts';
  * is the thing nobody would notice.
  */
 const WORKER_PIN = { file: 'public/sw.js', pattern: /\bfetch\s*\(/g, count: 1 };
+
+/**
+ * The application icons. Spec 015, and the second pin this file has ever carried.
+ *
+ * They cannot be declared assets: `src/content/assets.ts` is GENERATED, and `imagery:check`
+ * compares it field by field with `imagery/ledger.jsonl`, so a declared icon would need a ledger
+ * entry — and a ledger entry records something that was PAID FOR. An icon drawn by hand has no
+ * place in either (FR-014). Both sides of that are refusals 7 and 9 in
+ * specs/015-installable-app/contracts/installable.md.
+ *
+ * PINNED BY EXACT NAME, never by directory and never by extension. An extension allow-list says
+ * ".png is fine", which is true and useless: it passes a .png nothing declares, and spec 009’s
+ * build accepted exactly that kind of pass. A fifth file in public/icons/ fails here, naming
+ * itself, which is what FR-015 requires of this check after it grew.
+ *
+ * WHAT THIS PIN DOES NOT DO, unlike the worker’s: examine the contents. `sw.js` is pinned by name
+ * AND by a count of its network calls; these four are pinned by name alone, so one of them could
+ * hold anything and pass. Their pixel dimensions are checked elsewhere, by
+ * tests/unit/manifest-values.test.ts, and what they DEPICT is checked by a person.
+ */
+const ICON_PINS = [
+  'public/icons/icon-192.png',
+  'public/icons/icon-512.png',
+  'public/icons/icon-maskable-512.png',
+  'public/icons/apple-touch-icon-180.png',
+];
 
 /** Content that executes or is rendered as markup. An asset is none of these. */
 const EXECUTABLE = ['.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.htm', '.json'];
@@ -100,6 +127,7 @@ if (!existsSync(PUBLIC_DIR)) {
     }
 
     if (file === WORKER_PIN.file) continue;
+    if (ICON_PINS.includes(file)) continue;
 
     const extension = file.slice(file.lastIndexOf('.'));
     failures.push(
@@ -110,6 +138,34 @@ if (!existsSync(PUBLIC_DIR)) {
     );
   }
   scanned.push(`  of which ${assets} are declared assets`);
+  // Counted by MEMBERSHIP, not inside the loop above. The first version incremented a counter
+  // after the declared-asset branch had already `continue`d, so an icon that was also declared
+  // as a course asset counted as an asset and the failure read "4 pinned and 3 were found.
+  // Missing: " with an empty list. Refusal 9 printed exactly that, which is what refusals are
+  // for: the check was wrong about its own subject and every gate was green.
+  const present = ICON_PINS.filter((pin) => files.includes(pin));
+  scanned.push(`  and ${present.length} of ${ICON_PINS.length} pinned application icons`);
+
+  // A pin that matched nothing would pass in silence, which is the shape spec 005 refused with
+  // its `out/ NOT SCANNED` and spec 009 was bitten by for three specifications.
+  const missing = ICON_PINS.filter((pin) => !files.includes(pin));
+  if (missing.length > 0) {
+    failures.push(
+      `${missing.length} of ${ICON_PINS.length} pinned application icons are not on disk: ` +
+        `${missing.join(', ')}`,
+    );
+  }
+
+  // An icon is not content. If one is both pinned here and declared in the generated manifest,
+  // name it and say why, rather than letting the count speak for something it does not mean.
+  for (const pin of ICON_PINS) {
+    const served = relative(PUBLIC_DIR, pin).split('\\').join('/');
+    if (!declared.has(served)) continue;
+    failures.push(
+      `${pin} is pinned as an application icon AND declared in ${MANIFEST} as a course asset. ` +
+        `An icon is drawn by hand and has no ledger entry, so it is not content.`,
+    );
+  }
 
   if (existsSync(WORKER_PIN.file)) {
     // Comments are stripped before counting. The worker's own header explains that this check
@@ -147,4 +203,6 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('Every file here is a declared asset, or the one pinned service worker.');
+console.log(
+  'Every file here is a declared asset, the pinned service worker, or a pinned icon.',
+);

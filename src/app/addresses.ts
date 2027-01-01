@@ -89,3 +89,14 @@ export function workshopAddress(locale: LocaleCode): string {
 export function occasionAddress(locale: LocaleCode, occasionId: string): string {
   return `/${locale}/designs/occasion/${occasionId}`;
 }
+
+/**
+ * A locale's own web app manifest. Spec 015.
+ *
+ * One per locale, because a home screen shows one name for one installed origin and this course is
+ * bilingual. The entry address has none: it declares no locale, and choosing one for a learner on
+ * the page that exists to ask is what FR-007a refuses.
+ */
+export function manifestAddress(locale: LocaleCode): string {
+  return `/${locale}/manifest.webmanifest`;
+}

@@ -236,12 +236,38 @@ anyway, the truthful mockup is a photograph of that code. Five screens were buil
 
 ---
 
-### 015 · Create your own designs
+### 015 · Installable application
+
+**Goal** A learner can install the course on their phone and open it from the home screen like an
+application.
+**Scope** One web app manifest per locale, so a learner who chose Spanish installs a course that is
+called and opens in Spanish; four hand-drawn icons; `display: standalone`; a translated document
+title in place of the English one on all 403 pages; and a guarantee that no page is a dead end now
+that there is no browser back button. **Push notifications are refused explicitly**, not omitted.
+**Depends on** 003, 012, 014.
+**Imagery** 0 images · $0.00, and here that figure is **argued rather than asserted**: this is the
+first specification to ship picture files while spending nothing. The icon is drawn by hand as
+vector artwork and rasterised by a tool already installed. An application icon is **not a course
+asset** and must never become one, because the asset manifest is generated from a ledger and a
+ledger entry records something that was paid for
+**Status** planned.
+
+**Why this entry was not planned from the start.** It was found by **deploying**. Every gate was
+green, the service worker shipped, the course worked offline — and `/manifest.webmanifest` returned
+404, so no phone could install it. Offline availability and installability look alike from inside
+the repository and are not the same thing, and nothing here could tell them apart.
+
+---
+
+### 016 · Create your own designs
 
 **Goal** A learner who has finished the course can go on making, instead of reaching the end of it.
 **Scope** Not yet specified. The maintainer asked on 2026-12-31 for a "create your own designs"
 destination and said its content would be decided later; spec 014 reserves the place on the course
 screen and ships no control pointing at it until it exists.
+**Numbered 015 until 2026-12-31**, when the installable-application work took that number. Spec
+014's own artefacts say "roadmap entry 015" and mean this entry; they are left exactly as they were
+written, because falsifying a record is not a correction. This line is the pointer instead.
 **Depends on** 013, 014.
 **Imagery** Not yet declared, and therefore deliberately absent from the budget table below. A
 figure invented for unspecified work would be a false declaration, and the budget check compares
@@ -269,6 +295,7 @@ that table with `imagery/budgets.json` row by row
 | 012 · Hardening | 0 | $0.00 |
 | 013 · Design catalogue growth | 182 | $1.82 |
 | 014 · Interface and momentum | 0 | $0.00 |
+| 015 · Installable application | 0 | $0.00 |
 | **Total** | **283** | **$2.83** |
 <!-- END BUDGET TABLE -->
 

@@ -101,7 +101,7 @@ The largest by-hand review this project has had, because the whole specification
 | **T114** | Bookkeeping | Both gates a final time, then commit phase 8. |
 | **T115** | Judgement | Work **both advanced lessons** and judge whether `advanced` is a word the content earns. |
 | **T116** | By hand | Print the letter size guide on **A4 and US Letter** and measure the 100 mm square with a ruler. |
-| **T117** | Decision | Fill a **real phone** with aeroplane mode on — not the browser's offline toggle, which spec 012 recorded is not the same thing — and decide whether **34.0 MB** unbounded leaves a learner worse off than a ceiling would. **If the answer is yes, FR-018a was wrong and is reversed, not defended.** |
+| **T117** | Decision | Fill a **real phone** with aeroplane mode on — not the browser's offline toggle, which spec 012 recorded is not the same thing — and decide whether **31.1 MB** unbounded leaves a learner worse off than a ceiling would. **Corrected by spec 015: this task said 34.0 MB.** That figure, and spec 014’s 35.5, measured OCCUPANCY — each of 1,896 files rounded up to a 4 KB cluster. Summing the files’ lengths gives 31.13 MB, and a Cache Storage holds bytes. The measurements are left where they were made; this one is corrected because it is a number you are being asked to judge. **If the answer is yes, FR-018a was wrong and is reversed, not defended.** |
 | **T118** | By hand | At 375 px in both languages, tab through a new lesson page, a new step page and a new checkpoint page: every control reachable, every focus indicator visible, every touch target 44 by 44 px. **jsdom does no layout**, so no gate measures any of this. |
 | **T119** | Bookkeeping | Record both gate durations and answer whether `check:built` has become slow enough that somebody will stop running it. Measured here: **23.5 s** and **14.5 s**, from 19.8 s and 7.5 s, over 401 pages instead of 133. |
 
@@ -125,3 +125,31 @@ an interface is worth opening.
 | **T101** | Judgement | Confirm there is **no control** for *create your own designs*, and judge whether reserving the place reads as a plan or as a gap. |
 | **T102** | By hand | Tab through a course page, a lesson page and a workshop page. Skip link first, focus visible everywhere. |
 | **T103** | Decision | **638 KB of 650 KB, and 759 KB of 780 on the worst step.** The interface spent about 15 KB of the step page's 36 KB of headroom. Decide whether the next specification that wants a component has to argue for it, or whether the budgets move. |
+
+## Spec 015 · Installable application
+
+Spec 013's T110 to T119 and spec 014's T092 to T103 above are still open and are **not** disturbed
+by these. Phase 7 of spec 015 is by hand, and this specification sits further outside what a gate
+can reach than any before it: **no gate in this project installs anything.** There is no manifest
+parser, no install flow, no home screen and no Cache Storage in the test environment, so every one
+of these is a person with a phone.
+
+| Task | Kind | What |
+| --- | --- | --- |
+| **T055** | By hand · Android | Open the published address in Chrome and confirm an **install offer actually appears**, not a shortcut. Record where it appeared and the exact name shown. **Every gate in this specification can be green while a browser declines for a reason none of them models** — row 1 of the honest table. |
+| **T056** | By hand · iPhone | Share → Add to Home Screen. Record the name Safari pre-filled, whether it came from `short_name` or the page title, and whether the icon is the one shipped or a screenshot. iOS ignores the manifest's icons and reads the `<link>`. |
+| **T057** | Judgement | Put the icon on a **crowded** home screen and inside the device's own crop, circle and rounded square. Do the blossom and the cutter both still read? **This is what FR-012a exists for.** If they do not, **the decision goes back to the maintainer and a muddle is not shipped** — this was the icon option flagged as risky and chosen knowingly. |
+| **T058** | Judgement | Record the label under the icon **exactly as it appears**, on both platforms, in both languages, including where it truncates. `app.shortName` is `Fondant` in both. **If Spanish truncates mid-word it is rewritten before the pull request**, not noted for later. |
+| **T059** | By hand | Work a lesson step from the installed icon, **with something on your fingers**. There is no browser back button in standalone mode. Record how you got back to the lesson and to the course home, and **how long it took to work out**. `no-dead-ends` proves an anchor exists and never that it is the one you wanted. |
+| **T060** | By hand | Walk **all nine routes installed**, in both languages. Check in particular that **the language switcher stays inside the installed application** rather than opening a browser window — that is what `scope: '/'` is for. |
+| **T061** | By hand | Install **both languages on one phone**. Record whether two icons appear, whether they are distinguishable, or whether the second replaced the first. The two `id` values are `/en` and `/es` and are asserted distinct; whether the device honours that is its business. |
+| **T062** | Judgement | Open `/`, which offers no install. Does that read as **a plan or as a missing button**? FR-007a makes it correct; correct and confusing is still a defect. |
+| **T063** | By hand | Use the course online, then **aeroplane mode on a real phone** — not the browser's offline toggle, which spec 012 recorded is not the same thing. |
+| **T064** | By hand | On a phone that has **never opened the course**, install and launch offline. **This is supposed to fail.** Record exactly what the learner sees, and confirm nothing in the course has promised otherwise (FR-022). |
+| **T065** | Judgement | Read `app.title`, `app.name`, `app.shortName` and `app.description` in both languages. Do the halves mean the same thing? `app.shortName` is deliberately identical in both and carries a comment saying so; confirm that reads as a choice and not as an untranslated leftover. |
+| **T066** | Decision | Open the course at **1,600 pixels** and install it on a desktop browser if it offers. Does a standalone window at that width hold up? **Say so rather than letting it ship unexamined** — spec 014's T100 asked the same of the navigation in a browser. |
+
+**The numbers, so a later decision has them.** Nothing moved: code **638 KB of 650**, heaviest
+step **759 KB of 780**, **403** pages. The four icons are 54 KB in total and the two manifests
+1,379 bytes, none of it JavaScript and none of it inside a page. The stored course is **31.1 MB**
+— see the correction on T117 above.

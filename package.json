@@ -24,7 +24,8 @@
     "check:built": "npm run build && npm run test:built",
     "imagery:generate": "node --env-file=.env --experimental-strip-types tools/imagery/cli.ts",
     "imagery:optimise": "node --env-file=.env --experimental-strip-types tools/imagery/optimise-cli.ts",
-    "imagery:check": "node --experimental-strip-types tools/imagery/check-cli.ts"
+    "imagery:check": "node --experimental-strip-types tools/imagery/check-cli.ts",
+    "icon:build": "node --experimental-strip-types tools/icon/build.ts"
   },
   "dependencies": {
     "next": "16.5.3",

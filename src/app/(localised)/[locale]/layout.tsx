@@ -9,6 +9,8 @@ import {
   localeOf,
   otherLocale,
 } from '../../../core/index';
+import { manifestAddress } from '../../addresses';
+import { APPLE_TOUCH_ICON } from '../../manifest-values';
 import { OfflineNotice, ServiceWorkerRegistration, SkipLink } from '../../../ui/index';
 import Switcher from './switcher';
 
@@ -22,9 +24,34 @@ import Switcher from './switcher';
  * its own language in the file that is built, is what satisfies both.
  */
 
-export const metadata: Metadata = {
-  title: 'Crafts Course App',
-};
+/**
+ * The title, the manifest and the Apple icon, resolved for THIS page’s language.
+ *
+ * Spec 015. A static `metadata` object cannot see the route’s parameters, and this layout needs
+ * the locale to pick a catalogue — which is why the untranslated English title that stood here
+ * survived fourteen specifications on all 403 pages. `check-no-hardcoded-text.mjs` never saw it,
+ * because it examines visible text in markup and a document title is neither.
+ *
+ * The manifest link is per locale, so a learner installs the course in the language they are
+ * reading. The Apple icon is declared here as well as on the entry page because iOS takes
+ * whatever the page it is looking at declares, and a learner can arrive at any page first.
+ */
+export async function generateMetadata({
+  params,
+}: Readonly<{ params: Promise<{ locale: string }> }>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocaleCode(locale)) {
+    throw new Error(
+      `unreachable: dynamicParams is false, so "${locale}" cannot be requested`,
+    );
+  }
+  const messages = createMessages(locale, catalogueFor(locale));
+  return {
+    title: messages.t('app.title'),
+    manifest: manifestAddress(locale),
+    icons: { apple: APPLE_TOUCH_ICON },
+  };
+}
 
 /** Both locales, so every page under this segment is built twice as files (FR-011). */
 export function generateStaticParams(): readonly { locale: LocaleCode }[] {

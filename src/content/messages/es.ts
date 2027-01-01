@@ -177,4 +177,13 @@ export const ES_MESSAGES = {
   'checkpoint.noGrade': 'Sin nota. Nadie guarda tus errores.',
   'offline.storedCopy':
     'Estás sin conexión. Esta es la copia guardada en tu dispositivo la última vez que la abriste.',
+
+  'app.title': 'Curso de fondant y porcelanicrón',
+  'app.name': 'Curso de fondant y porcelanicrón',
+  // This half is NOT an untranslated string left behind: "fondant" is the same word in Spanish.
+  // "Porcelanicrón" is thirteen characters and truncates under an icon, and "Curso" alone says
+  // nothing about what the course teaches. Confirmed on a device by a person, not by a gate.
+  'app.shortName': 'Fondant',
+  'app.description':
+    'Aprende a hacer decoraciones a mano en fondant y porcelanicrón, paso a paso.',
 } as const satisfies MessageCatalogue;
