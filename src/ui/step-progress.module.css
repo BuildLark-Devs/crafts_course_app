@@ -18,7 +18,10 @@
 .here,
 .ahead {
   flex: 1;
-  border-radius: 2px;
+  /* Spec 016: fully rounded, as the approved mockup draws them. The THREE HEIGHTS below are
+     untouched, because they are this bar's whole non-colour signal -- it carries no text at
+     all, and FR-023 of spec 014 forbids a state signalled by colour alone. */
+  border-radius: 999px;
 }
 
 .behind {

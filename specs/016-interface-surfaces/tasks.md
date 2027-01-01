@@ -198,28 +198,28 @@ step at or below what it was.
 
 **⚠️ ITS OWN PHASE SO THE BUDGET CAN BE MEASURED AGAINST EXACTLY THIS CHANGE AND NOTHING ELSE.**
 
-- [ ] T030 [US2] Style the segmented step bar in `src/ui/*.module.css`. **Stylesheet only** —
+- [X] T030 [US2] Style the segmented step bar in `src/ui/*.module.css`. **Stylesheet only** —
       `StepProgress` already renders position and total at build time and reads no record.
-- [ ] T031 [US2] Give the tip a tinted panel, `--clay-soft`, in `src/ui/player.module.css`.
+- [X] T031 [US2] Give the tip a tinted panel, `--clay-soft`, in `src/ui/player.module.css`.
       **RECORD IN THE FILE'S COMMENT THAT THIS REVERSES A DELIBERATE SPEC 004 DECISION**: the
       comment there reads *“A tip is quiet and plain, so it cannot be mistaken for the box above
       (FR-007)”*, and the box above is the precaution. Three signals keep them apart — hue, the
       precaution's 4 px left edge, its uppercase label — and **quickstart scenario 2 puts it in
       front of a person**.
-- [ ] T032 [US2] Confirm the precaution needs **NO work**. D3: `--warning-paper`,
+- [X] T032 [US2] Confirm the precaution needs **NO work**. D3: `--warning-paper`,
       `--warning-edge` and `--warning-ink` are already declared and already used by
       `player.module.css`, `global.css:217` already records the 13.50:1, and it was confirmed on
       the live deployment at `/es/lesson/bows-and-bands/step/1`, which declares a blade.
-- [ ] T033 [US2] Pair the previous and next controls: outline beside filled, the forward one
+- [X] T033 [US2] Pair the previous and next controls: outline beside filled, the forward one
       dominant (FR-021). **Stylesheet only** — both controls already ship.
-- [ ] T034 [US2] Style the back chip. **Stylesheet only.**
-- [ ] T035 [US2] Confirm **no component and no markup change** was needed on the step page. If
+- [X] T034 [US2] Style the back chip. **Stylesheet only.**
+- [X] T035 [US2] Confirm **no component and no markup change** was needed on the step page. If
       one was, say so here and record it in `plan.md`'s deviations table rather than absorbing it.
-- [ ] T036 [US2] Run `tests/built/precaution-order.test.ts` and confirm it is **GREEN and
+- [X] T036 [US2] Run `tests/built/precaution-order.test.ts` and confirm it is **GREEN and
       unedited**: the precaution still precedes the instruction at byte offsets in both locales.
-- [ ] T037 [US2] Run `scripts/check-budgets.mjs` and **report the heaviest step against 759 KB of
+- [X] T037 [US2] Run `scripts/check-budgets.mjs` and **report the heaviest step against 759 KB of
       780**, saying plainly if it moved and by how much.
-- [ ] T038 `npm run check && npm run check:built`. Commit phase 4.
+- [X] T038 `npm run check && npm run check:built`. Commit phase 4.
 
 ---
 

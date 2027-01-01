@@ -15,8 +15,8 @@
   justify-content: center;
   padding: 0.5rem 1rem;
   border: 1px solid var(--rule);
-  border-radius: 0.5rem;
-  background: var(--paper);
+  border-radius: var(--radius-small);
+  background: var(--card);
   color: var(--ink);
   font: inherit;
   text-decoration: none;
@@ -29,6 +29,28 @@
   flex-wrap: wrap;
   align-items: center;
   margin-top: var(--step-gap);
+}
+
+/*
+ * The control that goes forward, which FR-021 requires to be visually dominant over the one
+ * that goes back. It is filled and it takes the width that is left; the others stay outlined.
+ *
+ * A CLASS AND NOT A SELECTOR ON POSITION. `.controls > :nth-last-child(2)` would have been
+ * CSS alone, which is what the plan asked for, but it would mean the forward control is
+ * whichever element happens to sit second from the end -- and a later specification adding a
+ * control would silently promote the wrong one. This is a markup change (one className) and
+ * NOT a payload change: FR-023 forbids executable payload on the step page, and a class
+ * attribute is neither executable nor a component. Recorded in plan.md's deviations table.
+ *
+ * --paper on --clay is 7.57:1.
+ */
+.forward {
+  flex: 1 1 auto;
+  justify-content: center;
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--paper);
+  font-weight: 600;
 }
 
 /*
@@ -53,13 +75,38 @@
   text-transform: none;
 }
 
-/* A tip is quiet and plain, so it cannot be mistaken for the box above (FR-007). */
+/*
+ * A tip, in a tinted panel. Spec 016, FR-019.
+ *
+ * THIS REVERSES A DELIBERATE SPEC 004 DECISION AND THE REVERSAL IS WRITTEN HERE RATHER THAN
+ * SLIPPED IN AS STYLING. The rule this replaces read:
+ *
+ *     A tip is quiet and plain, so it cannot be mistaken for the box above (FR-007).
+ *
+ * -- and `the box above` is the precaution. Spec 004 made a tip plain ON PURPOSE so that
+ * nothing could be confused with a safety panel, and three lessons declare a blade or wire.
+ * The approved mockup tints it, and the clarification session chose the mockup.
+ *
+ * WHAT KEEPS THEM APART IS NOW THREE SIGNALS RATHER THAN ONE, and only the first is colour,
+ * which is what FR-004 requires:
+ *
+ *   1. hue            --clay-soft here against --warning-paper above
+ *   2. a 4 px edge    the precaution has one; a tip does not
+ *   3. a label        the precaution carries an uppercase one; a tip does not
+ *
+ * WHETHER THAT IS ENOUGH IS NOT SOMETHING ANY GATE HERE CAN ANSWER. No check in this
+ * repository measures contrast, renders a layout, or knows what a learner would mistake for
+ * what. It is quickstart scenario 2, at /es/lesson/bows-and-bands/step/1, which declares a
+ * blade -- and if the answer is not a clear no, it goes back to the maintainer.
+ *
+ * --ink on --clay-soft is 13.03:1.
+ */
 .tip {
-  border-left: 3px solid var(--rule);
-  padding-left: 0.75rem;
+  background: var(--clay-soft);
+  border-radius: var(--radius-small);
+  padding: 0.75rem 0.875rem;
   margin-top: var(--step-gap);
-  color: var(--quiet);
-  font-style: italic;
+  color: var(--ink);
 }
 
 .instruction {

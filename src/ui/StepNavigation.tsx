@@ -44,7 +44,14 @@ export function StepNavigation({
           {messages.t('step.previous')}
         </a>
       ) : null}
-      <a className={styles.control} href={materialsHref}>
+      {/*
+        The way back to the lesson, shaped as the approved mockup's back chip. IT STAYS HERE,
+        in the control row, and is NOT repeated above the heading where the mockup draws it: a
+        second link to the same page would be two ways to one place on the thinnest-budget page
+        in the course, and the one that already shipped is the one a learner has learned. The
+        surface changes; the link does not move. Recorded in plan.md's deviations table.
+      */}
+      <a className={`${styles.control} chip`} href={materialsHref}>
         {materialsLabel}
       </a>
       {advance}
