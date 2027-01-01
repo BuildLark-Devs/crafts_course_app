@@ -1,0 +1,176 @@
+# Implementation Plan: Paid access
+
+**Branch**: `017-paid-access` | **Date**: 2027-01-01 | **Spec**: [spec.md](./spec.md)
+
+**Constitution**: v2.0.0, amended for this work in its own pull request, #20, merged at `aa214a1`.
+
+## Summary
+
+The course stops being a public static export and becomes a pre-rendered application that a
+server will hand over only to somebody who has paid. The server's whole contribution is to admit
+or refuse. A landing page sells one thing for one price; Wompi takes the payment on its own page;
+a verified event records the entitlement and sends one email carrying a code; the code opens **one
+session at a time**.
+
+**Most of this work is repair.** Eight systems fifteen specifications built are invalidated by the
+amendment, and nine requirements — FR-058 to FR-066 — name them one each.
+
+## Technical Context
+
+**Language/Version**: TypeScript 7.1.2 strict with `noUncheckedIndexedAccess`; Node 22.23.1.
+
+**Primary Dependencies**: Next.js 16.5.3, React. **Two added, justified in research D8**: the
+Firebase Admin SDK and one transactional email client. Nothing is added for Wompi.
+
+**Storage**: Cloud Firestore for three collections — entitlements, sessions by way of one field,
+and processed events. Learner progress stays in `localStorage` and does not move, which FR-042
+and FR-043 require and the constitution now makes structural.
+
+**Testing**: Vitest 5.1.2 with jsdom 31; a built suite over the build's pre-rendered output.
+
+**Target Platform**: Firebase App Hosting, which its documentation says builds with Cloud Build
+and serves on Cloud Run. **It requires the Blaze plan**, quoted in research D1's sources: *"make
+sure it has the Blaze pricing plan enabled"*.
+
+**Project Type**: a pre-rendered web application with a request-time gate.
+
+**Constraints**: code ≤ 650 KB, one lesson step ≤ 780 KB, both measured today at 640 and 763.
+Offline access to what a paying learner has opened is a constitutional obligation, not a feature.
+
+**Scale/Scope**: 415 pages becoming 421; 19 lessons, 304 steps, 259 photographs, 32.12 MB.
+
+## Constitution Check
+
+| Principle | How this work stands |
+| --- | --- |
+| I · Content-Engine Separation | Untouched. `src/core`, `src/engine` and `src/content` are expected to have **empty diffs**. The gate lives above them and knows nothing about fondant |
+| II · English codebase, bilingual interface | Every new string goes through the i18n layer with both halves required. The landing page is the largest block of new content text this project has added outside a lesson |
+| III · Spec-driven, one PR per spec | One branch, one pull request. The amendment went first and alone, which this principle required |
+| IV · Tested before merge | Both gates green at every commit. Honest row 1 records what no gate can reach |
+| V · Secrets never enter the repository | **Four credentials now exist where there were none.** Only the public key may ship. V already said a third-party key "MUST be called from a server route or server action", so it needed no amendment — but it stops being satisfied by there being nowhere to put a secret |
+| VI · Honest and safe instruction | A page that asks for money is where the anti-urgency clause stops being theoretical. FR-013 to FR-017, FR-055 and FR-077 carry it |
+| Stack (amended) | **The whole design turns on one sentence.** Proxy admits or refuses and contributes nothing else; pages stay built at authoring time. Research D2 |
+| Paid access (new) | FR-019 to FR-034 and FR-045c to FR-045f are this section written as requirements |
+
+**No violation requires justification, and no second amendment is needed.** Research D2 is the
+reason: Proxy's documented behaviour — run before routes are rendered, redirect or respond — is
+admitting or refusing and nothing more.
+
+## Project Structure
+
+```text
+specs/017-paid-access/
+├── spec.md · plan.md · research.md · data-model.md · quickstart.md
+└── contracts/paid-access.md
+
+src/
+├── core/ engine/ content/   # expected EMPTY against the merge base
+├── ui/                      # landing, sign-in, payment-result and displacement components
+├── app/
+│   ├── (entry)/             # unchanged: still chooses a language, still links no manifest
+│   └── (localised)/[locale]/
+│       ├── welcome/ sign-in/ payment/   # the three new public pages
+│       └── api/wompi-event/             # the event receiver
+├── access/                  # NEW: entitlements, sessions, codes, the store's seam
+└── proxy.ts                 # NEW: the gate
+
+tests/
+├── unit/ integration/
+├── built/                   # fourteen files repointed through one shared module
+└── access/                  # NEW: the gate, the verifier, the code, against fakes
+```
+
+**Structure Decision**: `src/access` is a new top-level layer because the existing four cannot
+hold it. It may not import `src/ui` or `src/content`; `src/app` composes it. A dependency-cruiser
+rule, **R9**, enforces that, in the shape R7 and R8 already use for `tools`.
+
+## Phases
+
+One commit per phase. **Both gates green at every commit.** The gate and its repairs come before
+the purchase: a phase that took money before the door refused anybody would be selling entry to a
+room with no door.
+
+| # | What lands | Why here |
+| --- | --- | --- |
+| 1 | Roadmap row, `"017"` budget entry, placeholder to 018 | `check-imagery-budgets.mjs` names the file that lacks a row |
+| 2 | **`output: 'standalone'`, and the built suite repointed through one shared module** | Research D3 is verified by building and counting. **If the count is not 421 the plan is wrong and comes back** |
+| 3 | `src/access`, rule R9, the store behind its seam, the code, the session comparison — all against fakes | Everything testable with no account, no credential and no billing |
+| 4 | **`proxy.ts`, the gate, the three public pages, sign-in, displacement** | The door refuses. The course is private. Nothing is for sale yet |
+| 5 | The worker's subtraction, both manifests re-checked, the eight repairs closed out | Research D11. Offline survives the gate |
+| 6 | The landing page's content, both halves | The largest block of new content text outside a lesson |
+| 7 | The checkout form, the integrity signature, the event receiver, idempotency, the email | The purchase, on a door that already refuses |
+| 8 | Measurements, refusals, records | Where the figures are taken and the findings written |
+| 9 | The maintainer's own work, by hand | Accounts, credentials, billing, deployment, legal text |
+
+## What cannot be finished here, and is nobody's oversight
+
+**Four things need a person with accounts and billing, and no amount of care in phases 1 to 8
+produces them.** They are listed as phase 9 rather than discovered during implementation.
+
+| | Why an agent cannot do it |
+| --- | --- |
+| A Wompi merchant account and its four credentials | Creating a merchant account is an identity and banking relationship |
+| A transactional email provider account and its credential | Same, plus a sending domain to verify |
+| **The Blaze plan on the Firebase project** | Enabling billing is a payment instrument. App Hosting's documentation requires it in so many words |
+| Firestore enabled, and the three secrets placed in the secret store | Console work against a billed project |
+
+**I am also forbidden from reading `.env` and will not, by any route.**
+
+Every phase from 1 to 8 is therefore designed to go green **with no credential present**: the
+store, the email sender and the clock are behind seams a fake satisfies, and the tests drive the
+fakes. What this buys is that the work is reviewable and correct before money is in the path.
+What it does not buy is any evidence that the real services behave as their documentation says —
+honest row 1, and rows 2 to 7.
+
+## What the gates will not catch
+
+The specification carries thirty-four rows. **Eight more, found by planning rather than by
+writing requirements.** Forty-two.
+
+| # | What is not established | Who would have to establish it |
+| --- | --- | --- |
+| 35 | **That pre-rendered pages stay pre-rendered under `output: 'standalone'`.** The documentation implies it and does not state it. FR-004 depends on it | Phase 2, by building and counting. **Not by reasoning, and not by this table** |
+| 36 | That Firebase App Hosting supports Next.js 16. The docs say "13.5.x and higher" and link to a support schedule that was not read | A person, by deploying |
+| 37 | **That idle Cloud Run capacity costs nothing.** The billing page would not load. **No claim about it appears anywhere in these artefacts** | The maintainer, reading it, before believing the price viable |
+| 38 | That the Proxy matcher covers every gated asset and none of the six public pages. A matcher is a regular expression over paths, and nothing here enumerates what it must and must not match | A person, requesting a photograph signed out |
+| 39 | That a fake satisfying the email seam behaves as the real provider does. Every email assertion in phases 1 to 8 is against a fake | A person, with an account |
+| 40 | That Firestore's rules refuse a direct client read. The store is reached from the server, and nothing in this repository configures or tests the rules | A person, in the console |
+| 41 | That the integrity signature is accepted by Wompi. It is SHA-256 over a concatenation and a test can only prove the code agrees with the test | A person, with a sandbox purchase |
+| 42 | **That this plan's phase 2 is possible at all.** It rests on D3, which is an implication drawn from a sentence about environment variables | Phase 2 itself, which is why it is phase 2 and not phase 7 |
+
+## Tests that must pass untouched
+
+Against `git merge-base HEAD origin/main`, **never local `main`** — spec 016 corrected a wrong
+claim about exactly that in two live files.
+
+**Expected empty**: `progress-store`, `checkpoint-answers`, `gallery-store`,
+`storage-single-reader`, `storage-keys-known`, `momentum-figures`,
+`optional-fields-documented` (**the eleventh consecutive specification** adding no optional
+field), `real-content`, `design-entries`, `player-surface`, `template-files`.
+
+**Most of `tests/built/` cannot be**, and that is the largest single risk in this work. Fourteen
+files change in one way — the directory they walk, through one shared module — and a change
+beyond that is a finding. Named in advance:
+
+| Test | Predicted change |
+| --- | --- |
+| All fourteen built files | The import of the built directory. **Nothing else** |
+| `built-pages` | 415 → 421, and the six new addresses listed |
+| `manifest` | Nothing. Spec 015's `out/index.html` assertion must still hold, on the new directory |
+| `accessibility`, `no-dead-ends` | Nothing: they walk whatever is there, and will pick the three new pages up |
+| `site-navigation` | Nothing. The four destinations are unchanged and the new pages carry no navigation |
+
+**A fifteenth file changing, or a fourteenth changing for a second reason, is a finding** —
+recorded in the deviations table with its reason, never absorbed.
+
+## Deviations from this plan
+
+*Recorded during implementation. Empty at the time of writing.*
+
+| # | What the plan said | What was done | Why |
+| --- | --- | --- | --- |
+
+## Complexity Tracking
+
+*No constitutional violation requires justification. `src/access` is a fifth layer and is
+governed by a new rule rather than by an exception.*

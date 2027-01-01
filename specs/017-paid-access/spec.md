@@ -341,6 +341,15 @@ steps already opened. Spec 012 recorded that the browser's offline toggle is not
   entitlement, so that the application cannot be used to discover who has bought.
 - **FR-041**: A sign-in code MUST expire, MUST work once, and MUST NOT be reusable after it has
   been used.
+- **FR-041a**: A sign-in code MUST resist guessing. **This requirement was missing and was found
+  while planning, not while clarifying** — FR-041 asked for expiry and single use and said
+  nothing about an attacker, who does not need a particular buyer's code because any valid one
+  opens the course. It is recorded here rather than patched quietly, as spec 013 recorded its
+  vacuous coverage check and spec 015 recorded its miscounting icon check.
+- **FR-041b**: A code MUST be refused after a small number of wrong attempts, and the limit MUST
+  be on the code rather than only on the device asking, or an attacker changes device.
+- **FR-041c**: Requesting codes repeatedly for one address MUST be throttled, so that asking
+  again cannot widen the window by holding many valid codes open at once.
 - **FR-042**: A purchase record MUST NOT be used to reconstruct progress. Progress stays in the
   learner's own device storage, where specs 007, 010 and 011 put it and where v2.0.0 now keeps it
   constitutionally.
