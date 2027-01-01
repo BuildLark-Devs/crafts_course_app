@@ -177,6 +177,24 @@ export default async function LocalisedHomePage({
         control on every lesson page too, and that one takes no photograph with it, so re-wording
         the shared key would have made it claim something false (FR-022, SC-018).
       */}
+        {/*
+          Spec 017, FR-049. Leaving on purpose, beside the control that clears progress, because
+          this is where the things a learner may do to their own copy live.
+
+          A POST and not a link: a link is followed by prefetchers and crawlers, and a learner
+          signed out by somebody else's prefetch would lose their offline course to a thing they
+          never did. `<form>` and `action=` are refused in src/ and this file is pinned by file
+          and by count in check-no-exfiltration.mjs, exactly one of each.
+
+          It says what it removes BEFORE it is pressed. The offline copy is the part a learner
+          cannot see, so it is the part they would not otherwise know they were losing.
+        */}
+        <form action="/api/sign-out" method="post">
+          <input name="locale" type="hidden" value={locale} />
+          <p>{messages.t('signOut.explains')}</p>
+          <button type="submit">{messages.t('signOut.action')}</button>
+        </form>
+
         <ClearProgress
           confirmLabel={messages.t('progress.confirmClear')}
           keepLabel={messages.t('progress.keepIt')}

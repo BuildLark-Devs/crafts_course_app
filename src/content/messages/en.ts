@@ -230,6 +230,13 @@ export const EN_MESSAGES = {
     'Sign in to open the course. If you have not bought it yet, this page explains what it teaches and what it costs.',
   'gate.unavailableBody':
     'The course cannot be opened right now. This is a fault at our end, not a problem with your purchase, and nothing you have paid for is lost.',
+  // Spec 017, FR-049. Said on the landing page after a learner leaves on purpose. It names the
+  // offline copy because that is the part they cannot see and would otherwise not know about.
+  'gate.signedOutBody':
+    'You are signed out on this device, and the lessons stored on it for offline use have been removed. Your progress, your checkpoints and your photographs are untouched.',
+  'signOut.action': 'Sign out on this device',
+  'signOut.explains':
+    'This removes the lessons stored on this device for offline use. It does not touch your progress or your photographs, and you can sign in again whenever you like.',
   'gate.closedAnother':
     'You were signed out on your other device, because only one device at a time can be signed in.',
   'signIn.heading': 'Sign in',

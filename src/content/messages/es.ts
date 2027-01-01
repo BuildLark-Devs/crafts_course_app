@@ -200,6 +200,12 @@ export const ES_MESSAGES = {
     'Inicia sesión para abrir el curso. Si aún no lo has comprado, esta página explica qué enseña y cuánto cuesta.',
   'gate.unavailableBody':
     'Ahora mismo el curso no se puede abrir. Es un fallo nuestro, no un problema con tu compra, y no se pierde nada de lo que has pagado.',
+  // Spec 017, FR-049.
+  'gate.signedOutBody':
+    'Has cerrado la sesión en este dispositivo, y las lecciones que estaban guardadas en él para usarlas sin conexión se han borrado. Tu progreso, tus comprobaciones y tus fotografías siguen intactos.',
+  'signOut.action': 'Cerrar la sesión en este dispositivo',
+  'signOut.explains':
+    'Esto borra las lecciones guardadas en este dispositivo para usarlas sin conexión. No toca tu progreso ni tus fotografías, y puedes volver a entrar cuando quieras.',
   'gate.closedAnother':
     'Se cerró la sesión en tu otro dispositivo, porque solo puede haber un dispositivo con la sesión iniciada a la vez.',
   'signIn.heading': 'Iniciar sesión',

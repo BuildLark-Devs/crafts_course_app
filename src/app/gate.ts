@@ -15,6 +15,7 @@ export function gateSentences(messages: Messages): Readonly<Record<string, strin
     stranger: messages.t('gate.strangerBody'),
     displaced: messages.t('gate.displacedBody'),
     unavailable: messages.t('gate.unavailableBody'),
+    'signed-out': messages.t('gate.signedOutBody'),
   };
 }
 

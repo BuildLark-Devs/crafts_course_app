@@ -126,6 +126,7 @@ const FORM_ELEMENT = /<form\b/;
 const ACTION_ATTRIBUTE = /\saction=["'{]/;
 const FORM_PINS = [
   { file: 'src/app/(localised)/[locale]/sign-in/page.tsx', forms: 2, actions: 2 },
+  { file: 'src/app/(localised)/[locale]/page.tsx', forms: 1, actions: 1 },
 ];
 
 /**

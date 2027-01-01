@@ -229,11 +229,17 @@ describe('the gate carries nothing about the learner · FR-056 and FR-042', () =
     ]
       .map((name) => readFileSync(`src/access/${name}.ts`, 'utf8'))
       .join('\n');
-    const gate = readFileSync('src/proxy.ts', 'utf8');
+    const gate = [
+      'src/proxy.ts',
+      'src/app/api/sign-in/route.ts',
+      'src/app/api/sign-out/route.ts',
+    ]
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
 
     for (const key of keys) {
       expect(layer, `src/access mentions ${key}`).not.toContain(key);
-      expect(gate, `src/proxy.ts mentions ${key}`).not.toContain(key);
+      expect(gate, `the gate or a handler mentions ${key}`).not.toContain(key);
     }
   });
 

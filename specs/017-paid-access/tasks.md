@@ -104,14 +104,14 @@ out and confirm every course address refuses.
 **Goal** What a paying learner has opened keeps working with no network, which v2.0.0 requires
 and which three lessons declaring a blade or wire make a safety matter.
 
-- [ ] T046 [US3] Change `public/sw.js` by **subtraction**: cache only a 200 for a course page. A redirect, a 401 and an error are passed through and forgotten, or a paying learner ends up with a permanent sign-in wall in their cache. FR-050, research D11.
-- [ ] T047 [US3] Keep the worker **network-first**, untouched. Spec 012 chose it because a corrected precaution arriving late would defeat four separate checks, and that reasoning is unchanged by a gate.
-- [ ] T048 [US3] Clear the cache on deliberate sign-out, and **only** on deliberate sign-out. An expiry is not a statement; a sign-out is. FR-049.
-- [ ] T049 [US3] Confirm a device displaced while offline keeps rendering what was opened and is signed out only when the network returns. FR-076, which is a stated property and not a defect.
-- [ ] T050 [P] [US3] Test contract C6, assertions 23 to 26.
-- [ ] T051 Confirm both manifests are unchanged — `start_url` at `/en` and `/es`, `scope` at `/` — so that **FR-065 is satisfied by changing nothing**.
-- [ ] T052 Close out FR-058 to FR-066 one by one and record in the commit message what became of each of the eight systems.
-- [ ] T053 Run `npm run check` and `npm run check:built`. Commit phase 5.
+- [X] T046 [US3] Change `public/sw.js` by **subtraction**: cache only a 200 for a course page. A redirect, a 401 and an error are passed through and forgotten, or a paying learner ends up with a permanent sign-in wall in their cache. FR-050, research D11.
+- [X] T047 [US3] Keep the worker **network-first**, untouched. Spec 012 chose it because a corrected precaution arriving late would defeat four separate checks, and that reasoning is unchanged by a gate.
+- [X] T048 [US3] Clear the cache on deliberate sign-out, and **only** on deliberate sign-out. An expiry is not a statement; a sign-out is. FR-049.
+- [X] T049 [US3] Confirm a device displaced while offline keeps rendering what was opened and is signed out only when the network returns. FR-076, which is a stated property and not a defect.
+- [X] T050 [P] [US3] Test contract C6, assertions 23 to 26.
+- [X] T051 Confirm both manifests are unchanged — `start_url` at `/en` and `/es`, `scope` at `/` — so that **FR-065 is satisfied by changing nothing**.
+- [X] T052 Close out FR-058 to FR-066 one by one and record in the commit message what became of each of the eight systems.
+- [X] T053 Run `npm run check` and `npm run check:built`. Commit phase 5.
 
 ---
 
