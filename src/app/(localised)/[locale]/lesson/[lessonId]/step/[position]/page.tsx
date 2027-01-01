@@ -19,6 +19,7 @@ import {
   KeepAwakeToggle,
   StepAdvance,
   StepNavigation,
+  StepProgress,
   StepView,
   StepVisit,
   StorageNotice,
@@ -113,6 +114,12 @@ export default async function StepPage({
   return (
     <main id="main-content">
       <h1>{localise(lesson.title, locale)}</h1>
+      {/*
+        Position and total only, read from no record, so it is honest in the pre-rendered bytes
+        and never changes after mount. It costs this page no JavaScript, which matters because
+        FR-008 keeps the navigation off these 304 pages to protect about 36 KB of headroom.
+      */}
+      <StepProgress position={place.position} total={place.total} />
       {/*
         The view is handed the blocks the engine ordered. This page does not know that a precaution
         comes before an instruction, and could not reorder them if it wanted to (research D2).

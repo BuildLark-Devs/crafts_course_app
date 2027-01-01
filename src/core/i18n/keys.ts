@@ -144,6 +144,41 @@ export const MESSAGE_KEYS = [
   // the photographs would have made the lesson control claim something false (FR-022, SC-018).
   'progress.cannotBeUndoneWithGallery',
   'a11y.skipToContent',
+
+  // Spec 014. The navigation, and the workshop it made reachable.
+  'nav.label',
+  'nav.course',
+  'nav.designs',
+  'nav.workshop',
+  'nav.project',
+  'nav.current',
+  'workshop.heading',
+  'workshop.intro',
+  // The figures. Each is a label beside a number, never a sentence with a number inside it.
+  'momentum.stepsTaken',
+  'momentum.lessonsFinished',
+  'momentum.piecesYouCanMake',
+  'momentum.yourPhotographs',
+  'momentum.piecesHeading',
+  'momentum.nothingYet',
+
+  // The course page. The two counts are plural bases: the figure is only known in the browser,
+  // so the whole sentence cannot be resolved in src/app and the two forms cross instead. That is
+  // the pattern ProgressSummary established, and writing a second plural rule is what it avoids.
+  'resume.continueHeading',
+  'resume.continueAction',
+  'resume.startHeading',
+  'resume.startAction',
+  'resume.finishedHeading',
+  'resume.finishedBody',
+  'resume.projectAction',
+  'resume.stepsLeft.one',
+  'resume.stepsLeft.other',
+  'resume.minutesLeft.one',
+  'resume.minutesLeft.other',
+  'unit.finished',
+  'unit.lessonsHeading',
+  'checkpoint.noGrade',
   'offline.storedCopy',
 ] as const;
 
@@ -166,4 +201,8 @@ export type MessageCatalogue = Record<MessageKey, string>;
  * A message that varies by quantity. Each form is a whole sentence, never half of one (FR-009).
  */
 export type PluralBase =
-  'course.lessonCount' | 'progress.lessonsDone' | 'progress.stepsDone';
+  | 'course.lessonCount'
+  | 'progress.lessonsDone'
+  | 'progress.stepsDone'
+  | 'resume.stepsLeft'
+  | 'resume.minutesLeft';

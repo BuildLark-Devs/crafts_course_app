@@ -1,0 +1,18 @@
+/* A unit that is finished. Spec 014. No motion anywhere in this file. */
+
+/*
+ * A tick and a word, never colour alone (FR-023). The colour is the third signal, not the first.
+ */
+.finished {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+.tick {
+  flex: none;
+}

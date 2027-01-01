@@ -22,6 +22,28 @@
 
   --measure: 34rem;
   --step-gap: 1.25rem;
+
+  /*
+   * Spec 014. Two accents and the surfaces they sit on.
+   *
+   * FR-023 forbids a state signalled by colour alone, so neither of these ever carries meaning by
+   * itself. Completion is a tick mark AND a word, and --sage is only what the mark is drawn in.
+   * The primary action is the largest control and the only filled one, and --clay is only what
+   * fills it; a learner who cannot distinguish the colour still finds the control by size and
+   * position.
+   *
+   * The accessibility gate measures the contrast. This comment does not assert it.
+   */
+  --clay: #a8543c;
+  --clay-soft: #f6ebe5;
+  --sage: #5f7a55;
+  --sage-soft: #eef2ea;
+
+  /* A surface that is not the page, so a card reads as an object rather than as a region. */
+  --card: #ffffff;
+
+  --radius: 16px;
+  --radius-small: 10px;
 }
 
 *,
@@ -50,6 +72,53 @@ main {
 img {
   max-width: 100%;
   height: auto;
+}
+
+/*
+ * The type scale. Spec 014. Four sizes and no more.
+ *
+ * Headings go h1 then h2 with no level skipped, which spec 012 fixed on seven pages and which
+ * nothing here may undo.
+ */
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  margin: 0 0 0.35rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  margin: 1.6rem 0 0.7rem;
+}
+
+h3 {
+  font-size: 1rem;
+  letter-spacing: -0.1px;
+  margin: 0 0 0.2rem;
+}
+
+/*
+ * Links carry the course's own ink rather than the browser's blue, and stay underlined so that
+ * colour is not the only thing distinguishing them from the text around them -- the rule FR-023
+ * states for the accents, applied to the oldest control there is.
+ */
+a {
+  color: var(--ink);
+  text-decoration-color: var(--clay);
+  text-underline-offset: 2px;
+}
+
+/*
+ * A card. One surface, one radius, one hairline, and no shadow: a shadow on paper-coloured paper
+ * is a smudge.
+ */
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
 }
 
 /* The learner is working, not reading a document: nothing should need a horizontal scroll. */
@@ -163,7 +232,9 @@ html {
  *
  * `transition`, `animation`, `@keyframes` and `scroll-behavior` are each at zero occurrences, so a
  * `prefers-reduced-motion` block here would honour a preference there is no occasion to honour --
- * the unverifiable claim principle V forbids. `check-focus-indicator.mjs` keeps the count at zero
+ * the unverifiable claim principle VI forbids. (Spec 012 wrote "principle V"
+ * here; V is the one about secrets. VI is "Honest and Safe Instruction", where "Claims MUST be
+ * truthful" lives. Corrected by spec 014, which hit the same slip in its own brief.) `check-focus-indicator.mjs` keeps the count at zero
  * and names this media query as the obligation that arrives with the first animation, so that the
  * day motion is added is not the day somebody discovers it was never handled.
  */

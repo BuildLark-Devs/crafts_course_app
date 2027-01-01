@@ -63,6 +63,29 @@ export function projectAddress(locale: LocaleCode): string {
   return `/${locale}/project`;
 }
 
+/**
+ * The course itself. Spec 014.
+ *
+ * It had no helper until the navigation needed to point at it, because until then nothing linked to
+ * the course from anywhere except the course.
+ */
+export function courseAddress(locale: LocaleCode): string {
+  return `/${locale}`;
+}
+
+/**
+ * The learner's own workshop. Spec 014.
+ *
+ * **No parameter, exactly like the final project**, and for the same reason: there is one workshop
+ * per learner, so there is nothing to name in the path and `generateStaticParams` enumerates the
+ * locales and nothing else. It also sits OUTSIDE the lesson subtree on purpose — the page count in
+ * `tests/built/built-pages.test.ts` walks `out/{locale}/lesson` and `out/{locale}.html`, so a
+ * route placed here leaves that formula untouched, which is what spec 011's project page proved.
+ */
+export function workshopAddress(locale: LocaleCode): string {
+  return `/${locale}/workshop`;
+}
+
 export function occasionAddress(locale: LocaleCode, occasionId: string): string {
   return `/${locale}/designs/occasion/${occasionId}`;
 }

@@ -170,6 +170,41 @@ export const EN_MESSAGES = {
   'progress.cannotBeUndoneWithGallery':
     'This cannot be undone, and it removes the photographs in your gallery as well.',
   'a11y.skipToContent': 'Skip to the lesson',
+
+  'nav.label': 'Course sections',
+  'nav.course': 'Course',
+  'nav.designs': 'Designs',
+  'nav.workshop': 'My workshop',
+  'nav.project': 'Project',
+  // Read aloud, never seen. The mark a sighted learner reads is drawn, not coloured (FR-023).
+  'nav.current': 'Current section',
+  'workshop.heading': 'My workshop',
+  'workshop.intro': 'Everything you have made so far. Nothing here ever goes down.',
+  'momentum.stepsTaken': 'Steps taken',
+  'momentum.lessonsFinished': 'Lessons finished',
+  'momentum.piecesYouCanMake': 'Pieces you can make',
+  'momentum.yourPhotographs': 'Your photographs',
+  'momentum.piecesHeading': 'Pieces you can make',
+  // A beginning, never a reproach (FR-018). Whether it reads that way is quickstart work.
+  'momentum.nothingYet': 'Your first step goes here. Open a lesson and begin.',
+  'resume.continueHeading': 'Carry on where you stopped',
+  'resume.continueAction': 'Carry on',
+  'resume.startHeading': 'Start here',
+  'resume.startAction': 'Open this lesson',
+  'resume.finishedHeading': 'You have finished every lesson',
+  'resume.finishedBody': 'The final project is waiting whenever you want it.',
+  'resume.projectAction': 'Open the final project',
+  'resume.stepsLeft.one': '{count} step left',
+  'resume.stepsLeft.other': '{count} steps left',
+  'resume.minutesLeft.one': 'about {count} minute',
+  'resume.minutesLeft.other': 'about {count} minutes',
+  // A permanent quiet state, never a celebration: nothing here is transient, so there is nothing
+  // to remember having shown and no key to clear (FR-021).
+  'unit.finished': 'Finished',
+  'unit.lessonsHeading': 'Lessons in this unit',
+  // Already true of the stored record since spec 010, and never once said to the learner. A
+  // PROMISE: no gate can check that the Spanish half means what the English half promises.
+  'checkpoint.noGrade': 'No grade. Nobody keeps your mistakes.',
   'offline.storedCopy':
     'You are offline. This is the copy saved on your device when you last opened it.',
 } as const satisfies MessageCatalogue;

@@ -42,6 +42,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',
+      // Spec 014. The workshop's figures, and the fourth time this project has had to put a
+      // derivation in two places. Its props carry the catalogue's half, resolved at build time;
+      // the learner's half is read after mount, because spec 009 put both in src/app and shipped
+      // a flag that was false for everyone forever.
+      'MomentumPanel',
       'OfflineNotice',
       // Spec 011. The learner's own photographs, kept on their device. It earns its place because
       // every control it carries renders only after mount: a file input, a caption field and a remove
@@ -58,14 +63,30 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // browser, because `src/app` runs before any learner exists. Neither this nor PersonalGallery
       // renders a step's text, and nothing here writes to any record.
       'ProjectChecklist',
+      // Spec 014. One component in THREE states, never three components, because the first visit
+      // is not an afterthought and a separate component for it would be the one nobody styled.
+      // Its "not started" state needs no record, so it is also what renders before the device
+      // answers -- unlike the figures, it always has something honest to say.
+      'ResumeCard',
       'ResumeLink',
       'ServiceWorkerRegistration',
+      // Spec 014. The course had NO persistent navigation anywhere until this one: eight routes,
+      // and the only way between top-level areas was a link in the body text of the course page,
+      // so forty-five designs sat behind it. It is rendered by each page that carries it and never
+      // by a layout, because layouts nest and cannot be removed by a child, and FR-008 keeps it off
+      // the 304 step pages where the next control owns the thumb.
+      'SiteNavigation',
       'SkipLink',
       // Spec 007. The control that leaves a step: onward, or on the last step, how a learner says
       // they have finished. It must run in the browser because it writes to the learner's device
       // and because the finished state it shows is not knowable when the page is built.
       'StepAdvance',
       'StepNavigation',
+      // Spec 014. Position and total, read from NO record, which is a deviation from the plan.
+      // Marking the completed steps would need a client component on the thinnest-budget page in
+      // the course -- 744 KB against 780, on 304 of 403 pages -- to re-say what the position
+      // already says. It is also the only version with no moment at which it is wrong.
+      'StepProgress',
       'StepView',
       'StepVisit',
       // Spec 007, and a fourth component where the plan named three. It tells a learner, once, that
@@ -78,7 +99,11 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // components would be two places for the same sheet to be described differently, and the
       // sentence saying what to do with it is resolved from the template's kind in src/app, so
       // nothing here and nothing in the content can tell a learner to cut around a size guide.
+      // Spec 014. A unit that is finished says so PERMANENTLY and quietly. A celebration that
+      // goes away would have to remember being seen, which is stored state FR-016 forbids; there
+      // is no moment here, so there is nothing to remember and no key to clear.
       'TemplateSheet',
+      'UnitProgress',
     ]);
   });
 

@@ -78,6 +78,21 @@ export { StepNavigation } from './StepNavigation';
 export type { StepViewProps } from './StepView';
 export { OfflineNotice } from './OfflineNotice';
 export { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
+export type { StepProgressProps } from './StepProgress';
+export { StepProgress } from './StepProgress';
+export type { ResumeCardProps, ResumeLabels, ResumeLesson } from './ResumeCard';
+export { ResumeCard } from './ResumeCard';
+export type { UnitProgressProps } from './UnitProgress';
+export { UnitProgress } from './UnitProgress';
+export type {
+  MomentumLabels,
+  MomentumLesson,
+  MomentumPanelProps,
+  MomentumPiece,
+} from './MomentumPanel';
+export { momentumFigures, MomentumPanel } from './MomentumPanel';
+export type { NavigationDestination, SiteNavigationProps } from './SiteNavigation';
+export { SiteNavigation } from './SiteNavigation';
 export { SkipLink } from './SkipLink';
 export { StepView } from './StepView';
 export type { StepVisitProps, StorageNoticeProps } from './StepVisit';

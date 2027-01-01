@@ -11,10 +11,15 @@ import {
   localise,
 } from '../../../../../../core/index';
 import { findLesson, lessonOutlines } from '../../../../../../engine/index';
-import { CheckpointView, StorageNotice } from '../../../../../../ui/index';
+import {
+  CheckpointView,
+  SiteNavigation,
+  StorageNotice,
+} from '../../../../../../ui/index';
 import { lessonAddress } from '../../../../../addresses';
 import { checkpointCards } from '../../../../../checkpoints';
 import { content } from '../../../../../content';
+import { navigationDestinations } from '../../../../../navigation';
 
 /**
  * One lesson's checkpoint, pre-rendered.
@@ -71,35 +76,53 @@ export default async function CheckpointPage({
   const messages = createMessages(locale, catalogueFor(locale));
 
   return (
-    <main id="main-content">
-      <h1>{localise(lesson.title, locale)}</h1>
-      <p>{messages.t('checkpoint.intro')}</p>
-      {/*
+    <>
+      <main id="main-content">
+        <h1>{localise(lesson.title, locale)}</h1>
+        {/*
+          FR-014. True of the stored record since spec 010 -- it holds the questions answered
+          CORRECTLY and nothing else, so a wrong answer has nowhere to go -- and never said to a
+          learner until now. Rendered by the page rather than by CheckpointView so that it is in
+          the pre-rendered bytes and reaches somebody with no scripts at all.
+        */}
+        <p>{messages.t('checkpoint.noGrade')}</p>
+        <p>{messages.t('checkpoint.intro')}</p>
+        {/*
         The way back, as a link and never a redirect. A learner may open this address before reading
         a step and nothing remarks on it: FR-028 forbids gating, and spec 008 settled that this
         course withholds nothing from a learner who has not done the thing.
       */}
-      <p>
-        <Link href={lessonAddress(locale, lesson.id)}>
-          {messages.t('checkpoint.backToLesson')}
-        </Link>
-      </p>
-      <CheckpointView
-        alreadyRightLabel={messages.t('checkpoint.alreadyRight')}
-        answerIsTemplate={catalogueFor(locale)['checkpoint.answerIs']}
-        cannotSaveLabel={messages.t('storage.cannotSave')}
-        correctLabel={messages.t('checkpoint.correct')}
-        incorrectLabel={messages.t('checkpoint.incorrect')}
-        lessonId={lesson.id}
-        questions={checkpointCards(lesson, locale, messages)}
-        showAnswerLabel={messages.t('checkpoint.showAnswer')}
-      />
-      <p>{messages.t('checkpoint.remembered')}</p>
-      {/*
+        <p>
+          <Link href={lessonAddress(locale, lesson.id)}>
+            {messages.t('checkpoint.backToLesson')}
+          </Link>
+        </p>
+        <CheckpointView
+          alreadyRightLabel={messages.t('checkpoint.alreadyRight')}
+          answerIsTemplate={catalogueFor(locale)['checkpoint.answerIs']}
+          cannotSaveLabel={messages.t('storage.cannotSave')}
+          correctLabel={messages.t('checkpoint.correct')}
+          incorrectLabel={messages.t('checkpoint.incorrect')}
+          lessonId={lesson.id}
+          questions={checkpointCards(lesson, locale, messages)}
+          showAnswerLabel={messages.t('checkpoint.showAnswer')}
+        />
+        <p>{messages.t('checkpoint.remembered')}</p>
+        {/*
         Nothing at all unless a write has failed, in the sentence the course already has. FR-021a
         reuses it rather than writing a second wording of the same fact about the same browser.
       */}
-      <StorageNotice message={messages.t('storage.cannotSave')} />
-    </main>
+        <StorageNotice message={messages.t('storage.cannotSave')} />
+      </main>
+      {/*
+        Rendered here and not in the layout: layouts nest and cannot be removed by a child, so a
+        navigation in the localised layout would reach all 304 step pages FR-008 excludes.
+      */}
+      <SiteNavigation
+        currentLabel={messages.t('nav.current')}
+        destinations={navigationDestinations(locale, messages, 'course')}
+        label={messages.t('nav.label')}
+      />
+    </>
   );
 }

@@ -16,6 +16,22 @@ function projectPath(locale: LocaleCode): string {
   return join(OUT, locale, 'project.html');
 }
 
+/**
+ * The workshop, where spec 014 moved the gallery.
+ *
+ * **The gallery assertions below moved page and nothing else about them changed.** Spec 014 took
+ * the gallery out of the final project and gave it a destination of its own, because a section one
+ * scroll below content about a different thing is a section nobody finds. Every guarantee spec 011
+ * wrote here still holds and is still checked, at a different address.
+ *
+ * The STORED RECORD did not move: crafts-course.gallery.v1, its reader, its writer, its clearer and
+ * tests/unit/gallery-store.test.ts are untouched, and /{locale}/project still exists. This file is
+ * a FOURTH test that spec 014 legitimately changes, where its plan predicted three.
+ */
+function workshopPage(locale: LocaleCode): string {
+  return readFileSync(join(OUT, locale, 'workshop.html'), 'utf8');
+}
+
 function projectPage(locale: LocaleCode): string {
   return readFileSync(projectPath(locale), 'utf8');
 }
@@ -116,7 +132,7 @@ describe('what a learner with no scripts at all is given (FR-027)', () => {
   it.each(LOCALE_CODES)(
     '%s tells a learner plainly that adding needs scripts (FR-029)',
     (locale) => {
-      expect(markup(projectPage(locale))).toContain(
+      expect(markup(workshopPage(locale))).toContain(
         CATALOGUES[locale]['gallery.needsScripts'],
       );
     },
@@ -127,7 +143,7 @@ describe('what the built bytes must NOT contain (FR-028)', () => {
   it.each(LOCALE_CODES)(
     '%s has no control to choose, caption or remove a photograph',
     (locale) => {
-      const region = galleryRegion(projectPage(locale));
+      const region = galleryRegion(workshopPage(locale));
 
       // A file input, a caption field and a remove button are controls a learner without scripts could
       // click to no effect, which specs 009 and 010 both established is worse than no control.
@@ -141,7 +157,7 @@ describe('what the built bytes must NOT contain (FR-028)', () => {
   );
 
   it.each(LOCALE_CODES)('%s shows no sentence that only a refusal reveals', (locale) => {
-    const region = galleryRegion(projectPage(locale));
+    const region = galleryRegion(workshopPage(locale));
 
     // These are resolved in src/app and handed over as plain values, so they are in the script
     // payload; none of them should be shown to a learner who has done nothing to deserve them.

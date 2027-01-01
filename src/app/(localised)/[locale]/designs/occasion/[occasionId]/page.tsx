@@ -7,10 +7,11 @@ import {
   LOCALE_CODES,
   localise,
 } from '../../../../../../core/index';
-import { DesignLibrary } from '../../../../../../ui/index';
+import { DesignLibrary, SiteNavigation } from '../../../../../../ui/index';
 import { designsAddress } from '../../../../../addresses';
 import { content } from '../../../../../content';
 import { cardsFor, filterOptions, occasionsWithDesigns } from '../../../../../designs';
+import { navigationDestinations } from '../../../../../navigation';
 
 /**
  * The designs that suit one occasion.
@@ -53,25 +54,38 @@ export default async function OccasionPage({
   const { crafts, difficulties } = filterOptions(cards);
 
   return (
-    <main id="main-content">
-      <h1>
-        {messages.t('designs.forOccasion', { occasion: localise(occasion.name, locale) })}
-      </h1>
-      {/* The way back to the whole library. Narrowing a learner cannot undo is a trap. */}
-      <a href={designsAddress(locale)}>{messages.t('designs.title')}</a>
-      <DesignLibrary
-        anyLabel={messages.t('designs.filterAny')}
-        clearLabel={messages.t('designs.clearFilters')}
-        craftFilterLabel={messages.t('designs.filterCraft')}
-        crafts={crafts}
-        designs={cards}
-        difficulties={difficulties}
-        difficultyFilterLabel={messages.t('designs.filterDifficulty')}
-        noMatchesTemplate={messages.t('designs.noMatches', {
-          craft: '{craft}',
-          difficulty: '{difficulty}',
-        })}
+    <>
+      <main id="main-content">
+        <h1>
+          {messages.t('designs.forOccasion', {
+            occasion: localise(occasion.name, locale),
+          })}
+        </h1>
+        {/* The way back to the whole library. Narrowing a learner cannot undo is a trap. */}
+        <a href={designsAddress(locale)}>{messages.t('designs.title')}</a>
+        <DesignLibrary
+          anyLabel={messages.t('designs.filterAny')}
+          clearLabel={messages.t('designs.clearFilters')}
+          craftFilterLabel={messages.t('designs.filterCraft')}
+          crafts={crafts}
+          designs={cards}
+          difficulties={difficulties}
+          difficultyFilterLabel={messages.t('designs.filterDifficulty')}
+          noMatchesTemplate={messages.t('designs.noMatches', {
+            craft: '{craft}',
+            difficulty: '{difficulty}',
+          })}
+        />
+      </main>
+      {/*
+        Rendered here and not in the layout: layouts nest and cannot be removed by a child, so a
+        navigation in the localised layout would reach all 304 step pages FR-008 excludes.
+      */}
+      <SiteNavigation
+        currentLabel={messages.t('nav.current')}
+        destinations={navigationDestinations(locale, messages, 'designs')}
+        label={messages.t('nav.label')}
       />
-    </main>
+    </>
   );
 }
