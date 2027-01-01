@@ -3,9 +3,9 @@ import { catalogue, course } from '../../../../content/index';
 import { catalogueFor } from '../../../../content/messages/index';
 import { createMessages, isLocaleCode, LOCALE_CODES } from '../../../../core/index';
 import { ProjectChecklist, SiteNavigation } from '../../../../ui/index';
+import styles from '../../../../ui/project.module.css';
 import { content } from '../../../content';
 import { projectView } from '../../../final-project';
-import styles from '../../../../ui/project.module.css';
 import { navigationDestinations } from '../../../navigation';
 
 /**

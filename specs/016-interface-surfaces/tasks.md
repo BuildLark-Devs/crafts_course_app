@@ -40,20 +40,20 @@ claim about exactly that in two live files.
 
 **Purpose**: nothing can render a string that does not exist. No story.
 
-- [ ] T001 Add the new message keys to `src/core/i18n/keys.ts`, covering the groups in
+- [X] T001 Add the new message keys to `src/core/i18n/keys.ts`, covering the groups in
       `data-model.md` §7: the unit page's heading and back link; the unit card's three states
       (not started, *n* of *m*, finished); what the ring's proportion is of, in words; and the two
       filter group labels. **Estimate 10 to 14 against the 141 that exist, and the real figure is
       reported in T087 rather than the estimate met.**
-- [ ] T002 Add the English half of every new key to `src/content/messages/en.ts`.
-- [ ] T003 Add the Spanish half of every new key to `src/content/messages/es.ts`. **The Spanish
+- [X] T002 Add the English half of every new key to `src/content/messages/en.ts`.
+- [X] T003 Add the Spanish half of every new key to `src/content/messages/es.ts`. **The Spanish
       half is not a translation, it is half of the content**, and the five approved mockups are
       all in Spanish, so take their wording where they have it.
-- [ ] T004 Confirm **FR-039** for every new count: a number never joins a word in a template.
+- [X] T004 Confirm **FR-039** for every new count: a number never joins a word in a template.
       Both plural forms and the locale cross in the browser, as `ResumeCard` and
       `ProgressSummary` already do. Spec 014 recorded that its first resume card did exactly
       this and that it breaks the moment a language puts the number elsewhere.
-- [ ] T005 Add the document-level rules the surfaces need to `src/app/global.css` — card, panel
+- [X] T005 Add the document-level rules the surfaces need to `src/app/global.css` — card, panel
       and chip shapes built from tokens. **Add NO token.** The palette is already complete, which
       is D3's finding; quote `data-model.md` §4 verbatim in the file's comment, **including every
       contrast ratio**, because `plan.md` row 9 records that **no gate in this project measures
@@ -69,13 +69,13 @@ claim about exactly that in two live files.
 
       `--warning-ink` on `--warning-paper` is **11.33:1**; `--sage` on `--card`, which is every
       bar and the ring's arc, is **4.77:1**.
-- [ ] T006 Confirm **`--paper` has not moved**. `tests/unit/manifest-values.test.ts` pairs it with
+- [X] T006 Confirm **`--paper` has not moved**. `tests/unit/manifest-values.test.ts` pairs it with
       the installed application's `theme_color` and `background_color` and names both when they
       drift.
-- [ ] T007 Add **no** motion. `scripts/check-focus-indicator.mjs` counts motion declarations with
+- [X] T007 Add **no** motion. `scripts/check-focus-indicator.mjs` counts motion declarations with
       comments stripped and they are at zero; FR-005 keeps them there, and that check must stay
       green with no edit.
-- [ ] T008 `npm run check`. Commit phase 1.
+- [X] T008 `npm run check`. Commit phase 1.
 
 ---
 

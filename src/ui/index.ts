@@ -1,8 +1,4 @@
 export type { DesignCard, DesignLibraryProps, DesignLink } from './DesignLibrary';
-export type { GalleryStrings, PersonalGalleryProps } from './PersonalGallery';
-export { PersonalGallery } from './PersonalGallery';
-export type { ProjectChecklistItem, ProjectChecklistProps } from './ProjectChecklist';
-export { ProjectChecklist } from './ProjectChecklist';
 export { DesignLibrary } from './DesignLibrary';
 // The three declared figures are NOT re-exported here, deliberately.
 // `tests/unit/player-surface.test.ts` lists every export of this module whose name begins with a
@@ -20,6 +16,10 @@ export {
   removePhotograph,
   setCaption,
 } from './gallery-store';
+export type { GalleryStrings, PersonalGalleryProps } from './PersonalGallery';
+export { PersonalGallery } from './PersonalGallery';
+export type { ProjectChecklistItem, ProjectChecklistProps } from './ProjectChecklist';
+export { ProjectChecklist } from './ProjectChecklist';
 
 /**
  * UI: presentational components.
@@ -67,35 +67,35 @@ export {
 } from './locale-choice';
 export type { MaterialRow, MaterialsViewProps } from './MaterialsView';
 export { MaterialsView } from './MaterialsView';
-export type { ProgressScope, ProgressSummaryProps } from './ProgressSummary';
-export { ProgressSummary } from './ProgressSummary';
-export type { ResumeLinkProps } from './ResumeLink';
-export { ResumeLink } from './ResumeLink';
-export type { StepAdvanceProps } from './StepAdvance';
-export { StepAdvance } from './StepAdvance';
-export type { StepNavigationProps } from './StepNavigation';
-export { StepNavigation } from './StepNavigation';
-export type { StepViewProps } from './StepView';
-export { OfflineNotice } from './OfflineNotice';
-export { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
-export type { StepProgressProps } from './StepProgress';
-export { StepProgress } from './StepProgress';
-export type { ResumeCardProps, ResumeLabels, ResumeLesson } from './ResumeCard';
-export { ResumeCard } from './ResumeCard';
-export type { UnitProgressProps } from './UnitProgress';
-export { UnitProgress } from './UnitProgress';
 export type {
   MomentumLabels,
   MomentumLesson,
   MomentumPanelProps,
   MomentumPiece,
 } from './MomentumPanel';
-export { momentumFigures, MomentumPanel } from './MomentumPanel';
+export { MomentumPanel, momentumFigures } from './MomentumPanel';
+export { OfflineNotice } from './OfflineNotice';
+export type { ProgressScope, ProgressSummaryProps } from './ProgressSummary';
+export { ProgressSummary } from './ProgressSummary';
+export type { ResumeCardProps, ResumeLabels, ResumeLesson } from './ResumeCard';
+export { ResumeCard } from './ResumeCard';
+export type { ResumeLinkProps } from './ResumeLink';
+export { ResumeLink } from './ResumeLink';
+export { ServiceWorkerRegistration } from './ServiceWorkerRegistration';
 export type { NavigationDestination, SiteNavigationProps } from './SiteNavigation';
 export { SiteNavigation } from './SiteNavigation';
 export { SkipLink } from './SkipLink';
+export type { StepAdvanceProps } from './StepAdvance';
+export { StepAdvance } from './StepAdvance';
+export type { StepNavigationProps } from './StepNavigation';
+export { StepNavigation } from './StepNavigation';
+export type { StepProgressProps } from './StepProgress';
+export { StepProgress } from './StepProgress';
+export type { StepViewProps } from './StepView';
 export { StepView } from './StepView';
 export type { StepVisitProps, StorageNoticeProps } from './StepVisit';
 export { StepVisit, StorageNotice } from './StepVisit';
 export type { TemplateSheetLabels, TemplateSheetProps } from './TemplateSheet';
 export { TemplateSheet } from './TemplateSheet';
+export type { UnitProgressProps } from './UnitProgress';
+export { UnitProgress } from './UnitProgress';

@@ -238,3 +238,96 @@ html {
  * and names this media query as the obligation that arrives with the first animation, so that the
  * day motion is added is not the day somebody discovers it was never handled.
  */
+
+/*
+ * ---------------------------------------------------------------------------------------------
+ * The shared surfaces. Spec 016, FR-000 to FR-005.
+ *
+ * These are GLOBAL classes and not a CSS module, which is a deliberate departure from this
+ * project's pattern. A card, a tinted panel and a chip appear on nine areas of the application;
+ * as a module each would be re-declared per component, and six copies of one shape disagree the
+ * first time one is changed. The mockups' own stylesheet -- the nearest thing this project has to
+ * a reference implementation -- declares them flat for the same reason. Per-component LAYOUT
+ * stays in each component's module, as it was.
+ *
+ * NO TOKEN IS ADDED. Spec 014 brought the whole palette over and it was already complete when
+ * this specification started; the third tint a precaution needs already existed and was already
+ * in use, which is research D3 and was a finding rather than a decision.
+ *
+ * CONTRAST, COMPUTED ONCE BECAUSE NO GATE HERE EVER WILL. No check in this repository measures
+ * contrast and none is proposed (plan.md, row 9), so these are the only numbers that will ever
+ * exist for these surfaces:
+ *
+ *   --ink on --paper            14.78:1      --ink on --card             15.26:1
+ *   --ink on --clay-soft        13.03:1      --ink on --sage-soft        13.46:1
+ *   --ink on --warning-paper    13.50:1      --warning-ink on it         11.33:1
+ *   --sage on --card             4.77:1      (the ring's arc and every bar: a graphical
+ *                                             object needs 3:1, and this clears 4.5:1 too)
+ *
+ * Nothing here moves. FR-005, and `check-focus-indicator.mjs` keeps that count at zero.
+ * --------------------------------------------------------------------------------------------- */
+
+.surface-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+}
+
+.surface-panel {
+  border-radius: var(--radius-small);
+  padding: 0.75rem 0.875rem;
+}
+
+.surface-bar {
+  height: 5px;
+  background: var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.surface-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  border-radius: 999px;
+}
+
+/*
+ * A chip. The smallest control this project has ever shipped, which is why the minimum is spelled
+ * out here rather than left to the padding: no gate in this repository measures a rendered box,
+ * so 44 x 44 px is quickstart scenario 3 and this rule is all a check can see.
+ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chip[aria-current="true"],
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/*
+ * A row of chips that runs off the side. The scrollbar is hidden on the platforms that draw one
+ * over the content, so whether a learner can tell there is more to see is quickstart scenario 4 --
+ * the defect most likely to ship unnoticed, because it looks correct on every desktop.
+ */
+.chip-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+}

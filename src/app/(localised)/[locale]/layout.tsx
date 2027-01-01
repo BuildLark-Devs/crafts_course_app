@@ -9,9 +9,9 @@ import {
   localeOf,
   otherLocale,
 } from '../../../core/index';
+import { OfflineNotice, ServiceWorkerRegistration, SkipLink } from '../../../ui/index';
 import { manifestAddress } from '../../addresses';
 import { APPLE_TOUCH_ICON } from '../../manifest-values';
-import { OfflineNotice, ServiceWorkerRegistration, SkipLink } from '../../../ui/index';
 import Switcher from './switcher';
 
 /**
