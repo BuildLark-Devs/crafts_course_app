@@ -62,7 +62,7 @@ function pageFor(locale: LocaleCode): string {
 
 describe('every page exists in both languages', () => {
   it('builds the same number of pages under each locale', () => {
-    expect(existsSync(OUT), 'out/ is missing. Run "npm run build" first.').toBe(true);
+    expect(existsSync(OUT), `${OUT} is missing. Run "npm run build" first.`).toBe(true);
 
     // Today each locale has one page. The point of counting rather than naming is that the day a
     // second page arrives, a locale that did not get it fails here.

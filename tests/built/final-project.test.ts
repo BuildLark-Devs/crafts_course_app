@@ -187,7 +187,7 @@ describe('the five pictures are served from where the manifest says', () => {
       expect(page, `${picture.asset} must be served from ${served}`).toContain(served);
       expect(
         existsSync(join(OUT, entry?.file ?? '')),
-        `${served} must exist in out/`,
+        `${served} must exist in ${OUT}`,
       ).toBe(true);
       // And its own alternative text, in this locale, beside it.
       expect(page).toContain(localise(picture.alt, locale));

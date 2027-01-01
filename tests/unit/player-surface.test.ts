@@ -39,6 +39,15 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // subset would destroy the only thing it does, which is to make adding a component a decision
       // somebody writes down rather than one that happens quietly.
       'DesignLibrary',
+      // Spec 017. Why the gate refused, said on the page it refused the learner to. It is the
+      // TWENTY-SIXTH component and the first this project has added that renders nothing for a
+      // learner who has paid: its whole job is to explain a refusal, and on a lesson page it
+      // would never appear. It reads the address after mount, for the reason spec 009 learned by
+      // building a derivation in src/app and shipping a flag that was false for everyone for
+      // ever -- and because reading searchParams in a page would make that page dynamic, which
+      // is the server contributing a second thing that constitution v2.0.0 forbids in so many
+      // words.
+      'GateNotice',
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',

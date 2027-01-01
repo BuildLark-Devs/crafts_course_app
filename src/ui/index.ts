@@ -74,6 +74,7 @@ export type {
   MomentumPiece,
 } from './MomentumPanel';
 export { MomentumPanel, momentumFigures } from './MomentumPanel';
+export { GateNotice } from './GateNotice';
 export { OfflineNotice } from './OfflineNotice';
 export type { ProgressMeterProps } from './ProgressMeter';
 export { meterFraction, ProgressMeter } from './ProgressMeter';

@@ -220,4 +220,45 @@ export const EN_MESSAGES = {
   'app.shortName': 'Fondant',
   'app.description':
     'Learn to make decorations by hand in fondant and cold porcelain, step by step.',
+
+  // ── Spec 017: paid access ──
+  'gate.displacedHeading': 'Signed in somewhere else',
+  'gate.displacedBody':
+    'Your course is open on another device, so this one was signed out. Only one device at a time can be signed in.',
+  'gate.displacedAction': 'Sign in again on this device',
+  'gate.strangerBody':
+    'Sign in to open the course. If you have not bought it yet, this page explains what it teaches and what it costs.',
+  'gate.unavailableBody':
+    'The course cannot be opened right now. This is a fault at our end, not a problem with your purchase, and nothing you have paid for is lost.',
+  'gate.closedAnother':
+    'You were signed out on your other device, because only one device at a time can be signed in.',
+  'signIn.heading': 'Sign in',
+  'signIn.intro':
+    'Enter the address you bought the course with. We will send you a code to type here.',
+  'signIn.addressLabel': 'Email address',
+  'signIn.sendCode': 'Send me a code',
+  'signIn.codeLabel': 'The code from the email',
+  'signIn.submitCode': 'Open the course',
+  'signIn.sent':
+    'If that address bought the course, a code is on its way. It works for fifteen minutes.',
+  'signIn.wrongCode': 'That code is not right. Check the email and try again.',
+  'signIn.expiredCode': 'That code has run out. Ask for a new one.',
+  'signIn.tooManyAttempts':
+    'That code has been tried too many times and no longer works. Ask for a new one.',
+  'signIn.throttled':
+    'Several codes have already been sent to that address. Wait a little, then ask again.',
+  'signIn.codeFromAnotherDevice':
+    'The code works on any device, not only the one that received the email.',
+  'payment.heading': 'Your payment',
+  'payment.approved':
+    'Your payment went through. Check your email for the code that opens the course.',
+  'payment.declined':
+    'The payment did not go through, and nothing was charged. You can try again.',
+  'payment.notYetKnown':
+    'We do not know the result yet. Your bank has not told us either way, and we will email you as soon as it does.',
+  'payment.backToWelcome': 'Back to the course page',
+  'welcome.heading': 'Fondant and cold porcelain, made by hand',
+  'welcome.intro':
+    'A course that teaches you to make decorations by hand, one step at a time, with a photograph of every step.',
+  'welcome.signInLink': 'Already bought it? Sign in',
 } as const satisfies MessageCatalogue;

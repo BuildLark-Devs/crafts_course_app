@@ -48,7 +48,7 @@ async function walk(dir: string): Promise<readonly string[]> {
   return found.flat();
 }
 
-/** `out/es/lesson/x/step/3.html` is served at `/es/lesson/x/step/3`; `out/index.html` at `/`. */
+/** `es/lesson/x/step/3.html` is served at `/es/lesson/x/step/3`; `index.html` at `/`. */
 function addressOf(page: string): string {
   const withoutOut = page.slice(`${OUT}`.length);
   const withoutExtension = withoutOut.slice(0, -'.html'.length);

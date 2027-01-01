@@ -3,6 +3,7 @@ import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
 import {
   ClearProgress,
+  GateNotice,
   ProgressMeter,
   ProgressSummary,
   ResumeCard,
@@ -11,6 +12,7 @@ import {
 } from '../../../ui/index';
 import { designsAddress, projectAddress, unitAddress } from '../../addresses';
 import { content } from '../../content';
+import { SIGN_IN_OUTCOME, signInSentences } from '../../gate';
 import { navigationDestinations } from '../../navigation';
 import { resumeLabels, resumeLessons } from '../../resume';
 
@@ -51,6 +53,16 @@ export default async function LocalisedHomePage({
   return (
     <>
       <main id="main-content">
+        {/*
+          Spec 017, FR-073: a learner who has just signed in here is told that this closed their
+          session somewhere else. It is the FIRST page they land on after signing in, so it is
+          the only place the sentence can be read before they go looking for what went wrong.
+
+          After mount, like everything else that depends on the address a learner arrived by:
+          reading searchParams in the page would make it dynamic, and constitution v2.0.0 lets
+          the server decide whether a learner may have a page and nothing else.
+        */}
+        <GateNotice parameter={SIGN_IN_OUTCOME} sentences={signInSentences(messages)} />
         <h1>{localise(course.title, locale)}</h1>
         <p>{localise(course.description, locale)}</p>
         {/*

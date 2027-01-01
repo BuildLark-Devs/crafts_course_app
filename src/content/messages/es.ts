@@ -190,4 +190,46 @@ export const ES_MESSAGES = {
   'app.shortName': 'Fondant',
   'app.description':
     'Aprende a hacer decoraciones a mano en fondant y porcelanicrón, paso a paso.',
+
+  // ── Spec 017: paid access ──
+  'gate.displacedHeading': 'Has iniciado sesión en otro sitio',
+  'gate.displacedBody':
+    'Tu curso está abierto en otro dispositivo, así que este se cerró. Solo puede haber un dispositivo con la sesión iniciada a la vez.',
+  'gate.displacedAction': 'Iniciar sesión otra vez en este dispositivo',
+  'gate.strangerBody':
+    'Inicia sesión para abrir el curso. Si aún no lo has comprado, esta página explica qué enseña y cuánto cuesta.',
+  'gate.unavailableBody':
+    'Ahora mismo el curso no se puede abrir. Es un fallo nuestro, no un problema con tu compra, y no se pierde nada de lo que has pagado.',
+  'gate.closedAnother':
+    'Se cerró la sesión en tu otro dispositivo, porque solo puede haber un dispositivo con la sesión iniciada a la vez.',
+  'signIn.heading': 'Iniciar sesión',
+  'signIn.intro':
+    'Escribe la dirección con la que compraste el curso. Te enviaremos un código para escribirlo aquí.',
+  'signIn.addressLabel': 'Correo electrónico',
+  'signIn.sendCode': 'Envíame un código',
+  'signIn.codeLabel': 'El código del correo',
+  'signIn.submitCode': 'Abrir el curso',
+  'signIn.sent':
+    'Si esa dirección compró el curso, ya va un código en camino. Sirve durante quince minutos.',
+  'signIn.wrongCode':
+    'Ese código no es correcto. Revisa el correo y vuelve a intentarlo.',
+  'signIn.expiredCode': 'Ese código ya caducó. Pide uno nuevo.',
+  'signIn.tooManyAttempts':
+    'Ese código se ha intentado demasiadas veces y ya no sirve. Pide uno nuevo.',
+  'signIn.throttled':
+    'Ya se han enviado varios códigos a esa dirección. Espera un poco y vuelve a pedirlo.',
+  'signIn.codeFromAnotherDevice':
+    'El código sirve en cualquier dispositivo, no solo en el que recibió el correo.',
+  'payment.heading': 'Tu pago',
+  'payment.approved':
+    'Tu pago se completó. Revisa tu correo: ahí está el código que abre el curso.',
+  'payment.declined':
+    'El pago no se completó y no se cobró nada. Puedes intentarlo otra vez.',
+  'payment.notYetKnown':
+    'Todavía no sabemos el resultado. Tu banco aún no nos ha dicho nada y te escribiremos en cuanto lo haga.',
+  'payment.backToWelcome': 'Volver a la página del curso',
+  'welcome.heading': 'Fondant y porcelanicrón, hechos a mano',
+  'welcome.intro':
+    'Un curso que te enseña a hacer decoraciones a mano, paso a paso, con una foto de cada paso.',
+  'welcome.signInLink': '¿Ya lo compraste? Inicia sesión',
 } as const satisfies MessageCatalogue;

@@ -174,7 +174,7 @@ describe('what the built bytes contain', () => {
           );
           expect(
             existsSync(join(OUT, entry?.file ?? '')),
-            `${entry?.file} must exist in out/`,
+            `${entry?.file} must exist in ${OUT}`,
           ).toBe(true);
           served += 1;
         }

@@ -198,6 +198,36 @@ export const MESSAGE_KEYS = [
   'app.name',
   'app.shortName',
   'app.description',
+
+  // Spec 017. The gate speaks in only five sentences, and four of them are refusals. A refusal
+  // that does not say WHY is indistinguishable from a fault (FR-074), which is why `displaced`
+  // and `stranger` have separate wording rather than one polite apology covering both.
+  'gate.displacedHeading',
+  'gate.displacedBody',
+  'gate.displacedAction',
+  'gate.strangerBody',
+  'gate.unavailableBody',
+  'gate.closedAnother',
+  'signIn.heading',
+  'signIn.intro',
+  'signIn.addressLabel',
+  'signIn.sendCode',
+  'signIn.codeLabel',
+  'signIn.submitCode',
+  'signIn.sent',
+  'signIn.wrongCode',
+  'signIn.expiredCode',
+  'signIn.tooManyAttempts',
+  'signIn.throttled',
+  'signIn.codeFromAnotherDevice',
+  'payment.heading',
+  'payment.approved',
+  'payment.declined',
+  'payment.notYetKnown',
+  'payment.backToWelcome',
+  'welcome.heading',
+  'welcome.intro',
+  'welcome.signInLink',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];

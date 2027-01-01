@@ -131,7 +131,7 @@ describe('the manifest is linked where it belongs, and nowhere else', () => {
     const entry = readFileSync(`${OUT}/index.html`, 'utf8');
     expect(
       entry.includes('rel="manifest"'),
-      `out/index.html links a manifest. That page asks which language a learner wants, so ` +
+      `the entry document links a manifest. That page asks which language a learner wants, so ` +
         `offering an install there installs a language nobody chose.`,
     ).toBe(false);
   });

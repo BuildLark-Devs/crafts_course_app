@@ -23,7 +23,14 @@ export {
   requestCode,
 } from './code';
 export type { EmailMessage, Emailer } from './email';
+export {
+  accessClock,
+  accessEmailer,
+  accessStore,
+  configureAccess,
+} from './runtime';
 export { forgetBuyer, grantEntitlement, type Purchase } from './entitlement';
+export { isPublicPath, refusalTarget } from './paths';
 export {
   type Admission,
   admit,

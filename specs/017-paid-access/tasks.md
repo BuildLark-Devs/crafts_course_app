@@ -82,20 +82,20 @@ heard of Wompi.
 **Independent test**: sign in with an entitlement written by hand and walk the course; then sign
 out and confirm every course address refuses.
 
-- [ ] T032 [US1] Write `src/proxy.ts`. **Not `middleware.ts`** — Next.js 16 deprecated and renamed Middleware to Proxy, and `proxy.ts` defaults to the Node runtime. Put that fact in the file's header so the next person does not write for a version this project has passed.
-- [ ] T033 [US1] Write the matcher so it covers every course page **and the photographs and templates under them**, which FR-007 requires, and none of the six public pages. The documentation warns that without a matcher Proxy runs on every request including `_next/static`, so this is a real decision and not boilerplate.
-- [ ] T034 [US1] Make the gate **admit or refuse and nothing else**. Quote v2.0.0's sentence in the file: *"That decision MUST be the only thing the server contributes: it admits or it refuses, and it MUST NOT alter, assemble, reorder or personalise what is then served."*
-- [ ] T035 [US1] Refuse to `/{locale}/welcome`, without disclosing whether the requested address exists. FR-005.
-- [ ] T036 [P] [US1] Add the message keys for the three new pages to `src/core/i18n/keys.ts` and both catalogues, each half required.
-- [ ] T037 [P] [US1] Build `/{locale}/welcome` as a page that renders with no session and **works with no scripts**, since it is the only page a stranger sees and a blank page sells nothing. FR-018. Content comes in phase 6.
-- [ ] T038 [P] [US2] Build `/{locale}/sign-in`: ask for an address, send a code, accept the code. The reply must be **the same whether or not that address has an entitlement**. FR-040.
-- [ ] T039 [P] [US1] Build `/{locale}/payment` with its three honest states — approved, declined and **not yet known** — and never present the third as either of the others. FR-026.
-- [ ] T040 [US2] Tell the device that has just signed in that it closed a session elsewhere. FR-073.
-- [ ] T041 [US2] Tell the displaced device **why** it was closed and offer it the way back. Being signed out with no explanation is indistinguishable from a fault. FR-074.
-- [ ] T042 [US2] Confirm displacement leaves the learner's progress on the displaced device untouched. FR-075, and this is the one place in the specification where something is taken away from somebody who has paid.
-- [ ] T043 [P] [US1] Test the gate against the built output: a course page refused with no session; served **byte-for-byte** with one; the six public pages served either way; a lesson photograph refused. Contract C1, assertions 1 to 4.
-- [ ] T044 [US1] Confirm the four device keys are untouched. Quote from `data-model.md`: `crafts-course.progress.v2`, `crafts-course.checkpoints.v1`, `crafts-course.gallery.v1` and `crafts-course.milestone.*` — **none is read, written, copied or mirrored by this specification.**
-- [ ] T045 Run `npm run check` and `npm run check:built`. Commit phase 4.
+- [X] T032 [US1] Write `src/proxy.ts`. **Not `middleware.ts`** — Next.js 16 deprecated and renamed Middleware to Proxy, and `proxy.ts` defaults to the Node runtime. Put that fact in the file's header so the next person does not write for a version this project has passed.
+- [X] T033 [US1] Write the matcher so it covers every course page **and the photographs and templates under them**, which FR-007 requires, and none of the six public pages. The documentation warns that without a matcher Proxy runs on every request including `_next/static`, so this is a real decision and not boilerplate.
+- [X] T034 [US1] Make the gate **admit or refuse and nothing else**. Quote v2.0.0's sentence in the file: *"That decision MUST be the only thing the server contributes: it admits or it refuses, and it MUST NOT alter, assemble, reorder or personalise what is then served."*
+- [X] T035 [US1] Refuse to `/{locale}/welcome`, without disclosing whether the requested address exists. FR-005.
+- [X] T036 [P] [US1] Add the message keys for the three new pages to `src/core/i18n/keys.ts` and both catalogues, each half required.
+- [X] T037 [P] [US1] Build `/{locale}/welcome` as a page that renders with no session and **works with no scripts**, since it is the only page a stranger sees and a blank page sells nothing. FR-018. Content comes in phase 6.
+- [X] T038 [P] [US2] Build `/{locale}/sign-in`: ask for an address, send a code, accept the code. The reply must be **the same whether or not that address has an entitlement**. FR-040.
+- [X] T039 [P] [US1] Build `/{locale}/payment` with its three honest states — approved, declined and **not yet known** — and never present the third as either of the others. FR-026.
+- [X] T040 [US2] Tell the device that has just signed in that it closed a session elsewhere. FR-073.
+- [X] T041 [US2] Tell the displaced device **why** it was closed and offer it the way back. Being signed out with no explanation is indistinguishable from a fault. FR-074.
+- [X] T042 [US2] Confirm displacement leaves the learner's progress on the displaced device untouched. FR-075, and this is the one place in the specification where something is taken away from somebody who has paid.
+- [X] T043 [P] [US1] Test the gate against the built output: a course page refused with no session; served **byte-for-byte** with one; the six public pages served either way; a lesson photograph refused. Contract C1, assertions 1 to 4.
+- [X] T044 [US1] Confirm the four device keys are untouched. Quote from `data-model.md`: `crafts-course.progress.v2`, `crafts-course.checkpoints.v1`, `crafts-course.gallery.v1` and `crafts-course.milestone.*` — **none is read, written, copied or mirrored by this specification.**
+- [X] T045 Run `npm run check` and `npm run check:built`. Commit phase 4.
 
 ---
 

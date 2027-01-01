@@ -42,7 +42,7 @@ describe('the worker ships', () => {
   it('exists in the built output, copied verbatim from public/', () => {
     expect(
       existsSync(WORKER),
-      'out/sw.js is absent, so nothing a learner downloads could ever serve a stored lesson',
+      `${OUT}/sw.js is absent, so nothing a learner downloads could ever serve a stored lesson`,
     ).toBe(true);
   });
 
