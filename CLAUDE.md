@@ -154,11 +154,20 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
 
 ## Toolchain facts that are easy to get wrong
 
-- **Node 22.22.2 is the floor**, set by jsdom 31 and not by Next.js. `engine-strict` enforces it.
+- **Node 24.12.0 is the floor**, and `engine-strict` enforces it. **Rewritten on 2027-01-01.** It
+  used to read "Node 22.22.2 is the floor, set by jsdom 31 and not by Next.js", which was true
+  until paid access needed a store. `firebase-admin@14.7.0` declares `engines.node >= 22` and
+  still would not install: its transitive `@firebase/util@1.15.4` requires `>= 24.12.0`, where
+  1.15.3 required `>= 20`. The maintainer chose raising the floor over pinning a transitive
+  dependency of a security-relevant SDK or writing Google's authentication by hand, which the
+  constitution's ordering puts last. **Verified rather than assumed**: both gates pass under
+  24.24.0 and `firebase-admin` then installs in one go. `.nvmrc` carries 24.24.0 and CI reads it.
 - **TypeScript 7 removed `baseUrl`** and requires relative `paths` entries. A `tsconfig.json`
   copied from a TypeScript 5 or 6 template will not compile here.
-- **`@types/node` must stay on the 22 line.** npm resolves it to a newer major by default, which
-  would describe APIs this runtime does not have.
+- **`@types/node` must match the runtime's major, which is now 24.** It was pinned to the 22 line
+  for fifteen specifications, for the reason that still holds: npm resolves it to a newer major by
+  default, which would describe APIs the runtime does not have. The line moved with the floor, to
+  `24.19.5`, exact. **The rule did not change; the number did.**
 - **Next.js rewrites `tsconfig.json`** on build. That is expected; commit the result.
 - **Next.js loads `.env` and inlines `NEXT_PUBLIC_` variables into the browser bundle.**
   `scripts/check-no-secrets.mjs` runs after every build and fails it if a local env value reaches
