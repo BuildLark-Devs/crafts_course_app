@@ -23,10 +23,10 @@ uncommitted work in this project twice.
 
 ## Phase 1 · The roadmap and the budget
 
-- [ ] T001 Move `### 017 · Create your own designs` to `### 018` in `docs/ROADMAP.md`, keeping its body, and rewrite its pointer line to record that it has now been **renumbered three times** — 015 → 016 → 017 → 018 — saying plainly that reserving a number for work nobody has specified reserves nothing and costs an edit every time.
-- [ ] T002 Add `### 017 · Paid access` to `docs/ROADMAP.md` above it, with goal, scope, **Imagery 0 images $0.00** and a depends-on line naming constitution v2.0.0.
-- [ ] T003 Add `"017": { "images": 0, "usd": 0 }` to `imagery/budgets.json`, keeping the roadmap total at **283 images and $2.83**.
-- [ ] T004 Run `npm run check` and confirm `check-imagery-budgets.mjs` reports seventeen budgets against seventeen rows. Commit phase 1.
+- [X] T001 Move `### 017 · Create your own designs` to `### 018` in `docs/ROADMAP.md`, keeping its body, and rewrite its pointer line to record that it has now been **renumbered three times** — 015 → 016 → 017 → 018 — saying plainly that reserving a number for work nobody has specified reserves nothing and costs an edit every time.
+- [X] T002 Add `### 017 · Paid access` to `docs/ROADMAP.md` above it, with goal, scope, **Imagery 0 images $0.00** and a depends-on line naming constitution v2.0.0.
+- [X] T003 Add `"017": { "images": 0, "usd": 0 }` to `imagery/budgets.json`, keeping the roadmap total at **283 images and $2.83**.
+- [X] T004 Run `npm run check` and confirm `check-imagery-budgets.mjs` reports seventeen budgets against seventeen rows. Commit phase 1.
 
 ---
 
