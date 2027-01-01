@@ -734,3 +734,75 @@ Added by spec 014. The facts that are easy to get wrong:
   truthful" lives. Corrected by spec 014, which made the same slip in its own brief and caught it
   before the specification was written. This is the second time this file has been corrected against
   the constitution rather than extended.
+
+## The installable application
+
+Added by spec 015. The facts that are easy to get wrong:
+
+- **The framework's own manifest convention FAILS this build, and that was established by running
+  it.** A root `src/app/manifest.ts` under `output: 'export'` stops the build with
+  `export const dynamic = "force-static" ... not configured on route "/manifest.webmanifest"`
+  followed by `Failed to collect page data`. It also emits exactly one file, and a home screen shows
+  one name for one installed origin while this course is bilingual. What works is a statically
+  exported route handler at `src/app/(localised)/[locale]/manifest.webmanifest/route.ts` with
+  `GET`, `generateStaticParams` and `dynamic = 'force-static'`, which emits two ordinary files. The
+  route's own header carries that, so the next person does not try the convention again.
+- **`id` and `start_url` hold the same string and are declared separately on purpose.** A browser
+  recognises an installation by `id`; equal ids mean installing Spanish replaces English with **no
+  warning and no error anywhere**. `scope` is `/`, deliberately WIDER than `start_url`, because a
+  scope narrowed to the locale would throw a learner out of the installed application the moment
+  they used the language switcher. No `orientation`: a learner props a phone at whatever angle
+  their hands allow, and the absence is asserted rather than assumed.
+- **The entry address links no manifest, and that absence is written into the layout itself.** It
+  declares no locale and exists to ask which language; pointing it at either manifest picks a
+  language for a learner on the one page whose purpose is not to. Linking one is the reflex, which
+  is why `out/index.html` carrying zero `rel="manifest"` is a built assertion.
+- **FR-028 said the untranslated title stood on "every built page", and it stood on TWENTY-ONE.**
+  Counting the built pages by their real title: 403 total, 21 carrying the layout's, 382 carrying
+  their own already-translated title from page-level metadata. The defect was real and a
+  twentieth the size stated. The requirement is left as written, because falsifying a record is not
+  a correction.
+- **Nothing in this project catches a hardcoded document title, and refusal 17 proved it twice
+  over.** `check-no-hardcoded-text.mjs` passes, because it examines visible text in markup and a
+  `<title>` is neither. The gate did go red — on `lint/correctness/noUnusedVariables`, because the
+  now-unused `messages` variable was left behind. That is an accident of the new code's shape, not
+  a check on the title: on `main` the same string passed everything, for fourteen specifications.
+- **A refusal exposed a defect in a check written four hours earlier.** Declaring an icon as a
+  course asset made `check-public-shipped.mjs` report `4 application icons are pinned and 3 were
+  found. Missing: ` — with an empty list. The counter was incremented inside the file loop, after
+  the declared-asset branch had already `continue`d, so an icon that was also an asset counted as
+  an asset and the failure said "missing" about a file that was present. It counts by membership
+  now and names the contradiction on its own line. **The seventeen refusals are the only reason
+  anybody looked.**
+- **Nothing refused push, and FR-024 was a sentence until refusal 12.** Adding
+  `Notification.requestPermission()` and `pushManager.subscribe()` to `src/ui/` passed the entire
+  gate. `check-no-exfiltration.mjs` now carries five push patterns beside spec 011's six, because a
+  push subscription registers an endpoint with a third party and hands it a key — it belongs there
+  on its own terms, not only as the thing principle VI forbids. This is the **third** time a
+  guarantee this project believed it had was held by nothing; spec 014 found two in one refusal.
+- **The stored course is 31.1 MB, and the 34.0 and 35.5 MB this project has quoted since spec 012
+  measured OCCUPANCY.** Summing the files' lengths gives 31.13 MB; rounding each of 1,896 files up
+  to a 4 KB cluster gives 35.71 MB, which is where 35.5 came from. A Cache Storage holds bytes, not
+  clusters, so 31.1 MB is the figure that describes a learner's device. The earlier measurements
+  are left where they were made; `docs/PENDING-REVIEW.md` T117 is corrected, because it asks a
+  person to judge that number.
+- **`git diff main` in this repository compares against a branch fifteen commits behind.** Local
+  `main` sits at `dc1ecdc` while `origin/main` carries spec 014 at `3c2d4c8`, so four untouched
+  test files appeared as `new file` and the must-pass-untouched check looked broken. Use the merge
+  base with `origin/main`. All fourteen are EMPTY against it.
+- **No component was added and `src/ui/index.ts` is untouched at twenty-four.** That is the
+  expected outcome rather than luck: a manifest renders nothing, FR-025 refuses an install control,
+  and the two `<link>` elements come from the metadata API. Worth saying out loud, because a
+  specification that adds an interface feature without adding a component is what somebody would
+  later cite to call `player-surface.test.ts` noise.
+- **XML forbids `--` inside a comment, and this project's colour tokens are named `--clay` and
+  `--paper`.** Explaining the icon's colours in its own SVG comment made the file invalid, and
+  `sharp` reported it as a corrupt header. The sixth time here that prose and code could not be
+  told apart.
+- **`tests/built/no-dead-ends.test.ts` walks every built page and found nothing**, which is the
+  expectation holding rather than the finding. All 401 non-framework pages already carry a way out.
+  It proves an anchor EXISTS and never that it is the one a learner wants: a page could satisfy it
+  with a single link to the language switcher and still strand somebody on step 4 of 8.
+- **Neither budget moved.** Code 638 KB of 650 and heaviest step 759 KB of 780, identical before
+  and after; 403 pages; both manifests together are 1,379 bytes and the four icons 54 KB, none of
+  which is JavaScript or lands in a page.

@@ -71,6 +71,26 @@ const EXFILTRATION_PRIMITIVES = [
   { pattern: /\bformAction[=:]/, what: 'formAction' },
   { pattern: /\saction=["'{]/, what: 'an action attribute' },
   { pattern: /\bonDrop\b|\bondrop\b|\bonDragOver\b/, what: 'a drop target' },
+
+  // PUSH, added by spec 015 because refusal 12 PASSED THE WHOLE GATE without it.
+  //
+  // FR-024 refuses push notifications, and a specification saying so refuses nothing on its own.
+  // A push subscription registers an endpoint with a third-party service and hands it a key, so
+  // it belongs here on its own terms: it is a way for something to leave this device. It is also
+  // manufactured urgency, which principle VI forbids in the same words as countdown timers, and
+  // it is the first feature anybody associates with an installable application — which is exactly
+  // why it needs a check and not a sentence.
+  //
+  // Every one of these is at ZERO in `src/` today, established by grepping before the patterns
+  // were written, as the list above was.
+  { pattern: /\bpushManager\b/, what: 'a push subscription' },
+  { pattern: /\bPushSubscription\b/, what: 'a push subscription type' },
+  {
+    pattern: /Notification\s*\.\s*requestPermission/,
+    what: 'a notification permission prompt',
+  },
+  { pattern: /\bshowNotification\b/, what: 'a notification' },
+  { pattern: /\bnew\s+Notification\b/, what: 'a notification' },
 ];
 
 /**

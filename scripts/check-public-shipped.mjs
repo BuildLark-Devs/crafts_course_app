@@ -115,7 +115,6 @@ if (!existsSync(PUBLIC_DIR)) {
   scanned.push(`${MANIFEST}: ${declared.size} declared assets`);
 
   let assets = 0;
-  let icons = 0;
   for (const file of files) {
     const served = relative(PUBLIC_DIR, file).split('\\').join('/');
 
@@ -128,10 +127,7 @@ if (!existsSync(PUBLIC_DIR)) {
     }
 
     if (file === WORKER_PIN.file) continue;
-    if (ICON_PINS.includes(file)) {
-      icons += 1;
-      continue;
-    }
+    if (ICON_PINS.includes(file)) continue;
 
     const extension = file.slice(file.lastIndexOf('.'));
     failures.push(
@@ -142,13 +138,32 @@ if (!existsSync(PUBLIC_DIR)) {
     );
   }
   scanned.push(`  of which ${assets} are declared assets`);
-  scanned.push(`  and ${icons} of ${ICON_PINS.length} pinned application icons`);
+  // Counted by MEMBERSHIP, not inside the loop above. The first version incremented a counter
+  // after the declared-asset branch had already `continue`d, so an icon that was also declared
+  // as a course asset counted as an asset and the failure read "4 pinned and 3 were found.
+  // Missing: " with an empty list. Refusal 9 printed exactly that, which is what refusals are
+  // for: the check was wrong about its own subject and every gate was green.
+  const present = ICON_PINS.filter((pin) => files.includes(pin));
+  scanned.push(`  and ${present.length} of ${ICON_PINS.length} pinned application icons`);
+
   // A pin that matched nothing would pass in silence, which is the shape spec 005 refused with
   // its `out/ NOT SCANNED` and spec 009 was bitten by for three specifications.
-  if (icons !== ICON_PINS.length) {
+  const missing = ICON_PINS.filter((pin) => !files.includes(pin));
+  if (missing.length > 0) {
     failures.push(
-      `${ICON_PINS.length} application icons are pinned and ${icons} were found. ` +
-        `Missing: ${ICON_PINS.filter((pin) => !files.includes(pin)).join(', ')}`,
+      `${missing.length} of ${ICON_PINS.length} pinned application icons are not on disk: ` +
+        `${missing.join(', ')}`,
+    );
+  }
+
+  // An icon is not content. If one is both pinned here and declared in the generated manifest,
+  // name it and say why, rather than letting the count speak for something it does not mean.
+  for (const pin of ICON_PINS) {
+    const served = relative(PUBLIC_DIR, pin).split('\\').join('/');
+    if (!declared.has(served)) continue;
+    failures.push(
+      `${pin} is pinned as an application icon AND declared in ${MANIFEST} as a course asset. ` +
+        `An icon is drawn by hand and has no ledger entry, so it is not content.`,
     );
   }
 

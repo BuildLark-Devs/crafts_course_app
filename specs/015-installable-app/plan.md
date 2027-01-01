@@ -169,6 +169,10 @@ specification's, this is the honest record.
 | 13 | **The Spanish half of each new string means what the English half promises** | A person who reads both |
 | 14 | The second pin keeps `public/` honest | It does, **by name**. A file pinned by name is never examined for content — unlike `sw.js`, whose `fetch(` count is also pinned. An icon file could contain anything and pass |
 | 15 | **Whether an installed course is something a learner keeps** | **Nobody here.** No learners, no analytics, no telemetry. A belief with its reasoning, and it must never become a claim the build appears to make |
+| 16 | A hardcoded document title would be caught | **Nothing catches one**, and refusal 17 proved it. `check-no-hardcoded-text.mjs` passes, because it examines visible text in markup and a `<title>` is neither. The gate did go red, on an unused variable the break left behind — an accident of the new code’s shape. On `main` the same string passed everything for fourteen specifications. **Found during implementation.** |
+| 17 | The stored-course figure is checked | **By nobody and by no gate.** It is measured by hand, once per specification, and the figure quoted since spec 012 measured occupancy on a 4 KB-cluster filesystem rather than bytes. Nothing would have reported that; it was found by the two numbers disagreeing. **Found during implementation.** |
+| 18 | `npm run icon:build` produces what is committed | Nothing runs it in a gate, by design — no gate may need `sharp`. Row 5 says the files are not compared with their source; this says the tool is never run either. The icon is a **committed artefact with a recipe beside it**, in the way `src/content/assets.ts` is, and `imagery:check` at least parses that one. |
+| 19 | The two manifests are served with the right content type | **No gate, and the hosting decides.** The route handler sets `application/manifest+json`, and a static export serves a file from disk: whether Firebase Hosting sends that header for `.webmanifest` is a property of the host, not of these bytes. Quickstart §1 is where a browser either accepts it or does not. **Found while writing the route.** |
 
 ## Tests that must pass untouched, with an empty `git diff --stat`
 
@@ -202,7 +206,13 @@ legitimate is a deviation that happened and is not here.*
 
 | # | What the plan said | What was done | Why |
 | --- | --- | --- | --- |
-| 1 | — | — | — |
+| 1 | The contract carries **fifteen** numbered refusals | It carries **seventeen** | Counted with `grep -c` while writing the task brief: the header said fifteen and the table listed seventeen. The header was wrong, not the table. |
+| 2 | FR-028: the untranslated title stands on **every built page in both languages**, 403 of them | It stood on **21**; the other 382 carry their own already-translated title from page-level metadata | Measured by reading every built page’s `<title>` after the fix. The defect was real and a twentieth the size stated. FR-028 is left as written: falsifying a record is not a correction. |
+| 3 | Refusal 12 adds the push assertion only **if nothing fails** | Nothing failed, so the assertion was added | `Notification.requestPermission()` and `pushManager.subscribe()` in `src/ui/` passed the entire gate. Five patterns now sit in `check-no-exfiltration.mjs` beside spec 011’s six. The plan anticipated this branch; it is recorded because it is the branch that was taken. |
+| 4 | Refusal 9 confirms FR-014 is closed from both sides | It did, **and exposed a defect in a check written the same day** | `check-public-shipped.mjs` reported `4 application icons are pinned and 3 were found. Missing: ` with an empty list, because the counter sat after the declared-asset branch had already `continue`d. It counts by membership now and names the contradiction separately. |
+| 5 | Refusal 14: `git diff --stat main -- package.json package-lock.json` | Run against `git merge-base HEAD origin/main`, not `main` | Local `main` is fifteen commits behind at `dc1ecdc`; `origin/main` carries spec 014 at `3c2d4c8`. Against the stale branch, four untouched test files appear as `new file`. `package-lock.json` is empty either way; `package.json` carries the one predicted `icon:build` line. |
+| 6 | Measure the stored course against **35.5 MB** | **31.13 MB**, and the 35.5 is a different measurement | Summing file lengths gives 31.13 MB; rounding 1,896 files each to a 4 KB cluster gives 35.71 MB. Cache Storage holds bytes. The old figures stay where they were measured; `docs/PENDING-REVIEW.md` T117 is corrected because it asks a person to judge that number. |
+| 7 | The four message keys bring the count to **141** | 141 | Not a deviation; recorded because the brief asked for the real figure rather than the estimate, and for once they agree. |
 
 ## Complexity Tracking
 

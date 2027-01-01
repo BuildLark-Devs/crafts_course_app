@@ -132,43 +132,43 @@ broken, and what no gate can establish is written where the next person will rea
 
 ### The measurements
 
-- [ ] T030 Measure **both** budgets after the change and report the figures against **638 KB of 650** for the application's own code and **759 KB of 780** for the heaviest of 304 lesson steps. Say plainly if either moved and by how much. A manifest is bytes and icons are separate files, so neither is expected to move — reporting that the gate passed is not reporting the figures.
-- [ ] T031 Confirm the built page count is still **403** (SC-007), and report the stored-course size against spec 014's **35.5 MB**.
+- [X] T030 Measure **both** budgets after the change and report the figures against **638 KB of 650** for the application's own code and **759 KB of 780** for the heaviest of 304 lesson steps. Say plainly if either moved and by how much. A manifest is bytes and icons are separate files, so neither is expected to move — reporting that the gate passed is not reporting the figures.
+- [X] T031 Confirm the built page count is still **403** (SC-007), and report the stored-course size against spec 014's **35.5 MB**.
 
 ### The seventeen refusals
 
 Each breaks the guarantee, confirms the failure arrives where `contracts/installable.md` promises,
 restores **from a backup copy**, and **reports what it printed**.
 
-- [ ] T032 Refusal 1 (C1): give both manifests the same `id`. Must fail **naming both values and saying they must differ**. Absent this check, installing Spanish silently replaces English and nothing anywhere reports it.
-- [ ] T033 Refusal 2 (C1): remove `generateStaticParams` so only one manifest is emitted. Must fail **naming the locale whose manifest is missing**, never a count.
-- [ ] T034 Refusal 3 (C1): put the English name in the Spanish manifest. **The run must confirm `tests/built/built-pages.test.ts` stays GREEN while the new assertion goes red** — it refuses a value from the other catalogue appearing in a *page*, and a manifest is not a page. **If both fail, the new assertion has proven nothing.**
-- [ ] T035 Refusal 4 (C2): rasterise `icon-512.png` at 256 × 256. Must fail naming the file, the declared size and the size found, in one assertion.
-- [ ] T036 Refusal 5 (C2): name an icon in the manifest that no file provides. Must fail naming the missing path. **A browser fails this silently, which is why a gate must not.**
-- [ ] T037 Refusal 6 (C2): point `purpose: "maskable"` at the plain 512. Must fail the assertion that the two are different files.
-- [ ] T038 Refusal 7 (C3): add `public/icons/stray.png`. Must print `public/icons/stray.png ships from public/ but src/content/assets.ts declares no such asset.` **This is the guarantee FR-015 exists to protect** and the whole reason the pin is a list of exact names.
-- [ ] T039 Refusal 8 (C3): add a second `fetch(` to `public/sw.js`. Must fail the worker's count pin at two of one permitted, proving the new pin did not disturb spec 012's.
-- [ ] T040 Refusal 9 (C3): declare an icon as a course asset in `src/content/assets.ts`. Must fail `imagery:check`, because the ledger has no entry for it. **Confirms FR-014 is closed from both sides, not one.**
-- [ ] T041 Refusal 10 (C4): remove the back link from a lesson step page. Must fail the walk **naming the pages**. A step page carries no section navigation by spec 014's design, so it is the thinnest case and the one that must be named.
-- [ ] T042 Refusal 11 (C4): exclude `out/404.html` by pattern instead of by name. **This is expected NOT to fail, and the task says so in advance.** A refusal that passes is a finding about the check rather than the code; record that the by-name shape is still right and why.
-- [ ] T043 Refusal 12 (C5): add a push subscription or `Notification.requestPermission()` in `src/`. **If nothing fails, that is a finding about the checks rather than a pass** — say so and add the assertion, the way spec 014 did when a second `localStorage` reader and an undeclared key passed the entire gate of 1,689 tests.
-- [ ] T044 Refusal 13 (C5): add a **real** `transition` declaration to `src/app/global.css`. Must fail the motion count **with comments stripped**. A comment proves nothing: spec 012 recorded that the words in one counted as motion and that every counting check here now strips comments first.
-- [ ] T045 Refusal 14 (C5): confirm `git diff --stat main -- package.json package-lock.json` is **EMPTY**, checked with a diff rather than reviewed as unchanged. Note that `icon:build` is a script in `package.json`, so this diff is **not** empty for that file — report the real result and say which line it is.
-- [ ] T046 Refusal 15 (C5): write a key to `localStorage` from this specification's code. Must fail `storage-single-reader` naming **the file** and `storage-keys-known` naming **the key**. These are spec 014's two new checks and this is the first specification since to lean on them.
-- [ ] T047 Refusal 16 (C6): remove the Spanish half of `app.shortName`. Must fail the **type gate**, at compile time.
-- [ ] T048 Refusal 17 (C6): restore the hardcoded English title in the localised layout. Must fail the built assertion. **Record what this exposes**: `scripts/check-no-hardcoded-text.mjs` does **not** catch it, because it examines visible text in markup — and that is exactly how this defect survived fourteen specifications on 403 pages.
+- [X] T032 Refusal 1 (C1): give both manifests the same `id`. Must fail **naming both values and saying they must differ**. Absent this check, installing Spanish silently replaces English and nothing anywhere reports it.
+- [X] T033 Refusal 2 (C1): remove `generateStaticParams` so only one manifest is emitted. Must fail **naming the locale whose manifest is missing**, never a count.
+- [X] T034 Refusal 3 (C1): put the English name in the Spanish manifest. **The run must confirm `tests/built/built-pages.test.ts` stays GREEN while the new assertion goes red** — it refuses a value from the other catalogue appearing in a *page*, and a manifest is not a page. **If both fail, the new assertion has proven nothing.**
+- [X] T035 Refusal 4 (C2): rasterise `icon-512.png` at 256 × 256. Must fail naming the file, the declared size and the size found, in one assertion.
+- [X] T036 Refusal 5 (C2): name an icon in the manifest that no file provides. Must fail naming the missing path. **A browser fails this silently, which is why a gate must not.**
+- [X] T037 Refusal 6 (C2): point `purpose: "maskable"` at the plain 512. Must fail the assertion that the two are different files.
+- [X] T038 Refusal 7 (C3): add `public/icons/stray.png`. Must print `public/icons/stray.png ships from public/ but src/content/assets.ts declares no such asset.` **This is the guarantee FR-015 exists to protect** and the whole reason the pin is a list of exact names.
+- [X] T039 Refusal 8 (C3): add a second `fetch(` to `public/sw.js`. Must fail the worker's count pin at two of one permitted, proving the new pin did not disturb spec 012's.
+- [X] T040 Refusal 9 (C3): declare an icon as a course asset in `src/content/assets.ts`. Must fail `imagery:check`, because the ledger has no entry for it. **Confirms FR-014 is closed from both sides, not one.**
+- [X] T041 Refusal 10 (C4): remove the back link from a lesson step page. Must fail the walk **naming the pages**. A step page carries no section navigation by spec 014's design, so it is the thinnest case and the one that must be named.
+- [X] T042 Refusal 11 (C4): exclude `out/404.html` by pattern instead of by name. **This is expected NOT to fail, and the task says so in advance.** A refusal that passes is a finding about the check rather than the code; record that the by-name shape is still right and why.
+- [X] T043 Refusal 12 (C5): add a push subscription or `Notification.requestPermission()` in `src/`. **If nothing fails, that is a finding about the checks rather than a pass** — say so and add the assertion, the way spec 014 did when a second `localStorage` reader and an undeclared key passed the entire gate of 1,689 tests.
+- [X] T044 Refusal 13 (C5): add a **real** `transition` declaration to `src/app/global.css`. Must fail the motion count **with comments stripped**. A comment proves nothing: spec 012 recorded that the words in one counted as motion and that every counting check here now strips comments first.
+- [X] T045 Refusal 14 (C5): confirm `git diff --stat main -- package.json package-lock.json` is **EMPTY**, checked with a diff rather than reviewed as unchanged. Note that `icon:build` is a script in `package.json`, so this diff is **not** empty for that file — report the real result and say which line it is.
+- [X] T046 Refusal 15 (C5): write a key to `localStorage` from this specification's code. Must fail `storage-single-reader` naming **the file** and `storage-keys-known` naming **the key**. These are spec 014's two new checks and this is the first specification since to lean on them.
+- [X] T047 Refusal 16 (C6): remove the Spanish half of `app.shortName`. Must fail the **type gate**, at compile time.
+- [X] T048 Refusal 17 (C6): restore the hardcoded English title in the localised layout. Must fail the built assertion. **Record what this exposes**: `scripts/check-no-hardcoded-text.mjs` does **not** catch it, because it examines visible text in markup — and that is exactly how this defect survived fourteen specifications on 403 pages.
 
 ### The checks that must not have moved
 
-- [ ] T049 Confirm an **empty `git diff --stat`** for each of: `tests/unit/player-surface.test.ts` (no component added — **the expected outcome, not luck**, because spec 011 recorded that widening its filter would weaken the one check that makes adding a component visible), `tests/built/built-pages.test.ts`, `tests/built/accessibility.test.ts`, `tests/built/offline.test.ts` (`public/sw.js` untouched), `tests/built/precaution-order.test.ts`, `tests/built/site-navigation.test.ts`, `tests/unit/progress-store.test.ts`, `tests/unit/checkpoint-answers.test.ts`, `tests/unit/gallery-store.test.ts`, `tests/unit/storage-single-reader.test.ts`, `tests/unit/storage-keys-known.test.ts`, `tests/unit/momentum-figures.test.ts`, `tests/unit/optional-fields-documented.test.ts` (**the ninth consecutive specification** adding no optional field) and `tests/integration/real-content.test.ts`.
-- [ ] T050 **The plan predicts no existing test changes.** If one did, that is a finding: report it with its reason in `plan.md`'s deviations table. **Never absorb it.**
+- [X] T049 Confirm an **empty `git diff --stat`** for each of: `tests/unit/player-surface.test.ts` (no component added — **the expected outcome, not luck**, because spec 011 recorded that widening its filter would weaken the one check that makes adding a component visible), `tests/built/built-pages.test.ts`, `tests/built/accessibility.test.ts`, `tests/built/offline.test.ts` (`public/sw.js` untouched), `tests/built/precaution-order.test.ts`, `tests/built/site-navigation.test.ts`, `tests/unit/progress-store.test.ts`, `tests/unit/checkpoint-answers.test.ts`, `tests/unit/gallery-store.test.ts`, `tests/unit/storage-single-reader.test.ts`, `tests/unit/storage-keys-known.test.ts`, `tests/unit/momentum-figures.test.ts`, `tests/unit/optional-fields-documented.test.ts` (**the ninth consecutive specification** adding no optional field) and `tests/integration/real-content.test.ts`.
+- [X] T050 **The plan predicts no existing test changes.** If one did, that is a finding: report it with its reason in `plan.md`'s deviations table. **Never absorb it.**
 
 ### The records
 
-- [ ] T051 Add an "Installable application" section to `CLAUDE.md`, in the style of the existing ones: the facts that are easy to get wrong, each with what would go wrong.
-- [ ] T052 Record every deviation in `plan.md`'s deviations table and close its fifteen-row honest table, adding any row found by running a check rather than by reasoning.
-- [ ] T053 Add this specification's by-hand work to `docs/PENDING-REVIEW.md`, alongside spec 013's twelve and spec 014's twelve, which are both still open.
-- [ ] T054 Run `npm run check` and `npm run check:built`. Commit phase 6 as one commit.
+- [X] T051 Add an "Installable application" section to `CLAUDE.md`, in the style of the existing ones: the facts that are easy to get wrong, each with what would go wrong.
+- [X] T052 Record every deviation in `plan.md`'s deviations table and close its fifteen-row honest table, adding any row found by running a check rather than by reasoning.
+- [X] T053 Add this specification's by-hand work to `docs/PENDING-REVIEW.md`, alongside spec 013's twelve and spec 014's twelve, which are both still open.
+- [X] T054 Run `npm run check` and `npm run check:built`. Commit phase 6 as one commit.
 
 ---
 
