@@ -90,7 +90,7 @@ export type {
   MomentumPanelProps,
   MomentumPiece,
 } from './MomentumPanel';
-export { MomentumPanel } from './MomentumPanel';
+export { momentumFigures, MomentumPanel } from './MomentumPanel';
 export type { NavigationDestination, SiteNavigationProps } from './SiteNavigation';
 export { SiteNavigation } from './SiteNavigation';
 export { SkipLink } from './SkipLink';

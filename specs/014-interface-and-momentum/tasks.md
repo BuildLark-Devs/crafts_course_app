@@ -166,75 +166,75 @@ restores **from a backup copy**, and **reports what it printed**.
 
 ### C1 · The navigation reaches everywhere except a step
 
-- [ ] T050 **Refusal 1** — render `SiteNavigation` on the step page. The built assertion must fail **naming the step pages that now carry it**. This is the guarantee the whole of FR-008 rests on and 304 of 403 pages depend on it. Report, restore from backup.
-- [ ] T051 **Refusal 2** — remove the navigation from one of the seven pages that must have it. Must fail naming **the page that lacks it**, not a count. Report, restore.
-- [ ] T052 **Refusal 3** — put the navigation before the skip link. The accessibility assertion must fail. Report, restore.
-- [ ] T053 **Refusal 4** — point a destination at an address that is not built. Must fail naming the dead target. Report, restore.
+- [X] T050 **Refusal 1** — render `SiteNavigation` on the step page. The built assertion must fail **naming the step pages that now carry it**. This is the guarantee the whole of FR-008 rests on and 304 of 403 pages depend on it. Report, restore from backup.
+- [X] T051 **Refusal 2** — remove the navigation from one of the seven pages that must have it. Must fail naming **the page that lacks it**, not a count. Report, restore.
+- [X] T052 **Refusal 3** — put the navigation before the skip link. The accessibility assertion must fail. Report, restore.
+- [X] T053 **Refusal 4** — point a destination at an address that is not built. Must fail naming the dead target. Report, restore.
 
 ### C2 · The momentum layer stores nothing
 
-- [ ] T054 **Refusal 5** — write a value to a new storage key. `tests/unit/storage-keys-known.test.ts` must fail **with the key that is missing, never a count**. Spec 012 made that test fail with the key rather than a number after discovering it knew one storage key of four, and this is the first specification since to lean on it. Report, restore.
-- [ ] T055 **Refusal 6** — make a figure decrease when nothing is done. The monotonicity assertion must fail naming the figure. Report, restore.
-- [ ] T056 **Refusal 7** — add a clock to anything stored. `tests/unit/progress-store.test.ts` scans the stored bytes for a date, an epoch or a field named for one, and must fail. Report, restore.
+- [X] T054 **Refusal 5** — write a value to a new storage key. `tests/unit/storage-keys-known.test.ts` must fail **with the key that is missing, never a count**. Spec 012 made that test fail with the key rather than a number after discovering it knew one storage key of four, and this is the first specification since to lean on it. Report, restore.
+- [X] T055 **Refusal 6** — make a figure decrease when nothing is done. The monotonicity assertion must fail naming the figure. Report, restore.
+- [X] T056 **Refusal 7** — add a clock to anything stored. `tests/unit/progress-store.test.ts` scans the stored bytes for a date, an epoch or a field named for one, and must fail. Report, restore.
 
 ### C3 · A figure is never wrong, even briefly
 
-- [ ] T057 **Refusal 8** — render a counter at build time. The built assertion must fail **naming the page whose markup carries a figure**. **Spec 009 shipped exactly this defect**: it put the derivation in `src/app`, which runs before any learner exists, and the label appeared only inside the script payload. Spec 012's after-mount assertion is the shape to copy, scoped by CSS-module class **suffix** because Next.js hashes the name — its first version named all 131 pages, because `serviceWorker.register` is in every script payload and a payload is not markup. Report, restore.
-- [ ] T058 **Refusal 9** — render zero as the initial value. The assertion must fail because the element is **present**, when the requirement is that it is **absent**. Absent and empty are different failures and only one of them is the requirement. Report, restore.
+- [X] T057 **Refusal 8** — render a counter at build time. The built assertion must fail **naming the page whose markup carries a figure**. **Spec 009 shipped exactly this defect**: it put the derivation in `src/app`, which runs before any learner exists, and the label appeared only inside the script payload. Spec 012's after-mount assertion is the shape to copy, scoped by CSS-module class **suffix** because Next.js hashes the name — its first version named all 131 pages, because `serviceWorker.register` is in every script payload and a payload is not markup. Report, restore.
+- [X] T058 **Refusal 9** — render zero as the initial value. The assertion must fail because the element is **present**, when the requirement is that it is **absent**. Absent and empty are different failures and only one of them is the requirement. Report, restore.
 
 ### C4 · Nothing is urgent and nothing is lost
 
-- [ ] T059 **Refusal 10** — introduce a streak counter. The assertion scanning for a figure that falls through inactivity must fail. **Principle VI forbids manufactured urgency in those words**, and a streak is the first thing anybody will propose adding later. Report, restore.
-- [ ] T060 **Refusal 11** — make the finished state dismissible. Must fail, because the state is derived from the record alone and has no dismissal to add. Report, restore.
+- [X] T059 **Refusal 10** — introduce a streak counter. The assertion scanning for a figure that falls through inactivity must fail. **Principle VI forbids manufactured urgency in those words**, and a streak is the first thing anybody will propose adding later. Report, restore.
+- [X] T060 **Refusal 11** — make the finished state dismissible. Must fail, because the state is derived from the record alone and has no dismissal to add. Report, restore.
 
 ### C5 · The addresses hold
 
-- [ ] T061 **Refusal 12** — move the final project's address. `built-pages` or the accessibility walk must fail naming the missing page. Report, restore.
-- [ ] T062 **Refusal 13** — put the workshop under the lesson subtree. `built-pages` must fail, because its walk would then count it and the formula would be wrong. Report, restore.
+- [X] T061 **Refusal 12** — move the final project's address. `built-pages` or the accessibility walk must fail naming the missing page. Report, restore.
+- [X] T062 **Refusal 13** — put the workshop under the lesson subtree. `built-pages` must fail, because its walk would then count it and the formula would be wrong. Report, restore.
 
 ### C6 · Nothing moved that a learner depends on
 
-- [ ] T063 **Refusal 14** — reorder a step's blocks while restyling. `tests/built/precaution-order.test.ts` must fail **at byte offsets in both locales**. **Phase 5 is the only place in this specification where this could genuinely happen**, which is why the refusal exists. Report, restore.
-- [ ] T064 **Refusal 15** — change the gallery's stored shape while moving its page. `tests/unit/gallery-store.test.ts` must fail with a non-empty diff. Report, restore.
+- [X] T063 **Refusal 14** — reorder a step's blocks while restyling. `tests/built/precaution-order.test.ts` must fail **at byte offsets in both locales**. **Phase 5 is the only place in this specification where this could genuinely happen**, which is why the refusal exists. Report, restore.
+- [X] T064 **Refusal 15** — change the gallery's stored shape while moving its page. `tests/unit/gallery-store.test.ts` must fail with a non-empty diff. Report, restore.
 
 ### C7 · The build is honest about itself
 
-- [ ] T065 **Refusal 16** — add a real `transition` declaration to a stylesheet. The motion count must fail **with comments stripped**. Spec 012 recorded that the words *transition* and *animation* in a stylesheet comment counted as motion, and that every check here now strips comments first — so **the refusal must be a real declaration and not a comment**, or it proves nothing. Report, restore.
-- [ ] T066 **Refusal 17** — run `git diff --stat main -- package.json package-lock.json`. It must be **EMPTY**, checked with a diff rather than reviewed as unchanged.
-- [ ] T067 **Refusal 18** — push a step page over its budget. `scripts/check-budgets.mjs` must fail naming the page and the figure. Report, restore.
-- [ ] T068 **Refusal 19** — ship a control for *create your own designs*. The assertion must fail. Note that the honest reading of FR-013b is that **nothing renders**, so this refusal **adds markup that should not exist** rather than removing something. Report, restore.
+- [X] T065 **Refusal 16** — add a real `transition` declaration to a stylesheet. The motion count must fail **with comments stripped**. Spec 012 recorded that the words *transition* and *animation* in a stylesheet comment counted as motion, and that every check here now strips comments first — so **the refusal must be a real declaration and not a comment**, or it proves nothing. Report, restore.
+- [X] T066 **Refusal 17** — run `git diff --stat main -- package.json package-lock.json`. It must be **EMPTY**, checked with a diff rather than reviewed as unchanged.
+- [X] T067 **Refusal 18** — push a step page over its budget. `scripts/check-budgets.mjs` must fail naming the page and the figure. Report, restore.
+- [X] T068 **Refusal 19** — ship a control for *create your own designs*. The assertion must fail. Note that the honest reading of FR-013b is that **nothing renders**, so this refusal **adds markup that should not exist** rather than removing something. Report, restore.
 
 ### The twelve that must not change
 
-- [ ] T069 [P] Confirm `tests/unit/optional-fields-documented.test.ts` has an empty `git diff --stat`. No field is added anywhere — the **eighth** consecutive specification for which that is true.
-- [ ] T070 [P] Confirm `tests/built/built-pages.test.ts` has an empty diff, having first **read lines 157 to 172** and confirmed its walk covers `out/{locale}/lesson` and `out/{locale}.html` only.
-- [ ] T071 [P] Confirm `tests/unit/progress-store.test.ts` has an empty diff.
-- [ ] T072 [P] Confirm `tests/unit/checkpoint-answers.test.ts` has an empty diff.
-- [ ] T073 [P] Confirm `tests/unit/gallery-store.test.ts` has an empty diff. **The gallery moved page; its record did not move**, and that distinction is what this task checks.
-- [ ] T074 [P] Confirm `tests/built/precaution-order.test.ts` has an empty diff.
-- [ ] T075 [P] Confirm `tests/unit/design-entries.test.ts` has an empty diff.
-- [ ] T076 [P] Confirm `tests/unit/design-occasions.test.ts` has an empty diff.
-- [ ] T077 [P] Confirm `tests/unit/catalogue-coverage.test.ts` has an empty diff.
-- [ ] T078 [P] Confirm `tests/integration/real-content.test.ts` has an empty diff.
-- [ ] T079 [P] Confirm `tests/unit/checkpoint-pictures.test.ts` has an empty diff.
-- [ ] T080 [P] Confirm `tests/unit/content-edibility.test.ts` has an empty diff.
+- [X] T069 [P] Confirm `tests/unit/optional-fields-documented.test.ts` has an empty `git diff --stat`. No field is added anywhere — the **eighth** consecutive specification for which that is true.
+- [X] T070 [P] Confirm `tests/built/built-pages.test.ts` has an empty diff, having first **read lines 157 to 172** and confirmed its walk covers `out/{locale}/lesson` and `out/{locale}.html` only.
+- [X] T071 [P] Confirm `tests/unit/progress-store.test.ts` has an empty diff.
+- [X] T072 [P] Confirm `tests/unit/checkpoint-answers.test.ts` has an empty diff.
+- [X] T073 [P] Confirm `tests/unit/gallery-store.test.ts` has an empty diff. **The gallery moved page; its record did not move**, and that distinction is what this task checks.
+- [X] T074 [P] Confirm `tests/built/precaution-order.test.ts` has an empty diff.
+- [X] T075 [P] Confirm `tests/unit/design-entries.test.ts` has an empty diff.
+- [X] T076 [P] Confirm `tests/unit/design-occasions.test.ts` has an empty diff.
+- [X] T077 [P] Confirm `tests/unit/catalogue-coverage.test.ts` has an empty diff.
+- [X] T078 [P] Confirm `tests/integration/real-content.test.ts` has an empty diff.
+- [X] T079 [P] Confirm `tests/unit/checkpoint-pictures.test.ts` has an empty diff.
+- [X] T080 [P] Confirm `tests/unit/content-edibility.test.ts` has an empty diff.
 
 ### The three that legitimately change
 
-- [ ] T081 Record that `tests/unit/player-surface.test.ts` gained **five** components, from twenty to twenty-five, each named in research D6 with the reason it earns a place on a surface that is deliberately hard to grow.
-- [ ] T082 Record that `tests/built/accessibility.test.ts` now examines **403** pages instead of 401, and that it stays green on both new ones.
-- [ ] T083 Check whether `tests/built/offline.test.ts` needs the new route in whatever it enumerates. **If it does not, report that rather than assuming either way.**
+- [X] T081 Record that `tests/unit/player-surface.test.ts` gained **five** components, from twenty to twenty-five, each named in research D6 with the reason it earns a place on a surface that is deliberately hard to grow.
+- [X] T082 Record that `tests/built/accessibility.test.ts` now examines **403** pages instead of 401, and that it stays green on both new ones.
+- [X] T083 Check whether `tests/built/offline.test.ts` needs the new route in whatever it enumerates. **If it does not, report that rather than assuming either way.**
 
 ### Measurements and records
 
-- [ ] T084 Count the new message keys and report the real figure against the roughly **26** estimated in research D11. Report rather than meet the estimate; 118 keys was the figure before.
-- [ ] T085 Measure **both** budgets after the change and report the figures against 650 KB for the application's own code and 780 KB for a step page, whose worst was 744 KB. **Say plainly if the interface ate the 36 KB of headroom**, rather than reporting only that the gate passed.
-- [ ] T086 Measure both gate durations and the page count, and report against 23,455 ms, 14,540 ms and 401 pages.
-- [ ] T087 Re-measure the stored course and report it against **34.0 MB**, since two pages and a stylesheet were added.
-- [ ] T088 Add an "Interface and momentum" section to `CLAUDE.md` in the style of the existing ones, recording what is easy to get wrong.
-- [ ] T089 Record every deviation in `plan.md` and close the nineteen-row honest table.
-- [ ] T090 Add this specification's by-hand work to `docs/PENDING-REVIEW.md`, **alongside spec 013's twelve, which are still open** and must not be disturbed.
-- [ ] T091 Commit phase 7 as one commit.
+- [X] T084 Count the new message keys and report the real figure against the roughly **26** estimated in research D11. Report rather than meet the estimate; 118 keys was the figure before.
+- [X] T085 Measure **both** budgets after the change and report the figures against 650 KB for the application's own code and 780 KB for a step page, whose worst was 744 KB. **Say plainly if the interface ate the 36 KB of headroom**, rather than reporting only that the gate passed.
+- [X] T086 Measure both gate durations and the page count, and report against 23,455 ms, 14,540 ms and 401 pages.
+- [X] T087 Re-measure the stored course and report it against **34.0 MB**, since two pages and a stylesheet were added.
+- [X] T088 Add an "Interface and momentum" section to `CLAUDE.md` in the style of the existing ones, recording what is easy to get wrong.
+- [X] T089 Record every deviation in `plan.md` and close the nineteen-row honest table.
+- [X] T090 Add this specification's by-hand work to `docs/PENDING-REVIEW.md`, **alongside spec 013's twelve, which are still open** and must not be disturbed.
+- [X] T091 Commit phase 7 as one commit.
 
 ---
 

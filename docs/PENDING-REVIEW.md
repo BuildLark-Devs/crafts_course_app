@@ -104,3 +104,24 @@ The largest by-hand review this project has had, because the whole specification
 | **T117** | Decision | Fill a **real phone** with aeroplane mode on — not the browser's offline toggle, which spec 012 recorded is not the same thing — and decide whether **34.0 MB** unbounded leaves a learner worse off than a ceiling would. **If the answer is yes, FR-018a was wrong and is reversed, not defended.** |
 | **T118** | By hand | At 375 px in both languages, tab through a new lesson page, a new step page and a new checkpoint page: every control reachable, every focus indicator visible, every touch target 44 by 44 px. **jsdom does no layout**, so no gate measures any of this. |
 | **T119** | Bookkeeping | Record both gate durations and answer whether `check:built` has become slow enough that somebody will stop running it. Measured here: **23.5 s** and **14.5 s**, from 19.8 s and 7.5 s, over 401 pages instead of 133. |
+
+## Spec 014 · Interface and momentum
+
+Spec 013's T110 to T119 above are still open and are **not** disturbed by these. Phase 8 of spec
+014 is by hand, and most of this specification is in the one position no gate can reach: whether
+an interface is worth opening.
+
+| Task | Kind | What |
+| --- | --- | --- |
+| **T092** | Judgement | Open all **nine routes in both languages** and answer: is this something somebody wants to open? Row 1 of the honest table, and no gate can answer it. |
+| **T093** | Judgement | Clear all progress and open every screen carrying a figure. Does each empty state read as **a beginning or as a reproach**? One that reads as a reproach is **rewritten before the pull request**, not noted for later. |
+| **T094** | By hand | Throttle to **Slow 3G** and reload. No figure may appear and then change. |
+| **T095** | By hand | Work a lesson on a phone with something on your fingers. **Measure a navigation target and the next control with a ruler**: 44 × 44 px. jsdom does no layout. |
+| **T096** | Judgement | Finish a unit. Does the permanent finished state read as **earned or as patronising** — on the first visit and on the tenth? |
+| **T097** | Judgement | Read every new sentence in both languages. *Nothing here ever goes down* and *No grade. Nobody keeps your mistakes* are **promises**; no gate can see a mistranslation. |
+| **T098** | By hand | Add a photograph on the workshop page, confirm the count rises and that clearing progress still clears it. Then open a bookmark of `/{locale}/project`. |
+| **T099** | By hand | Fill a **real phone** and turn on **aeroplane mode** — not the browser's offline toggle. |
+| **T100** | Decision | Open it at **1,600 px** in both languages and decide whether a bottom-fixed navigation holds up, or whether a wide window needs its own answer. **Say so rather than letting it ship unexamined.** |
+| **T101** | Judgement | Confirm there is **no control** for *create your own designs*, and judge whether reserving the place reads as a plan or as a gap. |
+| **T102** | By hand | Tab through a course page, a lesson page and a workshop page. Skip link first, focus visible everywhere. |
+| **T103** | Decision | **638 KB of 650 KB, and 759 KB of 780 on the worst step.** The interface spent about 15 KB of the step page's 36 KB of headroom. Decide whether the next specification that wants a component has to argue for it, or whether the budgets move. |

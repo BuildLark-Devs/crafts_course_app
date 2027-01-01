@@ -87,23 +87,85 @@ describe('the navigation reaches everywhere except a step', () => {
     expect(lacking, 'lesson or checkpoint pages with no navigation').toEqual([]);
   });
 
+  it('never precedes the skip link, which must still be the first thing Tab reaches', () => {
+    // NOTHING ESTABLISHED THIS BEFORE SPEC 014. tests/built/accessibility.test.ts pairs the skip
+    // link with its target -- spec 012 recorded that a link pointing at nothing focuses nothing --
+    // but it says nothing about ORDER, and order is the whole of what a skip link is for. A
+    // navigation reaching the tab order first would make the first key a learner presses land on
+    // four destinations instead of the content, which is worse than having no skip link.
+    const wrong: string[] = [];
+    for (const path of pages()) {
+      const html = readFileSync(join(OUT, path), 'utf8');
+      const skip = html.indexOf('href="#main-content"');
+      const nav = Math.min(
+        ...labels()
+          .map((label) => html.indexOf(`aria-label="${label}"`))
+          .filter((at) => at >= 0),
+      );
+      if (Number.isFinite(nav) && skip >= 0 && nav < skip) {
+        wrong.push(path);
+      }
+    }
+    expect(wrong, 'pages where Tab reaches the navigation before the skip link').toEqual(
+      [],
+    );
+  });
+
+  it('offers FOUR destinations and not a fifth, so FR-013b ships nothing at all', () => {
+    // **FR-013b reserves a place for "create your own designs" and ships NO MARKUP WHATSOEVER.**
+    // Not a label, not a greyed tab, not a disabled control: a disabled control is still a control
+    // a learner can see and be disappointed by, and a destination that leads nowhere is the defect
+    // this whole contract is about. Nothing established this before it was written -- the honest
+    // reading of FR-013b is that there is nothing to look for, so the only thing a check CAN count
+    // is how many destinations are really there.
+    const wrong: string[] = [];
+    for (const path of pages()) {
+      if (!carriesNavigation(path)) continue;
+      const html = readFileSync(join(OUT, path), 'utf8');
+      const at = labels()
+        .map((label) => html.indexOf(`aria-label="${label}"`))
+        .find((found) => found >= 0);
+      if (at === undefined) continue;
+      const bar = html.slice(at, html.indexOf('</nav>', at));
+      const count = [...bar.matchAll(/<a[^>]+href="/g)].length;
+      if (count !== 4) {
+        wrong.push(`${path} offers ${count}`);
+      }
+    }
+    expect(
+      wrong,
+      'pages whose navigation does not offer exactly four destinations',
+    ).toEqual([]);
+  });
+
   it('never points at an address that was not built', () => {
+    // It reads the hrefs OUT OF THE NAVIGATION'S OWN MARKUP rather than checking a list written
+    // here. A list written here would be a second copy of the four destinations, and a second copy
+    // agrees with the first until somebody changes one of them -- which is precisely the day this
+    // assertion is needed. A destination leading nowhere is the defect FR-013b exists to prevent
+    // for a section that does not exist yet, and it is no better for one that does.
     const built = new Set(pages());
     const dead: string[] = [];
-    for (const locale of LOCALE_CODES) {
-      for (const target of [
-        `${locale}.html`,
-        `${locale}/designs.html`,
-        `${locale}/workshop.html`,
-        `${locale}/project.html`,
-      ]) {
-        if (!built.has(target)) {
-          dead.push(target);
+    for (const path of pages()) {
+      const html = readFileSync(join(OUT, path), 'utf8');
+      if (!carriesNavigation(path)) continue;
+      // Scoped to the navigation's OWN element, not from the page's first aria-label. The first
+      // version sliced from there and swept up spec 008's template download anchors on three
+      // lesson pages, reporting ten .svg files as dead destinations. A whole page is the wrong
+      // unit for a question about one component.
+      const at = labels()
+        .map((label) => html.indexOf(`aria-label="${label}"`))
+        .find((found) => found >= 0);
+      if (at === undefined) continue;
+      const bar = html.slice(at, html.indexOf('</nav>', at));
+      for (const [, href] of bar.matchAll(/<a[^>]+href="(\/[^"#]*)"/g)) {
+        if (href === undefined) continue;
+        const target = href === '/' ? 'index.html' : `${href.slice(1)}.html`;
+        if (!built.has(target) && !built.has(`${href.slice(1)}/index.html`)) {
+          dead.push(`${path} -> ${href}`);
         }
       }
     }
-    expect(dead, 'destinations the navigation offers and the build never made').toEqual(
-      [],
-    );
+    expect(dead, 'destinations offered and never built').toEqual([]);
   });
 });

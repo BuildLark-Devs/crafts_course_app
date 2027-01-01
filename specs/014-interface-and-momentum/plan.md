@@ -144,6 +144,11 @@ automated checking is weakest.
 | 18 | The resume card opens the right step | That it uses the last visited value | Leave mid-lesson, come back, check it is the same step |
 | 19 | A wide window is not absurd | Nothing | Open it at 1,600 px |
 
+| 20 | **Nothing established that the skip link precedes the navigation.** `accessibility.test.ts` pairs the link with its target — spec 012 recorded that a link pointing at nothing focuses nothing — but says nothing about ORDER, which is the whole of what a skip link is for. Found by refusal 3 having no assertion to fail. An assertion now exists; before this specification, nothing did. |
+| 21 | **Nothing refused a second direct reader of `localStorage`, or a storage key nobody declared.** Spec 012's note says `globalThis.localStorage` appears in exactly one file in `src/`; that was true the way an unguarded invariant is true. Refusal 11 introduced an undeclared key AND a second reader and **the entire gate stayed green — 1,689 tests**. `tests/unit/storage-single-reader.test.ts` now refuses both, naming the file and naming the key. |
+| 22 | **Nothing could see a fifth navigation destination**, because the honest reading of FR-013b is that there is nothing to look for. The only checkable property is how many destinations are really there, so the assertion counts four. A label that says something other than what it links to is still invisible to every gate. |
+| 23 | **Whether 638 KB of 650 is comfortable is a judgement, not a measurement.** The gate passes. The interface spent roughly 15 KB of the step page's 36 KB of headroom and left the application's own code 12 KB below its ceiling. Whether that is fine or whether the budget was always going to be reached is quickstart §9 and the maintainer's call. |
+
 ## Deviations
 
 | # | The spec says | What this plan does | Why |
@@ -151,7 +156,32 @@ automated checking is weakest.
 | 1 | FR-004 requires the navigation on "every localised page" | Every localised page **except the 304 step pages**, per FR-008 | The two requirements are in tension in the spec's own text. FR-008 is the later and more specific, and it was settled by clarification; FR-004's wording is corrected in the spec by this plan rather than quietly reinterpreted |
 | 2 | Nothing under `src/content` changes | `src/content/messages/{en,es}.ts` gain about 26 keys | The exclusion means lessons, decorations and craft vocabulary. D11 records this so the exclusion is not read too literally |
 
-## Complexity Tracking
+### Found while implementing
+
+3. **`StepProgress` reads no record, where the plan had it marking the completed steps.** That
+   needs a client component on the thinnest-budget page in the course, landing on 304 of the 403
+   pages, to re-say what the position already says — and FR-008 keeps the navigation off exactly
+   those pages to protect that headroom, so spending it here would undo the saving inside one
+   specification. It is also the only version with no moment at which it is wrong.
+
+4. **The plan predicted three tests would legitimately change. One of the three did; the other two
+   did not; and two it did not predict did.**
+
+   | Test | Predicted | Actual |
+   | --- | --- | --- |
+   | `player-surface` | changes | **changed**, 19 components to 24 |
+   | `accessibility` | changes, 401 → 403 | **UNCHANGED, empty diff.** It walks `out/` rather than asserting a count, so it examined the two new pages and stayed green with no edit |
+   | `offline` | may need the new route | **UNCHANGED, empty diff.** It enumerates nothing route-shaped, so it needed nothing. Reported rather than assumed |
+   | `final-project` | not predicted | **changed.** It asserted spec 011's no-script guarantees at the project address, and the gallery moved |
+   | `checkpoint-questions` | not predicted | **changed.** `toHaveLength(11)` over the checkpoint keys, which a twelfth key turned red |
+
+5. **The message-key count was 109, not the 118 the specification stated**, and this specification
+   added **28**, where research D11 estimated about 26. 137 now. The 118 counted something else.
+
+6. **Two components were named in the plan and two guarantees it relied on were held by nothing.**
+   See rows 20 and 21 below.
+
+## Complexity Tracking## Complexity Tracking
 
 | # | The complexity | Why it is accepted |
 | --- | --- | --- |

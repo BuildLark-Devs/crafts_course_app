@@ -647,3 +647,90 @@ lessons to **19**, one unit to **six**, 77 pictures to **259**. The facts that a
   HTML and route payloads across 401 pages. Spec 012's own figure is left where it was measured
   rather than rewritten, with a pointer to the new one, because falsifying a record is not a
   correction.
+
+## Interface and momentum
+
+Added by spec 014. The facts that are easy to get wrong:
+
+- **The navigation is rendered by each page that carries it and NEVER by a layout, and that is
+  forced rather than preferred.** Next.js layouts nest and cannot be removed by a child, so a
+  navigation in the localised layout reaches every page beneath it — including the 304 step pages
+  FR-008 excludes, which is 304 of the 403 this course builds. Research D1 settles it; T001 verified
+  it by reading the layout, and refusal 3 proved it by putting the component there and watching two
+  separate assertions fail at once.
+- **`/{locale}/workshop` shipped in the SAME PHASE as the navigation, not with its contents.** A
+  navigation whose four destinations include one that is not built is a control that leads nowhere —
+  which is what FR-013b forbids for a section that does not exist yet, and is no better for one that
+  does. Phase 2 shipped the page; phase 3 filled it.
+- **Every momentum figure has two halves and the split is in the TYPES.** The catalogue's half is
+  resolved in `src/app` into plain values; the learner's half is read after mount. Spec 009 put a
+  derivation needing both into `src/app`, which runs before any learner exists, and shipped a flag
+  that was false for everyone forever; 010 and 011 each recorded the same lesson. **This is the
+  fourth time.**
+- **A figure not yet known renders as NOTHING, and absent is not the same as empty.** Refusal 8
+  renders a counter at build time and refusal 9 renders the container with nothing in it, and they
+  fail on **different assertions**. Only one of the two is the requirement; an empty element is a
+  shape that visibly jumps when the device answers.
+- **`StepProgress` reads no record, which is a deviation from the plan.** Marking the completed
+  steps needs a client component on the thinnest-budget page in the course. FR-008 keeps the
+  navigation off exactly those pages to protect about 36 KB of headroom, so spending it to re-say
+  what the position already says would undo the saving inside one specification. Position and total
+  are content facts, so the bar is honest in the pre-rendered bytes and never changes after mount.
+  It is `aria-hidden` because `StepNavigation` already says "Step 4 of 8" in words.
+- **A finished unit is a permanent quiet state, and that is what makes FR-016 survivable.** A
+  celebration that goes away has to remember being seen, and remembering is stored state the same
+  document forbids. Nothing here is transient, so there is no key, no reader, no writer, no line in
+  `clearAllProgress` and no test. It is also the only option where the interface never says anything
+  it could not still mean on the hundredth visit.
+- **TWO GUARANTEES THIS PROJECT BELIEVED IT HAD WERE HELD BY NOTHING, and a refusal that did not
+  fail is how both were found.** Refusal 11 made the finished state dismissible by reading
+  `crafts-course.milestone.seen` straight from `globalThis.localStorage`, and **the entire gate
+  stayed green — 1,689 tests**. Nothing refused a second direct reader of `localStorage`, though
+  spec 012's note states as a fact that there is exactly one; and nothing refused a storage key that
+  `STORAGE_KEYS` never declared. `tests/unit/storage-single-reader.test.ts` now refuses both and
+  fails naming **the file** and naming **the key**. Separately, nothing established that the skip
+  link precedes the navigation: `accessibility.test.ts` pairs the link with its target and says
+  nothing about order, which is the whole of what a skip link is for.
+- **A refusal that passes is a finding about the check, and a refusal that passes for the wrong
+  reason is a finding about the refusal.** The first attempt at refusal 7 computed `Date.now()` into
+  an unused variable and `progress-store` stayed green — correctly, because it scans the STORED
+  BYTES and a clock that is not stored is not a clock. The break was wrong, not the test.
+- **The streak assertion MOVES THE CLOCK**, because calling twice in the same millisecond cannot
+  tell a clock-reading figure from an honest one. `tests/unit/momentum-figures.test.ts` asks for the
+  same answer a year later with the record untouched. Principle VI forbids manufactured urgency in
+  those words, and a streak is the first thing anybody will propose adding later.
+- **The arithmetic is a pure exported function with a lower-case name, on purpose.**
+  `momentumFigures` takes a record and returns an answer, because *no figure ever falls* is a
+  statement about two records and cannot be observed in a component. Lower-case because
+  `player-surface` lists every export beginning with a capital, and spec 011 recorded that widening
+  that filter would weaken the one check that makes adding a component visible.
+- **FR-013b ships no markup whatsoever, so the only checkable property is how many destinations are
+  really there.** The assertion counts four. A fifth — even disabled, even greyed — fails it, and
+  also fails the dead-destination assertion, which reads the hrefs out of the navigation's own
+  markup rather than from a list written in the test. A list in the test would be a second copy of
+  the four, and a second copy agrees with the first until somebody changes one.
+- **The dead-destination assertion's first version swept up spec 008's template downloads.** It
+  sliced from the page's first `aria-label`, which on three lesson pages is not the navigation, and
+  reported ten `.svg` files as dead destinations. A whole page is the wrong unit for a question
+  about one component.
+- **The plan predicted three tests would change; one did.** `accessibility` and `offline` both have
+  EMPTY diffs — the first walks `out/` rather than asserting a count, so it examined the two new
+  pages with no edit, and the second enumerates nothing route-shaped. Two it did not predict did
+  change: `final-project`, whose gallery assertions moved page, and `checkpoint-questions`, whose
+  `toHaveLength(11)` a twelfth key turned red. That literal is a floor now, for the reason spec 013
+  recorded six times: a raise cannot be told apart from one that hides a key going missing.
+- **The interface ate part of the headroom and the numbers are worth knowing before the next
+  component.** Code **638 KB of 650**; heaviest step **759 KB of 780**, where 744 and about 36 KB of
+  headroom was the figure before. Both gates pass. The stored course is **35.5 MB**, from 34.0.
+- **109 message keys, not the 118 the specification stated**, and this added 28 against an estimate
+  of about 26. 137 now. The count in the spec was of something else.
+- **The two counts on the resume card pluralise with the i18n layer's own functions.** The figure is
+  known only in the browser, so the whole sentence cannot be resolved in `src/app`; the two forms
+  and the locale cross instead, exactly as `ProgressSummary` does. The first draft put a number
+  beside a word with a space between them, which breaks the moment a language puts the number
+  somewhere else.
+- **`global.css` said a reduced-motion block would honour a preference "the unverifiable claim
+  principle V forbids".** V is secrets; VI is Honest and Safe Instruction, where "Claims MUST be
+  truthful" lives. Corrected by spec 014, which made the same slip in its own brief and caught it
+  before the specification was written. This is the second time this file has been corrected against
+  the constitution rather than extended.

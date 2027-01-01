@@ -59,15 +59,40 @@ export interface MomentumPanelProps {
   readonly labels: MomentumLabels;
 }
 
-interface Figures {
+export interface Figures {
   readonly stepsTaken: number;
   readonly lessonsFinished: number;
   readonly pieces: readonly MomentumPiece[];
   readonly photographs: number;
 }
 
-function figuresFrom(lessons: readonly MomentumLesson[]): Figures {
-  const record = readRecord();
+/**
+ * The arithmetic, with nothing read and nothing stored.
+ *
+ * **Pure, and exported, because the one property that matters about these figures cannot be
+ * observed in a component.** FR-009 says no figure may ever fall: doing nothing cannot lose a
+ * learner anything, and doing something cannot either. That is a statement about two records and
+ * two answers, so it needs a function that takes a record and returns an answer.
+ *
+ * It is lower-case on purpose. `tests/unit/player-surface.test.ts` lists every export beginning
+ * with a capital, because that is what a component name looks like; spec 011 recorded that three
+ * SCREAMING_SNAKE constants entered that list as though they rendered something, and that widening
+ * the filter would weaken the one check that makes adding a component visible.
+ */
+export function momentumFigures(
+  lessons: readonly MomentumLesson[],
+  record:
+    | {
+        readonly lessons: Readonly<
+          Record<
+            string,
+            { readonly completed: readonly number[]; readonly finished: boolean }
+          >
+        >;
+      }
+    | undefined,
+  photographs: number,
+): Figures {
   const lessonsById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
   let stepsTaken = 0;
   let lessonsFinished = 0;
@@ -92,8 +117,12 @@ function figuresFrom(lessons: readonly MomentumLesson[]): Figures {
     pieces: lessons.flatMap((lesson) =>
       lesson.produces.filter((piece) => pieces.has(piece.id)),
     ),
-    photographs: readGallery().length,
+    photographs,
   };
+}
+
+function figuresFrom(lessons: readonly MomentumLesson[]): Figures {
+  return momentumFigures(lessons, readRecord(), readGallery().length);
 }
 
 export function MomentumPanel({
