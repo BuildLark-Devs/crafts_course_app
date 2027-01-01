@@ -64,6 +64,19 @@ module.exports = {
       to: { path: '^src/(content|app)' },
     },
     {
+      name: 'R9-access-imports-core-only',
+      comment:
+        'spec 017. The gate is a layer of its own and may import src/core only. Constitution ' +
+        'v2.0.0 permits the server to decide whether a learner is entitled to a page and says ' +
+        'that decision "MUST be the only thing the server contributes". A gate that could reach ' +
+        'src/content or src/ui would be a gate with an opinion about what it is admitting people ' +
+        'to, which is how a door becomes a rendering server. Same shape as R8, for the same ' +
+        'reason: the first draft of tools/imagery imported src/content and no rule caught it.',
+      severity: 'error',
+      from: { path: '^src/access' },
+      to: { path: '^src/(engine|ui|content|app)' },
+    },
+    {
       name: 'R8-tools-import-core-only',
       comment:
         'research D1. The authoring tool may share types with the application and nothing else: it ' +

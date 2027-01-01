@@ -30,6 +30,13 @@ One new key is added on the device, and it is not progress:
 
 ## 2 · Entitlement
 
+> **Corrected in phase 3, and the original is left as it was written.** Two things below turned
+> out to be wrong when they were built, and both are recorded as deviations 12 and 13 in
+> [plan.md](./plan.md): **removal cannot keep this document**, because it is *named by the*
+> *address* and a blanked document named for a person still names them — the proof moves to a
+> record named by the payment instead. And §3 needs **a second field**, because a displaced
+> session stops matching the only field that identified it.
+
 One document per email address that has bought the course.
 
 | Field | Required | Holds | Why so little |
@@ -50,6 +57,12 @@ with nobody attached. **It is also the one thing kept after somebody asked to be
 which is why FR-045e makes the landing page say so before payment.
 
 ## 3 · The session, which is a comparison and not a registry
+
+> **Corrected in phase 3.** The table below has five rows and **four of them are**
+> **distinguishable by a server**. "Signed out here" is a browser with no cookie, and so is a
+> browser that never had one: the thing that would tell them apart is the thing that was
+> deleted. A fifth refusal would have been a branch nothing could produce. The device may still
+> remember and go to the sign-in page — that is the device knowing, not the server. Deviation 12.
 
 **There is no session collection.** A session is one field on the entitlement and one value in
 the browser, and a request is admitted when they match.
