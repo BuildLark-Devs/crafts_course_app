@@ -129,7 +129,7 @@ export default async function LocalisedHomePage({
 
         The unit is shown but is not part of the address: see src/app/addresses.ts.
       */}
-        <ul className={'unit-cards'}>
+        <ul className="card-list">
           {course.units.map((unit) => {
             const lessons = unit.lessons.map((lesson) => ({
               id: lesson.id,

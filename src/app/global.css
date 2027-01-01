@@ -331,3 +331,19 @@ html {
   padding-bottom: 0.25rem;
   -webkit-overflow-scrolling: touch;
 }
+
+/*
+ * A list whose items are cards. Spec 016.
+ *
+ * FOUND BY LOOKING AT THE DEPLOYED PAGE, not by a gate. The unit cards and the lesson rows shipped
+ * with their list bullets still showing and with no space between them -- every check was green,
+ * because no gate in this repository renders a layout. It is the first thing quickstart scenario 1
+ * would have caught, and the reason that scenario exists.
+ */
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.625rem;
+}

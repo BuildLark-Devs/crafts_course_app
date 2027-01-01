@@ -99,7 +99,7 @@ export default async function UnitPage({
           has begun simply reads an invitation they have already taken.
         */}
         <p>{messages.t('courseUnit.notBegunYet')}</p>
-        <ul>
+        <ul className="card-list">
           {unit.lessons.map((lesson) => (
             <li className="surface-card" key={lesson.id}>
               <a href={lesson.address}>{lesson.title}</a>
