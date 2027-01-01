@@ -10,8 +10,8 @@ import {
   MANIFEST_ICONS,
   manifestId,
   SCOPE,
-  startUrl,
   SURFACE_COLOUR,
+  startUrl,
 } from '../../../manifest-values';
 
 /**

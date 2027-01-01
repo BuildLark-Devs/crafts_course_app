@@ -57,6 +57,7 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // Spec 007. One summary used three times — per lesson, per unit, and for the course — because
       // those differ only in their numbers and their noun, and three components would be three
       // places for the same question to be answered slightly differently.
+      'ProgressMeter',
       'ProgressSummary',
       // Spec 011. What the project draws on, and which of it the learner has behind them. It earns
       // its place for the same reason the made mark did in spec 009: the mark must be read in the

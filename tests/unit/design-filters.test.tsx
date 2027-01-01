@@ -155,14 +155,29 @@ describe('a combination nothing answers', () => {
     ).toEqual([]);
   });
 
+  /*
+    CHANGED BY SPEC 016, AND THE REQUIREMENT IS WHY. These two drove the filters with
+    `fireEvent.change` on a labelled <select>; FR-024 replaced the dropdowns with chips, so
+    there is no select to change. What is asserted -- that a pair nothing answers says so, and
+    that the narrowing can be undone -- is unchanged, which is the point: the control changed
+    shape and the guarantee did not. Recorded in plan.md's deviations table as the FOURTH
+    existing test this specification changed, where the plan predicted one.
+
+    A chip is pressed BY ITS LABEL, the learner's own word, rather than by the identifier the
+    filter compares. That is a small gain: if a label and its identifier ever stopped lining
+    up, this would fail, and the old form could not have noticed.
+  */
+  const choose = (craftId: string, difficultyId: string): void => {
+    const craftLabel = LABELS.crafts.find((option) => option.id === craftId)?.label ?? '';
+    const difficultyLabel =
+      LABELS.difficulties.find((option) => option.id === difficultyId)?.label ?? '';
+    fireEvent.click(screen.getByRole('button', { name: craftLabel }));
+    fireEvent.click(screen.getByRole('button', { name: difficultyLabel }));
+  };
+
   it('says plainly that nothing matches, naming both choices', () => {
     renderLibrary(SHOWN);
-    fireEvent.change(screen.getByLabelText(messages.t('designs.filterCraft')), {
-      target: { value: CRAFT },
-    });
-    fireEvent.change(screen.getByLabelText(messages.t('designs.filterDifficulty')), {
-      target: { value: DIFFICULTY },
-    });
+    choose(CRAFT, DIFFICULTY);
 
     const craftLabel = LABELS.crafts.find((option) => option.id === CRAFT)?.label ?? '';
     const difficultyLabel =
@@ -176,12 +191,7 @@ describe('a combination nothing answers', () => {
 
   it('clears back to everything the surface shows', () => {
     renderLibrary(SHOWN);
-    fireEvent.change(screen.getByLabelText(messages.t('designs.filterCraft')), {
-      target: { value: CRAFT },
-    });
-    fireEvent.change(screen.getByLabelText(messages.t('designs.filterDifficulty')), {
-      target: { value: DIFFICULTY },
-    });
+    choose(CRAFT, DIFFICULTY);
     fireEvent.click(screen.getByText(messages.t('designs.clearFilters')));
     // Narrowing a learner cannot undo is the trap FR-015 exists to avoid.
     for (const card of SHOWN)

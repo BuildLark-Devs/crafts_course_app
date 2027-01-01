@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import { catalogueFor } from '../../content/messages/index';
 import { createMessages, DEFAULT_LOCALE, localeOf } from '../../core/index';
-import { APPLE_TOUCH_ICON } from '../manifest-values';
 import { ServiceWorkerRegistration, SkipLink } from '../../ui/index';
+import { APPLE_TOUCH_ICON } from '../manifest-values';
 
 /**
  * The root layout for the one address that states no locale.

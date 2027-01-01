@@ -100,3 +100,20 @@ export function occasionAddress(locale: LocaleCode, occasionId: string): string 
 export function manifestAddress(locale: LocaleCode): string {
   return `/${locale}/manifest.webmanifest`;
 }
+
+/**
+ * One unit of the course. Spec 016, FR-014a.
+ *
+ * **This does not reverse spec 004, and the clarification question that proposed it said it did.**
+ * Spec 004 removed the unit segment from a LESSON's address, because a lesson identifier is unique
+ * within its kind and a unit above it would break every bookmark the day a lesson moves between
+ * units. `lessonAddress` above is untouched and no lesson address changes.
+ *
+ * What this adds is a page ABOUT a unit, whose segment names the unit because the unit is the
+ * page's subject -- the same shape spec 009 established for `designs/occasion/{id}` and recorded
+ * in the same words: a segment naming a thing that can change was removed, and a segment naming
+ * the identifier's kind was kept.
+ */
+export function unitAddress(locale: LocaleCode, unitId: string): string {
+  return `/${locale}/unit/${unitId}`;
+}

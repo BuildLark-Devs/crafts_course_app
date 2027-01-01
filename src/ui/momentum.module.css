@@ -57,3 +57,11 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-small);
 }
+
+/* Spec 016, FR-030: the numeral is the thing a learner reads, so it carries the weight. */
+.count {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--ink);
+}

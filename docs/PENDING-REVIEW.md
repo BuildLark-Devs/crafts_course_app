@@ -153,3 +153,37 @@ of these is a person with a phone.
 step **759 KB of 780**, **403** pages. The four icons are 54 KB in total and the two manifests
 1,379 bytes, none of it JavaScript and none of it inside a page. The stored course is **31.1 MB**
 — see the correction on T117 above.
+
+## Spec 016 · Interface surfaces
+
+**Fourteen, and they are most of the specification.** Twenty-six rows of `plan.md`'s honest table
+have a person as their only verifier, because jsdom does no layout, no painting and no canvas: a
+specification about appearance is almost entirely unverifiable by any gate in this repository.
+Open `specs/014-interface-and-momentum/mockups/*.jpg` beside the live course **at 375 px**.
+
+| Task | Kind | What to do |
+| --- | --- | --- |
+| **T095** | Judgement | **The central one.** The five approved pictures open beside `/es`, a step, `/es/workshop`, `/es/designs` and a checkpoint. Judge each, and say of every difference whether it is deliberate — the absent *all* chip is the one known departure — or a defect. |
+| **T096** | **Decision** | **THE SAFETY ONE.** `/es/lesson/bows-and-bands/step/1`, which declares a blade. **Could anybody take the tinted tip for the tinted warning?** Spec 004 made the tip plain on purpose so this could not happen, and spec 016 reversed it. Three signals separate them and only the first is colour. **If the answer is not a clear no, it comes back to you and a muddle is not shipped.** |
+| **T097** | By hand | A ruler on a filter chip, an occasion chip and a hub destination at 375 px. **44 × 44 px.** No gate measures a rendered box, and chips are the smallest controls this project has shipped. |
+| **T098** | By hand | Scroll both chip rows sideways on a real phone. **Can a learner tell there is more?** The defect most likely to ship unnoticed, because it looks correct on every desktop. |
+| **T099** | By hand | All nine areas at **320 px**. Every mockup was drawn at 375, and the two-column grid is new. |
+| **T100** | By hand | The ring with a fresh profile, then with progress. **Does the page jump when the device answers?** Does the drawn arc look like the figure beside it? Does a screen reader say it once? |
+| **T101** | **Decision** | **Two steps to a lesson.** This is where you see the result of the one answer you gave against the recommendation. Reach `rolled-rose` from `/es`; then open a unit you have not begun. **Is a unit page better than one long page?** Nobody here can establish it. |
+| **T102** | Judgement | The four hub icons on a phone. **Do they read as four different things?** Does a house say *my workshop*? If not, the decision comes back to you. |
+| **T103** | Judgement | Every new string in both languages. Do the halves mean the same thing? Does a pluralised count read naturally? |
+| **T104** | By hand | A keyboard alone through a step, the designs page and a unit page. Is the focus ring always visible? Does the skip link still come first? |
+| **T105** | By hand | **Aeroplane mode on a real phone**, not the browser's offline toggle. Does the course still look right? |
+| **T106** | By hand | Installed, from the home screen, with no browser chrome. **The unit page's back link is the thing to check** — that is the whole reason FR-014b is a requirement. |
+| **T107** | By hand | All nine areas **in English**, including the four with no mockup. **The gap table was compiled at one width, in one language, on one day**, so a sixth difference nobody noticed is not in it and nothing would report it. |
+| **T108** | Judgement | Is it clearer than before? **Nobody here can answer this** — no learners, no analytics, no telemetry. **Record it as an impression and never as a finding.** |
+
+**The numbers, so a later decision has them.** Code **640 KB of 650**, from 638; heaviest step
+**763 KB of 780**, from 759; **415** pages, from 403; 145 message keys, from 141; 25 components,
+from 24; the stored course **32.12 MB** of bytes, from 31.13.
+
+**One of these numbers needs a decision rather than a reading.** Refusal 10 put a client component
+on the step page and it cost **1 KB**: both budgets still passed. So FR-023's protection of the
+step page is **a policy this specification kept, not something the gates enforce**, and spec 012's
+question — must the next component argue for itself, or do the budgets move? — is still open with
+9 KB of code headroom and 17 KB on the step.

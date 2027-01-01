@@ -59,7 +59,7 @@ export function StepAdvance({
   if (nextHref !== undefined) {
     return (
       <a
-        className={styles.control}
+        className={`${styles.control} ${styles.forward}`}
         href={nextHref}
         onClick={() => completeStep(lessonId, position)}
       >
@@ -81,7 +81,7 @@ export function StepAdvance({
 
   return (
     <button
-      className={styles.control}
+      className={`${styles.control} ${styles.forward}`}
       onClick={() => {
         finishLesson(lessonId, position);
         setFinished(true);

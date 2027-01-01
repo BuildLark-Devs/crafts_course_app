@@ -107,3 +107,85 @@ describe('a learner with no scripts gets the whole library and no dead control',
     expect((visible.match(/<img/g) ?? []).length).toBe(catalogue.decorations.length);
   });
 });
+
+/**
+ * The six occasion pages are still reachable. Spec 016, FR-026.
+ *
+ * **ADDED BECAUSE A REFUSAL DID NOT FAIL.** Contract C2's refusal 5 turned an occasion link into
+ * a `<button>` -- which builds the six occasion pages and then links to none of them -- and the
+ * entire gate stayed green at 455 tests. Nothing in this repository refused it.
+ *
+ * That is the fourth time a guarantee this project believed it had was held by nothing: spec 014
+ * found two in one refusal (a second direct reader of `localStorage`, and a storage key
+ * `STORAGE_KEYS` never declared), and spec 015 found that nothing refused push.
+ *
+ * Why nothing caught it is worth knowing rather than guessing. `site-navigation.test.ts` has a
+ * dead-destination assertion, but spec 014 deliberately narrowed it to the navigation's own
+ * markup after its first version swept up spec 008's template downloads -- a whole page being the
+ * wrong unit for a question about one component. So it never looked here. And the assertions
+ * above this one ask what must be ABSENT from the markup, never what must be present.
+ *
+ * Shaped as *every occasion that has a page is linked*, not as a count: a literal six would have
+ * to be raised the day a seventh occasion gets designs, and spec 013 recorded six times that such
+ * a raise cannot be told apart from one that hides a link gone missing.
+ */
+describe('the designs page leads to every occasion that has a page', () => {
+  it.each(LOCALE_CODES)('%s links each occasion page as a real link', (locale) => {
+    const markup = designsPage(locale);
+    const built = catalogue.occasions
+      .map((occasion) => occasion.id)
+      .filter((id) => existsSync(join(OUT, locale, 'designs', 'occasion', `${id}.html`)));
+
+    expect(
+      built.length,
+      'occasion pages the build emitted for this locale',
+    ).toBeGreaterThan(0);
+
+    const unlinked = built.filter(
+      (id) => !markup.includes(`href="/${locale}/designs/occasion/${id}"`),
+    );
+    expect(unlinked, 'occasion pages that were built and that nothing links to').toEqual(
+      [],
+    );
+  });
+});
+
+/**
+ * Every chip beside the occasions leads somewhere. Spec 016, FR-026a and FR-045.
+ *
+ * **ADDED BECAUSE A REFUSAL DID NOT FAIL, AND THIS IS THE SECOND ONE IN THIS SPECIFICATION.**
+ * Contract C2's refusal 4 put an *all* chip in the occasion row -- a control that ships in the
+ * markup and leads nowhere, which the approved mockup draws and which FR-026a refuses -- and the
+ * gate stayed green at 457 tests.
+ *
+ * Nothing looked. `site-navigation.test.ts` has a dead-destination assertion, but spec 014
+ * narrowed it to the navigation's own markup after its first version swept up spec 008's template
+ * downloads. The assertion above asks that every built occasion page IS linked; it cannot see a
+ * chip that is not a link at all.
+ *
+ * Only the occasion row reaches the built markup, because the craft and difficulty chips render
+ * after mount, so matching `chip-row` in the built bytes matches exactly the row this is about.
+ * If that ever stops being true, the first expectation fails rather than this passing vacuously.
+ */
+describe('no chip beside the occasions leads nowhere', () => {
+  it.each(LOCALE_CODES)('%s ships only real links in its chip row', (locale) => {
+    const markup = designsPage(locale);
+    const rows = [
+      ...markup.matchAll(/<ul[^>]*class="[^"]*chip-row[^"]*"[\s\S]*?<\/ul>/g),
+    ].map((match) => match[0]);
+    expect(
+      rows,
+      'chip rows in the built markup: only the occasions ship one',
+    ).toHaveLength(1);
+
+    const row = rows[0] ?? '';
+    const chips = [...row.matchAll(/<(a|button|span)\b[^>]*class="[^"]*\bchip\b/g)].map(
+      (match) => match[1],
+    );
+    expect(chips.length, 'chips in the occasion row').toBeGreaterThan(0);
+    expect(
+      chips.filter((tag) => tag !== 'a'),
+      'chips in the occasion row that are not links, so they lead nowhere',
+    ).toEqual([]);
+  });
+});

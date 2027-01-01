@@ -16,7 +16,16 @@ export const MESSAGE_KEYS = [
   'step.produces',
   'step.producesHeading',
   'lesson.open',
-  'course.lessonsHeading',
+  // Spec 016: was 'course.lessonsHeading' until the course page stopped listing lessons and
+  // started listing units. Renamed rather than left, because a key named for what it no longer
+  // holds is the quietly-wrong name this project has recorded six times as the way defects start.
+  'course.unitsHeading',
+  // A unit OF THE COURSE. The 'unit.' prefix was already taken by grams, millilitres and
+  // centimetres when this arrived, so these read 'courseUnit.' -- found by looking, not assumed.
+  'courseUnit.lessonsHeading',
+  'courseUnit.backToCourse',
+  'courseUnit.open',
+  'courseUnit.notBegunYet',
   'storage.cannotSave',
   'progress.notStarted',
   'progress.clearLesson',

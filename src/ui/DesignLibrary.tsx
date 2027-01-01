@@ -148,31 +148,57 @@ export function DesignLibrary({
     <div>
       {ready ? (
         <div className={styles.filters}>
-          <label className={styles.control}>
-            {craftFilterLabel}
-            <select onChange={(event) => setCraft(event.target.value)} value={craft}>
-              <option value={ANY}>{anyLabel}</option>
-              {crafts.map((option) => (
-                <option key={option.id} value={option.id}>
+          {/*
+            CHIPS, NOT DROPDOWNS. Spec 016, FR-024.
+
+            They render only after mount, exactly where the two <select> elements rendered
+            before, and that is the whole point rather than an implementation detail:
+            tests/built/design-library.test.ts fails when a filter control reaches the built
+            bytes, because a control a learner can press that does nothing until scripts run
+            is worse than no control -- and a CHIP that does nothing is the same defect in a
+            prettier shape. Refusal 3 renders them the ordinary way and watches that test go
+            red, which is how we know the guarantee survived the change of shape.
+
+            THE OCCASION CHIPS ON THE SAME PAGE ARE THE OPPOSITE CASE and are not here: they
+            are links to six pages spec 009 built, they MUST ship in the markup, and they work
+            with no scripts at all. The two look alike and are not alike.
+
+            There is deliberately no ALL chip beside the occasions (FR-026a), though the
+            approved mockup draws one. Here `Any` is a real filter state and belongs; there it
+            would be a chip with nowhere to lead.
+          */}
+          <fieldset className={styles.group}>
+            <legend className={styles.groupLabel}>{craftFilterLabel}</legend>
+            <div className="chip-row">
+              {[{ id: ANY, label: anyLabel }, ...crafts].map((option) => (
+                <button
+                  aria-pressed={craft === option.id}
+                  className="chip"
+                  key={option.id}
+                  onClick={() => setCraft(option.id)}
+                  type="button"
+                >
                   {option.label}
-                </option>
+                </button>
               ))}
-            </select>
-          </label>
-          <label className={styles.control}>
-            {difficultyFilterLabel}
-            <select
-              onChange={(event) => setDifficulty(event.target.value)}
-              value={difficulty}
-            >
-              <option value={ANY}>{anyLabel}</option>
-              {difficulties.map((option) => (
-                <option key={option.id} value={option.id}>
+            </div>
+          </fieldset>
+          <fieldset className={styles.group}>
+            <legend className={styles.groupLabel}>{difficultyFilterLabel}</legend>
+            <div className="chip-row">
+              {[{ id: ANY, label: anyLabel }, ...difficulties].map((option) => (
+                <button
+                  aria-pressed={difficulty === option.id}
+                  className="chip"
+                  key={option.id}
+                  onClick={() => setDifficulty(option.id)}
+                  type="button"
+                >
                   {option.label}
-                </option>
+                </button>
               ))}
-            </select>
-          </label>
+            </div>
+          </fieldset>
           {(craft !== ANY || difficulty !== ANY) && (
             <button
               className={styles.clear}

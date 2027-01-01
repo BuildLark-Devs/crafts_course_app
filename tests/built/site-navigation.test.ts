@@ -76,6 +76,46 @@ describe('the navigation reaches everywhere except a step', () => {
     expect(lacking, 'pages that must offer a way out and do not').toEqual([]);
   });
 
+  /*
+    Spec 016's twelve unit pages. THIS IS THE ONE EXISTING TEST THIS SPECIFICATION CHANGES, and
+    the change is an ADDED assertion rather than an altered one: the required list above is
+    untouched, and its four-destination count is untouched, because no destination was added.
+    Matched by shape rather than listed, so a seventh unit is covered without an edit.
+  */
+  /*
+    Spec 016, FR-036a to FR-036d. Four icons, each DIFFERENT from the other three.
+
+    Asserting merely that four <svg> elements are present would pass if all four were the same
+    drawing, which is the defect worth catching: an icon that does not distinguish its
+    destination is decoration. The paths are compared to each other, so four copies of one
+    shape fail and say so.
+
+    WHETHER A HOUSE SAYS 'MY WORKSHOP' IS NOT CHECKED HERE AND CANNOT BE. That is quickstart
+    scenario 8, the same question spec 015 asked of the application icon.
+  */
+  it('draws four distinct icons, in both languages', () => {
+    for (const locale of LOCALE_CODES) {
+      const markup = readFileSync(join(OUT, `${locale}.html`), 'utf8');
+      const bar = markup.slice(markup.lastIndexOf('<nav aria-label'));
+      const drawings = [...bar.matchAll(/<svg[\s\S]*?<\/svg>/g)].map((match) => match[0]);
+      expect(drawings, `icons in the ${locale} navigation`).toHaveLength(4);
+      expect(new Set(drawings).size, 'four icons that are not four drawings').toBe(4);
+      for (const drawing of drawings) {
+        // FR-036c: the icon takes the colour of the text beside it, so none is declared twice.
+        expect(drawing).toContain('currentColor');
+        // FR-036d: every destination already says its name in words.
+        expect(drawing).toContain('aria-hidden');
+      }
+    }
+  });
+
+  it('is on every unit page', () => {
+    const unitPages = pages().filter((path) => /^(en|es)\/unit\/[^/]+\.html$/.test(path));
+    expect(unitPages.length, 'unit pages found in the build').toBeGreaterThan(0);
+    const lacking = unitPages.filter((path) => !carriesNavigation(path));
+    expect(lacking, 'unit pages with no navigation').toEqual([]);
+  });
+
   it('is on every lesson materials page and every checkpoint page', () => {
     const lacking = pages()
       .filter(

@@ -259,16 +259,41 @@ the repository and are not the same thing, and nothing here could tell them apar
 
 ---
 
-### 016 · Create your own designs
+### 016 · Interface surfaces
+
+**Goal** The interface looks like the five mockups the maintainer approved, rather than only
+being arranged like them.
+**Scope** Cards, tinted panels, filter chips, horizontal bars and **circular progress rings**,
+across the course page, the step page, the designs library, the workshop and the checkpoint. The
+nested bullet list of nineteen lessons becomes six unit cards; the two filter dropdowns become
+chips; the four workshop figures become cards; the gallery gains photograph tiles. The step page
+gains surfaces and **no executable payload at all**, which is how it answers T103.
+**Why this entry was not planned from the start.** Spec 014 bought the information architecture
+and was right to stop there: a specification doing both would have argued about corner radii while
+deciding what a workshop page is for. The gap was found the same way spec 015’s was — by looking at
+the deployed application next to the approved pictures.
+**Depends on** 014, 015.
+**Imagery** 0 images, $0.00, and the zero is argued rather than asserted: every surface here is
+drawn by the stylesheet over the 259 photographs that already ship. The second consecutive
+specification that spends nothing
+**Status** planned.
+
+---
+
+### 017 · Create your own designs
 
 **Goal** A learner who has finished the course can go on making, instead of reaching the end of it.
 **Scope** Not yet specified. The maintainer asked on 2026-12-31 for a "create your own designs"
 destination and said its content would be decided later; spec 014 reserves the place on the course
 screen and ships no control pointing at it until it exists.
-**Numbered 015 until 2026-12-31**, when the installable-application work took that number. Spec
-014's own artefacts say "roadmap entry 015" and mean this entry; they are left exactly as they were
-written, because falsifying a record is not a correction. This line is the pointer instead.
-**Depends on** 013, 014.
+**Renumbered twice, and that is worth noticing about placeholders.** It was 015 until 2026-12-31,
+when the installable-application work took that number, and 016 until later the same day, when the
+interface-surfaces work took that one. Spec 014's artefacts say "roadmap entry 015" and spec 015's
+say 016; both mean this entry, and both are left exactly as they were written, because falsifying a
+record is not a correction. This line is the pointer instead. **An entry with no specification
+behind it keeps being overtaken by work that has one** — which is an argument for reserving a place
+in the roadmap without reserving a number for it.
+**Depends on** 013, 014, 016.
 **Imagery** Not yet declared, and therefore deliberately absent from the budget table below. A
 figure invented for unspecified work would be a false declaration, and the budget check compares
 that table with `imagery/budgets.json` row by row
@@ -296,6 +321,7 @@ that table with `imagery/budgets.json` row by row
 | 013 · Design catalogue growth | 182 | $1.82 |
 | 014 · Interface and momentum | 0 | $0.00 |
 | 015 · Installable application | 0 | $0.00 |
+| 016 · Interface surfaces | 0 | $0.00 |
 | **Total** | **283** | **$2.83** |
 <!-- END BUDGET TABLE -->
 

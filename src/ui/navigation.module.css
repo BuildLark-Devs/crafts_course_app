@@ -55,15 +55,32 @@
  * other carries a hollow one. A learner who cannot distinguish clay from quiet still sees which
  * one is filled.
  */
+/*
+ * Spec 016 replaced the dot above with the approved drawing, AND NEARLY TOOK A GUARANTEE WITH
+ * IT. The dot was filled for the current destination and hollow for the others, and the comment
+ * above says in so many words that this is what a learner sees who cannot distinguish clay from
+ * quiet. An icon is the same icon whether or not you are standing in it, so swapping one for
+ * the other would have left COLOUR ALONE carrying which section you are in -- which spec 014's
+ * FR-023 forbids, and which no gate in this repository can see, because none of them measures
+ * a colour or renders a layout.
+ *
+ * Two non-colour signals replace the one that was lost, and both ride on the current link:
+ * a heavier stroke on the drawing, and a heavier label. The screen-reader sentence and
+ * `aria-current` were already there and are untouched.
+ */
 .mark {
-  width: 8px;
-  height: 8px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 .currentLink .mark {
-  background: currentColor;
+  /* A presentation attribute, so the stylesheet wins over the element's own stroke-width. */
+  stroke-width: 2.6;
+}
+
+.currentLink {
+  font-weight: 600;
 }
 
 /* Read aloud, never seen. */

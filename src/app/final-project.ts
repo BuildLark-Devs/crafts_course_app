@@ -1,12 +1,12 @@
 import type { Catalogue, Course, LocaleCode, Messages } from '../core/index';
 import { localise } from '../core/index';
 import { projectChecklist, projectProduces } from '../engine/index';
-import type { GalleryStrings, ProjectChecklistItem } from '../ui/index';
 import {
   MAX_CAPTION_CHARS,
-  MAX_PHOTOGRAPHS,
   MAX_PHOTOGRAPH_CHARS,
+  MAX_PHOTOGRAPHS,
 } from '../ui/gallery-limits';
+import type { GalleryStrings, ProjectChecklistItem } from '../ui/index';
 import { assetHref, resolveAsset } from './assets';
 
 /**

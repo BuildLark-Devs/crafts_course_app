@@ -32,21 +32,25 @@ export function navigationDestinations(
       href: courseAddress(locale),
       label: messages.t('nav.course'),
       current: current === 'course',
+      icon: 'course',
     },
     {
       href: designsAddress(locale),
       label: messages.t('nav.designs'),
       current: current === 'designs',
+      icon: 'designs',
     },
     {
       href: workshopAddress(locale),
       label: messages.t('nav.workshop'),
       current: current === 'workshop',
+      icon: 'workshop',
     },
     {
       href: projectAddress(locale),
       label: messages.t('nav.project'),
       current: current === 'project',
+      icon: 'project',
     },
   ];
 }

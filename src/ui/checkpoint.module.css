@@ -67,3 +67,29 @@
   padding: 0.5rem 0;
   cursor: pointer;
 }
+
+/*
+ * Spec 016, FR-028 and FR-029: an option is a card, and the chosen one is ringed.
+ *
+ * RINGED AND NOT MERELY TINTED. A 2 px ring in --ink is a shape, so which option a learner chose
+ * survives a reader who cannot distinguish the tints -- FR-004, and the same reasoning that kept
+ * three heights in the step bar.
+ */
+.choice {
+  width: 100%;
+  text-align: start;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  background: var(--card);
+}
+
+.choice[aria-pressed="true"] {
+  border: 2px solid var(--ink);
+}
+
+/* A correct answer, in the one tint this palette declared and had never used. 13.46:1. */
+.answer {
+  background: var(--sage-soft);
+  border-radius: var(--radius-small);
+  padding: 0.75rem 0.875rem;
+}

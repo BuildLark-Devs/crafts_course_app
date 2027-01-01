@@ -9,9 +9,9 @@ import {
   localeOf,
   otherLocale,
 } from '../../../core/index';
+import { OfflineNotice, ServiceWorkerRegistration, SkipLink } from '../../../ui/index';
 import { manifestAddress } from '../../addresses';
 import { APPLE_TOUCH_ICON } from '../../manifest-values';
-import { OfflineNotice, ServiceWorkerRegistration, SkipLink } from '../../../ui/index';
 import Switcher from './switcher';
 
 /**
@@ -90,6 +90,7 @@ export default async function LocalisedLayout({
         <Switcher
           current={locale}
           other={other}
+          currentName={localeOf(locale).name}
           otherName={localeOf(other).name}
           otherDocumentLanguage={localeOf(other).documentLanguage}
           label={messages.t('switcher.changeLanguage')}

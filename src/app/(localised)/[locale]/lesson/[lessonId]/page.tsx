@@ -13,16 +13,16 @@ import {
 import { findLesson, lessonOutlines } from '../../../../../engine/index';
 import {
   ClearProgress,
+  type MaterialRow,
   MaterialsView,
   ProgressSummary,
   ResumeLink,
   SiteNavigation,
-  type MaterialRow,
 } from '../../../../../ui/index';
 import { checkpointAddress, stepAddress } from '../../../../addresses';
 import { content } from '../../../../content';
-import { sheetFor } from '../../../../template-sheet';
 import { navigationDestinations } from '../../../../navigation';
+import { sheetFor } from '../../../../template-sheet';
 
 /**
  * What a lesson needs, before its first step.

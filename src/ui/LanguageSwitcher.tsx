@@ -31,6 +31,8 @@ export interface LanguageSwitcherProps {
   readonly current: LocaleCode;
   readonly other: LocaleCode;
   /** The other language's name, in that language: a reader looking for it recognises it. */
+  /** This page’s own language, named in itself. Spec 016, FR-036. */
+  readonly currentName: string;
   readonly otherName: string;
   readonly otherDocumentLanguage: string;
   readonly otherHref: string;
@@ -40,6 +42,7 @@ export interface LanguageSwitcherProps {
 
 export function LanguageSwitcher({
   current,
+  currentName,
   other,
   otherName,
   otherDocumentLanguage,
@@ -47,7 +50,23 @@ export function LanguageSwitcher({
   label,
 }: LanguageSwitcherProps): ReactElement {
   return (
-    <nav aria-label={label} data-current-locale={current}>
+    /*
+      Spec 016, FR-036: BOTH languages are shown and the current one is marked, where this used
+      to offer only the other one as a bare link. A learner who does not read the language they
+      landed in could not tell that `English` was a control rather than a word on the page.
+
+      The current one is a <span> and not a disabled link: a control that is present and does
+      nothing is the defect this project refuses most often, and a link to the page you are
+      already on is exactly that. `aria-current` and the weight carry which one is live, so it
+      is never colour alone.
+    */
+    <nav aria-label={label} className={styles.pill} data-current-locale={current}>
+      <span aria-current="true" className={styles.here} lang={current}>
+        {currentName}
+      </span>
+      <span aria-hidden="true" className={styles.divider}>
+        {'\u00b7'}
+      </span>
       <a
         className={styles.control}
         href={otherHref}

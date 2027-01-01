@@ -89,7 +89,7 @@ describe('each page already carries its own language and not the other', () => {
   it.each(LOCALE_CODES)('%s carries its own words', (locale) => {
     const html = pageFor(locale);
     expect(html).toContain(localise(content.course.title, locale));
-    expect(html).toContain(CATALOGUES[locale]['course.lessonsHeading']);
+    expect(html).toContain(CATALOGUES[locale]['course.unitsHeading']);
   });
 
   it.each(LOCALE_CODES)('%s carries none of the other language', (locale) => {

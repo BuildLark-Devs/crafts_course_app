@@ -786,10 +786,15 @@ Added by spec 015. The facts that are easy to get wrong:
   clusters, so 31.1 MB is the figure that describes a learner's device. The earlier measurements
   are left where they were made; `docs/PENDING-REVIEW.md` T117 is corrected, because it asks a
   person to judge that number.
-- **`git diff main` in this repository compares against a branch fifteen commits behind.** Local
-  `main` sits at `dc1ecdc` while `origin/main` carries spec 014 at `3c2d4c8`, so four untouched
-  test files appeared as `new file` and the must-pass-untouched check looked broken. Use the merge
-  base with `origin/main`. All fourteen are EMPTY against it.
+- **`git diff main` in this repository can compare against a branch that lacks a whole**
+  **specification.** Local `main` sat at `dc1ecdc` while `origin/main` carried spec 014 at
+  `3c2d4c8`, so four untouched test files appeared as `new file` and the must-pass-untouched check
+  looked broken. Use the merge base with `origin/main`; all fourteen are EMPTY against it.
+  **Corrected by spec 016: this entry said "fifteen commits behind".** Measured after the merge,
+  `git rev-list --count dc1ecdc..3c2d4c8` is **1** — one squash merge, which is why a single commit
+  could hide fourteen specifications’ worth of work and why the wrong number looked plausible. The
+  finding stands; the figure did not. Spec 015’s merged pull request and commit message still say
+  fifteen and are left alone, because falsifying a record is not a correction.
 - **No component was added and `src/ui/index.ts` is untouched at twenty-four.** That is the
   expected outcome rather than luck: a manifest renders nothing, FR-025 refuses an install control,
   and the two `<link>` elements come from the metadata API. Worth saying out loud, because a
@@ -806,3 +811,81 @@ Added by spec 015. The facts that are easy to get wrong:
 - **Neither budget moved.** Code 638 KB of 650 and heaviest step 759 KB of 780, identical before
   and after; 403 pages; both manifests together are 1,379 bytes and the four icons 54 KB, none of
   which is JavaScript or lands in a page.
+
+## Interface surfaces
+
+Added by spec 016. The facts that are easy to get wrong:
+
+- **The approved mockups shipped a WORKING STYLESHEET, and this is the first specification in this
+  project with a reference implementation.** `specs/014-interface-and-momentum/mockups/style.css`
+  is 7.5 KB of hand-written CSS that produced the five pictures the maintainer approved, and
+  `_tabs.html` holds the hub's four icons as real SVG. Most of `research.md` was **read off those
+  files rather than decided**, including the ring's radius, stroke and dash arithmetic. Read them
+  before inventing a value.
+- **The precaution's third tint ALREADY EXISTED, was already used, and already had its contrast
+  recorded.** FR-002a asked for one to be "decided here rather than read off a picture", because
+  no mockup shows a hazardous step — but `--warning-ink`, `--warning-paper` and `--warning-edge`
+  have been in `global.css` since spec 012, `player.module.css` has rendered all three since spec
+  004, and `global.css:217` already carried the 13.50:1. The clarification question asked the
+  maintainer to choose a third tint and the option they chose was the one already in the code.
+  **Nobody knew when the question was written.** Check before asking.
+- **Tinting the tip REVERSES A DELIBERATE SPEC 004 SAFETY DECISION, and the reversal is written
+  into `player.module.css` rather than recorded only here.** The rule it replaced said in so many
+  words: *a tip is quiet and plain, so it cannot be mistaken for the box above* — and the box above
+  is the precaution. Three lessons declare a blade or wire. What keeps them apart is now three
+  signals and only the first is colour: hue, the precaution's 4 px edge, its uppercase label.
+  **Whether that is enough is quickstart scenario 2 and no gate here can answer it.**
+- **Replacing the navigation's dot with an icon NEARLY REMOVED A GUARANTEE NOTHING WOULD HAVE
+  CAUGHT.** The dot was filled for the current destination and hollow for the others, which was the
+  whole non-colour signal for *which section am I in*. An icon is the same icon whether or not you
+  are standing in it. Nothing in this repository measures a colour or renders a layout, so the
+  gate would have stayed green. A heavier stroke and a heavier label replace it.
+- **The hub's four icons cost ZERO against the 650 KB code budget**, because `SiteNavigation.tsx`
+  carries no `'use client'` and is therefore pre-rendered. 807 bytes for all four, 15.0 KB of HTML
+  across nineteen pages. That measurement is what chose inline SVG over a sprite in `public/`,
+  which would have needed a third pin in `check-public-shipped.mjs`. They were **copied from
+  `_tabs.html`, not drawn**.
+- **A page per unit does NOT reverse spec 004, and the clarification question that proposed it said
+  it did.** Spec 004 removed the unit segment from a **lesson's** address, because a lesson
+  identifier is unique within its kind and a unit above it would break every bookmark when a lesson
+  moves. Lessons keep `/{locale}/lesson/{id}`. This is a page **about** a unit — the shape spec 009
+  established for the occasion pages. 403 pages became **415**.
+- **`ProgressMeter` is ONE component where the plan said two, and it is called a meter because it
+  draws both shapes.** `ProgressSummary` and `UnitProgress` already read the learner's half per
+  unit, so a unit card was missing only its bar, which is the ring's proportion drawn flat. The
+  reading was **extracted** into `src/ui/progress-reading.ts`, never copied: three copies of
+  `storage()` took three specifications to undo.
+- **THREE REFUSALS DID NOT FAIL, AND EACH WAS A FINDING ABOUT THE CHECKS.** Turning an occasion
+  chip into a `<button>` — which builds six pages and links to none of them — passed the entire
+  gate at 455 tests. Adding an *all* chip that leads nowhere passed at 457. Deleting the unit
+  page's back link outright passed at 457, because the assertion meant to catch it was finding
+  `href="/es"` **in the navigation bar**. Two new assertions in `design-library.test.ts` and one
+  rescoping in `unit-pages.test.ts` close all three. This is the fourth specification running to
+  find a guarantee held by nothing; spec 014 found two in one refusal and spec 015 found push.
+- **Refusal 10 did not fail either, and that answers `docs/PENDING-REVIEW.md` T103.** Making
+  `StepProgress` a client component that reads the record cost **1 KB** — code 640 → 641 KB, the
+  step page unmoved at 763 KB — and both budgets still passed. So FR-023 is a **policy and not
+  something the budgets enforce at this size**. The next component will not be stopped by a gate.
+- **`built-pages.test.ts` counts FILES, not links.** Refusal 7 pointed every lesson link at a
+  nonexistent address and it stayed green, correctly: its formula proves no page **moved**. Three
+  other assertions caught the broken links, including `checkpoint-pages` and the new unit-page
+  one. Do not ask it a question about hrefs.
+- **A string handed to a client component is in the SCRIPT PAYLOAD, which is not markup — the third
+  time here.** A new assertion searched a unit page for `Terminada` and found it as
+  `"finishedLabel":"Terminada"`, a prop, while nothing a learner could see carried the word. Spec
+  012 hit this with `serviceWorker.register` on 131 pages and spec 014 hit it again. Scope to
+  `<main>` and match the CSS-module class **suffix**, because Next.js hashes the name.
+- **`npx biome check --write` applies MORE than `npm run check` verifies.** It sorted imports and
+  exports in six files nobody had edited, including `src/engine/index.ts`, which this
+  specification declares untouched. All six were restored from the merge base. Check
+  `git diff --stat` after running it with `--write`.
+- **The shared surfaces are GLOBAL classes, not a CSS module, and that departs from the pattern on
+  purpose.** A card, a panel and a chip appear on nine areas; as modules each would be re-declared
+  per component, and six copies of one shape disagree the first time one is changed.
+- **Thirteen of the fourteen must-pass-untouched checks have EMPTY diffs.** The fourteenth,
+  `built-pages`, is one line: it samples the course page's heading as *a word in this page's own
+  language*, and the heading's key was renamed when the page stopped listing lessons. **Its
+  page-count assertion does not appear in the diff at all.**
+- **Figures after this specification**: 145 message keys, from 141; **415** pages, from 403; code
+  **640 KB of 650**, from 638; heaviest step **763 KB of 780**, from 759; 25 components, from 24;
+  the stored course **32.12 MB** of bytes, from 31.13.

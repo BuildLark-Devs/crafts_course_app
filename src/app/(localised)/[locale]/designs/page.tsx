@@ -48,10 +48,22 @@ export default async function DesignsPage({
         with already in mind — "something for a wedding" — and an address can be bookmarked, shared
         and pre-rendered. Craft and difficulty narrow the page in the browser instead.
       */}
-        <ul>
+        {/*
+          Spec 016, FR-026 and FR-026a: shaped as chips and still ORDINARY LINKS. They ship in
+          the built markup and work with no scripts at all, which is the opposite of the craft
+          and difficulty chips further down -- those render only after mount, because a filter
+          that cannot filter is worse than no filter. The two look alike and are not alike.
+
+          There is NO 'all' chip, although the approved mockup draws one. `Todas` is a filter
+          state and these are destinations; there is no page for it to lead to, and a chip that
+          leads nowhere is the dead-destination defect FR-045 exists to prevent. This is the one
+          place this specification knowingly departs from a mockup, and it was written into the
+          specification before it was built rather than discovered afterwards.
+        */}
+        <ul className="chip-row">
           {occasionsWithDesigns().map((occasion) => (
             <li key={occasion}>
-              <a href={occasionAddress(locale, occasion)}>
+              <a className="chip" href={occasionAddress(locale, occasion)}>
                 {messages.t('designs.forOccasion', {
                   occasion: localise(
                     catalogue.occasions.find((candidate) => candidate.id === occasion)
