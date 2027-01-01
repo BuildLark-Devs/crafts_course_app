@@ -28,6 +28,14 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // question with options — and what distinguishes a comparison from a text question is a fact
       // about the data, so one component per kind would be two places for one arrangement. It sits
       // first because the list is sorted alphabetically and not chronologically.
+      // Spec 017, phase 7. The ONE way to buy, and the TWENTY-EIGHTH component.
+      //
+      // It is not a client component, which T064 said it would be: every value is known by the
+      // time it renders, it holds no state, and a plain form submits with no JavaScript. It
+      // carries no credential either — it posts to this course, and the handler signs a fresh
+      // reference and redirects, because a PRE-RENDERED page cannot hold a reference that is
+      // unique per attempt.
+      'BuyAccess',
       'CheckpointView',
       // Spec 007. How a learner forgets what this device remembers. A store nobody can empty is a
       // store nobody can consent to, and the confirmation it shows is a second deliberate action

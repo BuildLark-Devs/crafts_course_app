@@ -1,8 +1,9 @@
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../../content/messages/index';
 import { createMessages, isLocaleCode, LOCALE_CODES } from '../../../../core/index';
-import { GateNotice } from '../../../../ui/index';
+import { BuyAccess, GateNotice } from '../../../../ui/index';
 import { REFUSAL_PARAMETER } from '../../../../proxy';
+import { purchaseConfigured } from '../../../../access/index';
 import { content } from '../../../content';
 import { cardsFor } from '../../../designs';
 import { gateSentences } from '../../../gate';
@@ -129,6 +130,21 @@ export default async function WelcomePage({
         <p>{messages.t('welcome.buys')}</p>
         <h3>{messages.t('welcome.notBuysHeading')}</h3>
         <p>{messages.t('welcome.notBuys')}</p>
+        {/*
+          EXACTLY ONE WAY TO PROCEED. FR-017: a page with two buy buttons has started
+          persuading, and this is the page where principle VI stops being theoretical. It sits
+          inside the price panel, beside what the payment buys and what it does not, because a
+          control placed away from those would be asking for a decision without them.
+
+          When the credentials are absent the control is replaced by a sentence rather than
+          rendered and broken. FR-055 forbids implying a capability that is not there, and a
+          button that fails when pressed is exactly that.
+        */}
+        {purchaseConfigured() ? (
+          <BuyAccess label={messages.t('buy.action')} locale={locale} />
+        ) : (
+          <p>{messages.t('buy.notAvailable')}</p>
+        )}
       </section>
 
       <section aria-labelledby="withdrawal-heading">

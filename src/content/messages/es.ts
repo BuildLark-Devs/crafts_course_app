@@ -204,6 +204,21 @@ export const ES_MESSAGES = {
   'gate.signedOutBody':
     'Has cerrado la sesión en este dispositivo, y las lecciones que estaban guardadas en él para usarlas sin conexión se han borrado. Tu progreso, tus comprobaciones y tus fotografías siguen intactos.',
   'signOut.action': 'Cerrar la sesión en este dispositivo',
+  // ── El correo de bienvenida y el control de compra. Spec 017, fase 7. ─────────────────────────
+  'email.welcomeSubject': 'Bienvenido al Curso de Manualidades: tu acceso está listo',
+  'email.welcomeGreeting': 'Gracias por comprar el Curso de Manualidades.',
+  'email.welcomeBody':
+    'Tu pago se realizó y tu acceso está listo. Tienes el curso entero: todas las lecciones, todos los diseños, las plantillas para imprimir y el proyecto final, en español y en inglés.',
+  'email.codeIs': 'Tu código para entrar es {code}',
+  'email.codeLater':
+    'Entra en la página de acceso y pide un código. Hace un momento se pidió uno para este correo, así que si no lo ves, espera unos minutos y vuelve a pedirlo.',
+  'email.codeLifetime':
+    'El código vale quince minutos y sirve en cualquier dispositivo. Puedes pedir otro cuando lo necesites.',
+  'email.oneDevice':
+    'Tu compra entra en un dispositivo a la vez. Si entras en otro, aquí se cierra la sesión, y los dos dispositivos se enteran.',
+  'buy.action': 'Comprar el acceso',
+  'buy.notAvailable':
+    'Ahora mismo no se puede comprar. Es un fallo nuestro, no un problema con tu tarjeta. Inténtalo de nuevo en un rato.',
   'signOut.explains':
     'Esto borra las lecciones guardadas en este dispositivo para usarlas sin conexión. No toca tu progreso ni tus fotografías, y puedes volver a entrar cuando quieras.',
   'gate.closedAnother':

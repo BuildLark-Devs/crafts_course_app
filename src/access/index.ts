@@ -32,6 +32,34 @@ export {
 export { forgetBuyer, grantEntitlement, type Purchase } from './entitlement';
 export { isPublicPath, refusalTarget } from './paths';
 export {
+  CREDENTIAL_NAMES,
+  CredentialAbsent,
+  emailKey,
+  type Environment,
+  eventsSecret,
+  integritySecret,
+  publicKey,
+  purchaseConfigured,
+} from './credentials';
+export {
+  type EventSignature,
+  eventChecksum,
+  eventIsAuthentic,
+  integritySignature,
+} from './signature';
+export {
+  type Handled,
+  handleTransactionEvent,
+  type TransactionEvent,
+} from './purchase';
+export {
+  APPROVED,
+  CHECKOUT_URL,
+  CHECKSUM_HEADER,
+  PRODUCTION_ENVIRONMENT,
+  TRANSACTION_EVENT,
+} from './wompi';
+export {
   type Admission,
   admit,
   closeSession,

@@ -235,6 +235,23 @@ export const EN_MESSAGES = {
   'gate.signedOutBody':
     'You are signed out on this device, and the lessons stored on it for offline use have been removed. Your progress, your checkpoints and your photographs are untouched.',
   'signOut.action': 'Sign out on this device',
+  // ── The welcome email and the buy control. Spec 017, phase 7. ─────────────────────────────────
+  'email.welcomeSubject': 'Welcome to the Craft Course — your access is ready',
+  'email.welcomeGreeting': 'Thank you for buying the Craft Course.',
+  'email.welcomeBody':
+    'Your payment went through and your access is ready. The whole course is open to you: every lesson, every design, the printable sheets and the final project, in English and in Spanish.',
+  'email.codeIs': 'Your sign-in code is {code}',
+  'email.codeLater':
+    'Go to the sign-in page and ask for a code. One was requested for this address a moment ago, so if you do not see it, wait a few minutes and ask again.',
+  'email.codeLifetime':
+    'The code works for fifteen minutes, on any device. You can ask for a new one whenever you need it.',
+  'email.oneDevice':
+    'Your purchase signs in on one device at a time. Signing in somewhere else signs you out here, and both devices are told.',
+  'buy.action': 'Buy access',
+  // FR-055: no page may imply a protection or a capability that is not there. A buy control that
+  // cannot reach the provider must say so rather than fail when pressed.
+  'buy.notAvailable':
+    'Buying is not available right now. This is a fault at our end, not a problem with your card. Please try again shortly.',
   'signOut.explains':
     'This removes the lessons stored on this device for offline use. It does not touch your progress or your photographs, and you can sign in again whenever you like.',
   'gate.closedAnother':

@@ -128,7 +128,7 @@ theoretical.
 - [X] T058 [US1] State the withdrawal period. **Leave the length as a clearly marked placeholder that fails a check rather than shipping**, because FR-012b says the page may not be published with one and a person must supply it.
 - [X] T059 [US1] State the single-session rule in plain words, without claiming it prevents sharing, which it does not. FR-077.
 - [X] T060 [US1] State that the email address is the only thing holding access, that removal ends it, and that **a record of the purchase is kept**. FR-045e — keeping something after a person asked to be forgotten is exactly what must be said plainly rather than buried.
-- [ ] T061 [US1] **CARRIED TO PHASE 7, see deviation 27.** Offer exactly **one** way to proceed to payment. A page with two buy buttons has started persuading. FR-017.
+- [X] T061 [US1] **DONE IN PHASE 7, see deviation 27.** Offer exactly **one** way to proceed to payment. A page with two buy buttons has started persuading. FR-017.
 - [X] T062 [US1] Confirm no countdown, no scarcity, no testimonial, no review count, no struck-through price, no implied expiry and no promise of income. FR-013 to FR-016.
 - [X] T063 Run `npm run check` and `npm run check:built`. Commit phase 6.
 
@@ -138,20 +138,20 @@ theoretical.
 
 **Goal** A stranger can buy, on a door that already refuses.
 
-- [ ] T064 [US1] Build the checkout form in **one** client component: `<form action="https://checkout.wompi.co/p/" method="GET">` with `public-key`, `currency` (COP only), `amount-in-cents` (**1,000,000**), a `reference` unique per attempt, and `signature:integrity`.
-- [ ] T065 [US1] Compute the integrity signature **on the server** — SHA-256 hex over `<Referencia><Monto><Moneda><SecretoIntegridad>` concatenated with no separators — and hand it to the component as a prop, so the component holds no secret. Note in the file that Wompi's documentation **recommends** this strongly rather than requiring it.
-- [ ] T066 [US1] Pin `<form`, ` action=` and the absolute URL in `scripts/check-no-exfiltration.mjs` **by file and by count**, the shape spec 011 invented for `download` and spec 012 reused for `fetch(`. **The count is the half that matters**: a second occurrence inside the pinned file passes the file check alone.
-- [ ] T067 [US1] Give `scripts/check-no-secrets.mjs` an allowance for the Wompi **public** key **by name**, and leave everything else failing. Do not weaken the check to make a build pass.
-- [ ] T068 [US1] Build the event receiver at `src/app/api/wompi-event/`. Verify the checksum before acting: SHA-256 — **plain concatenation, not HMAC** — over the values named in the event's own `signature.properties`, then the `timestamp`, then the events secret, compared with `X-Event-Checksum`.
-- [ ] T069 [US1] Read the field list **from the event's own `signature.properties`** and never hard-code it. Wompi's documentation says the list can change, and a hard-coded copy would reject every genuine event from the day it does. FR-029.
-- [ ] T070 [US1] Make the receiver **idempotent** by writing a processed-event document named for the event's own identity; a create that collides is a repeat and does nothing. Wompi retries three times within 24 hours unless it gets a 200, so a duplicate is ordinary. FR-030.
-- [ ] T071 [US1] Answer HTTP 200 only after recording durably, never before. FR-031.
-- [ ] T072 [US1] Refuse to grant production access on a `test` environment event. FR-032.
-- [ ] T073 [US1] Grant the entitlement against the payer's address **whether or not anybody has ever signed in with it**, because the ordinary case is that the buyer pays first and exists second. FR-038.
-- [ ] T074 [US1] Send **exactly one** welcome email per approved purchase, in the buyer's language, carrying the code, with **no tracking pixel and no open-tracking link**. FR-051 to FR-054.
-- [ ] T075 [US1] Confirm the redirect grants nothing: treated as informational, never recording an entitlement and never sending an email. FR-025.
-- [ ] T076 [P] [US1] Test contract C4, assertions 13 to 19, and contract C5, assertions 20 to 22, against the fakes.
-- [ ] T077 Run `npm run check` and `npm run check:built`. Commit phase 7.
+- [X] T064 [US1] Build the checkout form in **one** client component: `<form action="https://checkout.wompi.co/p/" method="GET">` with `public-key`, `currency` (COP only), `amount-in-cents` (**1,000,000**), a `reference` unique per attempt, and `signature:integrity`.
+- [X] T065 [US1] Compute the integrity signature **on the server** — SHA-256 hex over `<Referencia><Monto><Moneda><SecretoIntegridad>` concatenated with no separators — and hand it to the component as a prop, so the component holds no secret. Note in the file that Wompi's documentation **recommends** this strongly rather than requiring it.
+- [X] T066 [US1] Pin `<form`, ` action=` and the absolute URL in `scripts/check-no-exfiltration.mjs` **by file and by count**, the shape spec 011 invented for `download` and spec 012 reused for `fetch(`. **The count is the half that matters**: a second occurrence inside the pinned file passes the file check alone.
+- [X] T067 [US1] Give `scripts/check-no-secrets.mjs` an allowance for the Wompi **public** key **by name**, and leave everything else failing. Do not weaken the check to make a build pass.
+- [X] T068 [US1] Build the event receiver at `src/app/api/wompi-event/`. Verify the checksum before acting: SHA-256 — **plain concatenation, not HMAC** — over the values named in the event's own `signature.properties`, then the `timestamp`, then the events secret, compared with `X-Event-Checksum`.
+- [X] T069 [US1] Read the field list **from the event's own `signature.properties`** and never hard-code it. Wompi's documentation says the list can change, and a hard-coded copy would reject every genuine event from the day it does. FR-029.
+- [X] T070 [US1] Make the receiver **idempotent** by writing a processed-event document named for the event's own identity; a create that collides is a repeat and does nothing. Wompi retries three times within 24 hours unless it gets a 200, so a duplicate is ordinary. FR-030.
+- [X] T071 [US1] Answer HTTP 200 only after recording durably, never before. FR-031.
+- [X] T072 [US1] Refuse to grant production access on a `test` environment event. FR-032.
+- [X] T073 [US1] Grant the entitlement against the payer's address **whether or not anybody has ever signed in with it**, because the ordinary case is that the buyer pays first and exists second. FR-038.
+- [X] T074 [US1] Send **exactly one** welcome email per approved purchase, in the buyer's language, carrying the code, with **no tracking pixel and no open-tracking link**. FR-051 to FR-054.
+- [X] T075 [US1] Confirm the redirect grants nothing: treated as informational, never recording an entitlement and never sending an email. FR-025.
+- [X] T076 [P] [US1] Test contract C4, assertions 13 to 19, and contract C5, assertions 20 to 22, against the fakes.
+- [X] T077 Run `npm run check` and `npm run check:built`. Commit phase 7.
 
 ---
 

@@ -211,6 +211,22 @@ export const MESSAGE_KEYS = [
   'gate.signedOutBody',
   'signOut.action',
   'signOut.explains',
+
+  // Spec 017, phase 7. The welcome email and the one buy control.
+  //
+  // The email is PLAIN TEXT and every line is a whole sentence: there is no layout to hold it
+  // together, and a message assembled from halves reads worse in a plain-text client than
+  // anywhere else. No tracking pixel and no open-tracking link — plain text has nowhere to put
+  // either, which is a second reason for choosing it.
+  'email.welcomeSubject',
+  'email.welcomeGreeting',
+  'email.welcomeBody',
+  'email.codeIs',
+  'email.codeLater',
+  'email.codeLifetime',
+  'email.oneDevice',
+  'buy.action',
+  'buy.notAvailable',
   'signIn.heading',
   'signIn.intro',
   'signIn.addressLabel',

@@ -55,7 +55,6 @@ const NETWORK_PRIMITIVES = [
   { pattern: /\bXMLHttpRequest\b/, what: 'XMLHttpRequest' },
   { pattern: /\bEventSource\b/, what: 'EventSource' },
   { pattern: /\bnew\s+WebSocket\b/, what: 'WebSocket' },
-  { pattern: /["'`]https?:\/\//, what: 'an absolute http(s) URL' },
 ];
 
 /**
@@ -124,9 +123,28 @@ const DOWNLOAD_PIN = { file: 'src/ui/TemplateSheet.tsx', count: 1 };
  */
 const FORM_ELEMENT = /<form\b/;
 const ACTION_ATTRIBUTE = /\saction=["'{]/;
+/**
+ * The ONE absolute address this project names, pinned by file and by count. Spec 017.
+ *
+ * An absolute http(s) URL was a blanket refusal until now, and it was at zero because nothing
+ * here had ever needed to reach anywhere. Paid access needs exactly one: the provider's checkout
+ * page, where a learner goes to pay.
+ *
+ * It lives in `src/access/wompi.ts` rather than in the component, with its citation, so that the
+ * pin guards a file whose whole purpose is to be guarded. **There is no API base address there**
+ * and there must not be: the constitution says the outcome is learned only from the verified
+ * event, and this course never calls the provider's API.
+ *
+ * PINNED BY COUNT AS WELL AS BY FILE. A second host in that same file — an analytics endpoint, a
+ * font, a 'temporary' webhook tester — passes the file check alone.
+ */
+const ABSOLUTE_URL = /["'`]https?:\/\//;
+const URL_PIN = { file: 'src/access/wompi.ts', count: 1 };
+
 const FORM_PINS = [
   { file: 'src/app/(localised)/[locale]/sign-in/page.tsx', forms: 2, actions: 2 },
   { file: 'src/app/(localised)/[locale]/page.tsx', forms: 1, actions: 1 },
+  { file: 'src/ui/BuyAccess.tsx', forms: 1, actions: 1 },
 ];
 
 /**
@@ -221,6 +239,7 @@ if (!existsSync(SOURCE_DIR)) {
   }
   let downloadAnchors = 0;
   const formCounts = new Map();
+  let absoluteUrls = 0;
   const actionCounts = new Map();
   for (const file of sources) {
     const lines = withoutComments(readFileSync(file, 'utf8')).split('\n');
@@ -258,6 +277,17 @@ if (!existsSync(SOURCE_DIR)) {
           }
         }
       }
+      if (ABSOLUTE_URL.test(line)) {
+        if (relative.endsWith(URL_PIN.file)) {
+          absoluteUrls += 1;
+        } else {
+          failures.push(
+            `${file}:${index + 1} names an absolute http(s) URL. The only one this project ` +
+              `intends is in ${URL_PIN.file}, the provider's checkout address, where a learner ` +
+              'goes to pay. Nothing else in src/ may name a host.',
+          );
+        }
+      }
       if (DOWNLOAD_ANCHOR.test(line)) {
         downloadAnchors += 1;
         if (!relative.endsWith(DOWNLOAD_PIN.file)) {
@@ -269,6 +299,13 @@ if (!existsSync(SOURCE_DIR)) {
         }
       }
     });
+  }
+  if (absoluteUrls !== URL_PIN.count) {
+    failures.push(
+      `src/ names ${absoluteUrls} absolute http(s) URL(s); exactly ${URL_PIN.count} is ` +
+        `intended, in ${URL_PIN.file}. Pinned by count as well as by file so a second host in ` +
+        'that same file is refused too.',
+    );
   }
   for (const pin of FORM_PINS) {
     const forms = formCounts.get(pin.file) ?? 0;

@@ -14,6 +14,20 @@
  * It reads the env files only to learn what to search for. No value is ever printed, and neither is
  * its length.
  *
+ * **THERE IS NO ALLOWANCE FOR WOMPI'S PUBLIC KEY, AND SPEC 017 PLANNED TO ADD ONE.**
+ *
+ * T067 called for an exemption by name: the public key is *meant* to be public, Web Checkout
+ * puts it in a hidden input, and this check would have fired on a credential that is supposed to
+ * ship. **It does not fire, because the key never reaches the browser.** The buy control posts
+ * to this course; `src/app/api/buy/route.ts` signs a fresh reference and REDIRECTS, so the key
+ * travels in a `Location` header at request time and lands in no built file. It is not
+ * `NEXT_PUBLIC_` either, so nothing inlines it.
+ *
+ * So the allowance was not added. **Do not add one.** An exemption that exempts nothing today is
+ * a hole waiting for a value somebody puts there tomorrow, and the reason it is unnecessary is a
+ * property of the design that a future change could quietly remove — at which point this check
+ * firing is the thing that should happen.
+ *
  * **What this does not do.** It compares against values that are in a local env file *on this
  * machine*. A credential belonging to another account, typed by hand into a prompt, matches nothing
  * here and would pass. It is a backstop under the likely mistake, not a secret scanner; nothing in
