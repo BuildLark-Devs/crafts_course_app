@@ -72,16 +72,40 @@ The product MUST NOT manufacture urgency: no countdown timers, no invented scarc
 fabricated testimonials or review counts, no struck-through prices that were never charged.
 Claims MUST be truthful: this is a craft course and MUST NOT promise income.
 
+Selling MUST be held to the standard teaching is held to. The price, what it buys and what it
+does not buy MUST be stated plainly before payment, in both languages. The course MUST NOT
+claim a protection it does not have, MUST NOT imply that an offer expires when it does not, and
+MUST NOT dress a page that asks for money in the urgency this principle forbids everywhere else.
+
 Rationale: learners decorate for children's birthdays, and mistaking an inedible figure for an
 edible one is a safety failure. Pressure tactics would spend the trust the teaching depends on.
 
 ## Technology and Quality Constraints
 
 **Stack.** Next.js with TypeScript in strict mode, deployed on Firebase. React components.
-Every page that a learner can reach MUST be pre-rendered at build time: course content changes
-when it is authored, not per request, so the published application MUST require no server-side
-execution to serve a lesson. Node.js 22 or later. Dependencies MUST be justified: prefer the
+Every page that a learner can reach MUST be rendered from content built and validated at
+authoring time, never composed per request: what a lesson says MUST NOT depend on when it is
+asked for, or on who asks. Serving a page MAY require the server to decide whether this learner
+is entitled to it. That decision MUST be the only thing the server contributes: it admits or it
+refuses, and it MUST NOT alter, assemble, reorder or personalise what is then served.
+Node.js 22 or later. Dependencies MUST be justified: prefer the
 platform over a package, and a package over a bespoke implementation.
+
+**Paid access.** The course MAY be sold, and the obligations that follow are not negotiable by a
+deadline. Card numbers, bank details and any other payment instrument MUST NOT be entered into,
+processed by, logged by or stored by this application: payment MUST happen on the payment
+provider's own hosted page. This application MUST learn a payment's outcome only from the
+provider's server-to-server event, verified against a secret held in the hosting provider's
+store; the browser's redirect back from the provider MUST be treated as informational and MUST
+NOT by itself grant access.
+
+An account MUST collect only what buying and signing in require. Learner progress stays on the
+learner's own device, where principle I's separation and the stored shapes already put it; a
+purchase record is not progress and MUST NOT be used to reconstruct it.
+
+What a paying learner has bought MUST stay available to them offline once they have opened it.
+A kitchen is not a place with reliable signal, and a precaution that fails to load in front of a
+blade is a safety failure and not an inconvenience.
 
 **Content model.** A course is composed of units, a unit of lessons, and a lesson of ordered
 steps. Every lesson MUST declare its craft, its difficulty, an estimated working time, the
@@ -173,4 +197,4 @@ Complexity MUST be justified in writing; unjustified complexity is grounds for r
 Runtime development guidance for AI agents lives in `CLAUDE.md` and MUST stay consistent with
 this document; if the two disagree, this document governs and `CLAUDE.md` MUST be corrected.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2026-12-26
+**Version**: 2.0.0 | **Ratified**: 2026-12-23 | **Last Amended**: 2027-01-01
