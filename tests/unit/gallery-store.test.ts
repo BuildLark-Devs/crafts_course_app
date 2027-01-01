@@ -1,9 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import {
-  clearAllProgress,
-  completeStep,
-  readProgress,
-} from '../../src/ui/lesson-progress';
 import { MAX_GALLERY_CHARS, MAX_PHOTOGRAPHS } from '../../src/ui/gallery-limits';
 import {
   addPhotograph,
@@ -14,6 +9,11 @@ import {
   removePhotograph,
   setCaption,
 } from '../../src/ui/gallery-store';
+import {
+  clearAllProgress,
+  completeStep,
+  readProgress,
+} from '../../src/ui/lesson-progress';
 
 const KEY = 'crafts-course.gallery.v1';
 

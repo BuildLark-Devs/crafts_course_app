@@ -76,6 +76,19 @@ describe('the navigation reaches everywhere except a step', () => {
     expect(lacking, 'pages that must offer a way out and do not').toEqual([]);
   });
 
+  /*
+    Spec 016's twelve unit pages. THIS IS THE ONE EXISTING TEST THIS SPECIFICATION CHANGES, and
+    the change is an ADDED assertion rather than an altered one: the required list above is
+    untouched, and its four-destination count is untouched, because no destination was added.
+    Matched by shape rather than listed, so a seventh unit is covered without an edit.
+  */
+  it('is on every unit page', () => {
+    const unitPages = pages().filter((path) => /^(en|es)\/unit\/[^/]+\.html$/.test(path));
+    expect(unitPages.length, 'unit pages found in the build').toBeGreaterThan(0);
+    const lacking = unitPages.filter((path) => !carriesNavigation(path));
+    expect(lacking, 'unit pages with no navigation').toEqual([]);
+  });
+
   it('is on every lesson materials page and every checkpoint page', () => {
     const lacking = pages()
       .filter(

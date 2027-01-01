@@ -7,8 +7,8 @@ import {
   MANIFEST_ICONS,
   manifestId,
   SCOPE,
-  startUrl,
   SURFACE_COLOUR,
+  startUrl,
 } from '../../src/app/manifest-values';
 
 /**

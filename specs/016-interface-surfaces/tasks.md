@@ -90,7 +90,7 @@ navigation and carries a link back to the course page. No lesson address changed
 leading to a page that does not exist is the defect **FR-045** exists to prevent, and spec 014
 shipped the workshop in the same phase as the navigation for exactly this reason.
 
-- [ ] T009 [US1] Create `src/app/(localised)/[locale]/unit/[unitId]/page.tsx`. Quote
+- [X] T009 [US1] Create `src/app/(localised)/[locale]/unit/[unitId]/page.tsx`. Quote
       `data-model.md` §5 verbatim in its header:
 
       | | |
@@ -101,31 +101,31 @@ shipped the workshop in the same phase as the navigation for exactly this reason
       | Holds | Unit name · ring · lesson rows · navigation · **a link back to the course page** |
       | Why the back link is required | `display: standalone` removes the browser's back button, and `no-dead-ends` walks every built page |
 
-- [ ] T010 [US1] Write `generateStaticParams` enumerating **every** unit with no filtering:
+- [X] T010 [US1] Write `generateStaticParams` enumerating **every** unit with no filtering:
       `the-two-pastes`, `flowers-and-leaves`, `letters-bows-and-signs`,
       `keepsakes-in-cold-porcelain`, `pieces-for-christmas`, `wire-and-relief`, × two locales.
       Spec 009's occasion route needed `occasionsWithDesigns()` so an unreferenced occasion got no
       page; **there is no analogue here**, because every unit has lessons by construction.
-- [ ] T011 [US1] Record in the route's header that **this does not reverse spec 004**: spec 004
+- [X] T011 [US1] Record in the route's header that **this does not reverse spec 004**: spec 004
       removed the unit segment from a **lesson's** address, and lessons keep
       `/{locale}/lesson/{id}` untouched. This is a page **about** a unit, the shape spec 009
       established for the occasion pages.
-- [ ] T012 [US1] Create `src/app/unit-page.ts`, resolving the unit's strings and the lesson rows'
+- [X] T012 [US1] Create `src/app/unit-page.ts`, resolving the unit's strings and the lesson rows'
       addresses in `src/app`. **A client component takes plain values only.**
-- [ ] T013 [US1] Render the **back link to the course page** (FR-014b). Not a courtesy: the
+- [X] T013 [US1] Render the **back link to the course page** (FR-014b). Not a courtesy: the
       dead-end walk covers every built page.
-- [ ] T014 [US1] Render a unit a learner has not begun **as a place to start, never as an empty
+- [X] T014 [US1] Render a unit a learner has not begun **as a place to start, never as an empty
       result** (FR-014d).
-- [ ] T015 [US1] Add `tests/built/unit-pages.test.ts`: twelve pages exist, each carries the
+- [X] T015 [US1] Add `tests/built/unit-pages.test.ts`: twelve pages exist, each carries the
       navigation, each carries a link back, and **no lesson address changed**.
-- [ ] T016 [US1] Update `tests/built/site-navigation.test.ts` to include the twelve unit pages.
+- [X] T016 [US1] Update `tests/built/site-navigation.test.ts` to include the twelve unit pages.
       **This is the ONE test that legitimately changes.** Keep its four-destination count
       untouched: no destination is added.
-- [ ] T017 [US1] Run `tests/built/built-pages.test.ts` and confirm it is **GREEN and unedited**.
+- [X] T017 [US1] Run `tests/built/built-pages.test.ts` and confirm it is **GREEN and unedited**.
       It walks `out/{locale}/lesson` and `out/{locale}.html` only, so a page outside `lesson/`
       leaves its formula alone — **and an unchanged formula is what proves no existing address
       moved**. The same guard specs 011 and 014 relied on.
-- [ ] T018 `npm run check && npm run check:built`. Commit phase 2.
+- [X] T018 `npm run check && npm run check:built`. Commit phase 2.
 
 ---
 
