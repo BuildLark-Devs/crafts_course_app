@@ -3,12 +3,13 @@ import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
 import {
   ClearProgress,
+  ProgressMeter,
   ProgressSummary,
   ResumeCard,
   SiteNavigation,
   UnitProgress,
 } from '../../../ui/index';
-import { designsAddress, lessonAddress, projectAddress } from '../../addresses';
+import { designsAddress, projectAddress, unitAddress } from '../../addresses';
 import { content } from '../../content';
 import { navigationDestinations } from '../../navigation';
 import { resumeLabels, resumeLessons } from '../../resume';
@@ -76,7 +77,36 @@ export default async function LocalisedHomePage({
         <p>
           <a href={projectAddress(locale)}>{messages.t('project.link')}</a>
         </p>
-        <h2>{messages.t('course.lessonsHeading')}</h2>
+        {/*
+          The ring, and beside it the sentence that says what it is a proportion OF (FR-007).
+          The percentage inside the ring is for the eye and the SVG is aria-hidden; the words
+          come from `progress.lessonsDone`, a key that existed before this specification and
+          already read "{done} of {total} lessons finished". Nothing is said twice.
+
+          Both render NOTHING until the device answers. Not an empty ring: an empty shape is a
+          shape that jumps when the real figure arrives (FR-008).
+        */}
+        <div className={'surface-card'}>
+          <ProgressMeter scope={{ kind: 'lessons', lessons: everyLesson }} shape="ring" />
+          <ProgressSummary
+            locale={locale}
+            notStartedLabel={messages.t('progress.notStarted')}
+            one={catalogue['progress.lessonsDone.one']}
+            other={catalogue['progress.lessonsDone.other']}
+            scope={{ kind: 'lessons', lessons: everyLesson }}
+          />
+        </div>
+        {/*
+          THE NINETEEN LESSONS LEFT THIS PAGE. Each unit is a card that leads to its own page,
+          which the clarification session chose against the recommendation that the card hold
+          them -- recorded as an amendment in the specification, because twelve new pages take
+          the built count from 403 to 415. Every lesson is still reachable, in two steps.
+
+          The key is `course.unitsHeading` and was `course.lessonsHeading` until this
+          specification: a name for what the section no longer holds is the quietly-wrong name
+          this project has recorded six times as the way defects start.
+        */}
+        <h2>{messages.t('course.unitsHeading')}</h2>
         {/* How big the course is, which is worth knowing before committing to it. One whole
           sentence from one key, pluralised by the locale's own rules (spec 003). */}
         <p>{messages.count('course.lessonCount', lessonCount)}</p>
@@ -99,38 +129,32 @@ export default async function LocalisedHomePage({
 
         The unit is shown but is not part of the address: see src/app/addresses.ts.
       */}
-        <ul>
-          {course.units.map((unit) => (
-            <li key={unit.id}>
-              {localise(unit.title, locale)}
-              <UnitProgress
-                finishedLabel={messages.t('unit.finished')}
-                lessonIds={unit.lessons.map((lesson) => lesson.id)}
-              />
-              <ProgressSummary
-                locale={locale}
-                notStartedLabel={messages.t('progress.notStarted')}
-                one={catalogue['progress.lessonsDone.one']}
-                other={catalogue['progress.lessonsDone.other']}
-                scope={{
-                  kind: 'lessons',
-                  lessons: unit.lessons.map((lesson) => ({
-                    id: lesson.id,
-                    totalSteps: lesson.steps.length,
-                  })),
-                }}
-              />
-              <ul>
-                {unit.lessons.map((lesson) => (
-                  <li key={lesson.id}>
-                    <a href={lessonAddress(locale, lesson.id)}>
-                      {localise(lesson.title, locale)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+        <ul className={'unit-cards'}>
+          {course.units.map((unit) => {
+            const lessons = unit.lessons.map((lesson) => ({
+              id: lesson.id,
+              totalSteps: lesson.steps.length,
+            }));
+            return (
+              <li className="surface-card" key={unit.id}>
+                <a href={unitAddress(locale, unit.id)}>{localise(unit.title, locale)}</a>
+                {/* A BAR, never a ring (FR-010b). Six rings under the one above would say six
+                    times what it already says, and the approved mockup draws bars here. */}
+                <ProgressMeter scope={{ kind: 'lessons', lessons }} shape="bar" />
+                <ProgressSummary
+                  locale={locale}
+                  notStartedLabel={messages.t('progress.notStarted')}
+                  one={catalogue['progress.lessonsDone.one']}
+                  other={catalogue['progress.lessonsDone.other']}
+                  scope={{ kind: 'lessons', lessons }}
+                />
+                <UnitProgress
+                  finishedLabel={messages.t('unit.finished')}
+                  lessonIds={unit.lessons.map((lesson) => lesson.id)}
+                />
+              </li>
+            );
+          })}
         </ul>
         {/*
         A store a learner cannot empty is a store they cannot consent to. The whole-course scope

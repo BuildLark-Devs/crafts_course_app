@@ -75,8 +75,11 @@ export type {
 } from './MomentumPanel';
 export { MomentumPanel, momentumFigures } from './MomentumPanel';
 export { OfflineNotice } from './OfflineNotice';
+export type { ProgressMeterProps } from './ProgressMeter';
+export { meterFraction, ProgressMeter } from './ProgressMeter';
 export type { ProgressScope, ProgressSummaryProps } from './ProgressSummary';
 export { ProgressSummary } from './ProgressSummary';
+export type { ProgressReading } from './progress-reading';
 export type { ResumeCardProps, ResumeLabels, ResumeLesson } from './ResumeCard';
 export { ResumeCard } from './ResumeCard';
 export type { ResumeLinkProps } from './ResumeLink';

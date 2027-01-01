@@ -2,14 +2,9 @@
 
 import { type ReactElement, useEffect, useState } from 'react';
 import { fill, type LocaleCode, pluralCategory } from '../core/index';
-import {
-  type LessonShape,
-  lessonSummary,
-  type ProgressRecord,
-  summariseLessons,
-} from '../engine/index';
-import { readProgress, readRecord, subscribeToProgress } from './lesson-progress';
+import { subscribeToProgress } from './lesson-progress';
 import styles from './progress.module.css';
+import { type ProgressReading, type ProgressScope, readScope } from './progress-reading';
 
 /**
  * How far a learner has got, in one place or another.
@@ -31,9 +26,10 @@ import styles from './progress.module.css';
  * 8", and nothing suggests the learner is behind, late or failing. A course for somebody making
  * decorations at their kitchen table has no deadline to be late for.
  */
-export type ProgressScope =
-  | { readonly kind: 'lesson'; readonly lessonId: string; readonly totalSteps: number }
-  | { readonly kind: 'lessons'; readonly lessons: readonly LessonShape[] };
+// `ProgressScope` moved to ./progress-reading in spec 016, so that the ring and the bars read
+// the record exactly as this does rather than through a second copy. Re-exported here because
+// callers have imported it from this module since spec 007.
+export type { ProgressScope };
 
 export interface ProgressSummaryProps {
   readonly scope: ProgressScope;
@@ -43,22 +39,6 @@ export interface ProgressSummaryProps {
   readonly other: string;
   /** What to show when nothing is recorded at all. */
   readonly notStartedLabel: string;
-}
-
-interface Reading {
-  readonly started: boolean;
-  readonly done: number;
-  readonly total: number;
-}
-
-function read(scope: ProgressScope): Reading {
-  if (scope.kind === 'lesson') {
-    const summary = lessonSummary(readProgress(scope.lessonId), scope.totalSteps);
-    return { started: summary.started, done: summary.done, total: summary.total };
-  }
-  const record: ProgressRecord | undefined = readRecord();
-  const summary = summariseLessons(scope.lessons, record);
-  return { started: summary.started, done: summary.finished, total: summary.total };
 }
 
 export function ProgressSummary({
@@ -71,10 +51,10 @@ export function ProgressSummary({
   // The first paint is the not-started reading, because the built page cannot know what this device
   // remembers and a server and a browser that disagreed would be a hydration mismatch. Rendering
   // nothing instead would make the layout jump once the real figure arrived.
-  const [reading, setReading] = useState<Reading | undefined>(undefined);
+  const [reading, setReading] = useState<ProgressReading | undefined>(undefined);
 
   useEffect(() => {
-    const refresh = (): void => setReading(read(scope));
+    const refresh = (): void => setReading(readScope(scope));
     refresh();
     return subscribeToProgress(refresh);
   }, [scope]);

@@ -1,0 +1,24 @@
+/*
+ * The ring and the bar. Spec 016.
+ *
+ * Shape only: every colour is a token passed to the SVG itself, so the arc and the bar cannot
+ * drift from the palette. --sage on --card is 4.77:1, above the 3:1 a graphical object needs.
+ *
+ * Nothing moves. The arc is drawn at its length and never grown into place (FR-005), and
+ * `check-focus-indicator.mjs` keeps the motion count at zero.
+ */
+
+.ring {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.figure {
+  fill: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bar {
+  margin-top: 0.625rem;
+}

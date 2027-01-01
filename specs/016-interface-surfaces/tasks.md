@@ -137,7 +137,7 @@ its own ring.
 **Independent test**: with no record, `/es` shows no ring and no bar fill in the built bytes; with
 a record, the ring reads a real proportion and says in words what it is of.
 
-- [ ] T019 [P] [US1] Create `src/ui/ProgressRing.tsx` and `progress-ring.module.css`. Quote
+- [X] T019 [P] [US1] Create `src/ui/ProgressRing.tsx` and `progress-ring.module.css`. Quote
       `data-model.md` §3 verbatim in the header:
 
       | Part | Value | Source |
@@ -152,7 +152,7 @@ a record, the ring reads a real proportion and says in words what it is of.
       | The announced text | *“6 of 19 lessons”* beside it | **FR-007**: a ring must say what it is a proportion of |
       | The SVG itself | `aria-hidden="true"` | So nothing is said twice |
 
-- [ ] T020 [US1] Make `ProgressRing` render **NOTHING** before the learner's record is read —
+- [X] T020 [US1] Make `ProgressRing` render **NOTHING** before the learner's record is read —
       not an empty ring, not a placeholder (FR-008). Quote `data-model.md` §2 verbatim, **with
       its note that this project has got the split wrong four times**:
 
@@ -165,26 +165,26 @@ a record, the ring reads a real proportion and says in words what it is of.
 
       Spec 009 put such a derivation into `src/app`, which runs before any learner exists, and
       shipped a flag false for everyone forever; 010, 011 and 014 each recorded it again.
-- [ ] T021 [P] [US1] Create `src/ui/CourseUnits.tsx` and its module stylesheet: six cards, each
+- [X] T021 [P] [US1] Create `src/ui/CourseUnits.tsx` and its module stylesheet: six cards, each
       with the unit's name, a **horizontal bar** and a state, each linking to its unit page.
       **Bars, not rings** (FR-010b): that is what the mockup draws, and six rings under one ring
       would say six times what the one above already says.
-- [ ] T022 [US1] Replace the nineteen-link nested list on
+- [X] T022 [US1] Replace the nineteen-link nested list on
       `src/app/(localised)/[locale]/page.tsx` with `CourseUnits` and the course ring.
-- [ ] T023 [US1] Add the unit ring to the unit page (FR-010a).
-- [ ] T024 [US1] Confirm the workshop gains **no** ring (FR-010c). Its four figures are counts,
+- [X] T023 [US1] Add the unit ring to the unit page (FR-010a).
+- [X] T024 [US1] Confirm the workshop gains **no** ring (FR-010c). Its four figures are counts,
       not proportions, and a ring for *steps taken* would be a proportion of nothing, which
       FR-007 forbids.
-- [ ] T025 [US1] Export both from `src/ui/index.ts`: **24 → 26**.
-- [ ] T026 [US1] Update `tests/unit/player-surface.test.ts` to twenty-six. **See T071: it is
+- [X] T025 [US1] Export both from `src/ui/index.ts`: **24 → 26**.
+- [X] T026 [US1] Update `tests/unit/player-surface.test.ts` to twenty-six. **See T071: it is
       predicted to fail first with exactly these two names, and the failure is the check
       working.**
-- [ ] T027 [US1] Add `tests/unit/progress-ring.test.ts`: the circumference arithmetic, the offset
+- [X] T027 [US1] Add `tests/unit/progress-ring.test.ts`: the circumference arithmetic, the offset
       for 0, a part and the whole, the `aria-hidden`, and that nothing renders without a record.
-- [ ] T028 [US1] Add `tests/built/no-ring-before-mount.test.ts`: no percentage and no bar fill in
+- [X] T028 [US1] Add `tests/built/no-ring-before-mount.test.ts`: no percentage and no bar fill in
       the pre-rendered bytes of `/es` or any unit page, **scoped by CSS-module class suffix**
       because Next.js hashes the name.
-- [ ] T029 `npm run check && npm run check:built`. Commit phase 3.
+- [X] T029 `npm run check && npm run check:built`. Commit phase 3.
 
 ---
 

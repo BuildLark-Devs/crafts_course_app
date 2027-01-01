@@ -64,7 +64,6 @@ export const EN_MESSAGES = {
   'step.produces': 'You have made {name}.',
   'step.producesHeading': 'What you have made',
   'lesson.open': 'Open this lesson',
-  'course.lessonsHeading': 'Lessons in this course',
   'course.unitsHeading': 'The units of this course',
   'courseUnit.lessonsHeading': 'Lessons in this unit',
   'courseUnit.backToCourse': 'Back to the course',

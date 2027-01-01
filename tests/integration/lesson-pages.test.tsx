@@ -93,15 +93,47 @@ describe('every step of every lesson is a page', () => {
   });
 });
 
-describe('the course page leads to the player', () => {
-  it.each(['en', 'es'] as const)('links every lesson by name in %s', async (locale) => {
+/*
+  CHANGED BY SPEC 016, AND THE GUARANTEE IS UNCHANGED.
+
+  This assertion read "links every lesson by name" and was spec 004's FR-025: a player nothing
+  links to is a player a learner never finds. Spec 016's clarification session chose a page per
+  unit -- against the recommendation -- so the nineteen lessons left this page and are now one
+  step further on. The promise is still that every lesson is reachable from here, and it is now
+  kept in TWO halves that are asserted in two places:
+
+    this file          the course page links every unit, by name, to that unit's own address
+    unit-pages.test.ts every unit page links every lesson it holds, and no lesson it does not
+
+  Neither half alone is the guarantee, and splitting it is the cost of the amendment. Recorded
+  in plan.md's deviations table as the THIRD existing test this specification changed, where
+  the plan predicted one.
+*/
+describe('the course page leads to the player, now by way of the units', () => {
+  it.each(['en', 'es'] as const)('links every unit by name in %s', async (locale) => {
     const element = await LocalisedHomePage({ params: Promise.resolve({ locale }) });
     render(element);
     for (const unit of content.course.units) {
-      for (const lesson of unit.lessons) {
-        const link = screen.getByRole('link', { name: localise(lesson.title, locale) });
-        expect(link).toHaveAttribute('href', `/${locale}/lesson/${lesson.id}`);
-      }
+      const link = screen.getByRole('link', { name: localise(unit.title, locale) });
+      expect(link).toHaveAttribute('href', `/${locale}/unit/${unit.id}`);
     }
   });
+
+  it.each(['en', 'es'] as const)(
+    'links no lesson directly any more, in %s',
+    async (locale) => {
+      // Not tidiness: if the nineteen links were still here, the assertion above could pass while
+      // the page had simply grown rather than changed, and the unit pages would be unreachable
+      // scenery nothing led to -- the dead-destination defect FR-045 exists to prevent.
+      const element = await LocalisedHomePage({ params: Promise.resolve({ locale }) });
+      render(element);
+      for (const unit of content.course.units) {
+        for (const lesson of unit.lessons) {
+          expect(
+            screen.queryByRole('link', { name: localise(lesson.title, locale) }),
+          ).toBeNull();
+        }
+      }
+    },
+  );
 });

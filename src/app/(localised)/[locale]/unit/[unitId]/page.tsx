@@ -1,7 +1,12 @@
 import type { ReactElement } from 'react';
 import { catalogueFor } from '../../../../../content/messages/index';
 import { createMessages, isLocaleCode, LOCALE_CODES } from '../../../../../core/index';
-import { ProgressSummary, SiteNavigation, UnitProgress } from '../../../../../ui/index';
+import {
+  ProgressMeter,
+  ProgressSummary,
+  SiteNavigation,
+  UnitProgress,
+} from '../../../../../ui/index';
 import { navigationDestinations } from '../../../../navigation';
 import { everyUnitId, unitPageContent } from '../../../../unit-page';
 
@@ -70,13 +75,19 @@ export default async function UnitPage({
           How far this unit has got, read on the device and absent until it answers. The sentence
           names what it is a proportion of, which is what FR-007 asks of every such figure.
         */}
-        <ProgressSummary
-          locale={locale}
-          notStartedLabel={messages.t('progress.notStarted')}
-          one={catalogue['progress.lessonsDone.one']}
-          other={catalogue['progress.lessonsDone.other']}
-          scope={{ kind: 'lessons', lessons }}
-        />
+        <div className="surface-card">
+          {/* The second of the interface's two rings, and the same component (FR-010a,
+              FR-011). This one is a proportion of THIS unit's lessons; the one on the course
+              page is a proportion of the course's. */}
+          <ProgressMeter scope={{ kind: 'lessons', lessons }} shape="ring" />
+          <ProgressSummary
+            locale={locale}
+            notStartedLabel={messages.t('progress.notStarted')}
+            one={catalogue['progress.lessonsDone.one']}
+            other={catalogue['progress.lessonsDone.other']}
+            scope={{ kind: 'lessons', lessons }}
+          />
+        </div>
         <UnitProgress
           finishedLabel={messages.t('unit.finished')}
           lessonIds={unit.lessons.map((lesson) => lesson.id)}

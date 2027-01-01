@@ -58,7 +58,6 @@ export const ES_MESSAGES = {
   'step.produces': 'Has hecho {name}.',
   'step.producesHeading': 'Lo que has hecho',
   'lesson.open': 'Abrir esta lección',
-  'course.lessonsHeading': 'Lecciones de este curso',
   'course.unitsHeading': 'Las unidades de este curso',
   'courseUnit.lessonsHeading': 'Lecciones de esta unidad',
   'courseUnit.backToCourse': 'Volver al curso',
