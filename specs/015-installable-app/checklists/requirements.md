@@ -13,8 +13,8 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous
+- [x] No [NEEDS CLARIFICATION] markers remain
+- [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -24,27 +24,44 @@
 
 ## Feature Readiness
 
-- [ ] All functional requirements have clear acceptance criteria
+- [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
 ## Notes
 
-**13 of 16 passing. The three that do not all have the same cause**: FR-007, FR-016 and FR-028
-carry a `[NEEDS CLARIFICATION]` marker each, and a requirement nobody has answered yet is neither
-unambiguous nor has an acceptance criterion. They were left open deliberately rather than guessed,
-because each has real alternatives with different costs and no safe default:
+**16 of 16 passing, from 13 of 16.** The three that failed all had the same cause — FR-007, FR-016
+and FR-028 each carried a `[NEEDS CLARIFICATION]` marker — and all three were answered on
+2026-12-31. The answers are recorded in `## Clarifications` and applied where they belong rather
+than appended as a list.
 
-| Marker | What is open | Why it was not guessed |
+| Was open | Answer | Where it landed |
 | --- | --- | --- |
-| **FR-007** | The installed application's name, in a bilingual course that shows **one** label under one icon | The two root documents exist precisely because the document language must match the text. Choosing English silently would undo that decision outside the specification that made it |
-| **FR-016** | The display mode | One mode makes it feel like an application and removes the back button a learner leans on; another keeps a minimal chrome that one platform honours and the other ignores. The cost lands on the step page, which carries no section navigation |
-| **FR-028** | Whether the untranslated page title found here is fixed here | It is a real defect on every built page in both languages, and it is also scope this specification did not set out to take |
+| **FR-007** | One manifest per locale | FR-007, FR-007a, FR-007b; **amends FR-003**, which now requires two distinct identities; SC-013 and SC-014 |
+| **FR-016** | Standalone, no browser chrome | FR-016; **makes FR-017 load-bearing** rather than tidy |
+| **FR-028** | Fix the two layout titles and stop | FR-028, FR-028a; a title per page named in Out of scope |
 
-Resolve them with `/speckit-clarify` before `/speckit-plan`.
+Two more were found and answered in the same session, neither of which had been marked:
+
+| Found | Answer | Where it landed |
+| --- | --- | --- |
+| What the icon actually shows | The five-petal blossom **and** the cutter | FR-008a, FR-012a, honest row 21 |
+| The first offline launch | Leave it failing and promise nothing | FR-022a |
+
+**Two things here are not tidy and must not be tidied.**
+
+The icon answer is the one option that was **flagged as risky before it was chosen**: two
+overlapping shapes are what loses definition first at the size a home screen draws an icon. The
+maintainer chose it knowing that. FR-011 was therefore left exactly as it was, FR-012a requires the
+icon to be seen at that size before it ships, and honest row 21 says a pair of eyes is the check.
+If the two elements cannot both be legible, the specification says so and the decision goes back.
 
 **Row 19 of the honest table must not be softened.** Whether an installed course is something a
 learner keeps on their home screen cannot be established by a gate **or by a person**: there are no
 learners, no analytics and no telemetry. It is a belief with its reasoning and must never become a
 claim the build appears to make.
+
+This file was not limited to toggling three boxes, because the Notes said the three markers were
+open and told a reader to run `/speckit-clarify`. Leaving that in place would have been a false
+record rather than a small diff.
