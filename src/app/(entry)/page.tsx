@@ -1,34 +1,32 @@
-'use client';
-
-import { useEffect } from 'react';
+import type { ReactElement } from 'react';
 import { catalogueFor } from '../../content/messages/index';
 import { createMessages, LOCALES } from '../../core/index';
-import { readStoredLocale, resolveEntryLocale } from '../../ui/index';
+import { EntryRedirect } from '../../ui/index';
 
 /**
- * The one address that states no locale.
+ * The entry address: it asks which language, and declares none itself.
  *
- * This is the only place where FR-016 and FR-017 could have collided: a first-time visitor is to be
- * given the language their browser prefers, there is no server to ask, and no learner may see text
- * in one language replaced by the other. The resolution is that this page carries **no course text
- * at all**. There is nothing here to show in the wrong language while it decides, so the decision
- * cannot be visible as a flash.
+ * ────────────────────────────────────────────────────────────────────────────────────────────────
+ * IT IS A SERVER COMPONENT AGAIN, AND THAT IS WORTH ABOUT 30 KB OF EVERY PAGE'S JAVASCRIPT.
  *
- * What it does show is the choice itself, in both languages at once, each marked with its own
- * `lang`. That is not a half-translated page: a language-selection prompt belongs in every language
- * it offers, and a screen reader should pronounce "English" as English.
+ * It used to be `'use client'` and call `catalogueFor` for BOTH locales, which put both complete
+ * catalogues — 202 keys twice — into the shared client bundle, to render two links and two short
+ * sentences. `src/ui/EntryRedirect.tsx` records how that was found and why it had survived a
+ * performance investigation.
  *
  * The links are the page for anyone without scripting, and they are real links rather than
- * buttons, so they work before anything runs (T034).
+ * buttons, so they work before anything runs (spec 015, T034). That is unchanged: what moved is
+ * WHERE the sentences are resolved, not whether they are there.
+ *
+ * It links no manifest, which spec 015 decided deliberately and `tests/built/manifest.test.ts`
+ * asserts: this page declares no locale and exists to ask which language, so pointing it at either
+ * manifest would pick a language for a learner on the one page whose purpose is not to.
+ * ────────────────────────────────────────────────────────────────────────────────────────────────
  */
-export default function EntryPage() {
-  useEffect(() => {
-    const locale = resolveEntryLocale(readStoredLocale(), navigator.languages);
-    window.location.replace(`/${locale}/`);
-  }, []);
-
+export default function EntryPage(): ReactElement {
   return (
     <main id="main-content">
+      <EntryRedirect />
       {LOCALES.map((locale) => {
         const messages = createMessages(locale.code, catalogueFor(locale.code));
         return (

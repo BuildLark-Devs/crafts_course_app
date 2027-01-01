@@ -47,6 +47,15 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // ever -- and because reading searchParams in a page would make that page dynamic, which
       // is the server contributing a second thing that constitution v2.0.0 forbids in so many
       // words.
+      // Spec 017, phase 6. Sends a returning learner to the language they last read, and renders
+      // NOTHING. It is the TWENTY-SEVENTH component and the only one in this course whose output
+      // is `null`.
+      //
+      // It exists because the entry page was a client component that resolved BOTH catalogues to
+      // render two links, putting 202 keys twice into every page's JavaScript. Splitting the
+      // browser-only part out is what a component is for; the alternative was leaving about 30 KB
+      // in the shared bundle for ever.
+      'EntryRedirect',
       'GateNotice',
       'KeepAwakeToggle',
       'LanguageSwitcher',

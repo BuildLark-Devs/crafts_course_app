@@ -121,16 +121,16 @@ and which three lessons declaring a blade or wire make a safety matter.
 added outside a lesson, and the one page where principle VI's anti-urgency clause stops being
 theoretical.
 
-- [ ] T054 [P] [US1] Write both halves of what the course teaches. Neither half is a translation of the other. FR-008.
-- [ ] T055 [P] [US1] Show work the course itself produces, using photographs that already ship. **0 images, $0.00** — a bought photograph of somebody else's cake would be a claim about what this course makes. FR-009.
-- [ ] T056 [US1] State the price, **$10,000 COP**, as content and not configuration: a translated string reviewed like any other, so changing it is a release. FR-010.
-- [ ] T057 [US1] State what the payment buys — the whole course, one payment, no expiry — and **what it does not buy**. FR-011, FR-012.
-- [ ] T058 [US1] State the withdrawal period. **Leave the length as a clearly marked placeholder that fails a check rather than shipping**, because FR-012b says the page may not be published with one and a person must supply it.
-- [ ] T059 [US1] State the single-session rule in plain words, without claiming it prevents sharing, which it does not. FR-077.
-- [ ] T060 [US1] State that the email address is the only thing holding access, that removal ends it, and that **a record of the purchase is kept**. FR-045e — keeping something after a person asked to be forgotten is exactly what must be said plainly rather than buried.
-- [ ] T061 [US1] Offer exactly **one** way to proceed to payment. A page with two buy buttons has started persuading. FR-017.
-- [ ] T062 [US1] Confirm no countdown, no scarcity, no testimonial, no review count, no struck-through price, no implied expiry and no promise of income. FR-013 to FR-016.
-- [ ] T063 Run `npm run check` and `npm run check:built`. Commit phase 6.
+- [X] T054 [P] [US1] Write both halves of what the course teaches. Neither half is a translation of the other. FR-008.
+- [X] T055 [P] [US1] Show work the course itself produces, using photographs that already ship. **0 images, $0.00** — a bought photograph of somebody else's cake would be a claim about what this course makes. FR-009.
+- [X] T056 [US1] State the price, **$10,000 COP**, as content and not configuration: a translated string reviewed like any other, so changing it is a release. FR-010.
+- [X] T057 [US1] State what the payment buys — the whole course, one payment, no expiry — and **what it does not buy**. FR-011, FR-012.
+- [X] T058 [US1] State the withdrawal period. **Leave the length as a clearly marked placeholder that fails a check rather than shipping**, because FR-012b says the page may not be published with one and a person must supply it.
+- [X] T059 [US1] State the single-session rule in plain words, without claiming it prevents sharing, which it does not. FR-077.
+- [X] T060 [US1] State that the email address is the only thing holding access, that removal ends it, and that **a record of the purchase is kept**. FR-045e — keeping something after a person asked to be forgotten is exactly what must be said plainly rather than buried.
+- [ ] T061 [US1] **CARRIED TO PHASE 7, see deviation 27.** Offer exactly **one** way to proceed to payment. A page with two buy buttons has started persuading. FR-017.
+- [X] T062 [US1] Confirm no countdown, no scarcity, no testimonial, no review count, no struck-through price, no implied expiry and no promise of income. FR-013 to FR-016.
+- [X] T063 Run `npm run check` and `npm run check:built`. Commit phase 6.
 
 ---
 

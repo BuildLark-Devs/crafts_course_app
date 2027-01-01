@@ -237,5 +237,52 @@ export const ES_MESSAGES = {
   'welcome.heading': 'Fondant y porcelanicrón, hechos a mano',
   'welcome.intro':
     'Un curso que te enseña a hacer decoraciones a mano, paso a paso, con una foto de cada paso.',
+  // ── La portada. Spec 017, fase 6. ─────────────────────────────────────────────────────────────
+  'welcome.teaches':
+    'Un curso para hacer decoraciones a mano, en fondant y en porcelanicrón. Aprendes a amasar, teñir, cortar y modelar la pasta hasta convertirla en flores, figuras y letras, y a rematar una pieza lo bastante bien como para ponerla delante de alguien.',
+  'welcome.seeHeading': 'Lo que vas a hacer',
+  'welcome.seeBody':
+    'Cada foto de aquí es una pieza que el curso enseña, fotografiada para este curso. Ninguna es de banco de imágenes.',
+  'welcome.insideHeading': 'Qué hay dentro',
+  'welcome.lessonsInside.one': '{count} lección, fotografiada paso a paso',
+  'welcome.lessonsInside.other': '{count} lecciones, fotografiadas paso a paso',
+  'welcome.designsInside.one':
+    '{count} diseño para hacer, con su material y su dificultad',
+  'welcome.designsInside.other':
+    '{count} diseños para hacer, cada uno con su material y su dificultad',
+  'welcome.templatesInside.one':
+    '{count} plantilla para imprimir, a su tamaño real en A4 o carta',
+  'welcome.templatesInside.other':
+    '{count} plantillas para imprimir, a su tamaño real en A4 o carta',
+  'welcome.checkpointsInside':
+    'Una comprobación de práctica en cada lección, para cazar los fallos antes de que la pasta seque',
+  'welcome.projectInside':
+    'Un proyecto final que junta las lecciones en una pieza terminada',
+  'welcome.galleryInside':
+    'Un sitio donde guardar fotos de lo que haces, en tu propio dispositivo',
+  'welcome.offlineInside':
+    'Cada lección que hayas abierto se sigue leyendo sin conexión, que es lo que importa cuando tienes las manos llenas de pasta',
+  'welcome.bilingualInside':
+    'El curso entero en español y en inglés, y se cambia cuando quieras',
+  'welcome.priceHeading': 'Cuánto cuesta',
+  'welcome.price': '$10.000 COP',
+  'welcome.buys':
+    'Un solo pago por el curso entero. No hay suscripción, no se renueva nada y el acceso no caduca.',
+  'welcome.notBuysHeading': 'Qué no incluye',
+  'welcome.notBuys':
+    'No se te envía ningún material, herramienta ni ingrediente: esos los compras tú, y cada lección dice lo que hace falta. No hay profesor a quien escribir, ni certificado, ni corrección de tu trabajo, ni grupo privado. Lo que compras es el curso tal y como está en esta página.',
+  'welcome.withdrawalHeading': 'Si cambias de idea',
+  'welcome.withdrawal':
+    'Puedes pedir la devolución completa dentro de los TODO(WITHDRAWAL_DAYS) días siguientes a la compra, por el motivo que sea, escribiendo a la dirección que aparece en tu recibo.',
+  'welcome.oneSessionHeading': 'Un dispositivo a la vez',
+  'welcome.oneSession':
+    'Tu compra entra en un dispositivo a la vez. Si entras en otro, aquí se cierra la sesión, y los dos dispositivos se enteran. Puedes ir y venir entre el móvil, la tableta y el ordenador todas las veces que quieras.',
+  'welcome.sharingLimit':
+    'Esto evita que una misma compra la lean varias personas a la vez. No hace que el curso sea imposible de compartir, y no vamos a decir lo contrario.',
+  'welcome.addressHeading': 'Qué guardamos',
+  'welcome.addressHolds':
+    'Tu correo es lo único que sostiene tu acceso. Te enviamos un código cuando entras. No vemos tu tarjeta: esa se queda en la pasarela de pago.',
+  'welcome.removal':
+    'Puedes pedirnos que borremos tu correo cuando quieras, y lo haremos. Hacerlo termina tu acceso, porque el correo es lo que lo sostiene. Del pago sí guardamos constancia — la referencia, el importe y la fecha — porque eso es el recibo, y borrarlo nos dejaría sin poder responder a una pregunta sobre tu propia compra.',
   'welcome.signInLink': '¿Ya lo compraste? Inicia sesión',
 } as const satisfies MessageCatalogue;

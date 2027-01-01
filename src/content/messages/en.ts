@@ -267,5 +267,62 @@ export const EN_MESSAGES = {
   'welcome.heading': 'Fondant and cold porcelain, made by hand',
   'welcome.intro':
     'A course that teaches you to make decorations by hand, one step at a time, with a photograph of every step.',
+  // ── The landing page. Spec 017, phase 6. ──────────────────────────────────────────────────────
+  //
+  // Neither half of this block is a translation of the other: each was written in its own language
+  // for a reader of that language, which FR-008 requires and no gate can establish.
+  'welcome.teaches':
+    'A course in making decorations by hand, in fondant and in cold porcelain. You learn to roll, colour, cut and shape paste into flowers, figures and lettering, and to finish a piece well enough to put it in front of people.',
+  'welcome.seeHeading': 'What you will be making',
+  'welcome.seeBody':
+    'Every picture here is a piece the course teaches, photographed for this course. None of them is stock.',
+  'welcome.insideHeading': 'What is inside',
+  'welcome.lessonsInside.one': '{count} lesson, each one photographed step by step',
+  'welcome.lessonsInside.other': '{count} lessons, each one photographed step by step',
+  'welcome.designsInside.one':
+    '{count} design to make, with its material and its difficulty',
+  'welcome.designsInside.other':
+    '{count} designs to make, each with its material and its difficulty',
+  'welcome.templatesInside.one':
+    '{count} printable sheet, at its real size on A4 or US Letter',
+  'welcome.templatesInside.other':
+    '{count} printable sheets, at their real size on A4 or US Letter',
+  'welcome.checkpointsInside':
+    'A practice checkpoint in every lesson, to catch the mistakes before the paste dries',
+  'welcome.projectInside':
+    'A final project that puts the lessons together into one finished piece',
+  'welcome.galleryInside':
+    'A place to keep photographs of what you make, stored on your own device',
+  'welcome.offlineInside':
+    'Every lesson you have opened stays readable with no connection, which matters when your hands are covered in paste',
+  'welcome.bilingualInside':
+    'The whole course in English and in Spanish, switchable at any time',
+  'welcome.priceHeading': 'What it costs',
+  // The figure a learner reads. Paired with PRICE_IN_CENTAVOS in src/content/price.ts by
+  // tests/unit/price-agreement.test.ts, because a page that says one figure while the form charges
+  // another is the defect that pairing exists to make impossible.
+  'welcome.price': '$10,000 COP',
+  'welcome.buys':
+    'One payment for the whole course. There is no subscription, nothing renews, and access does not expire.',
+  'welcome.notBuysHeading': 'What it does not include',
+  'welcome.notBuys':
+    'No materials, tools or ingredients are sent to you — you buy those yourself, and each lesson lists what it needs. There is no tutor to write to, no certificate, no feedback on your work, and no private group. What you are buying is the course as it stands on this page.',
+  'welcome.withdrawalHeading': 'Changing your mind',
+  // FR-012b: this length is a person's job and the page may not be published with a placeholder.
+  // scripts/check-no-placeholders.mjs refuses it at deploy time rather than at build time, so the
+  // gate stays honest while the door stays shut.
+  'welcome.withdrawal':
+    'You may ask for a full refund within TODO(WITHDRAWAL_DAYS) days of buying, for any reason, by writing to the address on your receipt.',
+  'welcome.oneSessionHeading': 'One device at a time',
+  'welcome.oneSession':
+    'Your purchase signs in on one device at a time. Signing in somewhere else signs you out here, and both devices are told. You can move between your phone, your tablet and your computer as often as you like.',
+  // FR-055 and FR-077 forbid claiming a protection that does not exist. It does not stop sharing.
+  'welcome.sharingLimit':
+    'This keeps one purchase from being read by several people at once. It does not make the course impossible to share, and we are not going to pretend otherwise.',
+  'welcome.addressHeading': 'What we keep',
+  'welcome.addressHolds':
+    'Your email address is the only thing holding your access. We send a code to it when you sign in. We do not see your card, which stays with the payment provider.',
+  'welcome.removal':
+    'You can ask us to remove your address at any time, and we will. Doing so ends your access, because the address is what holds it. We keep a record of the payment itself — the reference, the amount and the date — because that is the receipt, and removing it would leave us unable to answer a question about your own purchase.',
   'welcome.signInLink': 'Already bought it? Sign in',
 } as const satisfies MessageCatalogue;
