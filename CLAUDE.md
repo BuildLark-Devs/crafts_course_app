@@ -165,14 +165,23 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
   `out/`. Do not weaken it.
 - **Biome is scoped to `src`, `tests`, `scripts` and root config.** It is kept away from
   documentation and from Spec Kit's own files, whose YAML frontmatter it corrupted.
-- **The site is fully pre-rendered.** There is no server at runtime, so there is nowhere to hide a
-  secret and nothing executes server-side. **Corrected by spec 012**: this line read "and no
-  request-time code", which is looser than the rule it paraphrases. The constitution requires that
-  the published application need "no **server-side** execution to serve a lesson". Since spec 012
-  one thing runs outside a page — `public/sw.js`, on the learner's own device, serving bytes that
-  were pre-rendered at build time. Both halves of the constitutional rule still hold. This is the
-  first time this project has corrected `CLAUDE.md` against the constitution rather than extended
-  it, which the constitution's own governance clause requires.
+- **Pages are built at authoring time; a server may now decide who gets one.** **Rewritten by
+  constitution v2.0.0**, which redefined the rule this line paraphrased. It used to read "there is
+  no server at runtime, so there is nowhere to hide a secret and nothing executes server-side",
+  and before spec 012 it read "and no request-time code". All three are now wrong in the same
+  direction: looser or stricter than the rule itself.
+
+  What v2.0.0 requires is narrower than "we have a server". Content is still built and validated
+  at authoring time and a lesson still says the same thing to everyone; what the server may do is
+  **admit or refuse, and nothing else** — it "MUST NOT alter, assemble, reorder or personalise
+  what is then served". Read that sentence before writing anything request-time: it is the line
+  between a gate and a rendering server, and it is the whole of what was bought.
+
+  Two consequences that will not be obvious. A secret can now exist at runtime, so principle V
+  stops being satisfied by the absence of anywhere to put one and starts being a thing to get
+  right. And `public/sw.js` still serves bytes built at build time on the learner's own device,
+  which v2.0.0 does not merely permit but **requires** for what a learner has paid for: a
+  precaution that fails to load in front of a blade is a safety failure, in those words.
 
 ## Where things are
 
