@@ -54,7 +54,13 @@
   by the stylesheet. FR-006 to FR-011 say what a ring must show, must announce and must not do;
   how it is drawn is a plan decision with no user-visible consequence, and putting it here would
   be the implementation detail the first checklist item forbids.
-- **The honest table has twenty-four rows**, the longest in this project — 012 had twenty-two, 013
+- **The honest table has twenty-six rows**, the longest in this project — 012 had twenty-two, 013
   seventeen, 014 nineteen and 015 nineteen. That is proportionate rather than padded: this is a
   specification almost entirely about appearance, and appearance is the one thing no gate in this
-  repository can see.
+  repository can see. It was twenty-four before the clarification session added two.
+- **Re-validated after clarification on 2026-12-31, and still 16/16 with no marker toggled.** Five
+  questions were asked and answered and the maintainer added a sixth item unprompted. Four answers
+  confirmed what the specification already said; **one overturned a recommendation** and added a
+  page per unit, which is recorded as an amendment in the specification itself rather than absorbed
+  — it changes the built page count from 403 to 415, narrows FR-045 and changes one existing test.
+  The specification grew from 49 requirements to 63 and from 15 success criteria to 17.
