@@ -786,10 +786,15 @@ Added by spec 015. The facts that are easy to get wrong:
   clusters, so 31.1 MB is the figure that describes a learner's device. The earlier measurements
   are left where they were made; `docs/PENDING-REVIEW.md` T117 is corrected, because it asks a
   person to judge that number.
-- **`git diff main` in this repository compares against a branch fifteen commits behind.** Local
-  `main` sits at `dc1ecdc` while `origin/main` carries spec 014 at `3c2d4c8`, so four untouched
-  test files appeared as `new file` and the must-pass-untouched check looked broken. Use the merge
-  base with `origin/main`. All fourteen are EMPTY against it.
+- **`git diff main` in this repository can compare against a branch that lacks a whole**
+  **specification.** Local `main` sat at `dc1ecdc` while `origin/main` carried spec 014 at
+  `3c2d4c8`, so four untouched test files appeared as `new file` and the must-pass-untouched check
+  looked broken. Use the merge base with `origin/main`; all fourteen are EMPTY against it.
+  **Corrected by spec 016: this entry said "fifteen commits behind".** Measured after the merge,
+  `git rev-list --count dc1ecdc..3c2d4c8` is **1** — one squash merge, which is why a single commit
+  could hide fourteen specifications’ worth of work and why the wrong number looked plausible. The
+  finding stands; the figure did not. Spec 015’s merged pull request and commit message still say
+  fifteen and are left alone, because falsifying a record is not a correction.
 - **No component was added and `src/ui/index.ts` is untouched at twenty-four.** That is the
   expected outcome rather than luck: a manifest renders nothing, FR-025 refuses an install control,
   and the two `<link>` elements come from the metadata API. Worth saying out loud, because a
