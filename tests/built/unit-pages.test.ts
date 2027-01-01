@@ -71,20 +71,31 @@ describe('every unit has a page, in both languages', () => {
   });
 
   /*
-    FR-014b. The installed application has no browser back button, so a unit page with no way back
-    strands a learner on it. `no-dead-ends.test.ts` would also catch this, by walking every built
-    page; this says it about these pages in particular, and names the one that lacks it.
+    FR-014b. The installed application has no browser back button, so a unit page with no way
+    back strands a learner on it.
+
+    SCOPED TO <main>, BECAUSE THE FIRST VERSION OF THIS ASSERTION COULD NOT FAIL. It searched
+    the whole page for `href="/es"` and found it -- in the NAVIGATION BAR, whose first
+    destination is the course. Contract C3's refusal 6 deleted the back link outright and the
+    entire gate stayed green at 457 tests. The assertion was passing on a link it was not
+    about, and `no-dead-ends.test.ts` passes for the same reason: the navigation is a way out.
+
+    A learner was never going to be stranded, then. What was not held is the thing FR-014b
+    actually asks for: a way back that is part of the page rather than part of the furniture,
+    where a learner reading the unit's name will look for it.
   */
-  it('carries a link back to the course page, naming any that does not', () => {
+  it('carries a link back to the course INSIDE the page, naming any that does not', () => {
     const lacking: string[] = [];
     for (const locale of LOCALE_CODES) {
       for (const unit of units) {
-        if (!unitPage(locale, unit.id).includes(`href="/${locale}"`)) {
+        const markup = unitPage(locale, unit.id);
+        const main = markup.slice(markup.indexOf('<main'), markup.indexOf('</main>'));
+        if (!main.includes(`href="/${locale}"`)) {
           lacking.push(`${locale}/unit/${unit.id}.html`);
         }
       }
     }
-    expect(lacking, 'unit pages with no way back to the course').toEqual([]);
+    expect(lacking, 'unit pages whose own content offers no way back').toEqual([]);
   });
 
   it('reads as a place to start rather than as an empty result', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DECORATIONS } from '../../src/content/catalogue/decorations';
-import { MATERIALS } from '../../src/content/catalogue/items';
 import { course } from '../../src/content/course';
+import { MATERIALS } from '../../src/content/catalogue/items';
 
 /**
  * Edibility belongs to a material and is never inferred along a recipe.

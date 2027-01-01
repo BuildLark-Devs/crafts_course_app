@@ -131,6 +131,9 @@ painting and no canvas**, so a specification about appearance is mostly unverifi
 | 21 | That 638 KB and 759 KB did not move | **A gate**, and it is reported rather than asserted |
 | 22 | That the page count is 415 | **A gate** |
 | 23 | **That a learner finds the new interface clearer than the old one** | **Nobody, and nobody here can.** There are no learners, no analytics and no telemetry. This is a belief with its reasoning, and it must never become a claim the build appears to make |
+| 24 | **That a chip in the occasion row leads somewhere** | **A gate now, and nothing before this specification.** Added because refusal 4 did not fail. Found by running a check, not by reasoning |
+| 25 | **That the unit page offers a way back inside the page rather than only in the furniture** | **A gate now, rescoped.** The first version was satisfied by the navigation bar. Found by running refusal 6 |
+| 26 | That FR-023 is enforced rather than merely intended | **Nothing.** Refusal 10 put a client component on the step page for 1 KB and both budgets passed. The discipline is the requirement; the gate would not notice |
 
 ## Must pass UNTOUCHED
 
@@ -156,10 +159,79 @@ changes, that is a finding, reported in the deviations table with its reason and
 
 ## Deviations from this plan
 
-*Recorded during implementation. Empty at the time of writing.*
-
 | # | What the plan said | What was done | Why |
 | --- | --- | --- | --- |
+| 1 | **Two components**, `ProgressRing` and `CourseUnits` | **One**, `ProgressMeter` | `ProgressSummary` and `UnitProgress` already read the learner's half per unit, so a unit card lacked only its bar — the ring's proportion drawn flat. A second component would have been a second reading of one record. 24 → **25** |
+| 2 | `player-surface` fails with **two** names | It failed with **one**, `ProgressMeter` | Follows from deviation 1. The check also watches the **barrel**, not the directory: the component existed and passed until it was exported |
+| 3 | **One** existing test changes, `site-navigation` | **Six** changed | See the table below. None was absorbed |
+| 4 | The step page is **CSS only** | Two `className` attributes | `.forward` as a class, not `.controls > :nth-last-child(2)`, which would make the dominant control whichever element sits second from the end. A class attribute is neither executable nor a component, and the measurement proves it: **the step page gained 0 KB in phase 4** |
+| 5 | The back chip moves above the heading, as the mockup draws it | It kept its place in the control row and took the chip shape | A second link to the same page would be two ways to one place on the thinnest-budget page in the course |
+| 6 | `research.md` D3 decides a third tint | It **already existed and was already used** | Recorded as a finding in D3 before implementation; the work was none |
+
+### The six existing tests that changed, and why each had to
+
+| Test | Change | Why it was unavoidable |
+| --- | --- | --- |
+| `site-navigation` | An **added** assertion, plus the icon one | Predicted. The required list and the four-destination count are untouched |
+| `player-surface` | One name | The check working, not a regression |
+| `built-pages` | **One line** | It samples the course page's heading as *a word in this page's own language*, and the key was renamed when the page stopped listing lessons. **Its page-count assertion does not appear in the diff** |
+| `locale-pages` | One line | The same rename |
+| `lesson-pages` | Rewritten | It asserted the course page links every lesson — spec 004's FR-025. The amendment moves them one step on, so the promise is now kept in two halves, in this file and in `unit-pages`, and a second assertion requires that **no** lesson is linked directly, or the first could pass while the unit pages were scenery |
+| `design-filters` | The two drivers | It changed a `<select>`; there is no select. The assertions are unchanged, and pressing a chip **by its label** is a small gain the old form could not have |
+
+`language-switcher` and `touch-targets` each gained one prop at a call site — a compile fix, not
+a changed assertion — and are listed rather than passed over.
+
+### What the refusals found
+
+Eighteen run. **Fourteen fired as the contract promised. Four did not, and those were the
+findings.**
+
+| # | Result |
+| --- | --- |
+| 1 | Fired, naming `es.html` and `en.html` |
+| 2 | Fired, naming **all fourteen** ring pages — a different assertion from refusal 1, which is what *absent is not empty* means |
+| 3 | Fired, naming `Técnica` and `Craft` in the built markup. **The chips kept the guarantee the dropdowns had** |
+| **4** | **DID NOT FAIL.** An *all* chip leading nowhere passed at 457 tests. A new assertion in `design-library.test.ts` now names any chip in the occasion row that is not a link |
+| **5** | **DID NOT FAIL.** An occasion turned into a `<button>` — six pages built and nothing linking to them — passed at 455. A new assertion names every built occasion page nothing links to; proven against that build, it named all six |
+| **6** | **DID NOT FAIL.** The back link deleted outright passed at 457, because the assertion was finding `href="/es"` **in the navigation bar**. Rescoped to `<main>`, it then named all twelve pages |
+| 7 | **Passed, correctly.** `built-pages` counts FILES, so pointing every lesson link at a nonexistent address does not move its formula. Three other assertions caught it, including `checkpoint-pages` |
+| 8 | Fired across nine assertions; the one that **names** the missing page is the count |
+| 9 | Fired, naming all twelve unit pages |
+| **10** | **DID NOT FAIL, and this answers T103.** A client `StepProgress` cost **1 KB** — code 640 → 641, the step unmoved at 763 — and both budgets passed. **FR-023 is a policy, not something the gates enforce at this size** |
+| 11 | Not run separately: it is refusal 10's mechanism, and 10's figures answer it |
+| 12 | Fired, naming the file and saying the first animation is where `prefers-reduced-motion` must be earned |
+| 13 | **Expected not to fail, and did not.** `outline: none` **with** a replacement is accepted — the half that proves the check is not blunt |
+| 14 | Fired, naming `src/app/global.css:205` and the selector |
+| 15 | Fired, naming both colour values and which drifted |
+| 16 | Fired **both ways**, naming `ui/ProgressMeter.tsx` and `crafts-course.lastUnitOpened` |
+| 17 | `package.json` and the lock are **EMPTY** against the merge base |
+| 18 | Fired, naming `ProgressMeter` |
+
+**A refusal run against a stale `out/` proves nothing and looks exactly like a pass.** Refusals
+6 and 8 were first run after a build whose exit code was not checked; twelve unit pages with
+back links were still sitting in `out/`, and the gate reported 457 passing. Both were re-run
+with `BUILD_EXIT` printed. This is the same trap `check-no-generation.mjs` guards against by
+printing `out/ NOT SCANNED` rather than passing silently.
+
+### Measured, not predicted
+
+| | Before | After |
+| --- | --- | --- |
+| Message keys | 141 | **145** |
+| Built pages | 403 | **415** |
+| Code | 638 KB of 650 | **640 KB of 650** |
+| Heaviest step | 759 KB of 780 | **763 KB of 780** |
+| Components | 24 | **25** |
+| Stored course, in bytes | 31.13 MB | **32.12 MB** |
+| Unit tests | 1,702 | **1,710** |
+| Built tests | 443 | **459** |
+
+The estimate was 10 to 14 new keys and the real figure is **five new, one renamed, one
+removed**. Four of the strings this specification needed already existed, and
+`progress.lessonsDone` already read *“{done} of {total} lessons finished”* — which is exactly
+what FR-007 asks a ring to say.
+
 
 ## Complexity Tracking
 

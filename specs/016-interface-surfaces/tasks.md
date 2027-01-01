@@ -297,52 +297,52 @@ copy**, and **REPORT WHAT IT PRINTED**. **A refusal that does not fail is a find
 CHECK, not a pass** — spec 015's refusal 12 found that nothing here refused push; spec 014's
 found that a second `localStorage` reader and an undeclared key passed a gate of 1,689 tests.
 
-- [ ] T054 Refusal 1 (C1): resolve the ring's figure in `src/app` and render it at build time.
+- [X] T054 Refusal 1 (C1): resolve the ring's figure in `src/app` and render it at build time.
       Expect a built assertion naming the percentage found in the pre-rendered bytes.
-- [ ] T055 Refusal 2 (C1): render the ring's container **empty** before mount instead of omitting
+- [X] T055 Refusal 2 (C1): render the ring's container **empty** before mount instead of omitting
       it. Expect the after-mount assertion naming the container class. **Absent and empty are
       different**, and spec 014's refusals 8 and 9 failed on different assertions.
-- [ ] T056 Refusal 3 (C2): render the filter chips the ordinary way instead of after mount.
+- [X] T056 Refusal 3 (C2): render the filter chips the ordinary way instead of after mount.
       Expect `design-library` to fail naming the chip markup. **This is what proves the new chips
       kept the guarantee the two `<select>` elements had**; without it the chips are the same
       defect in a prettier shape.
-- [ ] T057 Refusal 4 (C2): add an *all* chip beside the occasions. Expect the dead-destination
+- [X] T057 Refusal 4 (C2): add an *all* chip beside the occasions. Expect the dead-destination
       assertion naming a chip with no `href`.
-- [ ] T058 Refusal 5 (C2): turn an occasion chip into a `<button>`. Expect the same assertion.
+- [X] T058 Refusal 5 (C2): turn an occasion chip into a `<button>`. Expect the same assertion.
       **Occasions are the opposite case to refusal 3**: they are links, they must ship in the
       markup, they must work with no scripts, and leaving them out would orphan six pages spec
       009 built.
-- [ ] T059 Refusal 6 (C3): drop the back link from the unit page. Expect `no-dead-ends` naming
+- [X] T059 Refusal 6 (C3): drop the back link from the unit page. Expect `no-dead-ends` naming
       the twelve unit pages.
-- [ ] T060 Refusal 7 (C3): add a unit segment to a lesson's address. **EXPECTED TO FAIL**
+- [X] T060 Refusal 7 (C3): add a unit segment to a lesson's address. **EXPECTED TO FAIL**
       `built-pages`, and that is the guard proving the unit page itself left the formula alone.
-- [ ] T061 Refusal 8 (C3): omit one unit from `generateStaticParams`. Expect the page count
+- [X] T061 Refusal 8 (C3): omit one unit from `generateStaticParams`. Expect the page count
       naming **413 against 415**.
-- [ ] T062 Refusal 9 (C3): leave the unit pages out of `site-navigation`'s list. Expect it to fail
+- [X] T062 Refusal 9 (C3): leave the unit pages out of `site-navigation`'s list. Expect it to fail
       naming a page with no navigation — the one changed test shown to be load-bearing.
-- [ ] T063 Refusal 10 (C4): make `StepProgress` a client component that reads the record. Expect
+- [X] T063 Refusal 10 (C4): make `StepProgress` a client component that reads the record. Expect
       `check-budgets.mjs` to name the heaviest step against 780 KB. **IF IT DOES NOT FAIL, THAT
       IS A FINDING ABOUT THE MARGIN RATHER THAN A PASS**: report both figures either way.
-- [ ] T064 Refusal 11 (C4): add any `'use client'` module to the step page's tree. Same, and
+- [X] T064 Refusal 11 (C4): add any `'use client'` module to the step page's tree. Same, and
       record both numbers either way.
-- [ ] T065 Refusal 12 (C5): add a **real** `transition` declaration to a module stylesheet — never
+- [X] T065 Refusal 12 (C5): add a **real** `transition` declaration to a module stylesheet — never
       a comment, because spec 012 recorded that every counting check here strips comments first.
       Expect `check-focus-indicator.mjs` to name the file and the declaration.
-- [ ] T066 Refusal 13 (C5): `outline: none` on a chip **with** a replacement indicator.
+- [X] T066 Refusal 13 (C5): `outline: none` on a chip **with** a replacement indicator.
       **EXPECTED NOT TO FAIL.** That half is what proves the check is not blunt. **Record that it
       passed** and why the shape is still right.
-- [ ] T067 Refusal 14 (C5): `outline: none` on a chip with **no** replacement. Expect the focus
+- [X] T067 Refusal 14 (C5): `outline: none` on a chip with **no** replacement. Expect the focus
       check to name the rule.
-- [ ] T068 Refusal 15 (C5): change `--paper`. Expect `manifest-values` to name both values and
+- [X] T068 Refusal 15 (C5): change `--paper`. Expect `manifest-values` to name both values and
       which drifted.
-- [ ] T069 Refusal 16 (C6): write a key recording which unit card was last opened. Expect
+- [X] T069 Refusal 16 (C6): write a key recording which unit card was last opened. Expect
       `storage-keys-known` to name **the key** and `storage-single-reader` to name **the file**.
       **IF NEITHER FAILS, THAT IS A FINDING ABOUT THE CHECKS**, the way spec 014 found a second
       `localStorage` reader and an undeclared key passing a gate of 1,689 tests.
-- [ ] T070 Refusal 17 (C6): `git diff --stat $(git merge-base HEAD origin/main) -- package.json
+- [X] T070 Refusal 17 (C6): `git diff --stat $(git merge-base HEAD origin/main) -- package.json
       package-lock.json` must be **EMPTY**, checked with a diff rather than reviewed as unchanged.
       **Use the merge base, never local `main`.** No dependency and no script is added.
-- [ ] T071 Refusal 18 (C7): run `player-surface` before T026's edit. **EXPECTED TO FAIL NAMING
+- [X] T071 Refusal 18 (C7): run `player-surface` before T026's edit. **EXPECTED TO FAIL NAMING
       `ProgressRing` AND `CourseUnits`, and the failure is the check working.** A third name is a
       finding.
 
@@ -350,40 +350,40 @@ found that a second `localStorage` reader and an undeclared key passed a gate of
 
 Each with an **empty `git diff --stat` against `git merge-base HEAD origin/main`**.
 
-- [ ] T072 `tests/built/built-pages.test.ts` — the unchanged formula is what proves no existing
+- [X] T072 `tests/built/built-pages.test.ts` — the unchanged formula is what proves no existing
       address moved.
-- [ ] T073 [P] `tests/built/precaution-order.test.ts`
-- [ ] T074 [P] `tests/built/offline.test.ts` — `public/sw.js` is not touched.
-- [ ] T075 [P] `tests/built/accessibility.test.ts` — it walks `out/` rather than asserting a
+- [X] T073 [P] `tests/built/precaution-order.test.ts`
+- [X] T074 [P] `tests/built/offline.test.ts` — `public/sw.js` is not touched.
+- [X] T075 [P] `tests/built/accessibility.test.ts` — it walks `out/` rather than asserting a
       count, so it examines the twelve new pages with no edit.
-- [ ] T076 [P] `tests/unit/progress-store.test.ts`
-- [ ] T077 [P] `tests/unit/checkpoint-answers.test.ts`
-- [ ] T078 [P] `tests/unit/gallery-store.test.ts`
-- [ ] T079 [P] `tests/unit/storage-single-reader.test.ts`
-- [ ] T080 [P] `tests/unit/storage-keys-known.test.ts`
-- [ ] T081 [P] `tests/unit/momentum-figures.test.ts`
-- [ ] T082 [P] `tests/unit/manifest-values.test.ts`
-- [ ] T083 [P] `tests/built/manifest.test.ts`
-- [ ] T084 [P] `tests/unit/optional-fields-documented.test.ts` — **the tenth consecutive
+- [X] T076 [P] `tests/unit/progress-store.test.ts`
+- [X] T077 [P] `tests/unit/checkpoint-answers.test.ts`
+- [X] T078 [P] `tests/unit/gallery-store.test.ts`
+- [X] T079 [P] `tests/unit/storage-single-reader.test.ts`
+- [X] T080 [P] `tests/unit/storage-keys-known.test.ts`
+- [X] T081 [P] `tests/unit/momentum-figures.test.ts`
+- [X] T082 [P] `tests/unit/manifest-values.test.ts`
+- [X] T083 [P] `tests/built/manifest.test.ts`
+- [X] T084 [P] `tests/unit/optional-fields-documented.test.ts` — **the tenth consecutive
       specification** adding no optional field.
-- [ ] T085 [P] `tests/integration/real-content.test.ts` — no error **and no warning**.
-- [ ] T086 Confirm that **exactly one** existing test changed: `site-navigation`, and
+- [X] T085 [P] `tests/integration/real-content.test.ts` — no error **and no warning**.
+- [X] T086 Confirm that **exactly one** existing test changed: `site-navigation`, and
       `player-surface`'s count. **If a second changed, that is a finding**, reported in
       `plan.md`'s deviations table with its reason and never absorbed.
 
 ### The measurements
 
-- [ ] T087 Count the message keys and **report the real figure against 141**, rather than meeting
+- [X] T087 Count the message keys and **report the real figure against 141**, rather than meeting
       the estimate of 10 to 14.
-- [ ] T088 Run `scripts/check-budgets.mjs` and report **both** figures against **638 KB of 650**
+- [X] T088 Run `scripts/check-budgets.mjs` and report **both** figures against **638 KB of 650**
       and **759 KB of 780**, saying plainly if either moved and by how much.
-- [ ] T089 Confirm the built page count is **415** and not 403.
-- [ ] T090 Re-measure the stored course against **31.1 MB**, since twelve pages are added. Sum
+- [X] T089 Confirm the built page count is **415** and not 403.
+- [X] T090 Re-measure the stored course against **31.1 MB**, since twelve pages are added. Sum
       the files' lengths — **bytes, not 4 KB clusters**, which is the correction spec 015 made.
 
 ### The records
 
-- [ ] T091 Add an **"Interface surfaces"** section to `CLAUDE.md` in the style of the existing
+- [X] T091 Add an **"Interface surfaces"** section to `CLAUDE.md` in the style of the existing
       ones. It **must** record: that the approved mockups shipped a **reference implementation**
       and that most of `research.md` was read off it rather than chosen; **D3**, that the third
       tint already existed, was already used and already had its contrast recorded, so the
@@ -391,11 +391,11 @@ Each with an **empty `git diff --stat` against `git merge-base HEAD origin/main`
       deliberate spec 004 safety decision and how the three separating signals stand; that the
       hub icons cost **0 bytes** against the code budget because `SiteNavigation` is a server
       component; and that a unit page **does not reverse spec 004**, with the spec 009 precedent.
-- [ ] T092 Record every deviation in `plan.md`'s deviations table and close its **23-row** honest
+- [X] T092 Record every deviation in `plan.md`'s deviations table and close its **23-row** honest
       table. If a twenty-fourth row was found by running a check, add it.
-- [ ] T093 Add this specification's by-hand work to `docs/PENDING-REVIEW.md`, alongside spec 013's
+- [X] T093 Add this specification's by-hand work to `docs/PENDING-REVIEW.md`, alongside spec 013's
       ten, spec 014's twelve and spec 015's twelve, which are all still open.
-- [ ] T094 `npm run check && npm run check:built`. Commit phase 6.
+- [X] T094 `npm run check && npm run check:built`. Commit phase 6.
 
 ---
 

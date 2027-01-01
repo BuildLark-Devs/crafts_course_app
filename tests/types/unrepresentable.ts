@@ -1,7 +1,7 @@
 import type { AuthoredLesson } from '../../src/content/index';
 import type {
-  ChecklistItem,
   Checkpoint,
+  ChecklistItem,
   ComparisonQuestion,
   Decoration,
   FinalProject,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { catalogue, course } from '../../src/content/index';
-import { DIFFICULTY_ORDER } from '../../src/core/index';
 import { designEntries } from '../../src/engine/index';
+import { DIFFICULTY_ORDER } from '../../src/core/index';
+import { catalogue, course } from '../../src/content/index';
 
 /**
  * The three floors, and the value that is short.
