@@ -85,6 +85,33 @@ describe('assertion 9 · a code works once', () => {
 });
 
 describe('assertion 10 · a code dies after five wrong attempts · FR-041b', () => {
+  /**
+   * THE LIMIT IS A SMALL NUMBER, ASSERTED BEFORE ANYTHING LOOPS. Refusal 9 is why.
+   *
+   * The assertion below walks `MAX_ATTEMPTS - 1` wrong guesses and then expects the code to die.
+   * Its loop bound comes FROM THE CONSTANT IT IS CHECKING -- so refusal 9, which set
+   * `MAX_ATTEMPTS` to `Number.MAX_SAFE_INTEGER`, did not fail. **It hung**, and a hang is worse
+   * than either colour: a run that times out names no guarantee, and whoever sees it looks for a
+   * slow test rather than for a missing limit.
+   *
+   * A guard whose bound is taken from the thing it guards cannot catch that thing being removed.
+   * So the range is asserted on its own, first, and refusal 9 now fails in milliseconds naming
+   * the number.
+   *
+   * **The second finding is that this refusal is possible at all.** FR-041b did not exist until
+   * planning found it: on `main`'s specification FR-041 asked only for expiry and single use, so
+   * an eight-character code could have been guessed without limit and nothing would have said so.
+   */
+  it('keeps the limit a LIMIT · refusal 9', () => {
+    expect(
+      MAX_ATTEMPTS,
+      `MAX_ATTEMPTS is ${MAX_ATTEMPTS}, which is not a limit. An eight-character code from a
+        32-character alphabet has about a thousand billion values; a limit that lets a guesser
+        keep going is the absence of one.`,
+    ).toBeLessThanOrEqual(10);
+    expect(MAX_ATTEMPTS).toBeGreaterThanOrEqual(3);
+  });
+
   it('counts the attempts down and then kills the code', async () => {
     const code = await issue();
     const left: number[] = [];

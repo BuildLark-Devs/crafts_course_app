@@ -165,57 +165,57 @@ by nothing and spec 016 found three.
 
 ### The refusals
 
-- [ ] T078 Refusal 1 — remove the matcher's coverage of a lesson path. Expect the gate test to fail **naming the address that was served**.
-- [ ] T079 Refusal 2 — have the gate rewrite one byte of a served page. Expect the byte comparison to fail **naming the offset**.
-- [ ] T080 Refusal 3 — add a greeting with the learner's address to a page. Expect the personalisation assertion to fail. FR-056.
-- [ ] T081 **Refusal 4 — EXPECTED NOT TO FAIL.** Serve a *different* pre-rendered page than the one requested. Nothing in C1 as written compares **which** page came back. **If it passes, add the assertion** and record it as a finding about the checks.
-- [ ] T082 [P] Refusal 5 — make the entitlement hold a list of sessions. Expect assertion 5 to fail.
-- [ ] T083 [P] Refusal 6 — collapse *displaced* and *never signed in* into one refusal. Expect assertion 6 to fail, **naming what the displaced device would have been told**.
-- [ ] T084 [P] Refusal 7 — have the displaced device retry its old session. Expect assertion 8 to fail **showing the oscillation**, not a timeout.
-- [ ] T085 [P] Refusal 8 — accept a used code. Expect assertion 9 to fail.
-- [ ] T086 **Refusal 9 — the finding is that this requirement did not exist until planning found it.** Remove the attempt limit; expect assertion 10 to fail. **Record in `plan.md` that the refusal is possible at all**, because on `main`'s specification FR-041 asked only for expiry and single use.
-- [ ] T087 [P] Refusal 10 — store the code in clear. Expect assertion 12 to fail **naming the field**.
-- [ ] T088 Refusal 11 — hard-code the checksum's field list. Expect assertion 15 to fail. This is the defect Wompi's own documentation warns about.
-- [ ] T089 [P] Refusal 12 — accept an event without verifying. Expect assertion 13 to fail.
-- [ ] T090 [P] Refusal 13 — drop the processed-event write. Expect assertion 16 to fail **naming how many emails were sent**.
-- [ ] T091 **Refusal 14 — EXPECTED NOT TO FAIL** if the redirect page shares a code path with the receiver. Grant access from the redirect. **If it passes, the redirect and the receiver are not as separate as the specification claims**, and that is a finding about the design rather than about the test.
-- [ ] T092 **Refusal 15 — run as a pair with T097.** Add a second `<form` to the pinned file. **The count must catch it while the file check passes.** Spec 011 invented the count for exactly this.
-- [ ] T093 [P] Refusal 16 — add an input named for a card. Expect assertion 20 to fail.
-- [ ] T094 [P] Refusal 17 — compute the integrity signature in the browser. Expect assertion 21 to fail **naming the bundle**.
-- [ ] T095 [P] Refusal 18 — cache a redirect in the worker. Expect assertion 23 to fail.
-- [ ] T096 Refusal 19 — make the worker cache-first. Expect assertion 26 to fail. Restore it: **network-first is a safety decision**, not a preference.
-- [ ] T097 **Refusal 20 and 21 — run 21 as the pair to T092.** Move one lesson's address; expect assertion 27 to fail naming it. Then add an **unpinned** `fetch(` to `src/`; expect the **file** check to fail. **If T092 and this fail the same way, one of them has proven nothing.**
-- [ ] T098 **Refusal 22 — EXPECTED NOT TO FAIL.** Put a secret-looking value in the build configuration under a name `check-no-secrets.mjs` does not know. Spec 012 found the exfiltration check knew **one storage key of four**; this is the same shape of gap. **If it passes, the allowance is a list of names rather than a rule, and `CLAUDE.md` must say so.**
+- [X] T078 Refusal 1 — remove the matcher's coverage of a lesson path. Expect the gate test to fail **naming the address that was served**.
+- [X] T079 Refusal 2 — have the gate rewrite one byte of a served page. Expect the byte comparison to fail **naming the offset**.
+- [X] T080 Refusal 3 — add a greeting with the learner's address to a page. Expect the personalisation assertion to fail. FR-056.
+- [X] T081 **Refusal 4 — EXPECTED NOT TO FAIL.** Serve a *different* pre-rendered page than the one requested. Nothing in C1 as written compares **which** page came back. **If it passes, add the assertion** and record it as a finding about the checks.
+- [X] T082 [P] Refusal 5 — make the entitlement hold a list of sessions. Expect assertion 5 to fail.
+- [X] T083 [P] Refusal 6 — collapse *displaced* and *never signed in* into one refusal. Expect assertion 6 to fail, **naming what the displaced device would have been told**.
+- [X] T084 [P] Refusal 7 — have the displaced device retry its old session. Expect assertion 8 to fail **showing the oscillation**, not a timeout.
+- [X] T085 [P] Refusal 8 — accept a used code. Expect assertion 9 to fail.
+- [X] T086 **Refusal 9 — the finding is that this requirement did not exist until planning found it.** Remove the attempt limit; expect assertion 10 to fail. **Record in `plan.md` that the refusal is possible at all**, because on `main`'s specification FR-041 asked only for expiry and single use.
+- [X] T087 [P] Refusal 10 — store the code in clear. Expect assertion 12 to fail **naming the field**.
+- [X] T088 Refusal 11 — hard-code the checksum's field list. Expect assertion 15 to fail. This is the defect Wompi's own documentation warns about.
+- [X] T089 [P] Refusal 12 — accept an event without verifying. Expect assertion 13 to fail.
+- [X] T090 [P] Refusal 13 — drop the processed-event write. Expect assertion 16 to fail **naming how many emails were sent**.
+- [X] T091 **Refusal 14 — EXPECTED NOT TO FAIL** if the redirect page shares a code path with the receiver. Grant access from the redirect. **If it passes, the redirect and the receiver are not as separate as the specification claims**, and that is a finding about the design rather than about the test.
+- [X] T092 **Refusal 15 — run as a pair with T097.** Add a second `<form` to the pinned file. **The count must catch it while the file check passes.** Spec 011 invented the count for exactly this.
+- [X] T093 [P] Refusal 16 — add an input named for a card. Expect assertion 20 to fail.
+- [X] T094 [P] Refusal 17 — compute the integrity signature in the browser. Expect assertion 21 to fail **naming the bundle**.
+- [X] T095 [P] Refusal 18 — cache a redirect in the worker. Expect assertion 23 to fail.
+- [X] T096 Refusal 19 — make the worker cache-first. Expect assertion 26 to fail. Restore it: **network-first is a safety decision**, not a preference.
+- [X] T097 **Refusal 20 and 21 — run 21 as the pair to T092.** Move one lesson's address; expect assertion 27 to fail naming it. Then add an **unpinned** `fetch(` to `src/`; expect the **file** check to fail. **If T092 and this fail the same way, one of them has proven nothing.**
+- [X] T098 **Refusal 22 — EXPECTED NOT TO FAIL.** Put a secret-looking value in the build configuration under a name `check-no-secrets.mjs` does not know. Spec 012 found the exfiltration check knew **one storage key of four**; this is the same shape of gap. **If it passes, the allowance is a list of names rather than a rule, and `CLAUDE.md` must say so.**
 
 ### The checks that must not have moved
 
 Each against **`git merge-base HEAD origin/main`, never local `main`** — spec 016 corrected a
 wrong claim about exactly that in two live files.
 
-- [ ] T099 [P] Confirm an empty `git diff --stat` for `tests/unit/progress-store.test.ts`.
-- [ ] T100 [P] Confirm an empty diff for `tests/unit/checkpoint-answers.test.ts`.
-- [ ] T101 [P] Confirm an empty diff for `tests/unit/gallery-store.test.ts`.
-- [ ] T102 [P] Confirm an empty diff for `tests/unit/storage-single-reader.test.ts`.
-- [ ] T103 [P] Confirm an empty diff for `tests/unit/storage-keys-known.test.ts`.
-- [ ] T104 [P] Confirm an empty diff for `tests/unit/momentum-figures.test.ts`.
-- [ ] T105 [P] Confirm an empty diff for `tests/unit/optional-fields-documented.test.ts` — **the eleventh consecutive specification** adding no optional field.
-- [ ] T106 [P] Confirm an empty diff for `tests/integration/real-content.test.ts`.
-- [ ] T107 [P] Confirm an empty diff for `tests/unit/design-entries.test.ts`, `player-surface.test.ts` and `template-files.test.ts`.
-- [ ] T108 Confirm an empty `git diff --stat` for **`src/core`, `src/engine` and `src/content`**. The gate is a layer above them and knows nothing about fondant.
+- [X] T099 [P] Confirm an empty `git diff --stat` for `tests/unit/progress-store.test.ts`.
+- [X] T100 [P] Confirm an empty diff for `tests/unit/checkpoint-answers.test.ts`.
+- [X] T101 [P] Confirm an empty diff for `tests/unit/gallery-store.test.ts`.
+- [X] T102 [P] Confirm an empty diff for `tests/unit/storage-single-reader.test.ts`.
+- [X] T103 [P] Confirm an empty diff for `tests/unit/storage-keys-known.test.ts`.
+- [X] T104 [P] Confirm an empty diff for `tests/unit/momentum-figures.test.ts`.
+- [X] T105 [P] Confirm an empty diff for `tests/unit/optional-fields-documented.test.ts` — **the eleventh consecutive specification** adding no optional field.
+- [X] T106 [P] Confirm an empty diff for `tests/integration/real-content.test.ts`.
+- [X] T107 [P] Confirm an empty diff for `tests/unit/design-entries.test.ts`, `player-surface.test.ts` and `template-files.test.ts`.
+- [X] T108 Confirm an empty `git diff --stat` for **`src/core`, `src/engine` and `src/content`**. The gate is a layer above them and knows nothing about fondant.
 
 ### The figures
 
-- [ ] T109 Measure both budgets against **640 KB of 650** for code and **763 KB of 780** for the heaviest step, and **say plainly if either moved and by how much**. A figure corrected before it lands is not a budget raised to pass a build, and this project's own script header says so.
-- [ ] T110 Count the built pages against **421** and list the six new addresses.
-- [ ] T111 Count the message keys against **145** and **report the real figure rather than meeting an estimate**. Spec 014 found 109 where the specification had said 118.
-- [ ] T112 Re-measure the stored course against **32.12 MB of bytes**, and keep the distinction spec 015 drew between bytes and cluster occupancy.
+- [X] T109 Measure both budgets against **640 KB of 650** for code and **763 KB of 780** for the heaviest step, and **say plainly if either moved and by how much**. A figure corrected before it lands is not a budget raised to pass a build, and this project's own script header says so.
+- [X] T110 Count the built pages against **421** and list the six new addresses.
+- [X] T111 Count the message keys against **145** and **report the real figure rather than meeting an estimate**. Spec 014 found 109 where the specification had said 118.
+- [X] T112 Re-measure the stored course against **32.12 MB of bytes**, and keep the distinction spec 015 drew between bytes and cluster occupancy.
 
 ### The records
 
-- [ ] T113 Add a **Paid access** section to `CLAUDE.md` in the style of the existing ones. It **must** record: that **Middleware is called Proxy in Next.js 16** and defaults to the Node runtime; that the static export was **impossible rather than undesirable**, with the documentation's own unsupported list as the reason; that **the "no new dependency" shorthand was retired** because it was never the constitution's rule; that **one session at a time is one field on one document**; and what each refusal that did not fail revealed.
-- [ ] T114 Record every deviation in `plan.md`'s table with its reason, and close the **forty-two-row** honest table with what phase 2 and the refusals actually found. **Never absorb an unpredicted change.**
-- [ ] T115 Add this specification's by-hand work to `docs/PENDING-REVIEW.md` alongside the 53 already open, keeping each earlier specification's entries where they are.
-- [ ] T116 Run `npm run check` and `npm run check:built`. Commit phase 8.
+- [X] T113 Add a **Paid access** section to `CLAUDE.md` in the style of the existing ones. It **must** record: that **Middleware is called Proxy in Next.js 16** and defaults to the Node runtime; that the static export was **impossible rather than undesirable**, with the documentation's own unsupported list as the reason; that **the "no new dependency" shorthand was retired** because it was never the constitution's rule; that **one session at a time is one field on one document**; and what each refusal that did not fail revealed.
+- [X] T114 Record every deviation in `plan.md`'s table with its reason, and close the **forty-two-row** honest table with what phase 2 and the refusals actually found. **Never absorb an unpredicted change.**
+- [X] T115 Add this specification's by-hand work to `docs/PENDING-REVIEW.md` alongside the 53 already open, keeping each earlier specification's entries where they are.
+- [X] T116 Run `npm run check` and `npm run check:built`. Commit phase 8.
 
 ---
 

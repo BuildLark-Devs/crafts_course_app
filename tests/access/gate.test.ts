@@ -83,6 +83,49 @@ describe('which addresses are public, and it is six pages plus the machinery', (
     expect(config.matcher).toHaveLength(1);
     expect(config.matcher[0]).toContain('_next/static');
   });
+
+  /**
+   * THE MATCHER DECIDES WHETHER THE GATE RUNS AT ALL, AND NOTHING ASSERTED IT UNTIL REFUSAL 1.
+   *
+   * Every other assertion in this file calls `proxy()` directly, which is the gate's behaviour
+   * GIVEN that it ran. Refusal 1 excluded `es/lesson` from the matcher -- so every lesson in
+   * Spanish would have been served to anybody, with no gate in front of it -- and **all eighteen
+   * assertions stayed green**, because not one of them went through the matcher.
+   *
+   * That is the same shape of gap spec 014 found twice in one refusal and spec 016 found three
+   * times: a guarantee this specification believed it had, held by nothing.
+   *
+   * The pattern is COMPILED here rather than compared as a string, because the defect is not a
+   * missing substring -- it is a path the gate never sees, and the only way to ask that question
+   * is to ask it of each path.
+   */
+  it('ACTUALLY MATCHES every guarded address · refusal 1', () => {
+    const pattern = new RegExp(`^${config.matcher[0]}$`);
+    for (const guarded of [
+      '/es',
+      '/es/designs',
+      '/es/lesson/basic-shapes',
+      '/es/lesson/basic-shapes/step/4',
+      '/es/lesson/basic-shapes/checkpoint',
+      '/es/unit/the-two-pastes',
+      '/es/workshop',
+      '/es/project',
+      '/en/lesson/basic-shapes/step/4',
+      '/assets/photograph/rose-step-4.webp',
+    ]) {
+      expect(
+        pattern.test(guarded),
+        `the matcher does not cover ${guarded}, so the gate never runs on it and it is PUBLIC`,
+      ).toBe(true);
+    }
+  });
+
+  it('lets the framework own static files past without running at all', () => {
+    const pattern = new RegExp(`^${config.matcher[0]}$`);
+    for (const skipped of ['/_next/static/chunk.js', '/_next/image', '/favicon.ico']) {
+      expect(pattern.test(skipped), `the gate runs on ${skipped}`).toBe(false);
+    }
+  });
 });
 
 describe('a refusal does not disclose whether the address exists · FR-005', () => {
@@ -144,6 +187,24 @@ describe('assertion 2 · a course page with a valid session goes through untouch
     );
     expect(response.headers.get('location')).toBeNull();
     expect(response.status).toBe(200);
+
+    /*
+     * THE PASS-THROUGH MARKER, AND IT IS THE WHOLE OF ASSERTION 2. Found by refusals 2 and 4.
+     *
+     * A null `location` and a 200 say the gate did not redirect. They do NOT say it passed the
+     * request through. Refusal 2 returned a body of its own and refusal 4 rewrote the request to
+     * a DIFFERENT pre-rendered page, and both have no location and a 200 -- so both would have
+     * been admitted by the two lines above, and the contract predicted refusal 4 would pass for
+     * exactly that reason.
+     *
+     * `NextResponse.next()` sets `x-middleware-next: 1` and nothing else, which was established
+     * by asking it rather than assumed. A gate that assembled, rewrote or personalised anything
+     * cannot carry it -- which makes this one header the test of constitution v2.0.0's sentence:
+     * the decision "MUST be the only thing the server contributes".
+     */
+    expect(response.headers.get('x-middleware-next')).toBe('1');
+    expect([...response.headers.keys()]).toEqual(['x-middleware-next']);
+    expect(await response.text(), 'the gate contributed a body of its own').toBe('');
   });
 });
 
@@ -201,8 +262,16 @@ describe('the gate carries nothing about the learner · FR-056 and FR-042', () =
 
     const response = await proxy(ask('/es/lesson/basic-shapes', 'not-a-session'));
     const location = response.headers.get('location') ?? '';
-    expect(location).not.toContain(EMAIL);
-    expect(location).not.toContain('@');
+    /*
+     * DECODED FIRST, AND REFUSAL 3 IS WHY. An address put into a query string is
+     * percent-encoded, so `buyer@example.com` arrives as `buyer%40example.com` and
+     * `not.toContain('@')` sees nothing wrong with it. Refusal 3 added exactly that and was
+     * caught by the parameter COUNT below instead -- which is the weaker of the two and would
+     * have gone quiet the day a second legitimate parameter arrived.
+     */
+    const decoded = decodeURIComponent(location);
+    expect(decoded).not.toContain(EMAIL);
+    expect(decoded, 'an address travelled in the refusal').not.toContain('@');
     expect(new URL(location).searchParams.size).toBe(1);
   });
 

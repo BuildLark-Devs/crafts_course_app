@@ -138,6 +138,29 @@ const ACTION_ATTRIBUTE = /\saction=["'{]/;
  * PINNED BY COUNT AS WELL AS BY FILE. A second host in that same file — an analytics endpoint, a
  * font, a 'temporary' webhook tester — passes the file check alone.
  */
+/**
+ * A FIELD THAT ASKS FOR A CARD. Added by spec 017 because REFUSAL 16 DID NOT FAIL.
+ *
+ * The constitution says card details never enter this application. Adding
+ * `<input name="card-number">` to the buy form passed the entire gate: nothing anywhere refused
+ * it. That is the fourth guarantee this project has found held by nothing -- spec 014 found two
+ * in one refusal, spec 015 found push, spec 016 found three.
+ *
+ * IT MATCHES AN INPUT NAME AND AN AUTOCOMPLETE TOKEN, NEVER THE WORD. The landing page says in
+ * both languages that we do not see your card, and the catalogues are inside `src/`. A pattern
+ * looking for `card` would fire on a sentence promising not to ask for one -- which is the ninth
+ * time a check here would have been unable to tell prose from code, and the reason this one asks
+ * what a FIELD looks like instead.
+ *
+ * ITS FIRST VERSION FIRED ON `className="card"`, ON FIVE PAGES. `className` CONTAINS `name`,
+ * and the pattern was case-insensitive, so every card surface spec 016 added looked like a
+ * request for a card number. **The tenth time a check in this project could not tell one
+ * ordinary thing from another.** It now requires whitespace before a lowercase `name=`, which is
+ * what an attribute of its own looks like.
+ */
+const CARD_FIELD =
+  /\sname="(?:[a-z_-]*card[a-z_-]*|cvv|cvc|security[_-]?code|cc-[a-z]+)"|autoComplete="cc-/;
+
 const ABSOLUTE_URL = /["'`]https?:\/\//;
 const URL_PIN = { file: 'src/access/wompi.ts', count: 1 };
 
@@ -258,6 +281,12 @@ if (!existsSync(SOURCE_DIR)) {
             `${file}:${index + 1} uses ${what}. Nothing in src/ may take a learner's bytes out of it.`,
           );
         }
+      }
+      if (CARD_FIELD.test(line)) {
+        failures.push(
+          `${file}:${index + 1} asks for a card. Card details never enter this application: the buy ` +
+            'form hands the browser to the payment provider, which is the only place they ever go.',
+        );
       }
       if (FORM_ELEMENT.test(line) || ACTION_ATTRIBUTE.test(line)) {
         const pin = FORM_PINS.find((candidate) => relative.endsWith(candidate.file));
