@@ -203,7 +203,16 @@ steps already opened. Spec 012 recorded that the browser's offline toggle is not
 - **Somebody asks for their money back**, which is the subject of one of this specification's
   three open questions.
 - **A learner changes nothing and simply returns after a year.** A purchase with no expiry must
-  still open.
+  still open, though the session will have lapsed and they will sign in again.
+- **One buyer, a phone and a tablet.** The single-session rule displaces them every time they
+  change device. This is the cost of the rule and it is paid by the honest buyer, not by the
+  sharer, who pays the same cost and minds it more.
+- **A learner is displaced while offline**, keeps working from the cache, and learns only when
+  the network returns. FR-076 makes this a stated property rather than a defect.
+- **Two devices sign in within seconds of each other**, each displacing the other. The rule must
+  settle rather than oscillate.
+- **A buyer asks to be forgotten and then wants back in.** They bought something they can no
+  longer reach, and FR-045e is why they were told so before paying.
 
 ## Requirements *(mandatory)*
 
@@ -217,10 +226,21 @@ steps already opened. Spec 012 recorded that the browser's offline toggle is not
   who asked for it.
 - **FR-004**: Every page the learner can reach MUST still be built and validated at authoring
   time. Nothing in this specification may move content assembly to request time.
-- **FR-005**: A refused request MUST lead the person to the landing page or the sign-in page, and
-  MUST NOT disclose whether the address they asked for exists.
-- **FR-006**: The landing page, the sign-in page, the payment-result page, the two manifests and
-  the application's icons MUST be reachable with no session.
+- **FR-005**: A refused request MUST lead the person to the landing page at
+  `/{locale}/welcome`, and MUST NOT disclose whether the address they asked for exists.
+  Leading them there is **refusing**, not altering: the page they asked for is not served and
+  nothing about it is changed.
+- **FR-006**: Six new pages — `/{locale}/welcome`, `/{locale}/sign-in` and
+  `/{locale}/payment`, two locales each — MUST be reachable with no session, along with the
+  entry address, the two manifests and the application's icons.
+- **FR-006a**: **No existing address moves.** `/` keeps choosing a language and keeps linking
+  no manifest, which spec 015 decided deliberately and `tests/built/manifest.test.ts` asserts
+  of `out/index.html`. `/{locale}` stays the course page. Both manifests keep `start_url` at
+  `/en` and `/es` and `scope` at `/`, so **FR-065 is satisfied by changing nothing**: an
+  installed application still opens at the course page, and a signed-out visitor is refused
+  from there to the landing page.
+- **FR-006b**: The built page count rises from **415 to 421**. The guard in FR-060 MUST record
+  the new figure and MUST keep proving that no page present before this specification moved.
 - **FR-007**: The gate MUST apply to the page's own assets — its photographs and printable
   templates — and not only to its markup, or a lesson's pictures remain public while its words are
   not.
@@ -301,14 +321,15 @@ steps already opened. Spec 012 recorded that the browser's offline toggle is not
 
 - **FR-035**: An account MUST consist of an email address and nothing else. No name, no telephone
   number, no address, no password.
-- **FR-036**: Signing in MUST be by a link sent to that address, so that this application never
-  holds a password. **One transactional email provider sends both** the sign-in link and the
-  welcome email — the maintainer chose a single provider over the platform's built-in
-  passwordless sign-in, for control over how each message reads in both languages and for one
-  place to look when a message does not arrive.
-- **FR-036a**: Because the sign-in link is not delegated to an identity provider, **this
-  application owns it**: it MUST generate the link, set its expiry, and enforce that it works
-  once. That is a consequence of the provider choice and is written here so that it is not
+- **FR-036**: Signing in MUST be by **a code sent to that address**, which the learner can read
+  on one device and type on another, so that this application never holds a password. A code
+  rather than only a link, because the buyer reads their email on a phone and may be signing
+  in on a tablet. **One transactional email provider sends both** the code and the welcome
+  message — the maintainer chose a single provider over the platform's built-in passwordless
+  sign-in, for control over how each message reads in both languages and for one place to look
+  when a message does not arrive.
+- **FR-036a**: Because sign-in is not delegated to an identity provider, **this application owns
+  it**: it MUST generate the code, set its expiry, and enforce that it works once. That is a consequence of the provider choice and is written here so that it is not
   discovered during implementation. It is also the single most security-sensitive piece of code
   this specification adds.
 - **FR-037**: An entitlement MUST be recorded against the email address the payment reports.
@@ -318,8 +339,8 @@ steps already opened. Spec 012 recorded that the browser's offline toggle is not
   step before buying.
 - **FR-040**: The reply to a sign-in request MUST be the same whether or not that address has an
   entitlement, so that the application cannot be used to discover who has bought.
-- **FR-041**: A sign-in link MUST expire, MUST work once, and MUST NOT be reusable after it has
-  been followed.
+- **FR-041**: A sign-in code MUST expire, MUST work once, and MUST NOT be reusable after it has
+  been used.
 - **FR-042**: A purchase record MUST NOT be used to reconstruct progress. Progress stays in the
   learner's own device storage, where specs 007, 010 and 011 put it and where v2.0.0 now keeps it
   constitutionally.
@@ -330,9 +351,49 @@ steps already opened. Spec 012 recorded that the browser's offline toggle is not
   hand, because a mistyped address has no automatic remedy.
 - **FR-045**: Signing out MUST end the session on that device and MUST leave the learner's
   progress on it untouched.
+- **FR-045a**: A session MUST be **long-lived and renewed by use**: it expires only after a
+  long period with the application unopened, and every visit renews it. A learner who decorates
+  once a fortnight MUST NOT meet the sign-in page again. The exact period is a planning
+  decision; that it is renewed rather than fixed is not.
+- **FR-045b**: A session expiring while the learner is **online** MUST return them to the page
+  they were on once they sign in again. Their position comes from the device, never from the
+  purchase record, which FR-042 forbids.
+- **FR-045c**: A buyer MUST be able to ask for their personal data to be removed. Removing it
+  **ends their access**, because the email address is the only thing that holds it.
+- **FR-045d**: Removal MUST delete the email address and everything that identifies the person,
+  and MUST keep **the proof that a purchase happened** — the provider reference, the amount and
+  the date, with nobody attached to them — so that a later claim or an accounting question can
+  be answered.
+- **FR-045e**: The landing page MUST say, before payment, that the email address is the only
+  thing that holds access, that removing it ends that access, and that **a record of the
+  purchase itself is kept**. Keeping something after a person has asked to be forgotten is
+  exactly the kind of thing principle VI requires to be said plainly rather than buried.
+- **FR-045f**: Whether FR-045d satisfies the law where the course is sold MUST be checked by a
+  person qualified to judge it, as FR-012b already requires of the withdrawal period. **This
+  specification states no position on what any data-protection law requires.**
+
+### One session at a time
+
+- **FR-072**: An entitlement MUST have **at most one active session**. Signing in on a device
+  ends the session on whichever device held it.
+- **FR-073**: The device that has just signed in MUST be told that it closed a session
+  elsewhere, so that a buyer learns the rule by using the application rather than from a help
+  page nobody reads.
+- **FR-074**: The displaced device MUST be told **why** it was closed and MUST be offered the
+  way back in. Being signed out with no explanation is indistinguishable from a fault, and a
+  buyer who believes the application is broken is a refund request.
+- **FR-075**: Displacement MUST NOT discard the learner's progress on the displaced device.
+  FR-042 and FR-045 already require it; it is restated here because this is the one place in
+  the specification where something is taken away from somebody who has paid.
+- **FR-076**: **The cap is enforced online and cannot be enforced offline.** A displaced device
+  with no network cannot be told, and FR-046 requires it to keep serving what the learner has
+  already opened. It learns it was displaced when it next reaches the network. This is written
+  as a property rather than left to be discovered: the limit is real against two people using
+  the course at the same time, and it is not a lock.
+- **FR-077**: No page may claim that the single-session rule prevents sharing. It makes sharing
+  inconvenient, which is a different thing, and FR-055 already forbids overstating it.
 
 ### Offline
-
 - **FR-046**: Content a learner has opened while entitled MUST keep working offline.
 - **FR-047**: A session expiring while the learner is offline MUST NOT take away what they have
   already opened.
@@ -412,9 +473,13 @@ a specification that left one unmentioned would leave a check that examines noth
   nothing about what the learner has done.
 - **Processed event**: that a given provider event has already been acted on, which is what makes
   FR-030 possible. Holds the event's identity and when it was handled.
-- **Session**: that this browser is currently allowed to be served course pages. Ends on sign-out,
-  and expires on its own, subject to FR-047.
-- **Sign-in link**: a one-time, expiring means of turning an email address into a session.
+- **Session**: that this browser is currently allowed to be served course pages. **There is at
+  most one per entitlement**, so signing in elsewhere ends it. It also ends on sign-out and
+  expires after long disuse, subject to FR-047. Holding one at a time means the server keeps a
+  record of which session is current, which is new state this specification adds and which
+  FR-033 limits to what answering "is this the current session" requires.
+- **Sign-in code**: a one-time, expiring means of turning an email address into a session,
+  readable on one device and usable on another.
 
 ## Success Criteria *(mandatory)*
 
@@ -444,8 +509,18 @@ a specification that left one unmentioned would leave a check that examines noth
 - **SC-015**: Every one of the fourteen built checks still examines something, and each reports
   what it examined rather than passing silently.
 - **SC-016**: Both budgets are still measured and reported at every build.
-- **SC-017**: No page served to a signed-in learner differs by a single byte from what the build
-  produced for it.
+- **SC-017**: No page served to a signed-in learner differs by a single byte from what the
+  build produced for it.
+- **SC-018**: Signing in on a second device ends the session on the first, the second is told
+  it did so, and the first is told why when it next reaches the network.
+- **SC-019**: A device displaced while offline still renders every page the learner had
+  already opened, and is signed out only once the network returns.
+- **SC-020**: The build emits **421** pages, the six new ones are reachable with no session,
+  and every address that existed before this specification is still at the same address.
+- **SC-021**: A removal request deletes the email address and every identifier with it, leaves
+  the purchase reference, amount and date with nobody attached, and ends that access.
+- **SC-022**: The landing page states, before payment, the price, what the payment buys, what
+  it does not buy, the withdrawal period, the single-session rule, and what removal keeps.
 
 ## This should be two specifications, and here is the cut
 
@@ -473,12 +548,17 @@ be deployed to the public between the two. That is a real cost and the reason th
 decline. **What is lost by not splitting**: a single pull request touching the hosting, six gates
 and fourteen test files alongside a payment integration, reviewed in one sitting.
 
-This specification is written whole so that either choice is available. `/speckit-clarify` should
-settle it before `/speckit-plan` runs.
+**DECIDED ON 2027-01-01: IT STAYS WHOLE.** The maintainer declined the split, having read what each
+half would lose. So one branch, one pull request and one specification carry the hosting change,
+six gates, fourteen built test files, a landing page, a payment flow, an identity model and an
+email. The cut above is left in place rather than deleted, because it is still where the work
+divides and the phase order should follow it: **the gate and its eight repairs first, the purchase
+second**. A phase that added the payment before the gate held would be taking money to admit
+people through a door that does not yet refuse anybody.
 
 ## What the gates will not catch
 
-Thirty rows. This is the longest honest table in this project, and the length is the finding
+Thirty-four rows. This is the longest honest table in this project, and the length is the finding
 rather than an apology for one: **a payment gateway is very nearly unverifiable by anything in
 this repository.** No test here can take a real payment, receive a real event, or prove that a
 stranger cannot read a lesson on the deployed application.
@@ -519,7 +599,11 @@ decision was made before the price was | The maintainer, once both figures are i
 | 26 | That the refund position is lawful where the course is sold. This specification takes no position and names it as an open question | The maintainer, and not an agent |
 | 27 | That the email provider's own terms permit this use | The maintainer |
 | 28 | That nothing in the purchase flow manufactures urgency. FR-013 and FR-014 forbid it; no gate in this project measures persuasion | A person, reading the finished page |
-| 29 | **That this table is complete.** It was compiled before any of the work existed, from documentation and from this repository's own history. Spec 016's equivalent row said the gap table was built at one width, in one language, on one day; this one was built before a single request had been refused | Nobody, and the quickstart is where a thirtieth row gets found |
+| 29 | **That the single-session rule does not cost more than it saves.** A buyer with a phone and a tablet is displaced every time they change device. Whether that reads as a reasonable rule or as a broken application is not knowable here, and at $10,000 COP one refund request costs more to handle than the sale earned | A person, using it on two devices for a week |
+| 30 | That the displacement message reaches the displaced device soon enough to read as an explanation rather than as a fault. FR-074 requires the message; nothing here measures when it arrives | A person, with two devices |
+| 31 | That removal really removes what FR-045d says it removes. A requirement is not a deletion, and the store it deletes from is outside this repository | A person, inspecting the store after a removal |
+| 32 | That a landing page showing photographs persuades as well as the design library would have. The library stays behind the gate, so nobody here can compare two pages of which only one was ever built | Nobody, and not without selling both ways |
+| 33 | **That this table is complete.** It was compiled before any of the work existed, from documentation and from this repository's own history. Spec 016's equivalent row said the gap table was built at one width, in one language, on one day; this one was built before a single request had been refused | Nobody, and the quickstart is where a thirty-fifth row gets found |
 
 ## Assumptions
 
@@ -587,11 +671,39 @@ decision was made before the price was | The maintainer, once both figures are i
   both, and the page may not be published with a placeholder. **No law is cited in this
   specification and none is summarised in it.**
 
+### Session 2027-01-01 (second pass)
+
+- Q: How many devices may one purchase sign in on? → A: **one at a time.** The email delivers
+  a code rather than only a link, so it can be read on one device and typed on another; signing
+  in anywhere ends the session wherever it was, and **both devices are told**. Recorded as
+  FR-072 to FR-077 and in FR-036. The maintainer chose a cap of one over no limit. Two
+  consequences are written into the specification rather than left to implementation: the cap
+  **cannot be enforced offline**, because a displaced device with no network cannot be told and
+  FR-046 requires it to keep working; and the cost of the rule falls on the honest buyer who
+  owns two devices, which is honest row 29.
+- Q: Where does the landing page live? → A: **`/{locale}/welcome`**, a new address per locale.
+  Recorded as FR-005, FR-006, FR-006a and FR-006b. **Nothing that exists moves**: `/` keeps
+  choosing a language and keeps linking no manifest, `/{locale}` stays the course page, and
+  both of spec 015's manifests keep their `start_url` and `scope` unchanged — so FR-065 is
+  satisfied by changing nothing, which is the rarest way to satisfy a requirement. 415 pages
+  become 421.
+- Q: Is the design library behind the gate or is it the shop window? → A: **behind the gate**,
+  as FR-001 already had it. FR-009 already requires the landing page to show work the course
+  produces, so the shop window exists without opening the library. This also avoids a conflict
+  that would otherwise have had to be solved: a public design card links to the lesson that
+  teaches it, and changing that link according to who is looking would be personalisation,
+  which FR-056 and FR-057 forbid.
+- Q: How long is a session and what happens when one expires online? → A: **long-lived and
+  renewed by use**; expiring online returns the learner to where they were once they sign in
+  again, from the device and never from the purchase record. Recorded as FR-045a and FR-045b.
+- Q: What happens when a buyer asks to be forgotten? → A: **everything identifying them is
+  deleted and the proof of purchase is kept** — reference, amount and date, with nobody
+  attached — and access ends with the address. Recorded as FR-045c to FR-045f. Because this
+  keeps something after a person asked to be forgotten, **the landing page must say so before
+  payment**, and whether it satisfies the law is a qualified person's job, as the withdrawal
+  period already is.
+
 ## Deferred, and deliberately so
 
-- **Whether this is one specification or two.** The cut is drawn above with what each half loses.
-  It is a decision about how to deliver rather than about what to build, so it belongs to
-  `/speckit-clarify` or to the maintainer, and the specification is written whole so that either
-  answer is available without rewriting it.
 - **Which deployment serves the gate.** FR-058 requires one that can refuse a request and says
   nothing about which, because comparing them needs measurement and belongs in `research.md`.

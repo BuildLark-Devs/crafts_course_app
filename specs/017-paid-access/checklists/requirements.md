@@ -38,9 +38,19 @@ provider** sends both the sign-in link and the welcome email; and the page state
 withdrawal period**, whose length and lawfulness a qualified person supplies. Recorded under
 Clarifications and in FR-010, FR-012a, FR-012b, FR-036 and FR-036a.
 
-**Two items were DEFERRED rather than answered, and are listed as such in the specification**:
-whether this ships as one specification or two, and which deployment serves the gate. Neither
-is an ambiguity in what is being built, so neither is a marker.
+**A second pass on the same day asked five more and found one that mattered most.** The
+specification had no markers and that was never a claim that it had no ambiguity. The five:
+how many devices one purchase may use, where the landing page lives, whether the design
+library is behind the gate, how long a session lasts, and what happens when a buyer asks to
+be forgotten. **The first gave back most of what the architecture was bought for** — an
+entitlement keyed to an email with no device limit is shareable, which is close to the place
+the licence token was rejected for. The answer is one session at a time, which the
+specification now carries as FR-072 to FR-077 **together with the two things it cannot do**:
+it cannot be enforced offline, and its cost falls on the honest buyer with two devices.
+
+**One DEFERRED item remains**, listed as such in the specification: which deployment serves
+the gate, which needs measurement and belongs in `research.md`. Whether to split into two
+specifications was deferred and has since been decided — it stays whole.
 
 **On "no implementation details".** This specification names Wompi, a `<form>`, an event
 checksum and `signature.properties`. That is a deliberate departure and not a leak. The
@@ -57,6 +67,6 @@ SC-014 names a build. Both describe an outcome a person can verify without readi
 which is the test the criterion is really asking; stripping the names would make them vaguer
 and no more agnostic.
 
-**The honest table is thirty rows, the longest in this project**, and row 1 is the one to read
+**The honest table is thirty-four rows, the longest in this project**, and row 1 is the one to read
 first: nothing in this repository can establish that the gate holds on the deployed
 application. That is not a gap to be closed later. It is what this specification is.
