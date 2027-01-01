@@ -2,7 +2,7 @@
 
 **Feature**: 015 · Installable application
 
-Six contracts, and **fifteen numbered refusals**. A refusal is not paperwork: each one breaks a
+Six contracts, and **seventeen numbered refusals**. A refusal is not paperwork: each one breaks a
 guarantee on purpose, confirms the failure arrives where this contract promises, is restored from a
 backup copy, and **reports what it printed**.
 
