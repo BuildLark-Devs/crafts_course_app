@@ -960,6 +960,13 @@ person. The facts that are easy to get wrong:
   matters. Claiming last is safe only because `grantEntitlement` is itself idempotent by address,
   and relying on two things being idempotent when one ordering makes it one thing is how a defect
   waits.
+- **`docs/PENDING-REVIEW.md` NUMBERS EACH SPECIFICATION'S TASKS FROM ITS OWN SEQUENCE, so an identifier
+  is not unique in that file.** `T117` names one thing under spec 013 and another under spec 017. An edit
+  that finds a row by its identifier alone lands in the first section that has one, which is the oldest,
+  and **nothing reads that file**, so it lands silently — three of spec 013's records were overwritten
+  that way and recovered from git. **Scope an edit to the section, never to the identifier.** The ids
+  cannot be made unique: numbering per specification is what lets a specification's tasks match its own
+  `tasks.md`.
 - **`check-no-secrets.mjs` has no allowance for the public key and must not get one.** T067 planned
   it; the redirect being server-side means the key lands in no built file, and it is not
   `NEXT_PUBLIC_` so nothing inlines it. An exemption that exempts nothing today is a hole waiting
