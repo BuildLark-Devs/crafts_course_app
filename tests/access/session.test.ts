@@ -168,10 +168,31 @@ describe('what a session identifier is', () => {
     for (const id of ids) expect(id.length).toBeGreaterThanOrEqual(43);
   });
 
+  // REWRITTEN ON 2027-01-02, BECAUSE THE FIRST VERSION FAILED THE GATE BY CHANCE.
+  // It decoded the identifier and asserted the text held no '@'. A session identifier
+  // is 32 random bytes, and 0x40 IS the byte for @: measured over 100,000 identifiers,
+  // **11.90% of them contain one**, against the 11.77% that 1 - (255/256)^32 predicts.
+  // So it failed on its eighth gate run having passed seven times by luck, and it could
+  // never have told a leaked address from a lucky byte in either direction.
+  //
+  // Its second half was VACUOUS for a different reason: base64url's alphabet is
+  // A-Za-z0-9-_, so an address — which carries @ and . — cannot appear in such a string
+  // at all, and that assertion could not fail whatever the code did.
+  //
+  // What FR-049 actually asks is that the identifier carry nothing about the person.
+  // Two things would break it, and each has its own deterministic assertion here:
+  // encoding the address, caught by decoding and comparing against the address itself
+  // rather than against one of its characters; and deriving the identifier from the
+  // address, caught by asking the SAME address twice and requiring two answers — a hash
+  // of an address is the same hash every time.
   it('carries nothing about the person it belongs to', async () => {
     const session = await signIn();
-    expect(Buffer.from(session, 'base64url').toString('utf8')).not.toContain('@');
-    expect(session).not.toContain(EMAIL);
+    const decoded = Buffer.from(session, 'base64url').toString('utf8');
+    expect(decoded).not.toContain(EMAIL);
+    expect(decoded).not.toContain('example.com');
+
+    const again = await signIn();
+    expect(again).not.toBe(session);
   });
 });
 
