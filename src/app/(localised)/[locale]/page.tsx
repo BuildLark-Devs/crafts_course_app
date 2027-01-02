@@ -3,6 +3,7 @@ import { catalogueFor } from '../../../content/messages/index';
 import { createMessages, isLocaleCode, localise } from '../../../core/index';
 import {
   ClearProgress,
+  GateNotice,
   ProgressMeter,
   ProgressSummary,
   ResumeCard,
@@ -11,6 +12,7 @@ import {
 } from '../../../ui/index';
 import { designsAddress, projectAddress, unitAddress } from '../../addresses';
 import { content } from '../../content';
+import { SIGN_IN_OUTCOME, signInSentences } from '../../gate';
 import { navigationDestinations } from '../../navigation';
 import { resumeLabels, resumeLessons } from '../../resume';
 
@@ -51,6 +53,16 @@ export default async function LocalisedHomePage({
   return (
     <>
       <main id="main-content">
+        {/*
+          Spec 017, FR-073: a learner who has just signed in here is told that this closed their
+          session somewhere else. It is the FIRST page they land on after signing in, so it is
+          the only place the sentence can be read before they go looking for what went wrong.
+
+          After mount, like everything else that depends on the address a learner arrived by:
+          reading searchParams in the page would make it dynamic, and constitution v2.0.0 lets
+          the server decide whether a learner may have a page and nothing else.
+        */}
+        <GateNotice parameter={SIGN_IN_OUTCOME} sentences={signInSentences(messages)} />
         <h1>{localise(course.title, locale)}</h1>
         <p>{localise(course.description, locale)}</p>
         {/*
@@ -165,6 +177,24 @@ export default async function LocalisedHomePage({
         control on every lesson page too, and that one takes no photograph with it, so re-wording
         the shared key would have made it claim something false (FR-022, SC-018).
       */}
+        {/*
+          Spec 017, FR-049. Leaving on purpose, beside the control that clears progress, because
+          this is where the things a learner may do to their own copy live.
+
+          A POST and not a link: a link is followed by prefetchers and crawlers, and a learner
+          signed out by somebody else's prefetch would lose their offline course to a thing they
+          never did. `<form>` and `action=` are refused in src/ and this file is pinned by file
+          and by count in check-no-exfiltration.mjs, exactly one of each.
+
+          It says what it removes BEFORE it is pressed. The offline copy is the part a learner
+          cannot see, so it is the part they would not otherwise know they were losing.
+        */}
+        <form action="/api/sign-out" method="post">
+          <input name="locale" type="hidden" value={locale} />
+          <p>{messages.t('signOut.explains')}</p>
+          <button type="submit">{messages.t('signOut.action')}</button>
+        </form>
+
         <ClearProgress
           confirmLabel={messages.t('progress.confirmClear')}
           keepLabel={messages.t('progress.keepIt')}

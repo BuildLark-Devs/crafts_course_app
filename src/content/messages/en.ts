@@ -220,4 +220,138 @@ export const EN_MESSAGES = {
   'app.shortName': 'Fondant',
   'app.description':
     'Learn to make decorations by hand in fondant and cold porcelain, step by step.',
+
+  // ── Spec 017: paid access ──
+  'gate.displacedHeading': 'Signed in somewhere else',
+  'gate.displacedBody':
+    'Your course is open on another device, so this one was signed out. Only one device at a time can be signed in.',
+  'gate.displacedAction': 'Sign in again on this device',
+  'gate.strangerBody':
+    'Sign in to open the course. If you have not bought it yet, this page explains what it teaches and what it costs.',
+  'gate.unavailableBody':
+    'The course cannot be opened right now. This is a fault at our end, not a problem with your purchase, and nothing you have paid for is lost.',
+  // Spec 017, FR-049. Said on the landing page after a learner leaves on purpose. It names the
+  // offline copy because that is the part they cannot see and would otherwise not know about.
+  'gate.signedOutBody':
+    'You are signed out on this device, and the lessons stored on it for offline use have been removed. Your progress, your checkpoints and your photographs are untouched.',
+  'signOut.action': 'Sign out on this device',
+  // ── The welcome email and the buy control. Spec 017, phase 7. ─────────────────────────────────
+  'email.welcomeSubject': 'Welcome to the Craft Course — your access is ready',
+  'email.welcomeGreeting': 'Thank you for buying the Craft Course.',
+  'email.welcomeBody':
+    'Your payment went through and your access is ready. The whole course is open to you: every lesson, every design, the printable sheets and the final project, in English and in Spanish.',
+  'email.codeIs': 'Your sign-in code is {code}',
+  'email.codeLater':
+    'Go to the sign-in page and ask for a code. One was requested for this address a moment ago, so if you do not see it, wait a few minutes and ask again.',
+  'email.codeLifetime':
+    'The code works for fifteen minutes, on any device. You can ask for a new one whenever you need it.',
+  'email.oneDevice':
+    'Your purchase signs in on one device at a time. Signing in somewhere else signs you out here, and both devices are told.',
+  'buy.action': 'Buy access',
+  // FR-055: no page may imply a protection or a capability that is not there. A buy control that
+  // cannot reach the provider must say so rather than fail when pressed.
+  'buy.notAvailable':
+    'Buying is not available right now. This is a fault at our end, not a problem with your card. Please try again shortly.',
+  'signOut.explains':
+    'This removes the lessons stored on this device for offline use. It does not touch your progress or your photographs, and you can sign in again whenever you like.',
+  'gate.closedAnother':
+    'You were signed out on your other device, because only one device at a time can be signed in.',
+  'signIn.heading': 'Sign in',
+  'signIn.intro':
+    'Enter the address you bought the course with. We will send you a code to type here.',
+  'signIn.addressLabel': 'Email address',
+  'signIn.sendCode': 'Send me a code',
+  'signIn.codeLabel': 'The code from the email',
+  'signIn.submitCode': 'Open the course',
+  'signIn.sent':
+    'If that address bought the course, a code is on its way. It works for fifteen minutes.',
+  'signIn.wrongCode': 'That code is not right. Check the email and try again.',
+  'signIn.expiredCode': 'That code has run out. Ask for a new one.',
+  'signIn.tooManyAttempts':
+    'That code has been tried too many times and no longer works. Ask for a new one.',
+  'signIn.throttled':
+    'Several codes have already been sent to that address. Wait a little, then ask again.',
+  'signIn.codeFromAnotherDevice':
+    'The code works on any device, not only the one that received the email.',
+  'payment.heading': 'Your payment',
+  'payment.approved':
+    'Your payment went through. Check your email for the code that opens the course.',
+  'payment.declined':
+    'The payment did not go through, and nothing was charged. You can try again.',
+  'payment.notYetKnown':
+    'We do not know the result yet. Your bank has not told us either way, and we will email you as soon as it does.',
+  'payment.backToWelcome': 'Back to the course page',
+  'welcome.heading': 'Fondant and cold porcelain, made by hand',
+  'welcome.intro':
+    'A course that teaches you to make decorations by hand, one step at a time, with a photograph of every step.',
+  // ── The landing page. Spec 017, phase 6. ──────────────────────────────────────────────────────
+  //
+  // Neither half of this block is a translation of the other: each was written in its own language
+  // for a reader of that language, which FR-008 requires and no gate can establish.
+  'welcome.teaches':
+    'A course in making decorations by hand, in fondant and in cold porcelain. You learn to roll, colour, cut and shape paste into flowers, figures and lettering, and to finish a piece well enough to put it in front of people.',
+  'welcome.seeHeading': 'What you will be making',
+  'welcome.seeBody':
+    'Every picture here is a piece the course teaches, photographed for this course. None of them is stock.',
+  'welcome.insideHeading': 'What is inside',
+  'welcome.lessonsInside.one': '{count} lesson, each one photographed step by step',
+  'welcome.lessonsInside.other': '{count} lessons, each one photographed step by step',
+  'welcome.designsInside.one':
+    '{count} design to make, with its material and its difficulty',
+  'welcome.designsInside.other':
+    '{count} designs to make, each with its material and its difficulty',
+  'welcome.templatesInside.one':
+    '{count} printable sheet, at its real size on A4 or US Letter',
+  'welcome.templatesInside.other':
+    '{count} printable sheets, at their real size on A4 or US Letter',
+  'welcome.checkpointsInside':
+    'A practice checkpoint in every lesson, to catch the mistakes before the paste dries',
+  'welcome.projectInside':
+    'A final project that puts the lessons together into one finished piece',
+  'welcome.galleryInside':
+    'A place to keep photographs of what you make, stored on your own device',
+  'welcome.offlineInside':
+    'Every lesson you have opened stays readable with no connection, which matters when your hands are covered in paste',
+  'welcome.bilingualInside':
+    'The whole course in English and in Spanish, switchable at any time',
+  'welcome.priceHeading': 'What it costs',
+  // The figure a learner reads. Paired with PRICE_IN_CENTAVOS in src/content/price.ts by
+  // tests/unit/price-agreement.test.ts, because a page that says one figure while the form charges
+  // another is the defect that pairing exists to make impossible.
+  'welcome.price': '$10,000 COP',
+  'welcome.buys':
+    'One payment for the whole course. There is no subscription, nothing renews, and access does not expire.',
+  'welcome.notBuysHeading': 'What it does not include',
+  'welcome.notBuys':
+    'No materials, tools or ingredients are sent to you — you buy those yourself, and each lesson lists what it needs. There is no tutor to write to, no certificate, no feedback on your work, and no private group. What you are buying is the course as it stands on this page.',
+  'welcome.withdrawalHeading': 'Changing your mind',
+  // FR-012b. **The maintainer supplied five days on 2027-01-01.** Until then this string
+  // carried a marked placeholder and `scripts/check-no-placeholders.mjs` refused the deploy,
+  // naming both pages; that check stays, because the next placeholder will not announce itself
+  // either. **The marker is deliberately not spelled out in this comment**: ten times in this
+  // project a check has been unable to tell prose from code, and a note explaining a placeholder
+  // should not read as one.
+  //
+  // IT IS WRITTEN IN WORDS, NOT DIGITS, AND THAT IS NOT STYLE. `tests/built/landing-page.test.ts`
+  // asserts that no `welcome.*` string holds a figure except the price, so that no sentence on
+  // this page can go stale when the course grows. A period in words keeps that true with no
+  // exemption -- and an exemption is the thing that would later be widened.
+  //
+  // **Whether five days is lawful in Colombia for a digital sale is still a qualified person's
+  // job**, and docs/PENDING-REVIEW.md T123 stays open. The figure is the maintainer's; the law is
+  // not something this repository can establish.
+  'welcome.withdrawal':
+    'You may ask for a full refund within five days of buying, for any reason, by writing to the address on your receipt. We refund the whole amount and ask for no explanation.',
+  'welcome.oneSessionHeading': 'One device at a time',
+  'welcome.oneSession':
+    'Your purchase signs in on one device at a time. Signing in somewhere else signs you out here, and both devices are told. You can move between your phone, your tablet and your computer as often as you like.',
+  // FR-055 and FR-077 forbid claiming a protection that does not exist. It does not stop sharing.
+  'welcome.sharingLimit':
+    'This keeps one purchase from being read by several people at once. It does not make the course impossible to share, and we are not going to pretend otherwise.',
+  'welcome.addressHeading': 'What we keep',
+  'welcome.addressHolds':
+    'Your email address is the only thing holding your access. We send a code to it when you sign in. We do not see your card, which stays with the payment provider.',
+  'welcome.removal':
+    'You can ask us to remove your address at any time, and we will. Doing so ends your access, because the address is what holds it. We keep a record of the payment itself — the reference, the amount and the date — because that is the receipt, and removing it would leave us unable to answer a question about your own purchase.',
+  'welcome.signInLink': 'Already bought it? Sign in',
 } as const satisfies MessageCatalogue;

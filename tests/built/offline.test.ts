@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { resolveServedDir } from './built-output';
 
 /**
  * What the built output can be made to say about offline — and no more.
@@ -17,7 +18,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
  * §3, §4 and §5, and the honest table says so rather than implying a test covers it.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 const WORKER = join(OUT, 'sw.js');
 
 async function walk(dir: string): Promise<readonly string[]> {
@@ -41,7 +42,7 @@ describe('the worker ships', () => {
   it('exists in the built output, copied verbatim from public/', () => {
     expect(
       existsSync(WORKER),
-      'out/sw.js is absent, so nothing a learner downloads could ever serve a stored lesson',
+      `${OUT}/sw.js is absent, so nothing a learner downloads could ever serve a stored lesson`,
     ).toBe(true);
   });
 

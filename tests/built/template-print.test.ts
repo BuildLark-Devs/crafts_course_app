@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { resolveServedDir } from './built-output';
 
 /**
  * What the shipped stylesheet says about paper.
@@ -19,7 +20,7 @@ import { describe, expect, it } from 'vitest';
  * quietly examines nothing looks exactly like a real pass (spec 005).
  */
 
-const STATIC_ROOT = join('out', '_next', 'static');
+const STATIC_ROOT = join(resolveServedDir(), '_next', 'static');
 
 /**
  * Every stylesheet the build emitted, joined.
@@ -100,10 +101,11 @@ describe('every built page', () => {
         else if (entry.name.endsWith('.html')) pages.push(path);
       }
     };
-    expect(existsSync('out'), 'out/ does not exist: run "npm run build" first.').toBe(
-      true,
-    );
-    walk('out');
+    expect(
+      existsSync(resolveServedDir()),
+      'the served tree is absent: run "npm run build".',
+    ).toBe(true);
+    walk(resolveServedDir());
     expect(pages.length, 'no pages were built').toBeGreaterThan(0);
 
     const offenders: string[] = [];
@@ -148,10 +150,11 @@ describe('a printable sheet in a built step page', () => {
         }
       }
     };
-    expect(existsSync('out'), 'out/ does not exist: run "npm run build" first.').toBe(
-      true,
-    );
-    walk('out');
+    expect(
+      existsSync(resolveServedDir()),
+      'the served tree is absent: run "npm run build".',
+    ).toBe(true);
+    walk(resolveServedDir());
     return pages;
   }
 
@@ -251,7 +254,7 @@ describe('the print rule does not hide the sheet', () => {
         else if (entry.name.endsWith('.html')) pages.push(path);
       }
     };
-    walk('out');
+    walk(resolveServedDir());
     const offenders: string[] = [];
     for (const page of pages) {
       const html = readFileSync(page, 'utf8');

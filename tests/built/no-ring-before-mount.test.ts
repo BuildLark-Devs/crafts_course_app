@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content } from '../../src/app/content';
 import { LOCALE_CODES, type LocaleCode } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * No figure a learner has not earned reaches the pre-rendered bytes. Spec 016, FR-008.
@@ -24,7 +25,7 @@ import { LOCALE_CODES, type LocaleCode } from '../../src/core/index';
  * hashing convention would silently turn this whole file green forever.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 
 function page(path: string): string {
   const full = join(OUT, path);

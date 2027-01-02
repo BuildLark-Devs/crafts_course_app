@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LOCALE_CODES } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * No figure is in the pre-rendered bytes. Spec 014, FR-017.
@@ -22,7 +23,7 @@ import { LOCALE_CODES } from '../../src/core/index';
  * that carries one, so if the convention changes the counterpart fails and says so.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 
 function workshopPages(): readonly string[] {
   return LOCALE_CODES.map((locale) => `${locale}/workshop.html`);

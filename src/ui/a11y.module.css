@@ -62,3 +62,19 @@
 .divider {
   color: var(--rule);
 }
+
+/*
+ * Spec 017. Why the gate refused, said on the landing page.
+ *
+ * It reuses the precaution's tint rather than inventing a sixth: being signed out is something a
+ * learner needs to notice, and spec 016 recorded that `--warning-ink`, `--warning-paper` and
+ * `--warning-edge` already existed with their contrast measured at 13.50:1. A new colour here
+ * would be a new colour nobody had checked.
+ */
+.gateNotice {
+  background: var(--warning-paper);
+  border-left: 4px solid var(--warning-edge);
+  color: var(--warning-ink);
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}

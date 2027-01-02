@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { resolveServedDir } from './built-output';
 
 /**
  * No page is a dead end. Spec 015, FR-017.
@@ -17,7 +18,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
  * on their fingers.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 
 /**
  * The framework's own pages, excluded BY NAME.
@@ -26,7 +27,12 @@ const OUT = 'out';
  * than matched by a pattern, exactly as `tests/built/accessibility.test.ts` excludes the same two:
  * a pattern quietly grows to cover whatever the next person finds inconvenient.
  */
-const FRAMEWORK_PAGES = ['out/404.html', 'out/_not-found.html'];
+// The two framework pages sit outside both root layouts and are excluded BY NAME, which spec 015
+// refusal 11 established is the right shape: a pattern sweeps up pages nobody meant to exclude.
+// Spec 017 had to DERIVE the names from the directory rather than write them out, because the
+// names were the full paths `out/404.html` and `out/_not-found.html` and the directory moved. The
+// plan predicted this file needed no edit at all; it needed two, in the same one way.
+const FRAMEWORK_PAGES = [`${OUT}/404.html`, `${OUT}/_not-found.html`];
 
 /** A link to a FILE is not a link to a page: spec 008 ships template downloads as anchors. */
 const NOT_A_PAGE = ['.svg', '.png', '.webp', '.webmanifest', '.ico', '.css', '.js'];
@@ -42,7 +48,7 @@ async function walk(dir: string): Promise<readonly string[]> {
   return found.flat();
 }
 
-/** `out/es/lesson/x/step/3.html` is served at `/es/lesson/x/step/3`; `out/index.html` at `/`. */
+/** `es/lesson/x/step/3.html` is served at `/es/lesson/x/step/3`; `index.html` at `/`. */
 function addressOf(page: string): string {
   const withoutOut = page.slice(`${OUT}`.length);
   const withoutExtension = withoutOut.slice(0, -'.html'.length);

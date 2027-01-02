@@ -14,10 +14,14 @@
  * check-public-shipped.mjs pins this file by name and counts its fetch( calls: exactly one is
  * permitted, and a second here passes the file check and is caught by the count alone.
  *
- * THE CONSTITUTION PERMITS THIS, which was checked rather than assumed. It requires that the
- * published application need "no SERVER-SIDE execution to serve a lesson" and that every reachable
- * page be pre-rendered at build time. This runs on the learner's own device and serves bytes that
- * WERE pre-rendered. Both hold.
+ * THE CONSTITUTION PERMITS THIS, which was checked rather than assumed -- and spec 017 had to
+ * check it again, because v2.0.0 redefined the rule this paragraph used to cite.
+ *
+ * v1.2.0 required "no SERVER-SIDE execution to serve a lesson", and this runs on the learner's
+ * own device. v2.0.0 goes further: what a paying learner has bought "MUST stay available to them
+ * offline once they have opened it", because "a kitchen is not a place with reliable signal, and
+ * a precaution that fails to load in front of a blade is a safety failure and not an
+ * inconvenience". So this file is no longer merely permitted. IT IS REQUIRED.
  * ────────────────────────────────────────────────────────────────────────────────────────────────
  *
  * NETWORK-FIRST, ALWAYS, AND THAT IS A SAFETY DECISION RATHER THAN A PREFERENCE.
@@ -53,6 +57,9 @@
 // outlive their next connected visit.
 const CACHE = 'crafts-course-v1';
 
+// Spec 017. The one address whose success means this device is leaving deliberately.
+const SIGN_OUT = '/api/sign-out';
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
@@ -66,24 +73,46 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
+  const url = new URL(request.url);
 
-  // Only this course's own pages and assets, and only plain reads.
-  if (request.method !== 'GET') return;
-  if (new URL(request.url).origin !== self.location.origin) return;
+  // Only this course's own pages and assets.
+  if (url.origin !== self.location.origin) return;
+
+  // Plain reads, AND the one write that means this device is leaving. Spec 017, FR-049: a
+  // learner who signs out must not leave the whole course sitting on the device behind them.
+  // The worker does it rather than the page, and that is not a detail -- if there is no worker
+  // there is no cache to clear, so this is the only place where the two facts are both true.
+  const signingOut = request.method === 'POST' && url.pathname === SIGN_OUT;
+  if (request.method !== 'GET' && !signingOut) return;
 
   event.respondWith(
     (async () => {
       try {
         const response = await fetch(request);
 
+        if (signingOut) {
+          // Deliberate, and only deliberate. An expiry is not a statement; this is.
+          if (response.ok || response.redirected) await caches.delete(CACHE);
+          return response;
+        }
+
         // A response that is not successful is NEVER written. A stored error page would be served
         // by the fallback forever, which is worse than having nothing stored at all.
-        if (response.ok) {
+        //
+        // AND NEITHER IS A REDIRECTED ONE, WHICH IS SPEC 017 AND THE SHARPEST LINE IN THIS FILE.
+        // `fetch` FOLLOWS redirects, so a signed-out request for a lesson comes back as the
+        // landing page, with ok === true. Storing that would file the sign-in wall under the
+        // LESSON'S OWN ADDRESS -- and the fallback would then serve it to a learner who has paid,
+        // offline, in a kitchen, for ever. `response.redirected` is what tells them apart: the
+        // status is long gone by the time the promise resolves.
+        if (response.ok && !response.redirected) {
           const store = await caches.open(CACHE);
           await store.put(request, response.clone());
         }
         return response;
       } catch {
+        // A failed sign-out has nothing stored to answer with, and must not pretend otherwise.
+        if (signingOut) throw new Error('offline, so this device could not be signed out');
         const stored = await caches.match(request);
         if (stored !== undefined) return stored;
         throw new Error('offline, and this was never visited');

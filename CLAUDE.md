@@ -154,11 +154,20 @@ Lint, format, types and tests. All four must pass. They also run on every pull r
 
 ## Toolchain facts that are easy to get wrong
 
-- **Node 22.22.2 is the floor**, set by jsdom 31 and not by Next.js. `engine-strict` enforces it.
+- **Node 24.12.0 is the floor**, and `engine-strict` enforces it. **Rewritten on 2027-01-01.** It
+  used to read "Node 22.22.2 is the floor, set by jsdom 31 and not by Next.js", which was true
+  until paid access needed a store. `firebase-admin@14.7.0` declares `engines.node >= 22` and
+  still would not install: its transitive `@firebase/util@1.15.4` requires `>= 24.12.0`, where
+  1.15.3 required `>= 20`. The maintainer chose raising the floor over pinning a transitive
+  dependency of a security-relevant SDK or writing Google's authentication by hand, which the
+  constitution's ordering puts last. **Verified rather than assumed**: both gates pass under
+  24.24.0 and `firebase-admin` then installs in one go. `.nvmrc` carries 24.24.0 and CI reads it.
 - **TypeScript 7 removed `baseUrl`** and requires relative `paths` entries. A `tsconfig.json`
   copied from a TypeScript 5 or 6 template will not compile here.
-- **`@types/node` must stay on the 22 line.** npm resolves it to a newer major by default, which
-  would describe APIs this runtime does not have.
+- **`@types/node` must match the runtime's major, which is now 24.** It was pinned to the 22 line
+  for fifteen specifications, for the reason that still holds: npm resolves it to a newer major by
+  default, which would describe APIs the runtime does not have. The line moved with the floor, to
+  `24.19.5`, exact. **The rule did not change; the number did.**
 - **Next.js rewrites `tsconfig.json`** on build. That is expected; commit the result.
 - **Next.js loads `.env` and inlines `NEXT_PUBLIC_` variables into the browser bundle.**
   `scripts/check-no-secrets.mjs` runs after every build and fails it if a local env value reaches
@@ -898,3 +907,123 @@ Added by spec 016. The facts that are easy to get wrong:
 - **Figures after this specification**: 145 message keys, from 141; **415** pages, from 403; code
   **640 KB of 650**, from 638; heaviest step **763 KB of 780**, from 759; 25 components, from 24;
   the stored course **32.12 MB** of bytes, from 31.13.
+
+## Paid access
+
+Added by spec 017, the first specification here with a server and the first to hold data about a
+person. The facts that are easy to get wrong:
+
+- **Next.js 16 renamed Middleware to Proxy, and the file is `src/proxy.ts`.** It defaults to the
+  Node runtime. Writing `middleware.ts` gets no gate and no warning.
+- **The static export was IMPOSSIBLE, not undesirable.** Next.js's own documentation lists Cookies,
+  Redirects, Headers, Rewrites and Proxy as unsupported under `output: 'export'`, which is the gate
+  in its entirety. `output: 'standalone'` replaced it; `out/` became `served/`, assembled by
+  `scripts/assemble-served.mjs`, and fifteen built test files were repointed through one shared
+  module. **The fifteenth was not predicted**: `tests/unit/check-no-generation.test.ts` fabricates
+  the output directory, so the rename made its sandbox invisible and the script reported a clean
+  pass over nothing.
+- **"No new dependency" was never the constitution's rule, and the shorthand was retired here.** The
+  rule is *"Dependencies MUST be justified: prefer the platform over a package, and a package over a
+  bespoke implementation."* Fifteen specifications needed none, so the shorthand held. **In the end
+  this one added none either** — not for Wompi, whose Web Checkout is a form and whose event is a
+  SHA-256 of a concatenation, and not for email, because a provider's REST API reached with the
+  platform's own `fetch` *is* the platform.
+- **One session at a time is ONE FIELD ON ONE DOCUMENT**, never a registry. `currentSessionId`, with
+  `previousSessionId` beside it so the displaced device can be told why rather than being
+  indistinguishable from a stranger. The stated limit is that only the most recent displacement is
+  recognisable.
+- **The five session states of `data-model.md` §3 are FOUR.** A browser with no cookie cannot be
+  told from a stranger, so a `signed-out` refusal would be a branch nothing could produce.
+- **Removal cannot keep the entitlement document.** It is named by the address, and a blanked
+  document named for a person still names them. The proof of purchase moves to a record named by
+  the payment.
+- **`fetch` FOLLOWS redirects, which is the sharpest line in `public/sw.js`.** A signed-out request
+  for a lesson comes back as the landing page with `ok === true`; storing it files the sign-in wall
+  under the lesson's own address, and the fallback then serves that to a learner who has paid,
+  offline, for ever. `response.redirected` is what tells them apart — the status is long gone by the
+  time the promise resolves.
+- **The worker is now RUN by a gate, which spec 012 recorded that nothing did.** `self`, `caches`
+  and `fetch` are handed in and the fetch handler is driven. It is still not a browser: `redirected`
+  is set by the fake, so what is proven is that the worker *branches* on it.
+- **The documented Web Checkout form cannot sit on a pre-rendered page.** A reference baked into
+  those bytes is the same reference for every buyer, and the signature beside it signs that one
+  reference. The button posts to `/api/buy`, which mints a reference, signs it and redirects —
+  `method="GET"` puts a form's inputs in the query string, so it is the same request. Three
+  dividends: the public key never reaches a browser, the signature is per attempt, and there is no
+  client component.
+- **Neither Wompi signature is an HMAC.** Both are a plain concatenation hashed with SHA-256, and
+  `createHmac` is what anybody who has integrated a payment provider before will reach for.
+- **`signature.properties` is read from the event and never hard-coded.** The provider says the list
+  can change; a copy here would reject every genuine event from that day on, silently, the only
+  symptom being that nobody who pays gets access.
+- **The claim comes before the grant.** Two concurrent retries both granting is the failure that
+  matters. Claiming last is safe only because `grantEntitlement` is itself idempotent by address,
+  and relying on two things being idempotent when one ordering makes it one thing is how a defect
+  waits.
+- **`docs/PENDING-REVIEW.md` NUMBERS EACH SPECIFICATION'S TASKS FROM ITS OWN SEQUENCE, so an identifier
+  is not unique in that file.** `T117` names one thing under spec 013 and another under spec 017. An edit
+  that finds a row by its identifier alone lands in the first section that has one, which is the oldest,
+  and **nothing reads that file**, so it lands silently — three of spec 013's records were overwritten
+  that way and recovered from git. **Scope an edit to the section, never to the identifier.** The ids
+  cannot be made unique: numbering per specification is what lets a specification's tasks match its own
+  `tasks.md`.
+- **`check-no-secrets.mjs` has no allowance for the public key and must not get one.** T067 planned
+  it; the redirect being server-side means the key lands in no built file, and it is not
+  `NEXT_PUBLIC_` so nothing inlines it. An exemption that exempts nothing today is a hole waiting
+  for a value somebody puts there tomorrow.
+
+### What the twenty-two refusals found
+
+**Five did not fail, and four of those are findings about the checks.** That is the fifth
+consecutive specification to find a guarantee held by nothing.
+
+- **Refusal 1 passed: NOTHING ASSERTED THE MATCHER.** Excluding `es/lesson` from
+  `config.matcher` would have left every Spanish lesson public with no gate in front of it, and all
+  eighteen gate assertions stayed green, because every one of them calls `proxy()` directly. The
+  matcher is compiled and asked of each path now.
+- **Refusals 2 and 4 passed: a null `location` and a 200 do not mean the request was passed
+  through.** Returning a body, or rewriting to a *different* pre-rendered page, has both.
+  `NextResponse.next()` sets `x-middleware-next: 1` and nothing else, which was established by
+  asking it. That one header is the test of v2.0.0's sentence.
+- **Refusal 9 HUNG rather than failing**, and a hang is worse than either colour. The assertion
+  walked `MAX_ATTEMPTS - 1` wrong guesses, so its loop bound came from the constant it was checking.
+  A guard whose bound is taken from the thing it guards cannot catch that thing being removed.
+- **Refusal 16 passed: NOTHING REFUSED A CARD FIELD.** The constitution says card details never
+  enter this application; `<input name="card-number">` passed the entire gate. The pattern that
+  refuses it asks what an *attribute* looks like, because its first version fired on
+  `className="card"` on five pages — `className` contains `name`.
+- **Refusal 22 passed, as predicted, and the demonstration is worth more than the prediction.** A
+  value shaped exactly like a live credential shipped into `served/en/welcome.html` and four other
+  files, and the check reported *"No local env value appears in either surface"*. It compares against
+  the values in the local `.env` and nothing else, which its own header says. **There is no
+  allowance to be a list of names**, because no allowance was added.
+- **Refusal 17 built.** Next.js polyfilled `node:crypto` into the browser rather than erroring, and
+  the refusal was caught by `check-budgets.mjs` — **1069 KB of 650, naming the chunk**. The budget
+  did a security job it was not written for. What did *not* catch it was `check-no-secrets.mjs`,
+  for refusal 22's reason.
+- **Refusal 20 failed at the type checker, not at the assertion named.** Moving `lesson/` to
+  `lessons/` stopped the build with the missing module, so `built-pages`' assertion 27 never ran.
+- **Refusals 15 and 21 failed DIFFERENTLY, which is what the pair is for.** A second form inside
+  the pinned file was caught by the COUNT, naming both numbers, while the file check passed; an
+  unpinned `fetch(` elsewhere was caught by the FILE check, naming the line.
+- **My own assertion missed a percent-encoded address.** Refusal 3 put `buyer@example.com` in the
+  refusal's query string, where it arrives as `buyer%40example.com`, so `not.toContain('@')` saw
+  nothing wrong. It was caught by the parameter count instead — the weaker of the two, which would
+  have gone quiet the day a second legitimate parameter arrived. It decodes first now.
+
+### Figures after this specification
+
+- **622 KB of 650** for code, from 640. **It FELL**, which no specification here has managed before:
+  `src/app/(entry)/page.tsx` was a client component resolving BOTH catalogues to render two links,
+  so 202 keys twice sat in every page's bundle. Spec 012 went looking for exactly this reduction,
+  measured the spread at 8 KB, and concluded there was none to find — it searched the chunk for a
+  storage key and not for a sentence.
+- **764 KB of 780** for the heaviest of 304 steps, from 763.
+- **421 pages**, from 415: `/{locale}/welcome`, `/{locale}/sign-in` and `/{locale}/payment`.
+- **211 message keys**, from 145. The tasks file estimated 145 because that was the figure *before*;
+  this specification added **66**.
+- **32.32 MB** of bytes stored, from 32.12, and **36.90 MB** rounded to 4 KB clusters. Spec 015's
+  distinction stands: a Cache Storage holds bytes, not clusters.
+- **Twenty-eight components**, from twenty-five. `GateNotice`, `EntryRedirect` and `BuyAccess`;
+  `tests/unit/player-surface.test.ts` is the one must-pass-untouched check that legitimately
+  changed, by 26 lines, which is exactly what it exists to make somebody write down.

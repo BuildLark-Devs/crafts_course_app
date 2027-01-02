@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { resolveServedDir } from './built-output';
 
 /**
  * Two manifests reached the published bytes, each wholly in its own language.
@@ -10,7 +11,7 @@ import { describe, expect, it } from 'vitest';
  * is row 1 of the plan's honest table and quickstart scenarios 1 and 2.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 const LOCALES = ['en', 'es'] as const;
 
 interface Manifest {
@@ -130,7 +131,7 @@ describe('the manifest is linked where it belongs, and nowhere else', () => {
     const entry = readFileSync(`${OUT}/index.html`, 'utf8');
     expect(
       entry.includes('rel="manifest"'),
-      `out/index.html links a manifest. That page asks which language a learner wants, so ` +
+      `the entry document links a manifest. That page asks which language a learner wants, so ` +
         `offering an install there installs a language nobody chose.`,
     ).toBe(false);
   });

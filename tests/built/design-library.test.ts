@@ -6,8 +6,9 @@ import { EN_MESSAGES } from '../../src/content/messages/en';
 import { ES_MESSAGES } from '../../src/content/messages/es';
 import type { LocaleCode } from '../../src/core/index';
 import { LOCALE_CODES } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
-const OUT = join(process.cwd(), 'out');
+const OUT = join(process.cwd(), resolveServedDir());
 const CATALOGUES = { en: EN_MESSAGES, es: ES_MESSAGES } as const;
 
 function designsPage(locale: LocaleCode): string {

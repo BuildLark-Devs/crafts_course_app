@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { content } from '../../src/app/content';
 import { LOCALE_CODES, type LocaleCode, localise } from '../../src/core/index';
+import { resolveServedDir } from './built-output';
 
 /**
  * The decisive check for constitution principle VI.
@@ -20,7 +21,7 @@ import { LOCALE_CODES, type LocaleCode, localise } from '../../src/core/index';
  * test that quietly does nothing is worse than no safety test at all.
  */
 
-const OUT = 'out';
+const OUT = resolveServedDir();
 
 interface Expectation {
   readonly path: string;

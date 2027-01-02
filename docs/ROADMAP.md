@@ -280,20 +280,44 @@ specification that spends nothing
 
 ---
 
-### 017 · Create your own designs
+### 017 · Paid access
+
+**Goal** The course stops being free to read. A stranger lands on a page that says what the course
+teaches and what it costs, pays once, and is let in; everybody else is refused.
+**Scope** A server that admits or refuses and contributes nothing else; a landing page, a sign-in
+page and a payment-result page per locale; payment on the provider's own hosted page; entitlement
+recorded only from a verified server-to-server event; one session at a time, opened by a code sent
+by email; and the repair of the eight systems fifteen specifications built on the assumption that
+every page is public. **Most of this specification is repair.**
+**Undoes what earlier work built, deliberately.** The static export goes, because Next.js lists
+cookies, redirects, headers, rewrites and a request-time gate as unsupported under it. That is not
+a preference reversed; it is the documentation closing the door.
+**Depends on** 012, 014, 015, 016, and **constitution v2.0.0**, which was amended in its own pull
+request before any of this was written.
+**Imagery** 0 images, $0.00. A page that sells a craft course should show the course's own work,
+and 259 photographs already ship. The third consecutive specification that spends nothing, and the
+fourth overall
+**Status** planned.
+
+---
+
+### 018 · Create your own designs
 
 **Goal** A learner who has finished the course can go on making, instead of reaching the end of it.
 **Scope** Not yet specified. The maintainer asked on 2026-12-31 for a "create your own designs"
 destination and said its content would be decided later; spec 014 reserves the place on the course
 screen and ships no control pointing at it until it exists.
-**Renumbered twice, and that is worth noticing about placeholders.** It was 015 until 2026-12-31,
-when the installable-application work took that number, and 016 until later the same day, when the
-interface-surfaces work took that one. Spec 014's artefacts say "roadmap entry 015" and spec 015's
-say 016; both mean this entry, and both are left exactly as they were written, because falsifying a
-record is not a correction. This line is the pointer instead. **An entry with no specification
-behind it keeps being overtaken by work that has one** — which is an argument for reserving a place
-in the roadmap without reserving a number for it.
-**Depends on** 013, 014, 016.
+**Renumbered THREE TIMES now, and that has stopped being a curiosity.** It was 015 until
+2026-12-31, when the installable-application work took that number; 016 until later the same day,
+when the interface-surfaces work took that one; and 017 until 2027-01-01, when paid access took
+that. Spec 014's artefacts say "roadmap entry 015", spec 015's say 016 and spec 016's say 017;
+all three mean this entry, all three are left exactly as they were written, because falsifying a
+record is not a correction, and this line is the pointer instead. **Three renumberings is no
+longer an observation about one placeholder — it is a finding about reserving numbers.** Every
+specification that has actually been written has overtaken this one, because work with a
+specification behind it always arrives before work with none. Reserve a place in the roadmap;
+do not reserve a number for it.
+**Depends on** 013, 014, 016, 017.
 **Imagery** Not yet declared, and therefore deliberately absent from the budget table below. A
 figure invented for unspecified work would be a false declaration, and the budget check compares
 that table with `imagery/budgets.json` row by row
@@ -322,6 +346,7 @@ that table with `imagery/budgets.json` row by row
 | 014 · Interface and momentum | 0 | $0.00 |
 | 015 · Installable application | 0 | $0.00 |
 | 016 · Interface surfaces | 0 | $0.00 |
+| 017 · Paid access | 0 | $0.00 |
 | **Total** | **283** | **$2.83** |
 <!-- END BUDGET TABLE -->
 

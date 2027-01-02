@@ -28,6 +28,14 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // question with options — and what distinguishes a comparison from a text question is a fact
       // about the data, so one component per kind would be two places for one arrangement. It sits
       // first because the list is sorted alphabetically and not chronologically.
+      // Spec 017, phase 7. The ONE way to buy, and the TWENTY-EIGHTH component.
+      //
+      // It is not a client component, which T064 said it would be: every value is known by the
+      // time it renders, it holds no state, and a plain form submits with no JavaScript. It
+      // carries no credential either — it posts to this course, and the handler signs a fresh
+      // reference and redirects, because a PRE-RENDERED page cannot hold a reference that is
+      // unique per attempt.
+      'BuyAccess',
       'CheckpointView',
       // Spec 007. How a learner forgets what this device remembers. A store nobody can empty is a
       // store nobody can consent to, and the confirmation it shows is a second deliberate action
@@ -39,6 +47,24 @@ describe('the UI layer offers no way to render an instruction alone', () => {
       // subset would destroy the only thing it does, which is to make adding a component a decision
       // somebody writes down rather than one that happens quietly.
       'DesignLibrary',
+      // Spec 017. Why the gate refused, said on the page it refused the learner to. It is the
+      // TWENTY-SIXTH component and the first this project has added that renders nothing for a
+      // learner who has paid: its whole job is to explain a refusal, and on a lesson page it
+      // would never appear. It reads the address after mount, for the reason spec 009 learned by
+      // building a derivation in src/app and shipping a flag that was false for everyone for
+      // ever -- and because reading searchParams in a page would make that page dynamic, which
+      // is the server contributing a second thing that constitution v2.0.0 forbids in so many
+      // words.
+      // Spec 017, phase 6. Sends a returning learner to the language they last read, and renders
+      // NOTHING. It is the TWENTY-SEVENTH component and the only one in this course whose output
+      // is `null`.
+      //
+      // It exists because the entry page was a client component that resolved BOTH catalogues to
+      // render two links, putting 202 keys twice into every page's JavaScript. Splitting the
+      // browser-only part out is what a component is for; the alternative was leaving about 30 KB
+      // in the shared bundle for ever.
+      'EntryRedirect',
+      'GateNotice',
       'KeepAwakeToggle',
       'LanguageSwitcher',
       'MaterialsView',

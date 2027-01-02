@@ -198,6 +198,93 @@ export const MESSAGE_KEYS = [
   'app.name',
   'app.shortName',
   'app.description',
+
+  // Spec 017. The gate speaks in only five sentences, and four of them are refusals. A refusal
+  // that does not say WHY is indistinguishable from a fault (FR-074), which is why `displaced`
+  // and `stranger` have separate wording rather than one polite apology covering both.
+  'gate.displacedHeading',
+  'gate.displacedBody',
+  'gate.displacedAction',
+  'gate.strangerBody',
+  'gate.unavailableBody',
+  'gate.closedAnother',
+  'gate.signedOutBody',
+  'signOut.action',
+  'signOut.explains',
+
+  // Spec 017, phase 7. The welcome email and the one buy control.
+  //
+  // The email is PLAIN TEXT and every line is a whole sentence: there is no layout to hold it
+  // together, and a message assembled from halves reads worse in a plain-text client than
+  // anywhere else. No tracking pixel and no open-tracking link — plain text has nowhere to put
+  // either, which is a second reason for choosing it.
+  'email.welcomeSubject',
+  'email.welcomeGreeting',
+  'email.welcomeBody',
+  'email.codeIs',
+  'email.codeLater',
+  'email.codeLifetime',
+  'email.oneDevice',
+  'buy.action',
+  'buy.notAvailable',
+  'signIn.heading',
+  'signIn.intro',
+  'signIn.addressLabel',
+  'signIn.sendCode',
+  'signIn.codeLabel',
+  'signIn.submitCode',
+  'signIn.sent',
+  'signIn.wrongCode',
+  'signIn.expiredCode',
+  'signIn.tooManyAttempts',
+  'signIn.throttled',
+  'signIn.codeFromAnotherDevice',
+  'payment.heading',
+  'payment.approved',
+  'payment.declined',
+  'payment.notYetKnown',
+  'payment.backToWelcome',
+  'welcome.heading',
+  'welcome.intro',
+  'welcome.signInLink',
+
+  // Spec 017, phase 6. The landing page: the largest block of new content text this project has
+  // added outside a lesson, and the one page where principle VI's anti-urgency clause stops
+  // being theoretical.
+  //
+  // NO FIGURE IS WRITTEN IN ANY OF THESE STRINGS except the price. What the course holds is
+  // counted from the content at build time and pluralised through the i18n layer, so a sentence
+  // that says how many lessons there are cannot go stale when a lesson is added, and nobody has
+  // to remember to change it. `check-claims.mjs` counts a digit in learner-facing text as a
+  // claim about the world; these have none to count.
+  'welcome.teaches',
+  'welcome.seeHeading',
+  'welcome.seeBody',
+  'welcome.insideHeading',
+  'welcome.lessonsInside.one',
+  'welcome.lessonsInside.other',
+  'welcome.designsInside.one',
+  'welcome.designsInside.other',
+  'welcome.templatesInside.one',
+  'welcome.templatesInside.other',
+  'welcome.checkpointsInside',
+  'welcome.projectInside',
+  'welcome.galleryInside',
+  'welcome.offlineInside',
+  'welcome.bilingualInside',
+  'welcome.priceHeading',
+  'welcome.price',
+  'welcome.buys',
+  'welcome.notBuysHeading',
+  'welcome.notBuys',
+  'welcome.withdrawalHeading',
+  'welcome.withdrawal',
+  'welcome.oneSessionHeading',
+  'welcome.oneSession',
+  'welcome.sharingLimit',
+  'welcome.addressHeading',
+  'welcome.addressHolds',
+  'welcome.removal',
 ] as const;
 
 export type MessageKey = (typeof MESSAGE_KEYS)[number];
@@ -217,10 +304,27 @@ export type MessageCatalogue = Record<MessageKey, string>;
 
 /**
  * A message that varies by quantity. Each form is a whole sentence, never half of one (FR-009).
+ *
+ * ──────────────────────────────────────────────────────────────────────────────────────────────
+ * DERIVED FROM THE KEYS, BY SPEC 017, WHERE IT USED TO BE A HAND-WRITTEN UNION OF FIVE.
+ *
+ * It was a SECOND LIST OF THE SAME FACTS, and two copies agree until somebody changes one. Two
+ * mistakes were representable: a base whose two forms sit in both catalogues but whose name
+ * nobody added here, which is a compile error at the call site for a message that exists; and a
+ * member here with no forms anywhere, which resolves to nothing at runtime.
+ *
+ * Deriving it from `MESSAGE_KEYS` removes BOTH, and the second one was a surprise: no test was
+ * needed. `resolve.ts` falls back to `` `${base}.other` `` and annotates it `MessageKey`, so a
+ * base with a `.one` and no `.other` makes that assignment fail to compile. Confirmed by deleting
+ * `resume.minutesLeft.other` and watching `resolve.ts:52` name it. A test asserting the pairing
+ * would be a test that cannot fail, which this project does not write.
+ *
+ * `MESSAGE_KEYS` is the authority both catalogues answer to, which spec 003 settled; this makes
+ * it the authority the plural bases answer to as well.
+ * ──────────────────────────────────────────────────────────────────────────────────────────────
  */
-export type PluralBase =
-  | 'course.lessonCount'
-  | 'progress.lessonsDone'
-  | 'progress.stepsDone'
-  | 'resume.stepsLeft'
-  | 'resume.minutesLeft';
+export type PluralBase = MessageKey extends infer Key
+  ? Key extends `${infer Base}.one`
+    ? Base
+    : never
+  : never;

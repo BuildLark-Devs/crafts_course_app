@@ -190,4 +190,115 @@ export const ES_MESSAGES = {
   'app.shortName': 'Fondant',
   'app.description':
     'Aprende a hacer decoraciones a mano en fondant y porcelanicrón, paso a paso.',
+
+  // ── Spec 017: paid access ──
+  'gate.displacedHeading': 'Has iniciado sesión en otro sitio',
+  'gate.displacedBody':
+    'Tu curso está abierto en otro dispositivo, así que este se cerró. Solo puede haber un dispositivo con la sesión iniciada a la vez.',
+  'gate.displacedAction': 'Iniciar sesión otra vez en este dispositivo',
+  'gate.strangerBody':
+    'Inicia sesión para abrir el curso. Si aún no lo has comprado, esta página explica qué enseña y cuánto cuesta.',
+  'gate.unavailableBody':
+    'Ahora mismo el curso no se puede abrir. Es un fallo nuestro, no un problema con tu compra, y no se pierde nada de lo que has pagado.',
+  // Spec 017, FR-049.
+  'gate.signedOutBody':
+    'Has cerrado la sesión en este dispositivo, y las lecciones que estaban guardadas en él para usarlas sin conexión se han borrado. Tu progreso, tus comprobaciones y tus fotografías siguen intactos.',
+  'signOut.action': 'Cerrar la sesión en este dispositivo',
+  // ── El correo de bienvenida y el control de compra. Spec 017, fase 7. ─────────────────────────
+  'email.welcomeSubject': 'Bienvenido al Curso de Manualidades: tu acceso está listo',
+  'email.welcomeGreeting': 'Gracias por comprar el Curso de Manualidades.',
+  'email.welcomeBody':
+    'Tu pago se realizó y tu acceso está listo. Tienes el curso entero: todas las lecciones, todos los diseños, las plantillas para imprimir y el proyecto final, en español y en inglés.',
+  'email.codeIs': 'Tu código para entrar es {code}',
+  'email.codeLater':
+    'Entra en la página de acceso y pide un código. Hace un momento se pidió uno para este correo, así que si no lo ves, espera unos minutos y vuelve a pedirlo.',
+  'email.codeLifetime':
+    'El código vale quince minutos y sirve en cualquier dispositivo. Puedes pedir otro cuando lo necesites.',
+  'email.oneDevice':
+    'Tu compra entra en un dispositivo a la vez. Si entras en otro, aquí se cierra la sesión, y los dos dispositivos se enteran.',
+  'buy.action': 'Comprar el acceso',
+  'buy.notAvailable':
+    'Ahora mismo no se puede comprar. Es un fallo nuestro, no un problema con tu tarjeta. Inténtalo de nuevo en un rato.',
+  'signOut.explains':
+    'Esto borra las lecciones guardadas en este dispositivo para usarlas sin conexión. No toca tu progreso ni tus fotografías, y puedes volver a entrar cuando quieras.',
+  'gate.closedAnother':
+    'Se cerró la sesión en tu otro dispositivo, porque solo puede haber un dispositivo con la sesión iniciada a la vez.',
+  'signIn.heading': 'Iniciar sesión',
+  'signIn.intro':
+    'Escribe la dirección con la que compraste el curso. Te enviaremos un código para escribirlo aquí.',
+  'signIn.addressLabel': 'Correo electrónico',
+  'signIn.sendCode': 'Envíame un código',
+  'signIn.codeLabel': 'El código del correo',
+  'signIn.submitCode': 'Abrir el curso',
+  'signIn.sent':
+    'Si esa dirección compró el curso, ya va un código en camino. Sirve durante quince minutos.',
+  'signIn.wrongCode':
+    'Ese código no es correcto. Revisa el correo y vuelve a intentarlo.',
+  'signIn.expiredCode': 'Ese código ya caducó. Pide uno nuevo.',
+  'signIn.tooManyAttempts':
+    'Ese código se ha intentado demasiadas veces y ya no sirve. Pide uno nuevo.',
+  'signIn.throttled':
+    'Ya se han enviado varios códigos a esa dirección. Espera un poco y vuelve a pedirlo.',
+  'signIn.codeFromAnotherDevice':
+    'El código sirve en cualquier dispositivo, no solo en el que recibió el correo.',
+  'payment.heading': 'Tu pago',
+  'payment.approved':
+    'Tu pago se completó. Revisa tu correo: ahí está el código que abre el curso.',
+  'payment.declined':
+    'El pago no se completó y no se cobró nada. Puedes intentarlo otra vez.',
+  'payment.notYetKnown':
+    'Todavía no sabemos el resultado. Tu banco aún no nos ha dicho nada y te escribiremos en cuanto lo haga.',
+  'payment.backToWelcome': 'Volver a la página del curso',
+  'welcome.heading': 'Fondant y porcelanicrón, hechos a mano',
+  'welcome.intro':
+    'Un curso que te enseña a hacer decoraciones a mano, paso a paso, con una foto de cada paso.',
+  // ── La portada. Spec 017, fase 6. ─────────────────────────────────────────────────────────────
+  'welcome.teaches':
+    'Un curso para hacer decoraciones a mano, en fondant y en porcelanicrón. Aprendes a amasar, teñir, cortar y modelar la pasta hasta convertirla en flores, figuras y letras, y a rematar una pieza lo bastante bien como para ponerla delante de alguien.',
+  'welcome.seeHeading': 'Lo que vas a hacer',
+  'welcome.seeBody':
+    'Cada foto de aquí es una pieza que el curso enseña, fotografiada para este curso. Ninguna es de banco de imágenes.',
+  'welcome.insideHeading': 'Qué hay dentro',
+  'welcome.lessonsInside.one': '{count} lección, fotografiada paso a paso',
+  'welcome.lessonsInside.other': '{count} lecciones, fotografiadas paso a paso',
+  'welcome.designsInside.one':
+    '{count} diseño para hacer, con su material y su dificultad',
+  'welcome.designsInside.other':
+    '{count} diseños para hacer, cada uno con su material y su dificultad',
+  'welcome.templatesInside.one':
+    '{count} plantilla para imprimir, a su tamaño real en A4 o carta',
+  'welcome.templatesInside.other':
+    '{count} plantillas para imprimir, a su tamaño real en A4 o carta',
+  'welcome.checkpointsInside':
+    'Una comprobación de práctica en cada lección, para cazar los fallos antes de que la pasta seque',
+  'welcome.projectInside':
+    'Un proyecto final que junta las lecciones en una pieza terminada',
+  'welcome.galleryInside':
+    'Un sitio donde guardar fotos de lo que haces, en tu propio dispositivo',
+  'welcome.offlineInside':
+    'Cada lección que hayas abierto se sigue leyendo sin conexión, que es lo que importa cuando tienes las manos llenas de pasta',
+  'welcome.bilingualInside':
+    'El curso entero en español y en inglés, y se cambia cuando quieras',
+  'welcome.priceHeading': 'Cuánto cuesta',
+  'welcome.price': '$10.000 COP',
+  'welcome.buys':
+    'Un solo pago por el curso entero. No hay suscripción, no se renueva nada y el acceso no caduca.',
+  'welcome.notBuysHeading': 'Qué no incluye',
+  'welcome.notBuys':
+    'No se te envía ningún material, herramienta ni ingrediente: esos los compras tú, y cada lección dice lo que hace falta. No hay profesor a quien escribir, ni certificado, ni corrección de tu trabajo, ni grupo privado. Lo que compras es el curso tal y como está en esta página.',
+  'welcome.withdrawalHeading': 'Si cambias de idea',
+  // FR-012b. Cinco días, decididos el 2027-01-01. En palabras y no en cifra: ver en.ts.
+  'welcome.withdrawal':
+    'Puedes pedir la devolución completa dentro de los cinco días siguientes a la compra, por el motivo que sea, escribiendo a la dirección que aparece en tu recibo. Te devolvemos el importe entero y no te pedimos explicaciones.',
+  'welcome.oneSessionHeading': 'Un dispositivo a la vez',
+  'welcome.oneSession':
+    'Tu compra entra en un dispositivo a la vez. Si entras en otro, aquí se cierra la sesión, y los dos dispositivos se enteran. Puedes ir y venir entre el móvil, la tableta y el ordenador todas las veces que quieras.',
+  'welcome.sharingLimit':
+    'Esto evita que una misma compra la lean varias personas a la vez. No hace que el curso sea imposible de compartir, y no vamos a decir lo contrario.',
+  'welcome.addressHeading': 'Qué guardamos',
+  'welcome.addressHolds':
+    'Tu correo es lo único que sostiene tu acceso. Te enviamos un código cuando entras. No vemos tu tarjeta: esa se queda en la pasarela de pago.',
+  'welcome.removal':
+    'Puedes pedirnos que borremos tu correo cuando quieras, y lo haremos. Hacerlo termina tu acceso, porque el correo es lo que lo sostiene. Del pago sí guardamos constancia — la referencia, el importe y la fecha — porque eso es el recibo, y borrarlo nos dejaría sin poder responder a una pregunta sobre tu propia compra.',
+  'welcome.signInLink': '¿Ya lo compraste? Inicia sesión',
 } as const satisfies MessageCatalogue;
